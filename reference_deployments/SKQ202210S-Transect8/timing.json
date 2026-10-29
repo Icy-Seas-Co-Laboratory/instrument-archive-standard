@@ -1,0 +1,4252 @@
+{
+  "tick_seconds": "0.00000001",
+  "clock_zone": "unconfirmed",
+  "quantile_method": "nearest rank",
+  "publishers": {
+    "AD1216 Publisher": {
+      "file_count": 6,
+      "records": 49877,
+      "first_native_seconds": "3741301429.29596376",
+      "last_native_seconds": "3741401217.295856",
+      "first_native_date": "2022-07-22T02:23:49.29596376",
+      "last_native_date": "2022-07-23T06:06:57.29585600",
+      "duplicate_timestamp_groups": 0,
+      "duplicate_timestamp_records_excess": 0,
+      "nonincreasing_adjacent": 0,
+      "backward_adjacent": 0,
+      "interval_seconds": {
+        "count": 49876,
+        "min": "0.38837719",
+        "p01": "1.99828577",
+        "median": "1.99982023",
+        "p99": "2.00182295",
+        "max": "34.00048208"
+      },
+      "diagnostic_gap_threshold_seconds": "19.9982023",
+      "diagnostic_gap_count": 1,
+      "gaps_over_one_second": 49875,
+      "largest_intervals": [
+        {
+          "interval_seconds": "34.00048208"
+        },
+        {
+          "interval_seconds": "3.99960088"
+        },
+        {
+          "interval_seconds": "3.99876213"
+        },
+        {
+          "interval_seconds": "3.6112318"
+        },
+        {
+          "interval_seconds": "2.00548697"
+        },
+        {
+          "interval_seconds": "2.00501871"
+        },
+        {
+          "interval_seconds": "2.00478888"
+        },
+        {
+          "interval_seconds": "2.00410127"
+        },
+        {
+          "interval_seconds": "2.00393104"
+        },
+        {
+          "interval_seconds": "2.00379038"
+        }
+      ],
+      "file_boundaries": [
+        {
+          "file": "AD1216 Publisher/AD1216 Publisher-2022-07-21 23-37-43.325.csv",
+          "interval_seconds": "1.99979306",
+          "previous_native_seconds": "3741320263.29648208",
+          "next_native_seconds": "3741320265.29627514"
+        },
+        {
+          "file": "AD1216 Publisher/AD1216 Publisher-2022-07-22 04-52-51.332.csv",
+          "interval_seconds": "2.00016499",
+          "previous_native_seconds": "3741339171.2962079",
+          "next_native_seconds": "3741339173.29637289"
+        },
+        {
+          "file": "AD1216 Publisher/AD1216 Publisher-2022-07-22 10-06-29.328.csv",
+          "interval_seconds": "1.9998188",
+          "previous_native_seconds": "3741357989.29695511",
+          "next_native_seconds": "3741357991.29677391"
+        },
+        {
+          "file": "AD1216 Publisher/AD1216 Publisher-2022-07-22 15-20-09.329.csv",
+          "interval_seconds": "2.00051498",
+          "previous_native_seconds": "3741376809.29566622",
+          "next_native_seconds": "3741376811.2961812"
+        },
+        {
+          "file": "AD1216 Publisher/AD1216 Publisher-2022-07-22 17-17-54.205.csv",
+          "interval_seconds": "34.00048208",
+          "previous_native_seconds": "3741383845.29587698",
+          "next_native_seconds": "3741383879.29635906"
+        }
+      ]
+    },
+    "Altimeter Publisher": {
+      "file_count": 13,
+      "records": 282156,
+      "first_native_seconds": "3741300427.99775696",
+      "last_native_seconds": "3741401232.73980379",
+      "first_native_date": "2022-07-22T02:07:07.99775696",
+      "last_native_date": "2022-07-23T06:07:12.73980379",
+      "duplicate_timestamp_groups": 0,
+      "duplicate_timestamp_records_excess": 0,
+      "nonincreasing_adjacent": 0,
+      "backward_adjacent": 0,
+      "interval_seconds": {
+        "count": 282155,
+        "min": "0.01297903",
+        "p01": "0.35390901",
+        "median": "0.35443401",
+        "p99": "0.35548878",
+        "max": "346.62062597"
+      },
+      "diagnostic_gap_threshold_seconds": "3.5443401",
+      "diagnostic_gap_count": 5,
+      "gaps_over_one_second": 12,
+      "largest_intervals": [
+        {
+          "interval_seconds": "346.62062597"
+        },
+        {
+          "interval_seconds": "112.52814341"
+        },
+        {
+          "interval_seconds": "95.25000191"
+        },
+        {
+          "interval_seconds": "88.13753891"
+        },
+        {
+          "interval_seconds": "77.3362112"
+        },
+        {
+          "interval_seconds": "2.88741302"
+        },
+        {
+          "interval_seconds": "2.85742092"
+        },
+        {
+          "interval_seconds": "2.73464918"
+        },
+        {
+          "interval_seconds": "2.71567201"
+        },
+        {
+          "interval_seconds": "2.52197314"
+        }
+      ],
+      "file_boundaries": [
+        {
+          "file": "Altimeter Publisher/Altimeter Publisher-2022-07-21 18-13-35.750.csv",
+          "interval_seconds": "346.62062597",
+          "previous_native_seconds": "3741300469.854352",
+          "next_native_seconds": "3741300816.47497797"
+        },
+        {
+          "file": "Altimeter Publisher/Altimeter Publisher-2022-07-21 18-15-40.976.csv",
+          "interval_seconds": "95.25000191",
+          "previous_native_seconds": "3741300846.63889122",
+          "next_native_seconds": "3741300941.88889313"
+        },
+        {
+          "file": "Altimeter Publisher/Altimeter Publisher-2022-07-21 18-17-51.046.csv",
+          "interval_seconds": "88.13753891",
+          "previous_native_seconds": "3741300983.78880119",
+          "next_native_seconds": "3741301071.9263401"
+        },
+        {
+          "file": "Altimeter Publisher/Altimeter Publisher-2022-07-21 18-20-49.974.csv",
+          "interval_seconds": "112.52814341",
+          "previous_native_seconds": "3741301138.2451148",
+          "next_native_seconds": "3741301250.77325821"
+        },
+        {
+          "file": "Altimeter Publisher/Altimeter Publisher-2022-07-21 18-23-28.576.csv",
+          "interval_seconds": "77.3362112",
+          "previous_native_seconds": "3741301331.97124386",
+          "next_native_seconds": "3741301409.30745506"
+        },
+        {
+          "file": "Altimeter Publisher/Altimeter Publisher-2022-07-21 21-55-45.765.csv",
+          "interval_seconds": "0.35480118",
+          "previous_native_seconds": "3741314145.71948385",
+          "next_native_seconds": "3741314146.07428503"
+        },
+        {
+          "file": "Altimeter Publisher/Altimeter Publisher-2022-07-22 01-28-01.405.csv",
+          "interval_seconds": "0.35543108",
+          "previous_native_seconds": "3741326881.38773394",
+          "next_native_seconds": "3741326881.74316502"
+        },
+        {
+          "file": "Altimeter Publisher/Altimeter Publisher-2022-07-22 05-00-19.343.csv",
+          "interval_seconds": "0.35443878",
+          "previous_native_seconds": "3741339619.32858515",
+          "next_native_seconds": "3741339619.68302393"
+        },
+        {
+          "file": "Altimeter Publisher/Altimeter Publisher-2022-07-22 08-32-36.610.csv",
+          "interval_seconds": "0.35543013",
+          "previous_native_seconds": "3741352356.59723377",
+          "next_native_seconds": "3741352356.9526639"
+        },
+        {
+          "file": "Altimeter Publisher/Altimeter Publisher-2022-07-22 12-04-55.286.csv",
+          "interval_seconds": "0.35443163",
+          "previous_native_seconds": "3741365095.26231718",
+          "next_native_seconds": "3741365095.61674881"
+        },
+        {
+          "file": "Altimeter Publisher/Altimeter Publisher-2022-07-22 15-37-12.494.csv",
+          "interval_seconds": "0.35443163",
+          "previous_native_seconds": "3741377832.48006821",
+          "next_native_seconds": "3741377832.83449984"
+        },
+        {
+          "file": "Altimeter Publisher/Altimeter Publisher-2022-07-22 19-09-30.984.csv",
+          "interval_seconds": "0.35543203",
+          "previous_native_seconds": "3741390570.97302103",
+          "next_native_seconds": "3741390571.32845306"
+        }
+      ]
+    },
+    "CTD 1 Publisher": {
+      "file_count": 228,
+      "records": 1604960,
+      "first_native_seconds": "3741293410.40489101",
+      "last_native_seconds": "3741401239.36398983",
+      "first_native_date": "2022-07-22T00:10:10.40489101",
+      "last_native_date": "2022-07-23T06:07:19.36398983",
+      "duplicate_timestamp_groups": 0,
+      "duplicate_timestamp_records_excess": 0,
+      "nonincreasing_adjacent": 0,
+      "backward_adjacent": 0,
+      "interval_seconds": {
+        "count": 1604959,
+        "min": "0.01297664",
+        "p01": "0.03794146",
+        "median": "0.06289816",
+        "p99": "0.08586884",
+        "max": "6832.20492411"
+      },
+      "diagnostic_gap_threshold_seconds": "1",
+      "diagnostic_gap_count": 20,
+      "gaps_over_one_second": 20,
+      "largest_intervals": [
+        {
+          "interval_seconds": "6832.20492411"
+        },
+        {
+          "interval_seconds": "338.85572291"
+        },
+        {
+          "interval_seconds": "105.37459612"
+        },
+        {
+          "interval_seconds": "87.42275906"
+        },
+        {
+          "interval_seconds": "81.30227375"
+        },
+        {
+          "interval_seconds": "69.53164816"
+        },
+        {
+          "interval_seconds": "2.9533"
+        },
+        {
+          "interval_seconds": "2.95226908"
+        },
+        {
+          "interval_seconds": "2.92734671"
+        },
+        {
+          "interval_seconds": "2.9123559"
+        }
+      ],
+      "file_boundaries": [
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 18-06-38.504.csv",
+          "interval_seconds": "6832.20492411",
+          "previous_native_seconds": "3741293566.40675497",
+          "next_native_seconds": "3741300398.61167908"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 18-06-48.797.csv",
+          "interval_seconds": "2.06237364",
+          "previous_native_seconds": "3741300406.92417812",
+          "next_native_seconds": "3741300408.98655176"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 18-13-28.790.csv",
+          "interval_seconds": "338.85572291",
+          "previous_native_seconds": "3741300470.11193895",
+          "next_native_seconds": "3741300808.96766186"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 18-15-33.997.csv",
+          "interval_seconds": "87.42275906",
+          "previous_native_seconds": "3741300846.71878004",
+          "next_native_seconds": "3741300934.1415391"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 18-17-44.932.csv",
+          "interval_seconds": "81.30227375",
+          "previous_native_seconds": "3741300983.82894611",
+          "next_native_seconds": "3741301065.13121986"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 18-20-43.879.csv",
+          "interval_seconds": "105.37459612",
+          "previous_native_seconds": "3741301138.63153791",
+          "next_native_seconds": "3741301244.00613403"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 18-23-21.216.csv",
+          "interval_seconds": "69.53164816",
+          "previous_native_seconds": "3741301331.88195991",
+          "next_native_seconds": "3741301401.41360807"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 18-30-54.993.csv",
+          "interval_seconds": "0.06289912",
+          "previous_native_seconds": "3741301854.98169994",
+          "next_native_seconds": "3741301855.04459906"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 18-38-28.001.csv",
+          "interval_seconds": "0.06189871",
+          "previous_native_seconds": "3741302307.98786306",
+          "next_native_seconds": "3741302308.04976177"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 18-46-02.072.csv",
+          "interval_seconds": "0.06190109",
+          "previous_native_seconds": "3741302762.05588198",
+          "next_native_seconds": "3741302762.11778307"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 18-53-36.014.csv",
+          "interval_seconds": "0.06190205",
+          "previous_native_seconds": "3741303215.99874401",
+          "next_native_seconds": "3741303216.06064606"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 19-01-09.396.csv",
+          "interval_seconds": "0.0619011",
+          "previous_native_seconds": "3741303669.3791089",
+          "next_native_seconds": "3741303669.44101"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 19-08-43.024.csv",
+          "interval_seconds": "0.06190109",
+          "previous_native_seconds": "3741304123.00961113",
+          "next_native_seconds": "3741304123.07151222"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 19-16-16.278.csv",
+          "interval_seconds": "0.06218195",
+          "previous_native_seconds": "3741304576.26486492",
+          "next_native_seconds": "3741304576.32704687"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 19-23-49.412.csv",
+          "interval_seconds": "0.06189919",
+          "previous_native_seconds": "3741305029.39526796",
+          "next_native_seconds": "3741305029.45716715"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 19-31-23.173.csv",
+          "interval_seconds": "0.06289912",
+          "previous_native_seconds": "3741305483.15085506",
+          "next_native_seconds": "3741305483.21375418"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 19-38-56.546.csv",
+          "interval_seconds": "0.06289769",
+          "previous_native_seconds": "3741305936.5302391",
+          "next_native_seconds": "3741305936.59313679"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 19-46-30.237.csv",
+          "interval_seconds": "0.06190014",
+          "previous_native_seconds": "3741306390.22380781",
+          "next_native_seconds": "3741306390.28570795"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 19-54-03.742.csv",
+          "interval_seconds": "0.06287813",
+          "previous_native_seconds": "3741306843.72834206",
+          "next_native_seconds": "3741306843.79122019"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 20-01-36.623.csv",
+          "interval_seconds": "0.06289816",
+          "previous_native_seconds": "3741307296.60910606",
+          "next_native_seconds": "3741307296.67200422"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 20-09-10.382.csv",
+          "interval_seconds": "0.06292105",
+          "previous_native_seconds": "3741307750.36400604",
+          "next_native_seconds": "3741307750.42692709"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 20-16-43.920.csv",
+          "interval_seconds": "0.03894424",
+          "previous_native_seconds": "3741308203.89342594",
+          "next_native_seconds": "3741308203.93237018"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 20-24-16.952.csv",
+          "interval_seconds": "0.06290007",
+          "previous_native_seconds": "3741308656.93691015",
+          "next_native_seconds": "3741308656.99981022"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 20-31-50.153.csv",
+          "interval_seconds": "0.06190014",
+          "previous_native_seconds": "3741309110.13042307",
+          "next_native_seconds": "3741309110.19232321"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 20-39-23.651.csv",
+          "interval_seconds": "0.06289912",
+          "previous_native_seconds": "3741309563.63548183",
+          "next_native_seconds": "3741309563.69838095"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 20-46-57.256.csv",
+          "interval_seconds": "0.11881018",
+          "previous_native_seconds": "3741310017.14059782",
+          "next_native_seconds": "3741310017.259408"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 20-54-30.661.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741310470.64555693",
+          "next_native_seconds": "3741310470.70845604"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 21-02-04.105.csv",
+          "interval_seconds": "0.06289863",
+          "previous_native_seconds": "3741310924.0894022",
+          "next_native_seconds": "3741310924.15230083"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 21-09-37.485.csv",
+          "interval_seconds": "0.06189966",
+          "previous_native_seconds": "3741311377.46973324",
+          "next_native_seconds": "3741311377.5316329"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 21-17-11.054.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741311831.03718901",
+          "next_native_seconds": "3741311831.10008812"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 21-24-45.370.csv",
+          "interval_seconds": "0.06190491",
+          "previous_native_seconds": "3741312285.35538816",
+          "next_native_seconds": "3741312285.41729307"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 21-32-18.250.csv",
+          "interval_seconds": "0.06190109",
+          "previous_native_seconds": "3741312738.2353158",
+          "next_native_seconds": "3741312738.29721689"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 21-39-51.698.csv",
+          "interval_seconds": "0.06290674",
+          "previous_native_seconds": "3741313191.67789507",
+          "next_native_seconds": "3741313191.74080181"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 21-47-25.636.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741313645.62072706",
+          "next_native_seconds": "3741313645.68362617"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 21-54-58.519.csv",
+          "interval_seconds": "0.06289912",
+          "previous_native_seconds": "3741314098.50055408",
+          "next_native_seconds": "3741314098.5634532"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 22-02-32.085.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741314552.06890106",
+          "next_native_seconds": "3741314552.13180017"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 22-10-05.466.csv",
+          "interval_seconds": "0.0668931",
+          "previous_native_seconds": "3741315005.44921398",
+          "next_native_seconds": "3741315005.51610708"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 22-17-38.531.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741315458.51801586",
+          "next_native_seconds": "3741315458.58091497"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 22-25-12.100.csv",
+          "interval_seconds": "0.06190062",
+          "previous_native_seconds": "3741315912.08569717",
+          "next_native_seconds": "3741315912.14759779"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 22-32-45.736.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741316365.71596289",
+          "next_native_seconds": "3741316365.778862"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 22-40-18.922.csv",
+          "interval_seconds": "0.06289863",
+          "previous_native_seconds": "3741316818.90873814",
+          "next_native_seconds": "3741316818.97163677"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 22-47-52.503.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741317272.47610378",
+          "next_native_seconds": "3741317272.53900289"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 22-55-25.996.csv",
+          "interval_seconds": "0.0619011",
+          "previous_native_seconds": "3741317725.982131",
+          "next_native_seconds": "3741317726.0440321"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 23-03-00.156.csv",
+          "interval_seconds": "0.05491161",
+          "previous_native_seconds": "3741318180.11983919",
+          "next_native_seconds": "3741318180.1747508"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 23-10-34.069.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741318634.05484581",
+          "next_native_seconds": "3741318634.11774492"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 23-18-07.263.csv",
+          "interval_seconds": "0.06289959",
+          "previous_native_seconds": "3741319087.2476902",
+          "next_native_seconds": "3741319087.31058979"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 23-25-40.585.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741319540.56648588",
+          "next_native_seconds": "3741319540.62938499"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 23-33-14.589.csv",
+          "interval_seconds": "0.06289864",
+          "previous_native_seconds": "3741319994.57166719",
+          "next_native_seconds": "3741319994.63456583"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 23-40-48.223.csv",
+          "interval_seconds": "0.06189918",
+          "previous_native_seconds": "3741320448.2023778",
+          "next_native_seconds": "3741320448.26427698"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 23-48-21.608.csv",
+          "interval_seconds": "0.061903",
+          "previous_native_seconds": "3741320901.58298492",
+          "next_native_seconds": "3741320901.64488792"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 23-55-54.605.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741321354.58807993",
+          "next_native_seconds": "3741321354.65097904"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 00-03-28.046.csv",
+          "interval_seconds": "0.06190061",
+          "previous_native_seconds": "3741321808.0318532",
+          "next_native_seconds": "3741321808.09375381"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 00-11-02.120.csv",
+          "interval_seconds": "0.06189776",
+          "previous_native_seconds": "3741322262.09973621",
+          "next_native_seconds": "3741322262.16163397"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 00-18-36.585.csv",
+          "interval_seconds": "0.06289863",
+          "previous_native_seconds": "3741322716.54216719",
+          "next_native_seconds": "3741322716.60506582"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 00-26-10.499.csv",
+          "interval_seconds": "0.06190014",
+          "previous_native_seconds": "3741323170.48571777",
+          "next_native_seconds": "3741323170.54761791"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 00-33-44.007.csv",
+          "interval_seconds": "0.06290007",
+          "previous_native_seconds": "3741323623.99021196",
+          "next_native_seconds": "3741323624.05311203"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 00-41-17.761.csv",
+          "interval_seconds": "0.06290007",
+          "previous_native_seconds": "3741324077.74463796",
+          "next_native_seconds": "3741324077.80753803"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 00-48-52.147.csv",
+          "interval_seconds": "0.0619011",
+          "previous_native_seconds": "3741324532.12721395",
+          "next_native_seconds": "3741324532.18911505"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 00-56-25.673.csv",
+          "interval_seconds": "0.04792404",
+          "previous_native_seconds": "3741324985.64603376",
+          "next_native_seconds": "3741324985.6939578"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 01-03-59.218.csv",
+          "interval_seconds": "0.06190682",
+          "previous_native_seconds": "3741325439.19967508",
+          "next_native_seconds": "3741325439.2615819"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 01-11-33.659.csv",
+          "interval_seconds": "0.06289816",
+          "previous_native_seconds": "3741325893.64252281",
+          "next_native_seconds": "3741325893.70542097"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 01-19-06.913.csv",
+          "interval_seconds": "0.06289816",
+          "previous_native_seconds": "3741326346.89763498",
+          "next_native_seconds": "3741326346.96053314"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 01-26-41.044.csv",
+          "interval_seconds": "0.06190109",
+          "previous_native_seconds": "3741326801.02887106",
+          "next_native_seconds": "3741326801.09077215"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 01-34-14.864.csv",
+          "interval_seconds": "0.06290102",
+          "previous_native_seconds": "3741327254.84628677",
+          "next_native_seconds": "3741327254.90918779"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 01-41-48.498.csv",
+          "interval_seconds": "0.06290006",
+          "previous_native_seconds": "3741327708.476614",
+          "next_native_seconds": "3741327708.53951406"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 01-49-21.997.csv",
+          "interval_seconds": "0.06190014",
+          "previous_native_seconds": "3741328161.98230982",
+          "next_native_seconds": "3741328162.04420996"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 01-56-55.760.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741328615.73732996",
+          "next_native_seconds": "3741328615.80022907"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 02-04-29.007.csv",
+          "interval_seconds": "0.0619011",
+          "previous_native_seconds": "3741329068.99337482",
+          "next_native_seconds": "3741329069.05527592"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 02-12-02.035.csv",
+          "interval_seconds": "0.06289864",
+          "previous_native_seconds": "3741329521.99767923",
+          "next_native_seconds": "3741329522.06057787"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 02-19-36.084.csv",
+          "interval_seconds": "0.06290102",
+          "previous_native_seconds": "3741329976.06646776",
+          "next_native_seconds": "3741329976.12936878"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 02-27-09.905.csv",
+          "interval_seconds": "0.06190109",
+          "previous_native_seconds": "3741330429.88470411",
+          "next_native_seconds": "3741330429.9466052"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 02-34-43.468.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741330883.45139408",
+          "next_native_seconds": "3741330883.51429319"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 02-42-16.600.csv",
+          "interval_seconds": "0.06289959",
+          "previous_native_seconds": "3741331336.5823822",
+          "next_native_seconds": "3741331336.64528179"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 02-49-50.543.csv",
+          "interval_seconds": "0.06190109",
+          "previous_native_seconds": "3741331790.5257678",
+          "next_native_seconds": "3741331790.58766889"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 02-57-24.443.csv",
+          "interval_seconds": "0.05191707",
+          "previous_native_seconds": "3741332244.41560793",
+          "next_native_seconds": "3741332244.467525"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 03-04-58.266.csv",
+          "interval_seconds": "0.06290006",
+          "previous_native_seconds": "3741332698.22312689",
+          "next_native_seconds": "3741332698.28602695"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 03-12-31.878.csv",
+          "interval_seconds": "0.06289768",
+          "previous_native_seconds": "3741333151.85412216",
+          "next_native_seconds": "3741333151.91701984"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 03-20-04.759.csv",
+          "interval_seconds": "0.06189966",
+          "previous_native_seconds": "3741333604.73527813",
+          "next_native_seconds": "3741333604.79717779"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 03-27-38.192.csv",
+          "interval_seconds": "0.06290006",
+          "previous_native_seconds": "3741334058.17773104",
+          "next_native_seconds": "3741334058.2406311"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 03-35-12.512.csv",
+          "interval_seconds": "0.06189919",
+          "previous_native_seconds": "3741334512.49593782",
+          "next_native_seconds": "3741334512.55783701"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 03-42-46.078.csv",
+          "interval_seconds": "0.06289864",
+          "previous_native_seconds": "3741334966.06383514",
+          "next_native_seconds": "3741334966.12673378"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 03-50-19.149.csv",
+          "interval_seconds": "0.06290912",
+          "previous_native_seconds": "3741335419.1309948",
+          "next_native_seconds": "3741335419.19390392"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 03-57-52.787.csv",
+          "interval_seconds": "0.06289578",
+          "previous_native_seconds": "3741335872.76178121",
+          "next_native_seconds": "3741335872.82467699"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 04-05-26.473.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741336326.45413399",
+          "next_native_seconds": "3741336326.5170331"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 04-13-00.544.csv",
+          "interval_seconds": "0.08785916",
+          "previous_native_seconds": "3741336780.4597578",
+          "next_native_seconds": "3741336780.54761696"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 04-20-33.859.csv",
+          "interval_seconds": "0.06289912",
+          "previous_native_seconds": "3741337233.84069204",
+          "next_native_seconds": "3741337233.90359116"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 04-28-07.611.csv",
+          "interval_seconds": "0.06290007",
+          "previous_native_seconds": "3741337687.59622097",
+          "next_native_seconds": "3741337687.65912104"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 04-35-41.492.csv",
+          "interval_seconds": "0.06289386",
+          "previous_native_seconds": "3741338141.47591019",
+          "next_native_seconds": "3741338141.53880405"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 04-43-15.064.csv",
+          "interval_seconds": "0.06289959",
+          "previous_native_seconds": "3741338595.04451418",
+          "next_native_seconds": "3741338595.10741377"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 04-50-48.442.csv",
+          "interval_seconds": "0.06289912",
+          "previous_native_seconds": "3741339048.42465591",
+          "next_native_seconds": "3741339048.48755503"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 04-58-22.010.csv",
+          "interval_seconds": "0.06289816",
+          "previous_native_seconds": "3741339501.99246502",
+          "next_native_seconds": "3741339502.05536318"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 05-05-55.830.csv",
+          "interval_seconds": "0.06289959",
+          "previous_native_seconds": "3741339955.81151819",
+          "next_native_seconds": "3741339955.87441778"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 05-13-29.775.csv",
+          "interval_seconds": "0.0619011",
+          "previous_native_seconds": "3741340409.75401878",
+          "next_native_seconds": "3741340409.81591988"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 05-21-03.529.csv",
+          "interval_seconds": "0.06189966",
+          "previous_native_seconds": "3741340863.50934219",
+          "next_native_seconds": "3741340863.57124185"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 05-28-36.900.csv",
+          "interval_seconds": "0.07687712",
+          "previous_native_seconds": "3741341316.82751989",
+          "next_native_seconds": "3741341316.90439701"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 05-36-10.035.csv",
+          "interval_seconds": "0.06290006",
+          "previous_native_seconds": "3741341770.01956177",
+          "next_native_seconds": "3741341770.08246183"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 05-43-43.667.csv",
+          "interval_seconds": "0.06289768",
+          "previous_native_seconds": "3741342223.65052223",
+          "next_native_seconds": "3741342223.71341991"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 05-51-17.051.csv",
+          "interval_seconds": "0.06290007",
+          "previous_native_seconds": "3741342677.03148508",
+          "next_native_seconds": "3741342677.09438515"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 05-58-51.064.csv",
+          "interval_seconds": "0.09684611",
+          "previous_native_seconds": "3741343130.97270679",
+          "next_native_seconds": "3741343131.0695529"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 06-06-24.408.csv",
+          "interval_seconds": "0.06290007",
+          "previous_native_seconds": "3741343584.35381698",
+          "next_native_seconds": "3741343584.41671705"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 06-13-57.563.csv",
+          "interval_seconds": "0.06289959",
+          "previous_native_seconds": "3741344037.54672623",
+          "next_native_seconds": "3741344037.60962582"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 06-21-31.131.csv",
+          "interval_seconds": "0.06289959",
+          "previous_native_seconds": "3741344491.11484623",
+          "next_native_seconds": "3741344491.17774582"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 06-29-05.017.csv",
+          "interval_seconds": "0.06289816",
+          "previous_native_seconds": "3741344944.99479008",
+          "next_native_seconds": "3741344945.05768824"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 06-36-38.769.csv",
+          "interval_seconds": "0.06290198",
+          "previous_native_seconds": "3741345398.75031423",
+          "next_native_seconds": "3741345398.81321621"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 06-44-12.525.csv",
+          "interval_seconds": "0.06191492",
+          "previous_native_seconds": "3741345852.50651216",
+          "next_native_seconds": "3741345852.56842708"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 06-51-46.223.csv",
+          "interval_seconds": "0.06289816",
+          "previous_native_seconds": "3741346306.19857597",
+          "next_native_seconds": "3741346306.26147413"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 06-59-19.574.csv",
+          "interval_seconds": "0.02595758",
+          "previous_native_seconds": "3741346759.55475521",
+          "next_native_seconds": "3741346759.58071279"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 07-06-52.926.csv",
+          "interval_seconds": "0.06190109",
+          "previous_native_seconds": "3741347212.89788914",
+          "next_native_seconds": "3741347212.95979023"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 07-14-26.171.csv",
+          "interval_seconds": "0.06190109",
+          "previous_native_seconds": "3741347666.15363979",
+          "next_native_seconds": "3741347666.21554088"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 07-21-59.925.csv",
+          "interval_seconds": "0.06190014",
+          "previous_native_seconds": "3741348119.90896082",
+          "next_native_seconds": "3741348119.97086096"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 07-29-33.559.csv",
+          "interval_seconds": "0.06190204",
+          "previous_native_seconds": "3741348573.539639",
+          "next_native_seconds": "3741348573.60154104"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 07-37-07.313.csv",
+          "interval_seconds": "0.06289959",
+          "previous_native_seconds": "3741349027.29403019",
+          "next_native_seconds": "3741349027.35692978"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 07-44-41.316.csv",
+          "interval_seconds": "0.06290007",
+          "previous_native_seconds": "3741349481.30032682",
+          "next_native_seconds": "3741349481.36322689"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 07-52-15.132.csv",
+          "interval_seconds": "0.06189442",
+          "previous_native_seconds": "3741349935.1187458",
+          "next_native_seconds": "3741349935.18064022"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 07-59-48.710.csv",
+          "interval_seconds": "0.06190109",
+          "previous_native_seconds": "3741350388.68656778",
+          "next_native_seconds": "3741350388.74846887"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 08-07-22.900.csv",
+          "interval_seconds": "0.06189919",
+          "previous_native_seconds": "3741350842.87950086",
+          "next_native_seconds": "3741350842.94140005"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 08-14-56.334.csv",
+          "interval_seconds": "0.07987261",
+          "previous_native_seconds": "3741351296.25863218",
+          "next_native_seconds": "3741351296.33850479"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 08-22-29.596.csv",
+          "interval_seconds": "0.06290006",
+          "previous_native_seconds": "3741351749.57743502",
+          "next_native_seconds": "3741351749.64033508"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 08-30-02.914.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741352202.89475012",
+          "next_native_seconds": "3741352202.95764923"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 08-37-36.297.csv",
+          "interval_seconds": "0.06189919",
+          "previous_native_seconds": "3741352656.275846",
+          "next_native_seconds": "3741352656.33774519"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 08-45-10.170.csv",
+          "interval_seconds": "0.06289912",
+          "previous_native_seconds": "3741353110.15550899",
+          "next_native_seconds": "3741353110.21840811"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 08-52-43.868.csv",
+          "interval_seconds": "0.06289816",
+          "previous_native_seconds": "3741353563.84916782",
+          "next_native_seconds": "3741353563.91206598"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 09-00-17.622.csv",
+          "interval_seconds": "0.06189966",
+          "previous_native_seconds": "3741354017.60451412",
+          "next_native_seconds": "3741354017.66641378"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 09-07-50.762.csv",
+          "interval_seconds": "0.06090212",
+          "previous_native_seconds": "3741354470.73667383",
+          "next_native_seconds": "3741354470.79757595"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 09-15-23.623.csv",
+          "interval_seconds": "0.07887459",
+          "previous_native_seconds": "3741354923.55199718",
+          "next_native_seconds": "3741354923.63087177"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 09-22-57.637.csv",
+          "interval_seconds": "0.06289912",
+          "previous_native_seconds": "3741355377.62068605",
+          "next_native_seconds": "3741355377.68358517"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 09-30-31.338.csv",
+          "interval_seconds": "0.06189966",
+          "previous_native_seconds": "3741355831.31382418",
+          "next_native_seconds": "3741355831.37572384"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 09-38-04.920.csv",
+          "interval_seconds": "0.06190205",
+          "previous_native_seconds": "3741356284.88161611",
+          "next_native_seconds": "3741356284.94351816"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 09-45-38.034.csv",
+          "interval_seconds": "0.06283712",
+          "previous_native_seconds": "3741356738.01259804",
+          "next_native_seconds": "3741356738.07543516"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 09-53-11.226.csv",
+          "interval_seconds": "0.06290102",
+          "previous_native_seconds": "3741357191.20493793",
+          "next_native_seconds": "3741357191.26783895"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 10-00-44.983.csv",
+          "interval_seconds": "0.06190396",
+          "previous_native_seconds": "3741357644.96115398",
+          "next_native_seconds": "3741357645.02305794"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 10-08-18.736.csv",
+          "interval_seconds": "0.061903",
+          "previous_native_seconds": "3741358098.71707916",
+          "next_native_seconds": "3741358098.77898216"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 10-15-52.309.csv",
+          "interval_seconds": "0.06290102",
+          "previous_native_seconds": "3741358552.28354597",
+          "next_native_seconds": "3741358552.34644699"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 10-23-26.001.csv",
+          "interval_seconds": "0.06289863",
+          "previous_native_seconds": "3741359005.97660017",
+          "next_native_seconds": "3741359006.0394988"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 10-30-59.185.csv",
+          "interval_seconds": "0.06290007",
+          "previous_native_seconds": "3741359459.16963291",
+          "next_native_seconds": "3741359459.23253298"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 10-38-32.629.csv",
+          "interval_seconds": "0.06289912",
+          "previous_native_seconds": "3741359912.61296701",
+          "next_native_seconds": "3741359912.67586613"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 10-46-06.009.csv",
+          "interval_seconds": "0.06190014",
+          "previous_native_seconds": "3741360365.99432707",
+          "next_native_seconds": "3741360366.05622721"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 10-53-40.076.csv",
+          "interval_seconds": "0.06189918",
+          "previous_native_seconds": "3741360820.06111479",
+          "next_native_seconds": "3741360820.12301397"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 11-01-13.275.csv",
+          "interval_seconds": "0.08985614",
+          "previous_native_seconds": "3741361273.19145489",
+          "next_native_seconds": "3741361273.28131103"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 11-08-46.530.csv",
+          "interval_seconds": "0.06190109",
+          "previous_native_seconds": "3741361726.50983477",
+          "next_native_seconds": "3741361726.57173586"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 11-16-20.165.csv",
+          "interval_seconds": "0.06190061",
+          "previous_native_seconds": "3741362180.14007521",
+          "next_native_seconds": "3741362180.20197582"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 11-23-53.912.csv",
+          "interval_seconds": "0.06290007",
+          "previous_native_seconds": "3741362633.89449501",
+          "next_native_seconds": "3741362633.95739508"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 11-31-27.353.csv",
+          "interval_seconds": "0.06190205",
+          "previous_native_seconds": "3741363087.33763885",
+          "next_native_seconds": "3741363087.3995409"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 11-39-00.485.csv",
+          "interval_seconds": "0.06190109",
+          "previous_native_seconds": "3741363540.46834612",
+          "next_native_seconds": "3741363540.53024721"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 11-46-34.052.csv",
+          "interval_seconds": "0.06290007",
+          "previous_native_seconds": "3741363994.03671503",
+          "next_native_seconds": "3741363994.0996151"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 11-54-07.870.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741364447.85342312",
+          "next_native_seconds": "3741364447.91632223"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 12-01-41.063.csv",
+          "interval_seconds": "0.06290102",
+          "previous_native_seconds": "3741364901.04671001",
+          "next_native_seconds": "3741364901.10961103"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 12-09-14.357.csv",
+          "interval_seconds": "0.0619111",
+          "previous_native_seconds": "3741365354.3029418",
+          "next_native_seconds": "3741365354.3648529"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 12-16-48.074.csv",
+          "interval_seconds": "0.06290102",
+          "previous_native_seconds": "3741365808.05784893",
+          "next_native_seconds": "3741365808.12074995"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 12-24-21.577.csv",
+          "interval_seconds": "0.06190109",
+          "previous_native_seconds": "3741366261.5635519",
+          "next_native_seconds": "3741366261.62545299"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 12-31-55.519.csv",
+          "interval_seconds": "0.06289863",
+          "previous_native_seconds": "3741366715.50564814",
+          "next_native_seconds": "3741366715.56854677"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 12-39-28.844.csv",
+          "interval_seconds": "0.06290102",
+          "previous_native_seconds": "3741367168.823596",
+          "next_native_seconds": "3741367168.88649702"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 12-47-02.227.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741367622.20513678",
+          "next_native_seconds": "3741367622.26803589"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 12-54-35.791.csv",
+          "interval_seconds": "0.06190204",
+          "previous_native_seconds": "3741368075.77312708",
+          "next_native_seconds": "3741368075.83502912"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 13-02-09.610.csv",
+          "interval_seconds": "0.06289912",
+          "previous_native_seconds": "3741368529.59150886",
+          "next_native_seconds": "3741368529.65440798"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 13-09-43.425.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741368983.40869284",
+          "next_native_seconds": "3741368983.47159195"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 13-17-17.679.csv",
+          "interval_seconds": "0.06290102",
+          "previous_native_seconds": "3741369437.66371488",
+          "next_native_seconds": "3741369437.7266159"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 13-24-51.312.csv",
+          "interval_seconds": "0.06190014",
+          "previous_native_seconds": "3741369891.29528284",
+          "next_native_seconds": "3741369891.35718298"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 13-32-24.686.csv",
+          "interval_seconds": "0.05091905",
+          "previous_native_seconds": "3741370344.63842583",
+          "next_native_seconds": "3741370344.68934488"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 13-39-58.016.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741370797.99365091",
+          "next_native_seconds": "3741370798.05655002"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 13-47-32.078.csv",
+          "interval_seconds": "0.06290006",
+          "previous_native_seconds": "3741371252.06107092",
+          "next_native_seconds": "3741371252.12397098"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 13-55-06.147.csv",
+          "interval_seconds": "0.06210184",
+          "previous_native_seconds": "3741371706.12963295",
+          "next_native_seconds": "3741371706.19173479"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 14-02-40.215.csv",
+          "interval_seconds": "0.06290102",
+          "previous_native_seconds": "3741372160.19738388",
+          "next_native_seconds": "3741372160.2602849"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 14-10-13.473.csv",
+          "interval_seconds": "0.06289912",
+          "previous_native_seconds": "3741372613.45286178",
+          "next_native_seconds": "3741372613.5157609"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 14-17-46.850.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741373066.83293295",
+          "next_native_seconds": "3741373066.89583206"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 14-25-20.942.csv",
+          "interval_seconds": "0.04692602",
+          "previous_native_seconds": "3741373520.91679382",
+          "next_native_seconds": "3741373520.96371984"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 14-32-54.547.csv",
+          "interval_seconds": "0.06289768",
+          "previous_native_seconds": "3741373974.53136015",
+          "next_native_seconds": "3741373974.59425783"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 14-40-29.117.csv",
+          "interval_seconds": "0.06289768",
+          "previous_native_seconds": "3741374429.09955311",
+          "next_native_seconds": "3741374429.16245079"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 14-48-02.684.csv",
+          "interval_seconds": "0.06289863",
+          "previous_native_seconds": "3741374882.6679492",
+          "next_native_seconds": "3741374882.73084783"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 14-55-35.939.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741375335.92394686",
+          "next_native_seconds": "3741375335.98684597"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 15-03-09.322.csv",
+          "interval_seconds": "0.06190109",
+          "previous_native_seconds": "3741375789.30498505",
+          "next_native_seconds": "3741375789.36688614"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 15-10-43.198.csv",
+          "interval_seconds": "0.06291008",
+          "previous_native_seconds": "3741376243.18471908",
+          "next_native_seconds": "3741376243.24762916"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 15-18-17.146.csv",
+          "interval_seconds": "0.06290483",
+          "previous_native_seconds": "3741376697.12738705",
+          "next_native_seconds": "3741376697.19029188"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 15-25-50.776.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741377150.75770378",
+          "next_native_seconds": "3741377150.82060289"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 15-33-24.778.csv",
+          "interval_seconds": "0.0619011",
+          "previous_native_seconds": "3741377604.7635951",
+          "next_native_seconds": "3741377604.8254962"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 15-40-58.910.csv",
+          "interval_seconds": "0.06190061",
+          "previous_native_seconds": "3741378058.89453316",
+          "next_native_seconds": "3741378058.95643377"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 15-48-32.607.csv",
+          "interval_seconds": "0.06189871",
+          "previous_native_seconds": "3741378512.58735418",
+          "next_native_seconds": "3741378512.64925289"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 15-56-06.315.csv",
+          "interval_seconds": "0.06289864",
+          "previous_native_seconds": "3741378966.28044319",
+          "next_native_seconds": "3741378966.34334183"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 16-03-39.929.csv",
+          "interval_seconds": "0.06289912",
+          "previous_native_seconds": "3741379419.91162395",
+          "next_native_seconds": "3741379419.97452307"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 16-11-13.563.csv",
+          "interval_seconds": "0.06290007",
+          "previous_native_seconds": "3741379873.541749",
+          "next_native_seconds": "3741379873.60464907"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 16-18-47.500.csv",
+          "interval_seconds": "0.06190109",
+          "previous_native_seconds": "3741380327.48478508",
+          "next_native_seconds": "3741380327.54668617"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 16-26-22.192.csv",
+          "interval_seconds": "0.06190014",
+          "previous_native_seconds": "3741380782.17806005",
+          "next_native_seconds": "3741380782.23996019"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 16-33-56.016.csv",
+          "interval_seconds": "0.06289863",
+          "previous_native_seconds": "3741381235.9954052",
+          "next_native_seconds": "3741381236.05830383"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 16-41-29.956.csv",
+          "interval_seconds": "0.06290006",
+          "previous_native_seconds": "3741381689.93815899",
+          "next_native_seconds": "3741381690.00105905"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 16-49-03.398.csv",
+          "interval_seconds": "0.06289768",
+          "previous_native_seconds": "3741382143.38215923",
+          "next_native_seconds": "3741382143.44505691"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 16-56-37.219.csv",
+          "interval_seconds": "0.06290007",
+          "previous_native_seconds": "3741382597.20033693",
+          "next_native_seconds": "3741382597.263237"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 17-04-11.789.csv",
+          "interval_seconds": "0.06289959",
+          "previous_native_seconds": "3741383051.76793718",
+          "next_native_seconds": "3741383051.83083677"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 17-11-45.479.csv",
+          "interval_seconds": "0.06290007",
+          "previous_native_seconds": "3741383505.46075916",
+          "next_native_seconds": "3741383505.52365923"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 17-19-21.186.csv",
+          "interval_seconds": "0.06290579",
+          "previous_native_seconds": "3741383961.15397119",
+          "next_native_seconds": "3741383961.21687698"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 17-26-54.991.csv",
+          "interval_seconds": "0.06289864",
+          "previous_native_seconds": "3741384414.97141218",
+          "next_native_seconds": "3741384415.03431082"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 17-34-28.243.csv",
+          "interval_seconds": "0.06190062",
+          "previous_native_seconds": "3741384868.22806215",
+          "next_native_seconds": "3741384868.28996277"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 17-42-02.686.csv",
+          "interval_seconds": "0.06289626",
+          "previous_native_seconds": "3741385322.67110681",
+          "next_native_seconds": "3741385322.73400307"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 17-49-36.448.csv",
+          "interval_seconds": "0.06289816",
+          "previous_native_seconds": "3741385776.42597484",
+          "next_native_seconds": "3741385776.488873"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 17-57-10.445.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741386230.4314208",
+          "next_native_seconds": "3741386230.49431991"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 18-04-44.333.csv",
+          "interval_seconds": "0.05791807",
+          "previous_native_seconds": "3741386684.31659794",
+          "next_native_seconds": "3741386684.37451601"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 18-12-17.214.csv",
+          "interval_seconds": "0.09285069",
+          "previous_native_seconds": "3741387137.13073921",
+          "next_native_seconds": "3741387137.2235899"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 18-19-50.716.csv",
+          "interval_seconds": "0.06190205",
+          "previous_native_seconds": "3741387590.69840288",
+          "next_native_seconds": "3741387590.76030493"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 18-27-24.659.csv",
+          "interval_seconds": "0.06190109",
+          "previous_native_seconds": "3741388044.64203501",
+          "next_native_seconds": "3741388044.7039361"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 18-34-58.736.csv",
+          "interval_seconds": "0.06189966",
+          "previous_native_seconds": "3741388498.70942211",
+          "next_native_seconds": "3741388498.77132177"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 18-42-32.610.csv",
+          "interval_seconds": "0.06289816",
+          "previous_native_seconds": "3741388952.58969402",
+          "next_native_seconds": "3741388952.65259218"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 18-50-05.553.csv",
+          "interval_seconds": "0.06289816",
+          "previous_native_seconds": "3741389405.53207207",
+          "next_native_seconds": "3741389405.59497023"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 18-57-39.120.csv",
+          "interval_seconds": "0.06234932",
+          "previous_native_seconds": "3741389859.10046387",
+          "next_native_seconds": "3741389859.16281319"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 19-05-13.316.csv",
+          "interval_seconds": "0.06190205",
+          "previous_native_seconds": "3741390313.29425907",
+          "next_native_seconds": "3741390313.35616112"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 19-12-46.885.csv",
+          "interval_seconds": "0.06290006",
+          "previous_native_seconds": "3741390766.8610549",
+          "next_native_seconds": "3741390766.92395496"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 19-20-20.573.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741391220.55415678",
+          "next_native_seconds": "3741391220.61705589"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 19-27-54.513.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741391674.49814701",
+          "next_native_seconds": "3741391674.56104612"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 19-35-28.272.csv",
+          "interval_seconds": "0.06290198",
+          "previous_native_seconds": "3741392128.25264501",
+          "next_native_seconds": "3741392128.31554699"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 19-43-01.898.csv",
+          "interval_seconds": "0.06289864",
+          "previous_native_seconds": "3741392581.88324022",
+          "next_native_seconds": "3741392581.94613886"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 19-50-35.533.csv",
+          "interval_seconds": "0.06190109",
+          "previous_native_seconds": "3741393035.514925",
+          "next_native_seconds": "3741393035.57682609"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 19-58-09.473.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741393489.45658302",
+          "next_native_seconds": "3741393489.51948213"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 20-05-43.473.csv",
+          "interval_seconds": "0.07687712",
+          "previous_native_seconds": "3741393943.400671",
+          "next_native_seconds": "3741393943.47754812"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 20-13-17.737.csv",
+          "interval_seconds": "0.06244803",
+          "previous_native_seconds": "3741394397.71807098",
+          "next_native_seconds": "3741394397.78051901"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 20-20-50.995.csv",
+          "interval_seconds": "0.06290007",
+          "previous_native_seconds": "3741394850.97366094",
+          "next_native_seconds": "3741394851.03656101"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 20-28-24.059.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741395304.04177189",
+          "next_native_seconds": "3741395304.104671"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 20-35-58.066.csv",
+          "interval_seconds": "0.06290007",
+          "previous_native_seconds": "3741395758.04737997",
+          "next_native_seconds": "3741395758.11028004"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 20-43-32.194.csv",
+          "interval_seconds": "0.06289816",
+          "previous_native_seconds": "3741396212.1779108",
+          "next_native_seconds": "3741396212.24080896"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 20-51-06.636.csv",
+          "interval_seconds": "0.06289768",
+          "previous_native_seconds": "3741396666.62092018",
+          "next_native_seconds": "3741396666.68381786"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 20-58-41.079.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741397121.06431484",
+          "next_native_seconds": "3741397121.12721395"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 21-06-14.905.csv",
+          "interval_seconds": "0.06289864",
+          "previous_native_seconds": "3741397574.88168621",
+          "next_native_seconds": "3741397574.94458485"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 21-13-49.153.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741398029.13743687",
+          "next_native_seconds": "3741398029.20033598"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 21-21-22.786.csv",
+          "interval_seconds": "0.06290007",
+          "previous_native_seconds": "3741398482.76842689",
+          "next_native_seconds": "3741398482.83132696"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 21-28-56.736.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741398936.71079683",
+          "next_native_seconds": "3741398936.77369594"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 21-36-31.732.csv",
+          "interval_seconds": "0.06189966",
+          "previous_native_seconds": "3741399391.71718216",
+          "next_native_seconds": "3741399391.77908182"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 21-44-06.490.csv",
+          "interval_seconds": "0.06190014",
+          "previous_native_seconds": "3741399846.47226381",
+          "next_native_seconds": "3741399846.53416395"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 21-51-41.685.csv",
+          "interval_seconds": "0.06189871",
+          "previous_native_seconds": "3741400301.6653552",
+          "next_native_seconds": "3741400301.72725391"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 21-59-16.251.csv",
+          "interval_seconds": "0.06289816",
+          "previous_native_seconds": "3741400756.23318481",
+          "next_native_seconds": "3741400756.29608297"
+        },
+        {
+          "file": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 22-06-51.378.csv",
+          "interval_seconds": "0.06318093",
+          "previous_native_seconds": "3741401211.36322307",
+          "next_native_seconds": "3741401211.426404"
+        }
+      ]
+    },
+    "CTD 2 Publisher": {
+      "file_count": 227,
+      "records": 1604451,
+      "first_native_seconds": "3741293412.7557888",
+      "last_native_seconds": "3741401237.65940618",
+      "first_native_date": "2022-07-22T00:10:12.75578880",
+      "last_native_date": "2022-07-23T06:07:17.65940618",
+      "duplicate_timestamp_groups": 0,
+      "duplicate_timestamp_records_excess": 0,
+      "nonincreasing_adjacent": 0,
+      "backward_adjacent": 0,
+      "interval_seconds": {
+        "count": 1604450,
+        "min": "0.00998402",
+        "p01": "0.03993606",
+        "median": "0.06289816",
+        "p99": "0.08486367",
+        "max": "6845.80887413"
+      },
+      "diagnostic_gap_threshold_seconds": "1",
+      "diagnostic_gap_count": 20,
+      "gaps_over_one_second": 20,
+      "largest_intervals": [
+        {
+          "interval_seconds": "6845.80887413"
+        },
+        {
+          "interval_seconds": "340.81468296"
+        },
+        {
+          "interval_seconds": "107.07562876"
+        },
+        {
+          "interval_seconds": "89.71625805"
+        },
+        {
+          "interval_seconds": "83.24982691"
+        },
+        {
+          "interval_seconds": "71.39349603"
+        },
+        {
+          "interval_seconds": "7.62539005"
+        },
+        {
+          "interval_seconds": "2.9602561"
+        },
+        {
+          "interval_seconds": "2.93633413"
+        },
+        {
+          "interval_seconds": "2.92832994"
+        }
+      ],
+      "file_boundaries": [
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 18-06-52.023.csv",
+          "interval_seconds": "6845.80887413",
+          "previous_native_seconds": "3741293566.38079691",
+          "next_native_seconds": "3741300412.18967104"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 18-13-30.603.csv",
+          "interval_seconds": "340.81468296",
+          "previous_native_seconds": "3741300469.94021511",
+          "next_native_seconds": "3741300810.75489807"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 18-15-36.315.csv",
+          "interval_seconds": "89.71625805",
+          "previous_native_seconds": "3741300846.75459814",
+          "next_native_seconds": "3741300936.47085619"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 18-17-46.914.csv",
+          "interval_seconds": "83.24982691",
+          "previous_native_seconds": "3741300983.84593487",
+          "next_native_seconds": "3741301067.09576178"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 18-20-45.663.csv",
+          "interval_seconds": "107.07562876",
+          "previous_native_seconds": "3741301138.78329515",
+          "next_native_seconds": "3741301245.85892391"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 18-23-23.064.csv",
+          "interval_seconds": "71.39349603",
+          "previous_native_seconds": "3741301331.85954714",
+          "next_native_seconds": "3741301403.25304317"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 18-30-57.638.csv",
+          "interval_seconds": "0.06190204",
+          "previous_native_seconds": "3741301857.62646103",
+          "next_native_seconds": "3741301857.68836307"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 18-38-30.575.csv",
+          "interval_seconds": "0.06189871",
+          "previous_native_seconds": "3741302310.56377411",
+          "next_native_seconds": "3741302310.62567282"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 18-46-04.578.csv",
+          "interval_seconds": "0.06190204",
+          "previous_native_seconds": "3741302764.56394291",
+          "next_native_seconds": "3741302764.62584495"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 18-53-38.517.csv",
+          "interval_seconds": "0.06290007",
+          "previous_native_seconds": "3741303218.50145912",
+          "next_native_seconds": "3741303218.56435919"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 19-01-12.141.csv",
+          "interval_seconds": "0.06290102",
+          "previous_native_seconds": "3741303672.12683582",
+          "next_native_seconds": "3741303672.18973684"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 19-08-45.832.csv",
+          "interval_seconds": "0.06291532",
+          "previous_native_seconds": "3741304125.81439686",
+          "next_native_seconds": "3741304125.87731218"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 19-16-18.894.csv",
+          "interval_seconds": "0.06389905",
+          "previous_native_seconds": "3741304578.877357",
+          "next_native_seconds": "3741304578.94125605"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 19-23-52.523.csv",
+          "interval_seconds": "0.06190014",
+          "previous_native_seconds": "3741305032.50195408",
+          "next_native_seconds": "3741305032.56385422"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 19-31-26.018.csv",
+          "interval_seconds": "0.06289673",
+          "previous_native_seconds": "3741305486.00150919",
+          "next_native_seconds": "3741305486.06440592"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 19-38-59.702.csv",
+          "interval_seconds": "0.06289864",
+          "previous_native_seconds": "3741305939.68923521",
+          "next_native_seconds": "3741305939.75213385"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 19-46-33.331.csv",
+          "interval_seconds": "0.06190013",
+          "previous_native_seconds": "3741306393.31454182",
+          "next_native_seconds": "3741306393.37644195"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 19-54-06.952.csv",
+          "interval_seconds": "0.06290007",
+          "previous_native_seconds": "3741306846.93908691",
+          "next_native_seconds": "3741306847.00198698"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 20-01-40.704.csv",
+          "interval_seconds": "0.06189918",
+          "previous_native_seconds": "3741307300.689641",
+          "next_native_seconds": "3741307300.75154018"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 20-09-15.271.csv",
+          "interval_seconds": "0.06190061",
+          "previous_native_seconds": "3741307755.25265217",
+          "next_native_seconds": "3741307755.31455278"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 20-16-49.416.csv",
+          "interval_seconds": "0.06290007",
+          "previous_native_seconds": "3741308209.37667894",
+          "next_native_seconds": "3741308209.43957901"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 20-24-23.206.csv",
+          "interval_seconds": "0.06190109",
+          "previous_native_seconds": "3741308663.18994713",
+          "next_native_seconds": "3741308663.25184822"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 20-31-56.204.csv",
+          "interval_seconds": "0.06290007",
+          "previous_native_seconds": "3741309116.18903017",
+          "next_native_seconds": "3741309116.25193024"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 20-39-29.954.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741309569.939291",
+          "next_native_seconds": "3741309570.00219011"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 20-47-03.765.csv",
+          "interval_seconds": "0.06290007",
+          "previous_native_seconds": "3741310023.75154304",
+          "next_native_seconds": "3741310023.81444311"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 20-54-37.099.csv",
+          "interval_seconds": "0.06489611",
+          "previous_native_seconds": "3741310477.06474304",
+          "next_native_seconds": "3741310477.12963915"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 21-02-10.578.csv",
+          "interval_seconds": "0.06289864",
+          "previous_native_seconds": "3741310930.56513214",
+          "next_native_seconds": "3741310930.62803078"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 21-09-43.951.csv",
+          "interval_seconds": "0.06189919",
+          "previous_native_seconds": "3741311383.93979597",
+          "next_native_seconds": "3741311384.00169516"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 21-17-17.517.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741311837.50122976",
+          "next_native_seconds": "3741311837.56412887"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 21-24-51.765.csv",
+          "interval_seconds": "0.06290006",
+          "previous_native_seconds": "3741312291.75214577",
+          "next_native_seconds": "3741312291.81504583"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 21-32-24.894.csv",
+          "interval_seconds": "0.06289864",
+          "previous_native_seconds": "3741312744.87704515",
+          "next_native_seconds": "3741312744.93994379"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 21-39-58.644.csv",
+          "interval_seconds": "0.06190109",
+          "previous_native_seconds": "3741313198.62761688",
+          "next_native_seconds": "3741313198.68951797"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 21-47-32.580.csv",
+          "interval_seconds": "0.06289959",
+          "previous_native_seconds": "3741313652.5648942",
+          "next_native_seconds": "3741313652.62779379"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 21-55-06.040.csv",
+          "interval_seconds": "0.06290007",
+          "previous_native_seconds": "3741314106.00227785",
+          "next_native_seconds": "3741314106.06517792"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 22-02-40.392.csv",
+          "interval_seconds": "0.06190109",
+          "previous_native_seconds": "3741314560.37794781",
+          "next_native_seconds": "3741314560.4398489"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 22-10-13.526.csv",
+          "interval_seconds": "0.06190729",
+          "previous_native_seconds": "3741315013.50276279",
+          "next_native_seconds": "3741315013.56467008"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 22-17-46.644.csv",
+          "interval_seconds": "0.06190014",
+          "previous_native_seconds": "3741315466.62798309",
+          "next_native_seconds": "3741315466.68988323"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 22-25-20.331.csv",
+          "interval_seconds": "0.06189918",
+          "previous_native_seconds": "3741315920.3156209",
+          "next_native_seconds": "3741315920.37752008"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 22-32-54.015.csv",
+          "interval_seconds": "0.06289863",
+          "previous_native_seconds": "3741316374.00252724",
+          "next_native_seconds": "3741316374.06542587"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 22-40-27.016.csv",
+          "interval_seconds": "0.06289863",
+          "previous_native_seconds": "3741316827.00345421",
+          "next_native_seconds": "3741316827.06635284"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 22-48-00.331.csv",
+          "interval_seconds": "0.06190109",
+          "previous_native_seconds": "3741317280.31664181",
+          "next_native_seconds": "3741317280.3785429"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 22-55-33.960.csv",
+          "interval_seconds": "0.06289864",
+          "previous_native_seconds": "3741317733.9404602",
+          "next_native_seconds": "3741317734.00335884"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 23-03-07.893.csv",
+          "interval_seconds": "0.06289864",
+          "previous_native_seconds": "3741318187.87847423",
+          "next_native_seconds": "3741318187.94137287"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 23-10-41.645.csv",
+          "interval_seconds": "0.06190205",
+          "previous_native_seconds": "3741318641.62865209",
+          "next_native_seconds": "3741318641.69055414"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 23-18-15.770.csv",
+          "interval_seconds": "0.06289863",
+          "previous_native_seconds": "3741319095.75339222",
+          "next_native_seconds": "3741319095.81629085"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 23-25-49.084.csv",
+          "interval_seconds": "0.06289912",
+          "previous_native_seconds": "3741319549.06592178",
+          "next_native_seconds": "3741319549.1288209"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 23-33-22.837.csv",
+          "interval_seconds": "0.06289721",
+          "previous_native_seconds": "3741320002.81663799",
+          "next_native_seconds": "3741320002.8795352"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 23-40-56.517.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741320456.50367594",
+          "next_native_seconds": "3741320456.56657505"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 23-48-30.142.csv",
+          "interval_seconds": "0.06190109",
+          "previous_native_seconds": "3741320910.12974501",
+          "next_native_seconds": "3741320910.1916461"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 23-56-03.721.csv",
+          "interval_seconds": "0.06290006",
+          "previous_native_seconds": "3741321363.69122696",
+          "next_native_seconds": "3741321363.75412702"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 00-03-36.896.csv",
+          "interval_seconds": "0.06190109",
+          "previous_native_seconds": "3741321816.87979603",
+          "next_native_seconds": "3741321816.94169712"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 00-11-10.456.csv",
+          "interval_seconds": "0.06190204",
+          "previous_native_seconds": "3741322270.44245291",
+          "next_native_seconds": "3741322270.50435495"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 00-18-44.708.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741322724.69263506",
+          "next_native_seconds": "3741322724.75553417"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 00-26-18.774.csv",
+          "interval_seconds": "0.06190062",
+          "previous_native_seconds": "3741323178.75505018",
+          "next_native_seconds": "3741323178.8169508"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 00-33-52.458.csv",
+          "interval_seconds": "0.06289768",
+          "previous_native_seconds": "3741323632.44286013",
+          "next_native_seconds": "3741323632.50575781"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 00-41-26.373.csv",
+          "interval_seconds": "0.06289864",
+          "previous_native_seconds": "3741324086.31692123",
+          "next_native_seconds": "3741324086.37981987"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 00-49-00.588.csv",
+          "interval_seconds": "0.06279802",
+          "previous_native_seconds": "3741324540.56762886",
+          "next_native_seconds": "3741324540.63042688"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 00-56-33.959.csv",
+          "interval_seconds": "0.06289863",
+          "previous_native_seconds": "3741324993.94333315",
+          "next_native_seconds": "3741324994.00623178"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 01-04-07.582.csv",
+          "interval_seconds": "0.06291627",
+          "previous_native_seconds": "3741325447.56760979",
+          "next_native_seconds": "3741325447.63052606"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 01-11-41.462.csv",
+          "interval_seconds": "0.06289816",
+          "previous_native_seconds": "3741325901.44331884",
+          "next_native_seconds": "3741325901.506217"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 01-19-14.708.csv",
+          "interval_seconds": "0.06289815",
+          "previous_native_seconds": "3741326354.69302893",
+          "next_native_seconds": "3741326354.75592708"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 01-26-48.456.csv",
+          "interval_seconds": "0.06190157",
+          "previous_native_seconds": "3741326808.44358921",
+          "next_native_seconds": "3741326808.50549078"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 01-34-22.522.csv",
+          "interval_seconds": "0.06290007",
+          "previous_native_seconds": "3741327262.50584507",
+          "next_native_seconds": "3741327262.56874514"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 01-41-55.832.csv",
+          "interval_seconds": "0.06290006",
+          "previous_native_seconds": "3741327715.81871796",
+          "next_native_seconds": "3741327715.88161802"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 01-49-29.552.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741328169.50568581",
+          "next_native_seconds": "3741328169.56858492"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 01-57-03.104.csv",
+          "interval_seconds": "0.04393101",
+          "previous_native_seconds": "3741328623.0877099",
+          "next_native_seconds": "3741328623.13164091"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 02-04-36.337.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741329076.31904793",
+          "next_native_seconds": "3741329076.38194704"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 02-12-09.652.csv",
+          "interval_seconds": "0.06190109",
+          "previous_native_seconds": "3741329529.63176298",
+          "next_native_seconds": "3741329529.69366407"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 02-19-43.148.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741329983.13129187",
+          "next_native_seconds": "3741329983.19419098"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 02-27-17.042.csv",
+          "interval_seconds": "0.04692364",
+          "previous_native_seconds": "3741330437.02221918",
+          "next_native_seconds": "3741330437.06914282"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 02-34-50.458.csv",
+          "interval_seconds": "0.06189967",
+          "previous_native_seconds": "3741330890.44483518",
+          "next_native_seconds": "3741330890.50673485"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 02-42-23.519.csv",
+          "interval_seconds": "0.06289816",
+          "previous_native_seconds": "3741331343.50649881",
+          "next_native_seconds": "3741331343.56939697"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 02-49-57.145.csv",
+          "interval_seconds": "0.06289863",
+          "previous_native_seconds": "3741331797.13181019",
+          "next_native_seconds": "3741331797.19470882"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 02-57-30.897.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741332250.88195181",
+          "next_native_seconds": "3741332250.94485092"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 03-05-04.582.csv",
+          "interval_seconds": "0.06290007",
+          "previous_native_seconds": "3741332704.5698781",
+          "next_native_seconds": "3741332704.63277817"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 03-12-38.211.csv",
+          "interval_seconds": "0.06289815",
+          "previous_native_seconds": "3741333158.19480801",
+          "next_native_seconds": "3741333158.25770616"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 03-20-10.711.csv",
+          "interval_seconds": "0.06290006",
+          "previous_native_seconds": "3741333610.69490099",
+          "next_native_seconds": "3741333610.75780105"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 03-27-44.181.csv",
+          "interval_seconds": "0.06289863",
+          "previous_native_seconds": "3741334064.13249016",
+          "next_native_seconds": "3741334064.19538879"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 03-35-18.213.csv",
+          "interval_seconds": "0.06190061",
+          "previous_native_seconds": "3741334518.19601822",
+          "next_native_seconds": "3741334518.25791883"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 03-42-51.590.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741334971.57005978",
+          "next_native_seconds": "3741334971.63295889"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 03-50-24.776.csv",
+          "interval_seconds": "0.06290007",
+          "previous_native_seconds": "3741335424.75787496",
+          "next_native_seconds": "3741335424.82077503"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 03-57-58.647.csv",
+          "interval_seconds": "0.06289816",
+          "previous_native_seconds": "3741335878.63277101",
+          "next_native_seconds": "3741335878.69566917"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 04-05-32.583.csv",
+          "interval_seconds": "0.06190204",
+          "previous_native_seconds": "3741336332.57169819",
+          "next_native_seconds": "3741336332.63360023"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 04-13-06.461.csv",
+          "interval_seconds": "0.06290007",
+          "previous_native_seconds": "3741336786.44558191",
+          "next_native_seconds": "3741336786.50848198"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 04-20-39.528.csv",
+          "interval_seconds": "0.061903",
+          "previous_native_seconds": "3741337239.50890779",
+          "next_native_seconds": "3741337239.57081079"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 04-28-13.148.csv",
+          "interval_seconds": "0.06189966",
+          "previous_native_seconds": "3741337693.13423014",
+          "next_native_seconds": "3741337693.1961298"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 04-35-46.968.csv",
+          "interval_seconds": "0.06289864",
+          "previous_native_seconds": "3741338146.94649219",
+          "next_native_seconds": "3741338147.00939083"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 04-43-20.648.csv",
+          "interval_seconds": "0.06290006",
+          "previous_native_seconds": "3741338600.63385916",
+          "next_native_seconds": "3741338600.69675922"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 04-50-53.779.csv",
+          "interval_seconds": "0.06290102",
+          "previous_native_seconds": "3741339053.75844478",
+          "next_native_seconds": "3741339053.8213458"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 04-58-27.647.csv",
+          "interval_seconds": "0.06289912",
+          "previous_native_seconds": "3741339507.63370895",
+          "next_native_seconds": "3741339507.69660807"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 05-06-01.402.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741339961.38463402",
+          "next_native_seconds": "3741339961.44753313"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 05-13-34.965.csv",
+          "interval_seconds": "0.06290102",
+          "previous_native_seconds": "3741340414.94674301",
+          "next_native_seconds": "3741340415.00964403"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 05-21-09.098.csv",
+          "interval_seconds": "0.061903",
+          "previous_native_seconds": "3741340869.07226705",
+          "next_native_seconds": "3741340869.13417005"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 05-28-41.961.csv",
+          "interval_seconds": "0.06289816",
+          "previous_native_seconds": "3741341321.94725704",
+          "next_native_seconds": "3741341322.0101552"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 05-36-14.899.csv",
+          "interval_seconds": "0.06190109",
+          "previous_native_seconds": "3741341774.88480902",
+          "next_native_seconds": "3741341774.94671011"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 05-43-48.654.csv",
+          "interval_seconds": "0.06290006",
+          "previous_native_seconds": "3741342228.63453293",
+          "next_native_seconds": "3741342228.69743299"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 05-51-22.401.csv",
+          "interval_seconds": "0.06290007",
+          "previous_native_seconds": "3741342682.38526916",
+          "next_native_seconds": "3741342682.44816923"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 05-58-55.776.csv",
+          "interval_seconds": "0.06290006",
+          "previous_native_seconds": "3741343135.76009989",
+          "next_native_seconds": "3741343135.82299995"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 06-06-29.211.csv",
+          "interval_seconds": "0.06291294",
+          "previous_native_seconds": "3741343589.19770098",
+          "next_native_seconds": "3741343589.26061392"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 06-14-02.587.csv",
+          "interval_seconds": "0.0619011",
+          "previous_native_seconds": "3741344042.57281303",
+          "next_native_seconds": "3741344042.63471413"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 06-21-36.589.csv",
+          "interval_seconds": "0.06287384",
+          "previous_native_seconds": "3741344496.57305813",
+          "next_native_seconds": "3741344496.63593197"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 06-29-10.460.csv",
+          "interval_seconds": "0.06190109",
+          "previous_native_seconds": "3741344950.44894314",
+          "next_native_seconds": "3741344950.51084423"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 06-36-44.286.csv",
+          "interval_seconds": "0.06290007",
+          "previous_native_seconds": "3741345404.26095581",
+          "next_native_seconds": "3741345404.32385588"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 06-44-18.513.csv",
+          "interval_seconds": "0.06988812",
+          "previous_native_seconds": "3741345858.44898605",
+          "next_native_seconds": "3741345858.51887417"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 06-51-51.966.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741346311.948596",
+          "next_native_seconds": "3741346312.01149511"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 06-59-25.338.csv",
+          "interval_seconds": "0.06190109",
+          "previous_native_seconds": "3741346765.32415199",
+          "next_native_seconds": "3741346765.38605308"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 07-06-59.037.csv",
+          "interval_seconds": "0.06190682",
+          "previous_native_seconds": "3741347219.01192617",
+          "next_native_seconds": "3741347219.07383299"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 07-14-32.652.csv",
+          "interval_seconds": "0.06189966",
+          "previous_native_seconds": "3741347672.63679314",
+          "next_native_seconds": "3741347672.6986928"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 07-22-06.212.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741348126.1984148",
+          "next_native_seconds": "3741348126.26131391"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 07-29-39.719.csv",
+          "interval_seconds": "0.06289912",
+          "previous_native_seconds": "3741348579.69880485",
+          "next_native_seconds": "3741348579.76170397"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 07-37-13.593.csv",
+          "interval_seconds": "0.06290102",
+          "previous_native_seconds": "3741349033.57446909",
+          "next_native_seconds": "3741349033.63737011"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 07-44-47.212.csv",
+          "interval_seconds": "0.06190109",
+          "previous_native_seconds": "3741349487.19990492",
+          "next_native_seconds": "3741349487.26180601"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 07-52-20.966.csv",
+          "interval_seconds": "0.06289959",
+          "previous_native_seconds": "3741349940.94995022",
+          "next_native_seconds": "3741349941.01284981"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 07-59-54.715.csv",
+          "interval_seconds": "0.06289768",
+          "previous_native_seconds": "3741350394.70015621",
+          "next_native_seconds": "3741350394.76305389"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 08-07-28.846.csv",
+          "interval_seconds": "0.061903",
+          "previous_native_seconds": "3741350848.826056",
+          "next_native_seconds": "3741350848.887959"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 08-15-02.405.csv",
+          "interval_seconds": "0.06190014",
+          "previous_native_seconds": "3741351302.3885808",
+          "next_native_seconds": "3741351302.45048094"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 08-22-35.653.csv",
+          "interval_seconds": "0.06290006",
+          "previous_native_seconds": "3741351755.63785601",
+          "next_native_seconds": "3741351755.70075607"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 08-30-09.276.csv",
+          "interval_seconds": "0.06190157",
+          "previous_native_seconds": "3741352209.26343822",
+          "next_native_seconds": "3741352209.32533979"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 08-37-43.290.csv",
+          "interval_seconds": "0.06190109",
+          "previous_native_seconds": "3741352663.26367998",
+          "next_native_seconds": "3741352663.32558107"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 08-45-17.150.csv",
+          "interval_seconds": "0.06190061",
+          "previous_native_seconds": "3741353117.13879919",
+          "next_native_seconds": "3741353117.2006998"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 08-52-51.150.csv",
+          "interval_seconds": "0.06289959",
+          "previous_native_seconds": "3741353571.13851023",
+          "next_native_seconds": "3741353571.20140982"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 09-00-24.924.csv",
+          "interval_seconds": "0.06190109",
+          "previous_native_seconds": "3741354024.88944292",
+          "next_native_seconds": "3741354024.95134401"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 09-07-58.702.csv",
+          "interval_seconds": "0.07088709",
+          "previous_native_seconds": "3741354478.63866997",
+          "next_native_seconds": "3741354478.70955706"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 09-15-31.525.csv",
+          "interval_seconds": "0.06289863",
+          "previous_native_seconds": "3741354931.5138402",
+          "next_native_seconds": "3741354931.57673883"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 09-23-05.357.csv",
+          "interval_seconds": "0.06190682",
+          "previous_native_seconds": "3741355385.32737207",
+          "next_native_seconds": "3741355385.38927889"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 09-30-39.231.csv",
+          "interval_seconds": "0.06290102",
+          "previous_native_seconds": "3741355839.20251989",
+          "next_native_seconds": "3741355839.26542091"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 09-38-12.721.csv",
+          "interval_seconds": "0.06290007",
+          "previous_native_seconds": "3741356292.70189094",
+          "next_native_seconds": "3741356292.76479101"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 09-45-45.969.csv",
+          "interval_seconds": "0.06190014",
+          "previous_native_seconds": "3741356745.95280695",
+          "next_native_seconds": "3741356746.01470709"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 09-53-19.093.csv",
+          "interval_seconds": "0.06289864",
+          "previous_native_seconds": "3741357199.07685518",
+          "next_native_seconds": "3741357199.13975382"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 10-00-52.717.csv",
+          "interval_seconds": "0.06290006",
+          "previous_native_seconds": "3741357652.70196009",
+          "next_native_seconds": "3741357652.76486015"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 10-08-26.592.csv",
+          "interval_seconds": "0.06190109",
+          "previous_native_seconds": "3741358106.57842398",
+          "next_native_seconds": "3741358106.64032507"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 10-16-00.092.csv",
+          "interval_seconds": "0.06290007",
+          "previous_native_seconds": "3741358560.07795",
+          "next_native_seconds": "3741358560.14085007"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 10-23-33.469.csv",
+          "interval_seconds": "0.06189966",
+          "previous_native_seconds": "3741359013.45351124",
+          "next_native_seconds": "3741359013.5154109"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 10-31-06.343.csv",
+          "interval_seconds": "0.06190062",
+          "previous_native_seconds": "3741359466.32809019",
+          "next_native_seconds": "3741359466.38999081"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 10-38-39.884.csv",
+          "interval_seconds": "0.04892111",
+          "previous_native_seconds": "3741359919.84144783",
+          "next_native_seconds": "3741359919.89036894"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 10-46-13.654.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741360373.64077282",
+          "next_native_seconds": "3741360373.70367193"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 10-53-47.597.csv",
+          "interval_seconds": "0.08785867",
+          "previous_native_seconds": "3741360827.51618624",
+          "next_native_seconds": "3741360827.60404491"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 11-01-21.032.csv",
+          "interval_seconds": "0.08386516",
+          "previous_native_seconds": "3741361280.95310879",
+          "next_native_seconds": "3741361281.03697395"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 11-08-54.538.csv",
+          "interval_seconds": "0.06189823",
+          "previous_native_seconds": "3741361734.51619577",
+          "next_native_seconds": "3741361734.578094"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 11-16-28.096.csv",
+          "interval_seconds": "0.06289958",
+          "previous_native_seconds": "3741362188.07825518",
+          "next_native_seconds": "3741362188.14115476"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 11-24-01.532.csv",
+          "interval_seconds": "0.06190109",
+          "previous_native_seconds": "3741362641.51683283",
+          "next_native_seconds": "3741362641.57873392"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 11-31-35.192.csv",
+          "interval_seconds": "0.0389371",
+          "previous_native_seconds": "3741363095.16474914",
+          "next_native_seconds": "3741363095.20368624"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 11-39-08.032.csv",
+          "interval_seconds": "0.06190061",
+          "previous_native_seconds": "3741363548.01677418",
+          "next_native_seconds": "3741363548.07867479"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 11-46-41.656.csv",
+          "interval_seconds": "0.06190109",
+          "previous_native_seconds": "3741364001.64159393",
+          "next_native_seconds": "3741364001.70349502"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 11-54-14.910.csv",
+          "interval_seconds": "0.06289816",
+          "previous_native_seconds": "3741364454.89129686",
+          "next_native_seconds": "3741364454.95419502"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 12-01-48.407.csv",
+          "interval_seconds": "0.06189918",
+          "previous_native_seconds": "3741364908.39200783",
+          "next_native_seconds": "3741364908.45390701"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 12-09-21.280.csv",
+          "interval_seconds": "0.06190205",
+          "previous_native_seconds": "3741365361.26748514",
+          "next_native_seconds": "3741365361.32938719"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 12-16-54.541.csv",
+          "interval_seconds": "0.06190014",
+          "previous_native_seconds": "3741365814.51727295",
+          "next_native_seconds": "3741365814.57917309"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 12-24-28.469.csv",
+          "interval_seconds": "0.06289864",
+          "previous_native_seconds": "3741366268.45498514",
+          "next_native_seconds": "3741366268.51788378"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 12-32-02.290.csv",
+          "interval_seconds": "0.06190205",
+          "previous_native_seconds": "3741366722.26779699",
+          "next_native_seconds": "3741366722.32969904"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 12-39-36.474.csv",
+          "interval_seconds": "0.06189966",
+          "previous_native_seconds": "3741367176.45545816",
+          "next_native_seconds": "3741367176.51735782"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 12-47-09.846.csv",
+          "interval_seconds": "0.06290102",
+          "previous_native_seconds": "3741367629.82976293",
+          "next_native_seconds": "3741367629.89266395"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 12-54-43.594.csv",
+          "interval_seconds": "0.06190014",
+          "previous_native_seconds": "3741368083.58066797",
+          "next_native_seconds": "3741368083.64256811"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 13-02-17.222.csv",
+          "interval_seconds": "0.06290006",
+          "previous_native_seconds": "3741368537.20517397",
+          "next_native_seconds": "3741368537.26807403"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 13-09-51.284.csv",
+          "interval_seconds": "0.06289673",
+          "previous_native_seconds": "3741368991.26831722",
+          "next_native_seconds": "3741368991.33121395"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 13-17-24.720.csv",
+          "interval_seconds": "0.06290293",
+          "previous_native_seconds": "3741369444.70626211",
+          "next_native_seconds": "3741369444.76916504"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 13-24-58.281.csv",
+          "interval_seconds": "0.06190062",
+          "previous_native_seconds": "3741369898.26899814",
+          "next_native_seconds": "3741369898.33089876"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 13-32-31.159.csv",
+          "interval_seconds": "0.06289912",
+          "previous_native_seconds": "3741370351.14405107",
+          "next_native_seconds": "3741370351.20695019"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 13-40-04.284.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741370804.26901102",
+          "next_native_seconds": "3741370804.33191013"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 13-47-38.155.csv",
+          "interval_seconds": "0.04691887",
+          "previous_native_seconds": "3741371258.11475706",
+          "next_native_seconds": "3741371258.16167593"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 13-55-12.288.csv",
+          "interval_seconds": "0.08495807",
+          "previous_native_seconds": "3741371712.20770693",
+          "next_native_seconds": "3741371712.292665"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 14-02-46.105.csv",
+          "interval_seconds": "0.06273175",
+          "previous_native_seconds": "3741372166.08205604",
+          "next_native_seconds": "3741372166.14478779"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 14-10-19.666.csv",
+          "interval_seconds": "0.06190204",
+          "previous_native_seconds": "3741372619.64529896",
+          "next_native_seconds": "3741372619.707201"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 14-17-53.041.csv",
+          "interval_seconds": "0.0619011",
+          "previous_native_seconds": "3741373073.02049684",
+          "next_native_seconds": "3741373073.08239794"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 14-25-26.848.csv",
+          "interval_seconds": "0.06289815",
+          "previous_native_seconds": "3741373526.83216",
+          "next_native_seconds": "3741373526.89505815"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 14-33-00.409.csv",
+          "interval_seconds": "0.06189823",
+          "previous_native_seconds": "3741373980.39537287",
+          "next_native_seconds": "3741373980.4572711"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 14-40-34.229.csv",
+          "interval_seconds": "0.06589508",
+          "previous_native_seconds": "3741374434.2086668",
+          "next_native_seconds": "3741374434.27456188"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 14-48-08.034.csv",
+          "interval_seconds": "0.06290007",
+          "previous_native_seconds": "3741374888.02079296",
+          "next_native_seconds": "3741374888.08369303"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 14-55-41.602.csv",
+          "interval_seconds": "0.06290006",
+          "previous_native_seconds": "3741375341.58287716",
+          "next_native_seconds": "3741375341.64577722"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 15-03-14.975.csv",
+          "interval_seconds": "0.06289863",
+          "previous_native_seconds": "3741375794.9584322",
+          "next_native_seconds": "3741375795.02133083"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 15-10-48.440.csv",
+          "interval_seconds": "0.03694105",
+          "previous_native_seconds": "3741376248.42229795",
+          "next_native_seconds": "3741376248.459239"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 15-18-21.675.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741376701.64619684",
+          "next_native_seconds": "3741376701.70909595"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 15-25-55.291.csv",
+          "interval_seconds": "0.06289816",
+          "previous_native_seconds": "3741377155.27245903",
+          "next_native_seconds": "3741377155.33535719"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 15-33-29.049.csv",
+          "interval_seconds": "0.06189918",
+          "previous_native_seconds": "3741377609.02277899",
+          "next_native_seconds": "3741377609.08467817"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 15-41-02.604.csv",
+          "interval_seconds": "0.06090307",
+          "previous_native_seconds": "3741378062.586514",
+          "next_native_seconds": "3741378062.64741707"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 15-48-36.351.csv",
+          "interval_seconds": "0.06190014",
+          "previous_native_seconds": "3741378516.33635902",
+          "next_native_seconds": "3741378516.39825916"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 15-56-10.303.csv",
+          "interval_seconds": "0.06289768",
+          "previous_native_seconds": "3741378970.27306509",
+          "next_native_seconds": "3741378970.33596277"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 16-03-44.044.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741379424.02265406",
+          "next_native_seconds": "3741379424.08555317"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 16-11-17.787.csv",
+          "interval_seconds": "0.06290007",
+          "previous_native_seconds": "3741379877.77296781",
+          "next_native_seconds": "3741379877.83586788"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 16-18-51.850.csv",
+          "interval_seconds": "0.06189775",
+          "previous_native_seconds": "3741380331.83597708",
+          "next_native_seconds": "3741380331.89787483"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 16-26-25.973.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741380785.96100712",
+          "next_native_seconds": "3741380786.02390623"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 16-33-59.667.csv",
+          "interval_seconds": "0.0619011",
+          "previous_native_seconds": "3741381239.64907312",
+          "next_native_seconds": "3741381239.71097422"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 16-41-33.726.csv",
+          "interval_seconds": "0.06189966",
+          "previous_native_seconds": "3741381693.71312523",
+          "next_native_seconds": "3741381693.77502489"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 16-49-07.126.csv",
+          "interval_seconds": "0.03993607",
+          "previous_native_seconds": "3741382147.1101551",
+          "next_native_seconds": "3741382147.15009117"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 16-56-40.489.csv",
+          "interval_seconds": "0.06289769",
+          "previous_native_seconds": "3741382600.46231317",
+          "next_native_seconds": "3741382600.52521086"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 17-04-14.610.csv",
+          "interval_seconds": "0.0619011",
+          "previous_native_seconds": "3741383054.58773088",
+          "next_native_seconds": "3741383054.64963198"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 17-11-48.040.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741383508.02546501",
+          "next_native_seconds": "3741383508.08836412"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 17-17-41.038.csv",
+          "interval_seconds": "7.62539005",
+          "previous_native_seconds": "3741383853.58817196",
+          "next_native_seconds": "3741383861.21356201"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 17-25-14.666.csv",
+          "interval_seconds": "0.08086872",
+          "previous_native_seconds": "3741384314.58883715",
+          "next_native_seconds": "3741384314.66970587"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 17-32-48.789.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741384768.77588701",
+          "next_native_seconds": "3741384768.83878612"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 17-40-22.926.csv",
+          "interval_seconds": "0.06290483",
+          "previous_native_seconds": "3741385222.90163708",
+          "next_native_seconds": "3741385222.96454191"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 17-47-56.916.csv",
+          "interval_seconds": "0.06190205",
+          "previous_native_seconds": "3741385676.90244293",
+          "next_native_seconds": "3741385676.96434498"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 17-55-30.728.csv",
+          "interval_seconds": "0.06190061",
+          "previous_native_seconds": "3741386130.71497822",
+          "next_native_seconds": "3741386130.77687883"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 18-03-04.165.csv",
+          "interval_seconds": "0.06189919",
+          "previous_native_seconds": "3741386584.15211391",
+          "next_native_seconds": "3741386584.2140131"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 18-10-37.608.csv",
+          "interval_seconds": "0.06289864",
+          "previous_native_seconds": "3741387037.58942413",
+          "next_native_seconds": "3741387037.65232277"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 18-18-11.266.csv",
+          "interval_seconds": "0.04492808",
+          "previous_native_seconds": "3741387491.23224592",
+          "next_native_seconds": "3741387491.277174"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 18-25-44.731.csv",
+          "interval_seconds": "0.06190109",
+          "previous_native_seconds": "3741387944.71515894",
+          "next_native_seconds": "3741387944.77706003"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 18-33-18.669.csv",
+          "interval_seconds": "0.06190014",
+          "previous_native_seconds": "3741388398.653687",
+          "next_native_seconds": "3741388398.71558714"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 18-40-51.943.csv",
+          "interval_seconds": "0.04592705",
+          "previous_native_seconds": "3741388851.90081882",
+          "next_native_seconds": "3741388851.94674587"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 18-48-25.255.csv",
+          "interval_seconds": "0.06190014",
+          "previous_native_seconds": "3741389305.21546507",
+          "next_native_seconds": "3741389305.27736521"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 18-55-59.353.csv",
+          "interval_seconds": "0.06289768",
+          "previous_native_seconds": "3741389759.34034109",
+          "next_native_seconds": "3741389759.40323877"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 19-03-33.363.csv",
+          "interval_seconds": "0.06289912",
+          "previous_native_seconds": "3741390213.34070396",
+          "next_native_seconds": "3741390213.40360308"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 19-11-07.543.csv",
+          "interval_seconds": "0.06290007",
+          "previous_native_seconds": "3741390667.52868986",
+          "next_native_seconds": "3741390667.59158993"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 19-18-41.294.csv",
+          "interval_seconds": "0.06289912",
+          "previous_native_seconds": "3741391121.27951097",
+          "next_native_seconds": "3741391121.34241009"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 19-26-15.229.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741391575.21708393",
+          "next_native_seconds": "3741391575.27998304"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 19-33-48.606.csv",
+          "interval_seconds": "0.06189966",
+          "previous_native_seconds": "3741392028.59192514",
+          "next_native_seconds": "3741392028.6538248"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 19-41-22.232.csv",
+          "interval_seconds": "0.06289768",
+          "previous_native_seconds": "3741392482.21641016",
+          "next_native_seconds": "3741392482.27930784"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 19-48-56.233.csv",
+          "interval_seconds": "0.06290007",
+          "previous_native_seconds": "3741392936.21709394",
+          "next_native_seconds": "3741392936.27999401"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 19-56-29.921.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741393389.90456581",
+          "next_native_seconds": "3741393389.96746492"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 20-04-03.821.csv",
+          "interval_seconds": "0.06289912",
+          "previous_native_seconds": "3741393843.78005504",
+          "next_native_seconds": "3741393843.84295416"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 20-11-37.424.csv",
+          "interval_seconds": "0.06389904",
+          "previous_native_seconds": "3741394297.40460491",
+          "next_native_seconds": "3741394297.46850395"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 20-19-10.735.csv",
+          "interval_seconds": "0.06289912",
+          "previous_native_seconds": "3741394750.7181611",
+          "next_native_seconds": "3741394750.78106022"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 20-26-44.293.csv",
+          "interval_seconds": "0.06190109",
+          "previous_native_seconds": "3741395204.28060198",
+          "next_native_seconds": "3741395204.34250307"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 20-34-18.420.csv",
+          "interval_seconds": "0.06289673",
+          "previous_native_seconds": "3741395658.40624523",
+          "next_native_seconds": "3741395658.46914196"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 20-41-52.670.csv",
+          "interval_seconds": "0.06290007",
+          "previous_native_seconds": "3741396112.656219",
+          "next_native_seconds": "3741396112.71911907"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 20-49-26.545.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741396566.53129482",
+          "next_native_seconds": "3741396566.59419393"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 20-57-00.417.csv",
+          "interval_seconds": "0.06289864",
+          "previous_native_seconds": "3741397020.40602922",
+          "next_native_seconds": "3741397020.46892786"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 21-04-34.364.csv",
+          "interval_seconds": "0.06289816",
+          "previous_native_seconds": "3741397474.3436799",
+          "next_native_seconds": "3741397474.40657806"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 21-12-08.115.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741397928.09480095",
+          "next_native_seconds": "3741397928.15770006"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 21-19-41.932.csv",
+          "interval_seconds": "0.06189967",
+          "previous_native_seconds": "3741398381.90723514",
+          "next_native_seconds": "3741398381.96913481"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 21-27-15.937.csv",
+          "interval_seconds": "0.06289673",
+          "previous_native_seconds": "3741398835.90688705",
+          "next_native_seconds": "3741398835.96978378"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 21-34-50.056.csv",
+          "interval_seconds": "0.06290007",
+          "previous_native_seconds": "3741399290.03215694",
+          "next_native_seconds": "3741399290.09505701"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 21-42-24.551.csv",
+          "interval_seconds": "0.06290007",
+          "previous_native_seconds": "3741399744.53333902",
+          "next_native_seconds": "3741399744.59623909"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 21-49-59.547.csv",
+          "interval_seconds": "0.06290007",
+          "previous_native_seconds": "3741400199.53279209",
+          "next_native_seconds": "3741400199.59569216"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 21-57-34.483.csv",
+          "interval_seconds": "0.06289911",
+          "previous_native_seconds": "3741400654.47058582",
+          "next_native_seconds": "3741400654.53348493"
+        },
+        {
+          "file": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 22-05-08.468.csv",
+          "interval_seconds": "0.06290006",
+          "previous_native_seconds": "3741401108.40908289",
+          "next_native_seconds": "3741401108.47198295"
+        }
+      ]
+    },
+    "Flowmeter Publisher": {
+      "file_count": 32,
+      "records": 800413,
+      "first_native_seconds": "3741300429.32641077",
+      "last_native_seconds": "3741401231.05978918",
+      "first_native_date": "2022-07-22T02:07:09.32641077",
+      "last_native_date": "2022-07-23T06:07:11.05978918",
+      "duplicate_timestamp_groups": 0,
+      "duplicate_timestamp_records_excess": 0,
+      "nonincreasing_adjacent": 0,
+      "backward_adjacent": 0,
+      "interval_seconds": {
+        "count": 800412,
+        "min": "0.00798797",
+        "p01": "0.12428904",
+        "median": "0.12480021",
+        "p99": "0.125813",
+        "max": "347.27122307"
+      },
+      "diagnostic_gap_threshold_seconds": "1.2480021",
+      "diagnostic_gap_count": 13,
+      "gaps_over_one_second": 17,
+      "largest_intervals": [
+        {
+          "interval_seconds": "347.27122307"
+        },
+        {
+          "interval_seconds": "114.88911581"
+        },
+        {
+          "interval_seconds": "97.01020098"
+        },
+        {
+          "interval_seconds": "89.5078969"
+        },
+        {
+          "interval_seconds": "78.58492899"
+        },
+        {
+          "interval_seconds": "18.12569999"
+        },
+        {
+          "interval_seconds": "2.92534303"
+        },
+        {
+          "interval_seconds": "2.92235517"
+        },
+        {
+          "interval_seconds": "2.92231703"
+        },
+        {
+          "interval_seconds": "2.82849121"
+        }
+      ],
+      "file_boundaries": [
+        {
+          "file": "Flowmeter Publisher/Flowmeter Publisher-2022-07-21 18-13-37.574.csv",
+          "interval_seconds": "347.27122307",
+          "previous_native_seconds": "3741300470.60798502",
+          "next_native_seconds": "3741300817.87920809"
+        },
+        {
+          "file": "Flowmeter Publisher/Flowmeter Publisher-2022-07-21 18-15-43.444.csv",
+          "interval_seconds": "97.01020098",
+          "previous_native_seconds": "3741300846.75559282",
+          "next_native_seconds": "3741300943.7657938"
+        },
+        {
+          "file": "Flowmeter Publisher/Flowmeter Publisher-2022-07-21 18-17-53.127.csv",
+          "interval_seconds": "89.5078969",
+          "previous_native_seconds": "3741300983.89195108",
+          "next_native_seconds": "3741301073.39984798"
+        },
+        {
+          "file": "Flowmeter Publisher/Flowmeter Publisher-2022-07-21 18-20-52.342.csv",
+          "interval_seconds": "114.88911581",
+          "previous_native_seconds": "3741301137.7768321",
+          "next_native_seconds": "3741301252.66594791"
+        },
+        {
+          "file": "Flowmeter Publisher/Flowmeter Publisher-2022-07-21 18-23-30.198.csv",
+          "interval_seconds": "78.58492899",
+          "previous_native_seconds": "3741301331.91888618",
+          "next_native_seconds": "3741301410.50381517"
+        },
+        {
+          "file": "Flowmeter Publisher/Flowmeter Publisher-2022-07-21 19-26-55.660.csv",
+          "interval_seconds": "0.12480592",
+          "previous_native_seconds": "3741305215.64930916",
+          "next_native_seconds": "3741305215.77411508"
+        },
+        {
+          "file": "Flowmeter Publisher/Flowmeter Publisher-2022-07-21 20-30-20.677.csv",
+          "interval_seconds": "0.12479973",
+          "previous_native_seconds": "3741309020.6680932",
+          "next_native_seconds": "3741309020.79289293"
+        },
+        {
+          "file": "Flowmeter Publisher/Flowmeter Publisher-2022-07-21 21-33-45.325.csv",
+          "interval_seconds": "0.12579727",
+          "previous_native_seconds": "3741312825.31149483",
+          "next_native_seconds": "3741312825.4372921"
+        },
+        {
+          "file": "Flowmeter Publisher/Flowmeter Publisher-2022-07-21 22-37-10.589.csv",
+          "interval_seconds": "0.12479973",
+          "previous_native_seconds": "3741316630.58212709",
+          "next_native_seconds": "3741316630.70692682"
+        },
+        {
+          "file": "Flowmeter Publisher/Flowmeter Publisher-2022-07-21 23-40-35.735.csv",
+          "interval_seconds": "0.12479925",
+          "previous_native_seconds": "3741320435.72722292",
+          "next_native_seconds": "3741320435.85202217"
+        },
+        {
+          "file": "Flowmeter Publisher/Flowmeter Publisher-2022-07-22 00-44-00.881.csv",
+          "interval_seconds": "0.12480116",
+          "previous_native_seconds": "3741324240.87120485",
+          "next_native_seconds": "3741324240.99600601"
+        },
+        {
+          "file": "Flowmeter Publisher/Flowmeter Publisher-2022-07-22 01-47-26.026.csv",
+          "interval_seconds": "0.1257987",
+          "previous_native_seconds": "3741328046.01578522",
+          "next_native_seconds": "3741328046.14158392"
+        },
+        {
+          "file": "Flowmeter Publisher/Flowmeter Publisher-2022-07-22 02-50-51.672.csv",
+          "interval_seconds": "0.1248002",
+          "previous_native_seconds": "3741331851.66083002",
+          "next_native_seconds": "3741331851.78563022"
+        },
+        {
+          "file": "Flowmeter Publisher/Flowmeter Publisher-2022-07-22 03-54-17.314.csv",
+          "interval_seconds": "0.12479973",
+          "previous_native_seconds": "3741335657.30564117",
+          "next_native_seconds": "3741335657.4304409"
+        },
+        {
+          "file": "Flowmeter Publisher/Flowmeter Publisher-2022-07-22 04-57-42.336.csv",
+          "interval_seconds": "0.12480021",
+          "previous_native_seconds": "3741339462.3253169",
+          "next_native_seconds": "3741339462.45011711"
+        },
+        {
+          "file": "Flowmeter Publisher/Flowmeter Publisher-2022-07-22 06-01-07.738.csv",
+          "interval_seconds": "0.12480021",
+          "previous_native_seconds": "3741343267.72076797",
+          "next_native_seconds": "3741343267.84556818"
+        },
+        {
+          "file": "Flowmeter Publisher/Flowmeter Publisher-2022-07-22 07-04-33.249.csv",
+          "interval_seconds": "0.12479925",
+          "previous_native_seconds": "3741347073.23990488",
+          "next_native_seconds": "3741347073.36470413"
+        },
+        {
+          "file": "Flowmeter Publisher/Flowmeter Publisher-2022-07-22 08-07-58.399.csv",
+          "interval_seconds": "0.12480115",
+          "previous_native_seconds": "3741350878.38516188",
+          "next_native_seconds": "3741350878.50996303"
+        },
+        {
+          "file": "Flowmeter Publisher/Flowmeter Publisher-2022-07-22 09-11-23.664.csv",
+          "interval_seconds": "0.12579584",
+          "previous_native_seconds": "3741354683.65527296",
+          "next_native_seconds": "3741354683.7810688"
+        },
+        {
+          "file": "Flowmeter Publisher/Flowmeter Publisher-2022-07-22 10-14-48.810.csv",
+          "interval_seconds": "0.12479878",
+          "previous_native_seconds": "3741358488.80022001",
+          "next_native_seconds": "3741358488.92501879"
+        },
+        {
+          "file": "Flowmeter Publisher/Flowmeter Publisher-2022-07-22 11-18-14.210.csv",
+          "interval_seconds": "0.12480069",
+          "previous_native_seconds": "3741362294.19517612",
+          "next_native_seconds": "3741362294.31997681"
+        },
+        {
+          "file": "Flowmeter Publisher/Flowmeter Publisher-2022-07-22 12-21-38.981.csv",
+          "interval_seconds": "0.12463331",
+          "previous_native_seconds": "3741366098.96471691",
+          "next_native_seconds": "3741366099.08935022"
+        },
+        {
+          "file": "Flowmeter Publisher/Flowmeter Publisher-2022-07-22 13-25-04.004.csv",
+          "interval_seconds": "0.12479925",
+          "previous_native_seconds": "3741369903.98498297",
+          "next_native_seconds": "3741369904.10978222"
+        },
+        {
+          "file": "Flowmeter Publisher/Flowmeter Publisher-2022-07-22 14-28-29.638.csv",
+          "interval_seconds": "0.12480021",
+          "previous_native_seconds": "3741373709.63036489",
+          "next_native_seconds": "3741373709.7551651"
+        },
+        {
+          "file": "Flowmeter Publisher/Flowmeter Publisher-2022-07-22 15-31-54.410.csv",
+          "interval_seconds": "0.12579823",
+          "previous_native_seconds": "3741377514.4012289",
+          "next_native_seconds": "3741377514.52702713"
+        },
+        {
+          "file": "Flowmeter Publisher/Flowmeter Publisher-2022-07-22 16-35-19.555.csv",
+          "interval_seconds": "0.12479973",
+          "previous_native_seconds": "3741381319.54749822",
+          "next_native_seconds": "3741381319.67229795"
+        },
+        {
+          "file": "Flowmeter Publisher/Flowmeter Publisher-2022-07-22 17-17-47.392.csv",
+          "interval_seconds": "18.12569999",
+          "previous_native_seconds": "3741383849.64396477",
+          "next_native_seconds": "3741383867.76966476"
+        },
+        {
+          "file": "Flowmeter Publisher/Flowmeter Publisher-2022-07-22 18-21-12.802.csv",
+          "interval_seconds": "0.12480021",
+          "previous_native_seconds": "3741387672.79066181",
+          "next_native_seconds": "3741387672.91546202"
+        },
+        {
+          "file": "Flowmeter Publisher/Flowmeter Publisher-2022-07-22 19-24-37.822.csv",
+          "interval_seconds": "0.1248002",
+          "previous_native_seconds": "3741391477.81146479",
+          "next_native_seconds": "3741391477.93626499"
+        },
+        {
+          "file": "Flowmeter Publisher/Flowmeter Publisher-2022-07-22 20-28-02.973.csv",
+          "interval_seconds": "0.12476921",
+          "previous_native_seconds": "3741395282.95726395",
+          "next_native_seconds": "3741395283.08203316"
+        },
+        {
+          "file": "Flowmeter Publisher/Flowmeter Publisher-2022-07-22 21-31-28.243.csv",
+          "interval_seconds": "0.12479926",
+          "previous_native_seconds": "3741399088.22762298",
+          "next_native_seconds": "3741399088.35242224"
+        }
+      ]
+    },
+    "Fluorometer 1 Publisher": {
+      "file_count": 5,
+      "records": 88515,
+      "first_native_seconds": "3741300829.10897016",
+      "last_native_seconds": "3741401221.78333902",
+      "first_native_date": "2022-07-22T02:13:49.10897016",
+      "last_native_date": "2022-07-23T06:07:01.78333902",
+      "duplicate_timestamp_groups": 0,
+      "duplicate_timestamp_records_excess": 0,
+      "nonincreasing_adjacent": 0,
+      "backward_adjacent": 0,
+      "interval_seconds": {
+        "count": 88514,
+        "min": "0.03494406",
+        "p01": "1.1262002",
+        "median": "1.12750816",
+        "p99": "1.12919998",
+        "max": "576.88837099"
+      },
+      "diagnostic_gap_threshold_seconds": "11.2750816",
+      "diagnostic_gap_count": 1,
+      "gaps_over_one_second": 88506,
+      "largest_intervals": [
+        {
+          "interval_seconds": "576.88837099"
+        },
+        {
+          "interval_seconds": "2.82451392"
+        },
+        {
+          "interval_seconds": "2.66376209"
+        },
+        {
+          "interval_seconds": "2.27837276"
+        },
+        {
+          "interval_seconds": "2.25739002"
+        },
+        {
+          "interval_seconds": "2.08665609"
+        },
+        {
+          "interval_seconds": "1.94489909"
+        },
+        {
+          "interval_seconds": "1.92914629"
+        },
+        {
+          "interval_seconds": "1.6054883"
+        },
+        {
+          "interval_seconds": "1.13618279"
+        }
+      ],
+      "file_boundaries": [
+        {
+          "file": "Fluorometer 1 Publisher/Fluorometer 1 Publisher-2022-07-21 18-23-39.885.csv",
+          "interval_seconds": "576.88837099",
+          "previous_native_seconds": "3741300846.02146196",
+          "next_native_seconds": "3741301422.90983295"
+        },
+        {
+          "file": "Fluorometer 1 Publisher/Fluorometer 1 Publisher-2022-07-22 01-58-19.600.csv",
+          "interval_seconds": "1.12819195",
+          "previous_native_seconds": "3741328699.57924795",
+          "next_native_seconds": "3741328700.7074399"
+        },
+        {
+          "file": "Fluorometer 1 Publisher/Fluorometer 1 Publisher-2022-07-22 09-35-05.702.csv",
+          "interval_seconds": "1.12819291",
+          "previous_native_seconds": "3741356105.68036508",
+          "next_native_seconds": "3741356106.80855799"
+        },
+        {
+          "file": "Fluorometer 1 Publisher/Fluorometer 1 Publisher-2022-07-22 17-12-39.256.csv",
+          "interval_seconds": "1.12862968",
+          "previous_native_seconds": "3741383559.2290082",
+          "next_native_seconds": "3741383560.35763788"
+        }
+      ]
+    },
+    "Fluorometer 2 Publisher": {
+      "file_count": 5,
+      "records": 88351,
+      "first_native_seconds": "3741300830.05383778",
+      "last_native_seconds": "3741401220.22386217",
+      "first_native_date": "2022-07-22T02:13:50.05383778",
+      "last_native_date": "2022-07-23T06:07:00.22386217",
+      "duplicate_timestamp_groups": 0,
+      "duplicate_timestamp_records_excess": 0,
+      "nonincreasing_adjacent": 0,
+      "backward_adjacent": 0,
+      "interval_seconds": {
+        "count": 88350,
+        "min": "0.03394604",
+        "p01": "1.12819195",
+        "median": "1.12989521",
+        "p99": "1.13076592",
+        "max": "579.17388296"
+      },
+      "diagnostic_gap_threshold_seconds": "11.2989521",
+      "diagnostic_gap_count": 1,
+      "gaps_over_one_second": 88341,
+      "largest_intervals": [
+        {
+          "interval_seconds": "579.17388296"
+        },
+        {
+          "interval_seconds": "2.80951118"
+        },
+        {
+          "interval_seconds": "2.58689309"
+        },
+        {
+          "interval_seconds": "2.47505808"
+        },
+        {
+          "interval_seconds": "2.26962709"
+        },
+        {
+          "interval_seconds": "2.25938701"
+        },
+        {
+          "interval_seconds": "1.97384691"
+        },
+        {
+          "interval_seconds": "1.96185493"
+        },
+        {
+          "interval_seconds": "1.60742426"
+        },
+        {
+          "interval_seconds": "1.21722984"
+        }
+      ],
+      "file_boundaries": [
+        {
+          "file": "Fluorometer 2 Publisher/Fluorometer 2 Publisher-2022-07-21 18-23-41.737.csv",
+          "interval_seconds": "579.17388296",
+          "previous_native_seconds": "3741300845.86809397",
+          "next_native_seconds": "3741301425.04197693"
+        },
+        {
+          "file": "Fluorometer 2 Publisher/Fluorometer 2 Publisher-2022-07-22 01-45-42.848.csv",
+          "interval_seconds": "1.12957811",
+          "previous_native_seconds": "3741327942.74755287",
+          "next_native_seconds": "3741327943.87713098"
+        },
+        {
+          "file": "Fluorometer 2 Publisher/Fluorometer 2 Publisher-2022-07-22 09-06-41.613.csv",
+          "interval_seconds": "1.12919474",
+          "previous_native_seconds": "3741354401.59789419",
+          "next_native_seconds": "3741354402.72708893"
+        },
+        {
+          "file": "Fluorometer 2 Publisher/Fluorometer 2 Publisher-2022-07-22 16-26-09.903.csv",
+          "interval_seconds": "1.13019991",
+          "previous_native_seconds": "3741380769.88222313",
+          "next_native_seconds": "3741380771.01242304"
+        }
+      ]
+    },
+    "GPS Publisher": {
+      "file_count": 19,
+      "records": 99821,
+      "first_native_seconds": "3741300434.105721",
+      "last_native_seconds": "3741401213.78447819",
+      "first_native_date": "2022-07-22T02:07:14.10572100",
+      "last_native_date": "2022-07-23T06:06:53.78447819",
+      "duplicate_timestamp_groups": 0,
+      "duplicate_timestamp_records_excess": 0,
+      "nonincreasing_adjacent": 0,
+      "backward_adjacent": 0,
+      "interval_seconds": {
+        "count": 99820,
+        "min": "0.03993797",
+        "p01": "0.99925184",
+        "median": "1.00035524",
+        "p99": "1.00084972",
+        "max": "957.0064621"
+      },
+      "diagnostic_gap_threshold_seconds": "10.0035524",
+      "diagnostic_gap_count": 1,
+      "gaps_over_one_second": 55782,
+      "largest_intervals": [
+        {
+          "interval_seconds": "957.0064621"
+        },
+        {
+          "interval_seconds": "4.00065994"
+        },
+        {
+          "interval_seconds": "2.95226812"
+        },
+        {
+          "interval_seconds": "2.76258612"
+        },
+        {
+          "interval_seconds": "2.51898909"
+        },
+        {
+          "interval_seconds": "2.24043512"
+        },
+        {
+          "interval_seconds": "2.2024951"
+        },
+        {
+          "interval_seconds": "1.95809888"
+        },
+        {
+          "interval_seconds": "1.24102592"
+        },
+        {
+          "interval_seconds": "1.0593319"
+        }
+      ],
+      "file_boundaries": [
+        {
+          "file": "GPS Publisher/GPS Publisher-2022-07-21 18-07-25.507.csv",
+          "interval_seconds": "4.00065994",
+          "previous_native_seconds": "3741300443.10520983",
+          "next_native_seconds": "3741300447.10586977"
+        },
+        {
+          "file": "GPS Publisher/GPS Publisher-2022-07-21 18-23-46.289.csv",
+          "interval_seconds": "957.0064621",
+          "previous_native_seconds": "3741300470.10594892",
+          "next_native_seconds": "3741301427.11241102"
+        },
+        {
+          "file": "GPS Publisher/GPS Publisher-2022-07-21 20-06-53.169.csv",
+          "interval_seconds": "0.99940396",
+          "previous_native_seconds": "3741307613.15452623",
+          "next_native_seconds": "3741307614.15393019"
+        },
+        {
+          "file": "GPS Publisher/GPS Publisher-2022-07-21 21-47-45.217.csv",
+          "interval_seconds": "1.0004158",
+          "previous_native_seconds": "3741313665.19469309",
+          "next_native_seconds": "3741313666.19510889"
+        },
+        {
+          "file": "GPS Publisher/GPS Publisher-2022-07-21 23-31-20.251.csv",
+          "interval_seconds": "1.00040006",
+          "previous_native_seconds": "3741319880.23636389",
+          "next_native_seconds": "3741319881.23676395"
+        },
+        {
+          "file": "GPS Publisher/GPS Publisher-2022-07-22 01-13-25.298.csv",
+          "interval_seconds": "1.0003891",
+          "previous_native_seconds": "3741326005.27722788",
+          "next_native_seconds": "3741326006.27761698"
+        },
+        {
+          "file": "GPS Publisher/GPS Publisher-2022-07-22 02-54-53.340.csv",
+          "interval_seconds": "0.99939823",
+          "previous_native_seconds": "3741332093.31834698",
+          "next_native_seconds": "3741332094.31774521"
+        },
+        {
+          "file": "GPS Publisher/GPS Publisher-2022-07-22 04-35-59.377.csv",
+          "interval_seconds": "1.0003972",
+          "previous_native_seconds": "3741338159.35862589",
+          "next_native_seconds": "3741338160.35902309"
+        },
+        {
+          "file": "GPS Publisher/GPS Publisher-2022-07-22 06-17-04.418.csv",
+          "interval_seconds": "1.00039625",
+          "previous_native_seconds": "3741344224.39945078",
+          "next_native_seconds": "3741344225.39984703"
+        },
+        {
+          "file": "GPS Publisher/GPS Publisher-2022-07-22 07-59-07.464.csv",
+          "interval_seconds": "1.00040722",
+          "previous_native_seconds": "3741350347.44020891",
+          "next_native_seconds": "3741350348.44061613"
+        },
+        {
+          "file": "GPS Publisher/GPS Publisher-2022-07-22 09-39-38.500.csv",
+          "interval_seconds": "0.99941683",
+          "previous_native_seconds": "3741356378.48219919",
+          "next_native_seconds": "3741356379.48161602"
+        },
+        {
+          "file": "GPS Publisher/GPS Publisher-2022-07-22 11-20-39.552.csv",
+          "interval_seconds": "0.99964809",
+          "previous_native_seconds": "3741362439.52288294",
+          "next_native_seconds": "3741362440.52253103"
+        },
+        {
+          "file": "GPS Publisher/GPS Publisher-2022-07-22 13-01-58.581.csv",
+          "interval_seconds": "0.99941588",
+          "previous_native_seconds": "3741368518.56413698",
+          "next_native_seconds": "3741368519.56355286"
+        },
+        {
+          "file": "GPS Publisher/GPS Publisher-2022-07-22 14-47-49.629.csv",
+          "interval_seconds": "1.00039578",
+          "previous_native_seconds": "3741374869.60686111",
+          "next_native_seconds": "3741374870.60725689"
+        },
+        {
+          "file": "GPS Publisher/GPS Publisher-2022-07-22 16-27-35.667.csv",
+          "interval_seconds": "1.00039672",
+          "previous_native_seconds": "3741380855.64786816",
+          "next_native_seconds": "3741380856.64826488"
+        },
+        {
+          "file": "GPS Publisher/GPS Publisher-2022-07-22 18-11-39.727.csv",
+          "interval_seconds": "1.00025892",
+          "previous_native_seconds": "3741387099.69031",
+          "next_native_seconds": "3741387100.69056892"
+        },
+        {
+          "file": "GPS Publisher/GPS Publisher-2022-07-22 19-52-01.776.csv",
+          "interval_seconds": "0.99939584",
+          "previous_native_seconds": "3741393121.73087311",
+          "next_native_seconds": "3741393122.73026895"
+        },
+        {
+          "file": "GPS Publisher/GPS Publisher-2022-07-22 21-33-13.798.csv",
+          "interval_seconds": "1.00039387",
+          "previous_native_seconds": "3741399193.77109718",
+          "next_native_seconds": "3741399194.77149105"
+        }
+      ],
+      "gga_gps_minus_native_clock_time_of_day_seconds": {
+        "count": 99821,
+        "min": "2.13107893",
+        "p01": "3.69193384",
+        "median": "4.02284596",
+        "p99": "4.35083315",
+        "max": "4.36518976"
+      },
+      "gga_clock_offset_by_native_hour": [
+        {
+          "native_hour_start": "2022-07-22T02:00:00.00000000",
+          "offset_seconds": {
+            "count": 2207,
+            "min": "4.34215519",
+            "p01": "4.34259817",
+            "median": "4.3500931",
+            "p99": "4.36421511",
+            "max": "4.36518976"
+          }
+        },
+        {
+          "native_hour_start": "2022-07-22T03:00:00.00000000",
+          "offset_seconds": {
+            "count": 3600,
+            "min": "4.31784889",
+            "p01": "4.31854889",
+            "median": "4.33039782",
+            "p99": "4.34234402",
+            "max": "4.34303019"
+          }
+        },
+        {
+          "native_hour_start": "2022-07-22T04:00:00.00000000",
+          "offset_seconds": {
+            "count": 3600,
+            "min": "4.29383299",
+            "p01": "4.29441187",
+            "median": "4.30630085",
+            "p99": "4.31819222",
+            "max": "4.3187339"
+          }
+        },
+        {
+          "native_hour_start": "2022-07-22T05:00:00.00000000",
+          "offset_seconds": {
+            "count": 3600,
+            "min": "4.26946184",
+            "p01": "4.27049515",
+            "median": "4.28224489",
+            "p99": "4.29405901",
+            "max": "4.2946479"
+          }
+        },
+        {
+          "native_hour_start": "2022-07-22T06:00:00.00000000",
+          "offset_seconds": {
+            "count": 3600,
+            "min": "4.24559996",
+            "p01": "4.24642107",
+            "median": "4.25827",
+            "p99": "4.27009699",
+            "max": "4.27068779"
+          }
+        },
+        {
+          "native_hour_start": "2022-07-22T07:00:00.00000000",
+          "offset_seconds": {
+            "count": 3600,
+            "min": "2.47375986",
+            "p01": "4.22218582",
+            "median": "4.2341449",
+            "p99": "4.24609682",
+            "max": "4.24668619"
+          }
+        },
+        {
+          "native_hour_start": "2022-07-22T08:00:00.00000000",
+          "offset_seconds": {
+            "count": 3600,
+            "min": "4.19409821",
+            "p01": "4.19812224",
+            "median": "4.20996782",
+            "p99": "4.22177908",
+            "max": "4.22240898"
+          }
+        },
+        {
+          "native_hour_start": "2022-07-22T09:00:00.00000000",
+          "offset_seconds": {
+            "count": 3600,
+            "min": "4.17209789",
+            "p01": "4.17418501",
+            "median": "4.18606684",
+            "p99": "4.19784186",
+            "max": "4.19842217"
+          }
+        },
+        {
+          "native_hour_start": "2022-07-22T10:00:00.00000000",
+          "offset_seconds": {
+            "count": 3600,
+            "min": "4.14950487",
+            "p01": "4.15018723",
+            "median": "4.16201899",
+            "p99": "4.1738579",
+            "max": "4.17440292"
+          }
+        },
+        {
+          "native_hour_start": "2022-07-22T11:00:00.00000000",
+          "offset_seconds": {
+            "count": 3600,
+            "min": "4.12543318",
+            "p01": "4.12610981",
+            "median": "4.13790104",
+            "p99": "4.14981291",
+            "max": "4.15047285"
+          }
+        },
+        {
+          "native_hour_start": "2022-07-22T12:00:00.00000000",
+          "offset_seconds": {
+            "count": 3600,
+            "min": "2.16960785",
+            "p01": "4.10187695",
+            "median": "4.11372778",
+            "p99": "4.12570307",
+            "max": "4.1263158"
+          }
+        },
+        {
+          "native_hour_start": "2022-07-22T13:00:00.00000000",
+          "offset_seconds": {
+            "count": 3600,
+            "min": "4.07627318",
+            "p01": "4.07772514",
+            "median": "4.08966705",
+            "p99": "4.10154507",
+            "max": "4.1021578"
+          }
+        },
+        {
+          "native_hour_start": "2022-07-22T14:00:00.00000000",
+          "offset_seconds": {
+            "count": 3600,
+            "min": "4.05211517",
+            "p01": "4.05344412",
+            "median": "4.06534598",
+            "p99": "4.07734701",
+            "max": "4.07785294"
+          }
+        },
+        {
+          "native_hour_start": "2022-07-22T15:00:00.00000000",
+          "offset_seconds": {
+            "count": 3600,
+            "min": "4.02862188",
+            "p01": "4.02922318",
+            "median": "4.04113123",
+            "p99": "4.05306122",
+            "max": "4.05368015"
+          }
+        },
+        {
+          "native_hour_start": "2022-07-22T16:00:00.00000000",
+          "offset_seconds": {
+            "count": 3600,
+            "min": "2.76633904",
+            "p01": "4.00484202",
+            "median": "4.01685784",
+            "p99": "4.02879688",
+            "max": "4.02947018"
+          }
+        },
+        {
+          "native_hour_start": "2022-07-22T17:00:00.00000000",
+          "offset_seconds": {
+            "count": 3600,
+            "min": "3.97965881",
+            "p01": "3.9804022",
+            "median": "3.99240896",
+            "p99": "4.00442097",
+            "max": "4.00505993"
+          }
+        },
+        {
+          "native_hour_start": "2022-07-22T18:00:00.00000000",
+          "offset_seconds": {
+            "count": 3600,
+            "min": "3.95183823",
+            "p01": "3.95609877",
+            "median": "3.96809218",
+            "p99": "3.98006889",
+            "max": "3.9806411"
+          }
+        },
+        {
+          "native_hour_start": "2022-07-22T19:00:00.00000000",
+          "offset_seconds": {
+            "count": 3600,
+            "min": "3.93092177",
+            "p01": "3.93158886",
+            "median": "3.94363186",
+            "p99": "3.95573923",
+            "max": "3.95633385"
+          }
+        },
+        {
+          "native_hour_start": "2022-07-22T20:00:00.00000000",
+          "offset_seconds": {
+            "count": 3600,
+            "min": "3.90601179",
+            "p01": "3.90720198",
+            "median": "3.91920015",
+            "p99": "3.93118307",
+            "max": "3.9318001"
+          }
+        },
+        {
+          "native_hour_start": "2022-07-22T21:00:00.00000000",
+          "offset_seconds": {
+            "count": 3600,
+            "min": "2.13107893",
+            "p01": "3.88246224",
+            "median": "3.8946788",
+            "p99": "3.90676901",
+            "max": "3.90738985"
+          }
+        },
+        {
+          "native_hour_start": "2022-07-22T22:00:00.00000000",
+          "offset_seconds": {
+            "count": 3600,
+            "min": "3.85670778",
+            "p01": "3.8580949",
+            "median": "3.8700988",
+            "p99": "3.88218615",
+            "max": "3.88281605"
+          }
+        },
+        {
+          "native_hour_start": "2022-07-22T23:00:00.00000000",
+          "offset_seconds": {
+            "count": 3600,
+            "min": "3.83235809",
+            "p01": "3.83349011",
+            "median": "3.8456299",
+            "p99": "3.85769198",
+            "max": "3.85830614"
+          }
+        },
+        {
+          "native_hour_start": "2022-07-23T00:00:00.00000000",
+          "offset_seconds": {
+            "count": 3600,
+            "min": "3.80749294",
+            "p01": "3.80914709",
+            "median": "3.82117912",
+            "p99": "3.83319018",
+            "max": "3.83377907"
+          }
+        },
+        {
+          "native_hour_start": "2022-07-23T01:00:00.00000000",
+          "offset_seconds": {
+            "count": 3600,
+            "min": "2.78465817",
+            "p01": "3.78478787",
+            "median": "3.79673788",
+            "p99": "3.80874416",
+            "max": "3.80927393"
+          }
+        },
+        {
+          "native_hour_start": "2022-07-23T02:00:00.00000000",
+          "offset_seconds": {
+            "count": 3600,
+            "min": "3.75992701",
+            "p01": "3.76061508",
+            "median": "3.77252504",
+            "p99": "3.78445885",
+            "max": "3.78513596"
+          }
+        },
+        {
+          "native_hour_start": "2022-07-23T03:00:00.00000000",
+          "offset_seconds": {
+            "count": 3600,
+            "min": "3.73340914",
+            "p01": "3.73644087",
+            "median": "3.74840901",
+            "p99": "3.760308",
+            "max": "3.76087877"
+          }
+        },
+        {
+          "native_hour_start": "2022-07-23T04:00:00.00000000",
+          "offset_seconds": {
+            "count": 3600,
+            "min": "3.7087948",
+            "p01": "3.71242878",
+            "median": "3.72425196",
+            "p99": "3.73608276",
+            "max": "3.73671887"
+          }
+        },
+        {
+          "native_hour_start": "2022-07-23T05:00:00.00000000",
+          "offset_seconds": {
+            "count": 3600,
+            "min": "3.68661377",
+            "p01": "3.68821308",
+            "median": "3.70012495",
+            "p99": "3.71206686",
+            "max": "3.7126858"
+          }
+        },
+        {
+          "native_hour_start": "2022-07-23T06:00:00.00000000",
+          "offset_seconds": {
+            "count": 414,
+            "min": "2.48453781",
+            "p01": "3.68485806",
+            "median": "3.68662903",
+            "p99": "3.68829414",
+            "max": "3.68843004"
+          }
+        }
+      ],
+      "gga_clock_caveat": "GGA has no date. Difference folded to +/-12 hours; includes device/transport delay and does not establish clock zone or UTC conversion."
+    },
+    "Inclinometer Publisher": {
+      "file_count": 41,
+      "records": 194172,
+      "first_native_seconds": "3741293552.81699896",
+      "last_native_seconds": "3741401234.43565178",
+      "first_native_date": "2022-07-22T00:12:32.81699896",
+      "last_native_date": "2022-07-23T06:07:14.43565178",
+      "duplicate_timestamp_groups": 0,
+      "duplicate_timestamp_records_excess": 0,
+      "nonincreasing_adjacent": 0,
+      "backward_adjacent": 0,
+      "interval_seconds": {
+        "count": 194171,
+        "min": "0.03095197",
+        "p01": "0.50010585",
+        "median": "0.50119686",
+        "p99": "0.50219584",
+        "max": "6848.46795893"
+      },
+      "diagnostic_gap_threshold_seconds": "5.0119686",
+      "diagnostic_gap_count": 13,
+      "gaps_over_one_second": 23,
+      "largest_intervals": [
+        {
+          "interval_seconds": "6848.46795893"
+        },
+        {
+          "interval_seconds": "1799.09465695"
+        },
+        {
+          "interval_seconds": "416.33430386"
+        },
+        {
+          "interval_seconds": "358.74451828"
+        },
+        {
+          "interval_seconds": "343.42886877"
+        },
+        {
+          "interval_seconds": "157.2567048"
+        },
+        {
+          "interval_seconds": "101.20366001"
+        },
+        {
+          "interval_seconds": "92.77353573"
+        },
+        {
+          "interval_seconds": "86.19573497"
+        },
+        {
+          "interval_seconds": "82.18610334"
+        }
+      ],
+      "file_boundaries": [
+        {
+          "file": "Inclinometer Publisher/Inclinometer Publisher-2022-07-21 18-06-53.760.csv",
+          "interval_seconds": "6848.46795893",
+          "previous_native_seconds": "3741293566.34884786",
+          "next_native_seconds": "3741300414.81680679"
+        },
+        {
+          "file": "Inclinometer Publisher/Inclinometer Publisher-2022-07-21 18-13-32.563.csv",
+          "interval_seconds": "343.42886877",
+          "previous_native_seconds": "3741300470.606987",
+          "next_native_seconds": "3741300814.03585577"
+        },
+        {
+          "file": "Inclinometer Publisher/Inclinometer Publisher-2022-07-21 18-15-38.481.csv",
+          "interval_seconds": "92.77353573",
+          "previous_native_seconds": "3741300847.11142921",
+          "next_native_seconds": "3741300939.88496494"
+        },
+        {
+          "file": "Inclinometer Publisher/Inclinometer Publisher-2022-07-21 18-17-48.907.csv",
+          "interval_seconds": "86.19573497",
+          "previous_native_seconds": "3741300983.98589802",
+          "next_native_seconds": "3741301070.18163299"
+        },
+        {
+          "file": "Inclinometer Publisher/Inclinometer Publisher-2022-07-21 18-20-47.962.csv",
+          "interval_seconds": "157.2567048",
+          "previous_native_seconds": "3741301091.73147011",
+          "next_native_seconds": "3741301248.98817491"
+        },
+        {
+          "file": "Inclinometer Publisher/Inclinometer Publisher-2022-07-21 18-21-58.245.csv",
+          "interval_seconds": "16.53705788",
+          "previous_native_seconds": "3741301303.11046314",
+          "next_native_seconds": "3741301319.64752102"
+        },
+        {
+          "file": "Inclinometer Publisher/Inclinometer Publisher-2022-07-21 18-23-24.949.csv",
+          "interval_seconds": "74.16433716",
+          "previous_native_seconds": "3741301332.1754899",
+          "next_native_seconds": "3741301406.33982706"
+        },
+        {
+          "file": "Inclinometer Publisher/Inclinometer Publisher-2022-07-21 18-24-35.288.csv",
+          "interval_seconds": "30.08508396",
+          "previous_native_seconds": "3741301446.42789698",
+          "next_native_seconds": "3741301476.51298094"
+        },
+        {
+          "file": "Inclinometer Publisher/Inclinometer Publisher-2022-07-21 18-40-28.047.csv",
+          "interval_seconds": "358.74451828",
+          "previous_native_seconds": "3741302070.76609993",
+          "next_native_seconds": "3741302429.51061821"
+        },
+        {
+          "file": "Inclinometer Publisher/Inclinometer Publisher-2022-07-21 18-42-14.605.csv",
+          "interval_seconds": "82.18610334",
+          "previous_native_seconds": "3741302453.56005478",
+          "next_native_seconds": "3741302535.74615812"
+        },
+        {
+          "file": "Inclinometer Publisher/Inclinometer Publisher-2022-07-21 18-44-53.804.csv",
+          "interval_seconds": "101.20366001",
+          "previous_native_seconds": "3741302593.8630209",
+          "next_native_seconds": "3741302695.06668091"
+        },
+        {
+          "file": "Inclinometer Publisher/Inclinometer Publisher-2022-07-21 18-47-29.476.csv",
+          "interval_seconds": "5.01023817",
+          "previous_native_seconds": "3741302845.8700428",
+          "next_native_seconds": "3741302850.88028097"
+        },
+        {
+          "file": "Inclinometer Publisher/Inclinometer Publisher-2022-07-21 18-56-34.662.csv",
+          "interval_seconds": "416.33430386",
+          "previous_native_seconds": "3741302979.63852596",
+          "next_native_seconds": "3741303395.97282982"
+        },
+        {
+          "file": "Inclinometer Publisher/Inclinometer Publisher-2022-07-21 19-26-42.147.csv",
+          "interval_seconds": "1799.09465695",
+          "previous_native_seconds": "3741303404.48905086",
+          "next_native_seconds": "3741305203.58370781"
+        },
+        {
+          "file": "Inclinometer Publisher/Inclinometer Publisher-2022-07-21 20-27-18.301.csv",
+          "interval_seconds": "0.50115156",
+          "previous_native_seconds": "3741308838.2844882",
+          "next_native_seconds": "3741308838.78563976"
+        },
+        {
+          "file": "Inclinometer Publisher/Inclinometer Publisher-2022-07-21 21-30-24.789.csv",
+          "interval_seconds": "0.50119734",
+          "previous_native_seconds": "3741312624.77135181",
+          "next_native_seconds": "3741312625.27254915"
+        },
+        {
+          "file": "Inclinometer Publisher/Inclinometer Publisher-2022-07-21 22-31-35.549.csv",
+          "interval_seconds": "0.50119687",
+          "previous_native_seconds": "3741316295.52550506",
+          "next_native_seconds": "3741316296.02670193"
+        },
+        {
+          "file": "Inclinometer Publisher/Inclinometer Publisher-2022-07-21 23-30-45.100.csv",
+          "interval_seconds": "0.5012021",
+          "previous_native_seconds": "3741319845.08210707",
+          "next_native_seconds": "3741319845.58330917"
+        },
+        {
+          "file": "Inclinometer Publisher/Inclinometer Publisher-2022-07-22 00-30-13.115.csv",
+          "interval_seconds": "0.50119733",
+          "previous_native_seconds": "3741323413.08482981",
+          "next_native_seconds": "3741323413.58602714"
+        },
+        {
+          "file": "Inclinometer Publisher/Inclinometer Publisher-2022-07-22 01-29-05.498.csv",
+          "interval_seconds": "0.49920082",
+          "previous_native_seconds": "3741326945.48475695",
+          "next_native_seconds": "3741326945.98395777"
+        },
+        {
+          "file": "Inclinometer Publisher/Inclinometer Publisher-2022-07-22 02-29-43.055.csv",
+          "interval_seconds": "0.50119782",
+          "previous_native_seconds": "3741330583.03795719",
+          "next_native_seconds": "3741330583.53915501"
+        },
+        {
+          "file": "Inclinometer Publisher/Inclinometer Publisher-2022-07-22 03-28-53.968.csv",
+          "interval_seconds": "0.50019789",
+          "previous_native_seconds": "3741334133.95458221",
+          "next_native_seconds": "3741334134.4547801"
+        },
+        {
+          "file": "Inclinometer Publisher/Inclinometer Publisher-2022-07-22 04-28-03.390.csv",
+          "interval_seconds": "0.50020504",
+          "previous_native_seconds": "3741337683.37059498",
+          "next_native_seconds": "3741337683.87080002"
+        },
+        {
+          "file": "Inclinometer Publisher/Inclinometer Publisher-2022-07-22 05-26-56.285.csv",
+          "interval_seconds": "0.50119734",
+          "previous_native_seconds": "3741341216.26250982",
+          "next_native_seconds": "3741341216.76370716"
+        },
+        {
+          "file": "Inclinometer Publisher/Inclinometer Publisher-2022-07-22 06-27-47.844.csv",
+          "interval_seconds": "0.50035095",
+          "previous_native_seconds": "3741344867.82774019",
+          "next_native_seconds": "3741344868.32809114"
+        },
+        {
+          "file": "Inclinometer Publisher/Inclinometer Publisher-2022-07-22 07-26-53.225.csv",
+          "interval_seconds": "0.50119734",
+          "previous_native_seconds": "3741348413.21255684",
+          "next_native_seconds": "3741348413.71375418"
+        },
+        {
+          "file": "Inclinometer Publisher/Inclinometer Publisher-2022-07-22 08-25-52.574.csv",
+          "interval_seconds": "0.50020027",
+          "previous_native_seconds": "3741351952.55181789",
+          "next_native_seconds": "3741351953.05201816"
+        },
+        {
+          "file": "Inclinometer Publisher/Inclinometer Publisher-2022-07-22 09-24-56.954.csv",
+          "interval_seconds": "0.50119686",
+          "previous_native_seconds": "3741355496.92558622",
+          "next_native_seconds": "3741355497.42678308"
+        },
+        {
+          "file": "Inclinometer Publisher/Inclinometer Publisher-2022-07-22 10-26-23.171.csv",
+          "interval_seconds": "0.50120592",
+          "previous_native_seconds": "3741359183.15187502",
+          "next_native_seconds": "3741359183.65308094"
+        },
+        {
+          "file": "Inclinometer Publisher/Inclinometer Publisher-2022-07-22 11-30-20.682.csv",
+          "interval_seconds": "0.50017595",
+          "previous_native_seconds": "3741363020.6580081",
+          "next_native_seconds": "3741363021.15818405"
+        },
+        {
+          "file": "Inclinometer Publisher/Inclinometer Publisher-2022-07-22 12-34-55.292.csv",
+          "interval_seconds": "0.50119495",
+          "previous_native_seconds": "3741366895.27405405",
+          "next_native_seconds": "3741366895.775249"
+        },
+        {
+          "file": "Inclinometer Publisher/Inclinometer Publisher-2022-07-22 13-34-14.773.csv",
+          "interval_seconds": "0.50121545",
+          "previous_native_seconds": "3741370454.74719477",
+          "next_native_seconds": "3741370455.24841022"
+        },
+        {
+          "file": "Inclinometer Publisher/Inclinometer Publisher-2022-07-22 14-33-14.670.csv",
+          "interval_seconds": "0.5012021",
+          "previous_native_seconds": "3741373994.65230179",
+          "next_native_seconds": "3741373995.15350389"
+        },
+        {
+          "file": "Inclinometer Publisher/Inclinometer Publisher-2022-07-22 15-32-27.051.csv",
+          "interval_seconds": "0.50119591",
+          "previous_native_seconds": "3741377547.03032589",
+          "next_native_seconds": "3741377547.5315218"
+        },
+        {
+          "file": "Inclinometer Publisher/Inclinometer Publisher-2022-07-22 16-36-06.429.csv",
+          "interval_seconds": "0.50119734",
+          "previous_native_seconds": "3741381366.41225576",
+          "next_native_seconds": "3741381366.9134531"
+        },
+        {
+          "file": "Inclinometer Publisher/Inclinometer Publisher-2022-07-22 17-40-55.934.csv",
+          "interval_seconds": "0.50076247",
+          "previous_native_seconds": "3741385255.91988277",
+          "next_native_seconds": "3741385256.42064524"
+        },
+        {
+          "file": "Inclinometer Publisher/Inclinometer Publisher-2022-07-22 18-42-55.604.csv",
+          "interval_seconds": "0.50020027",
+          "previous_native_seconds": "3741388975.58533096",
+          "next_native_seconds": "3741388976.08553123"
+        },
+        {
+          "file": "Inclinometer Publisher/Inclinometer Publisher-2022-07-22 19-43-03.624.csv",
+          "interval_seconds": "0.50020027",
+          "previous_native_seconds": "3741392583.60848379",
+          "next_native_seconds": "3741392584.10868406"
+        },
+        {
+          "file": "Inclinometer Publisher/Inclinometer Publisher-2022-07-22 20-47-32.679.csv",
+          "interval_seconds": "0.50120592",
+          "previous_native_seconds": "3741396452.665874",
+          "next_native_seconds": "3741396453.16707992"
+        },
+        {
+          "file": "Inclinometer Publisher/Inclinometer Publisher-2022-07-22 21-52-41.754.csv",
+          "interval_seconds": "0.501194",
+          "previous_native_seconds": "3741400361.73563099",
+          "next_native_seconds": "3741400362.23682499"
+        }
+      ]
+    }
+  }
+}

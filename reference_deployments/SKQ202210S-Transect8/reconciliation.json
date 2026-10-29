@@ -1,0 +1,180 @@
+{
+  "streams": {
+    "ad1216.01.samples": {
+      "records": 49877,
+      "samples": 299262,
+      "min_event_time_ns": 1658456629295963760,
+      "max_event_time_ns": 1658556417295856000,
+      "checks": {
+        "record_count": true,
+        "sample_count": true,
+        "payload_bytes_and_order": true,
+        "native_and_normalized_timestamps": true,
+        "source_file_hash_and_ordinal": true,
+        "every_typed_value_channel_and_qc": true,
+        "coverage": true
+      },
+      "source_payload_sha256": "d2080b4121b5649e67ab583e903e1b48d347397f4f78ad0683693aa1cee0951f",
+      "archive_payload_sha256": "d2080b4121b5649e67ab583e903e1b48d347397f4f78ad0683693aa1cee0951f",
+      "typed_values_sha256": "a0b52ee1a9dc0358f055d64a98e9ed12f6257d0e4c00323a914db4cf68e7f536"
+    },
+    "altimeter.01.samples": {
+      "records": 282156,
+      "samples": 282156,
+      "min_event_time_ns": 1658455627997756960,
+      "max_event_time_ns": 1658556432739803790,
+      "checks": {
+        "record_count": true,
+        "sample_count": true,
+        "payload_bytes_and_order": true,
+        "native_and_normalized_timestamps": true,
+        "source_file_hash_and_ordinal": true,
+        "every_typed_value_channel_and_qc": true,
+        "coverage": true
+      },
+      "source_payload_sha256": "1f5f6f41e2fc11b604d01a47f806c5c2b0b5f1ccb46799a56e94d19c11e43e97",
+      "archive_payload_sha256": "1f5f6f41e2fc11b604d01a47f806c5c2b0b5f1ccb46799a56e94d19c11e43e97",
+      "typed_values_sha256": "a4d45bdeaa21456096a75ab49d4816f7846215d3b9fad8d81ec1e2283ef61805"
+    },
+    "ctd.01.samples": {
+      "records": 1604960,
+      "samples": 9629760,
+      "min_event_time_ns": 1658448610404891010,
+      "max_event_time_ns": 1658556439363989830,
+      "checks": {
+        "record_count": true,
+        "sample_count": true,
+        "payload_bytes_and_order": true,
+        "native_and_normalized_timestamps": true,
+        "source_file_hash_and_ordinal": true,
+        "every_typed_value_channel_and_qc": true,
+        "coverage": true
+      },
+      "source_payload_sha256": "a871a1236840f37e2dff0397bd269c0ee99d4973bdd0889f666bc27f1a848594",
+      "archive_payload_sha256": "a871a1236840f37e2dff0397bd269c0ee99d4973bdd0889f666bc27f1a848594",
+      "typed_values_sha256": "263803806fa80bc65c42475faee73c88a45350b8bab66ac2773518d130c89abd"
+    },
+    "ctd.02.samples": {
+      "records": 1604451,
+      "samples": 9626706,
+      "min_event_time_ns": 1658448612755788800,
+      "max_event_time_ns": 1658556437659406180,
+      "checks": {
+        "record_count": true,
+        "sample_count": true,
+        "payload_bytes_and_order": true,
+        "native_and_normalized_timestamps": true,
+        "source_file_hash_and_ordinal": true,
+        "every_typed_value_channel_and_qc": true,
+        "coverage": true
+      },
+      "source_payload_sha256": "cfb0dae80e0c63e0e2e42e705ee64d7ab96072ec4861316cef281a8aeb37875c",
+      "archive_payload_sha256": "cfb0dae80e0c63e0e2e42e705ee64d7ab96072ec4861316cef281a8aeb37875c",
+      "typed_values_sha256": "aa09acd9afa51c5767a0e5b143a31cac680aa6fec4f5fb546c6e17c19f1c2391"
+    },
+    "flowmeter.01.samples": {
+      "records": 800413,
+      "samples": 1600826,
+      "min_event_time_ns": 1658455629326410770,
+      "max_event_time_ns": 1658556431059789180,
+      "checks": {
+        "record_count": true,
+        "sample_count": true,
+        "payload_bytes_and_order": true,
+        "native_and_normalized_timestamps": true,
+        "source_file_hash_and_ordinal": true,
+        "every_typed_value_channel_and_qc": true,
+        "coverage": true
+      },
+      "source_payload_sha256": "4acf20f6141b0862ddf4b3c24450cb0d7657b8145c2c409270969ea52d7a7f88",
+      "archive_payload_sha256": "4acf20f6141b0862ddf4b3c24450cb0d7657b8145c2c409270969ea52d7a7f88",
+      "typed_values_sha256": "b141f80ff25e6d2e958dfa33fcf23f477f1b1a9093ba0a4efd9bf405d6d65b91"
+    },
+    "fluorometer.01.samples": {
+      "records": 88515,
+      "samples": 531090,
+      "min_event_time_ns": 1658456029108970160,
+      "max_event_time_ns": 1658556421783339020,
+      "checks": {
+        "record_count": true,
+        "sample_count": true,
+        "payload_bytes_and_order": true,
+        "native_and_normalized_timestamps": true,
+        "source_file_hash_and_ordinal": true,
+        "every_typed_value_channel_and_qc": true,
+        "coverage": true
+      },
+      "source_payload_sha256": "3edf8814cc6b7f391746ef17958010187056325767294f5de5b5052db847f3d8",
+      "archive_payload_sha256": "3edf8814cc6b7f391746ef17958010187056325767294f5de5b5052db847f3d8",
+      "typed_values_sha256": "0248f495f0a314467b5bc30a60672b503aec4fdbeea8453a6bfe2f2a7213997b"
+    },
+    "fluorometer.02.samples": {
+      "records": 88351,
+      "samples": 530106,
+      "min_event_time_ns": 1658456030053837780,
+      "max_event_time_ns": 1658556420223862170,
+      "checks": {
+        "record_count": true,
+        "sample_count": true,
+        "payload_bytes_and_order": true,
+        "native_and_normalized_timestamps": true,
+        "source_file_hash_and_ordinal": true,
+        "every_typed_value_channel_and_qc": true,
+        "coverage": true
+      },
+      "source_payload_sha256": "40b391bbbdf64f9ad616122c35dcdaa545d0e43bea915fd6fb2d1586e56a1998",
+      "archive_payload_sha256": "40b391bbbdf64f9ad616122c35dcdaa545d0e43bea915fd6fb2d1586e56a1998",
+      "typed_values_sha256": "1e790fdc952526196af67fcbf1ea65b5e80401d632ac57d5e8b401fb4e4e8e8d"
+    },
+    "gps.01.samples": {
+      "records": 99821,
+      "samples": 1696957,
+      "min_event_time_ns": 1658455634105721000,
+      "max_event_time_ns": 1658556413784478190,
+      "checks": {
+        "record_count": true,
+        "sample_count": true,
+        "payload_bytes_and_order": true,
+        "native_and_normalized_timestamps": true,
+        "source_file_hash_and_ordinal": true,
+        "every_typed_value_channel_and_qc": true,
+        "coverage": true
+      },
+      "source_payload_sha256": "57efab0b97024be09e6994f3b031906fb62e2c49e2ea24fe5b50f1eba797fe1d",
+      "archive_payload_sha256": "57efab0b97024be09e6994f3b031906fb62e2c49e2ea24fe5b50f1eba797fe1d",
+      "typed_values_sha256": "f81209c2d27c2ef0174a8a93e5b0fed03cd705a5bc92f32aa503e7922740a11c"
+    },
+    "inclinometer.01.samples": {
+      "records": 194172,
+      "samples": 1553376,
+      "min_event_time_ns": 1658448752816998960,
+      "max_event_time_ns": 1658556434435651780,
+      "checks": {
+        "record_count": true,
+        "sample_count": true,
+        "payload_bytes_and_order": true,
+        "native_and_normalized_timestamps": true,
+        "source_file_hash_and_ordinal": true,
+        "every_typed_value_channel_and_qc": true,
+        "coverage": true
+      },
+      "source_payload_sha256": "bdd3bd8a5be607945adf4bbb27664f4c8ae7340936161169944690a0ecc95917",
+      "archive_payload_sha256": "bdd3bd8a5be607945adf4bbb27664f4c8ae7340936161169944690a0ecc95917",
+      "typed_values_sha256": "007addc3ea7fda3417a556d68fdc07785c648a52f149641d93a88183acbcf50f"
+    }
+  },
+  "errors": [],
+  "source_files_verified": 576,
+  "full_record_reconciliation": true,
+  "clock_accuracy_verified": false,
+  "metadata_files_verified": 1,
+  "archive_validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "segments": 95
+  },
+  "passed": true,
+  "records": 4812716,
+  "samples": 25750239
+}

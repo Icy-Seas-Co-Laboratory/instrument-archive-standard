@@ -1,0 +1,1911 @@
+{
+  "source": "/Users/tbkelly/Documents/GitHub/telemetry-archive-standard/reference_deployments/SKQ202210S-Transect8/archive",
+  "destination": "/Users/tbkelly/Documents/GitHub/telemetry-archive-standard/storage_evaluation/SKQ202210S-Transect8/optimized_archive",
+  "segment_format": "parquet",
+  "retention": "source-reference",
+  "segments": [
+    {
+      "input": "streams/ad1216.01.samples/000001.sqlite",
+      "compact_inline_bytes": 15261696,
+      "referenced_records": 48050,
+      "duplicate_payload_bytes_removed": 5146737,
+      "compact_retained_bytes": 9949184,
+      "seal": {
+        "records": 48050,
+        "bytes": 2909111,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6396128330379725,
+        "verify_seconds": 0.9867491249460727,
+        "seconds": 1.6263625831343234,
+        "physical_sha256": "f56785a08d2aa2eecd0a43e2d980728ca1bf87ef4177c3597aef3beeec76ab01"
+      },
+      "output": "streams/ad1216.01.samples/000001.parquet",
+      "seconds": 11.51361837494187,
+      "final_bytes": 2909111
+    },
+    {
+      "input": "streams/ad1216.01.samples/000002.sqlite",
+      "compact_inline_bytes": 638976,
+      "referenced_records": 1827,
+      "duplicate_payload_bytes_removed": 195704,
+      "compact_retained_bytes": 438272,
+      "seal": {
+        "records": 1827,
+        "bytes": 154192,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.02660420793108642,
+        "verify_seconds": 0.03849329217337072,
+        "seconds": 0.06509791710413992,
+        "physical_sha256": "0f6e7e58cf61f3b8963c9eb35fe5956f4b3f12b0769d745cb1ebb8d08be34bd9"
+      },
+      "output": "streams/ad1216.01.samples/000002.parquet",
+      "seconds": 0.45281424978747964,
+      "final_bytes": 154192
+    },
+    {
+      "input": "streams/altimeter.01.samples/000001.sqlite",
+      "compact_inline_bytes": 21114880,
+      "referenced_records": 140099,
+      "duplicate_payload_bytes_removed": 4041819,
+      "compact_retained_bytes": 16777216,
+      "seal": {
+        "records": 140099,
+        "bytes": 4902516,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.8590454580262303,
+        "verify_seconds": 1.1638962500728667,
+        "seconds": 2.0229423749260604,
+        "physical_sha256": "12b512e4cf0693115a1a81656207f3f4e09cc5bb377a99009650ef35d470b375"
+      },
+      "output": "streams/altimeter.01.samples/000001.parquet",
+      "seconds": 19.21135774999857,
+      "final_bytes": 4902516
+    },
+    {
+      "input": "streams/altimeter.01.samples/000002.sqlite",
+      "compact_inline_bytes": 21274624,
+      "referenced_records": 139602,
+      "duplicate_payload_bytes_removed": 4027288,
+      "compact_retained_bytes": 16982016,
+      "seal": {
+        "records": 139602,
+        "bytes": 5041753,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.871292166179046,
+        "verify_seconds": 1.1700190419796854,
+        "seconds": 2.0413115001283586,
+        "physical_sha256": "8611e904b1f7482223e2028b5dbbe49df5d7a70796f08e295fa41d0b390e7f73"
+      },
+      "output": "streams/altimeter.01.samples/000002.parquet",
+      "seconds": 19.262892375001684,
+      "final_bytes": 5041753
+    },
+    {
+      "input": "streams/altimeter.01.samples/000003.sqlite",
+      "compact_inline_bytes": 425984,
+      "referenced_records": 2455,
+      "duplicate_payload_bytes_removed": 70816,
+      "compact_retained_bytes": 352256,
+      "seal": {
+        "records": 2455,
+        "bytes": 106397,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.016524708131328225,
+        "verify_seconds": 0.02207266679033637,
+        "seconds": 0.03859766595996916,
+        "physical_sha256": "d3d7ddbc7e064f9ee80e4554b5df739838bf6814348b469a56d9c6ae36e8eb8c"
+      },
+      "output": "streams/altimeter.01.samples/000003.parquet",
+      "seconds": 0.3377332501113415,
+      "final_bytes": 106397
+    },
+    {
+      "input": "streams/ctd.01.samples/000001.sqlite",
+      "compact_inline_bytes": 18239488,
+      "referenced_records": 49968,
+      "duplicate_payload_bytes_removed": 6868438,
+      "compact_retained_bytes": 11100160,
+      "seal": {
+        "records": 49968,
+        "bytes": 3731359,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6623265838716179,
+        "verify_seconds": 1.006395790958777,
+        "seconds": 1.6687227089423686,
+        "physical_sha256": "8d1d122022fc962df5dbed0176bd4f5e70e34070eecdba08e44514f54318b616"
+      },
+      "output": "streams/ctd.01.samples/000001.parquet",
+      "seconds": 12.083251000149176,
+      "final_bytes": 3731359
+    },
+    {
+      "input": "streams/ctd.01.samples/000002.sqlite",
+      "compact_inline_bytes": 18538496,
+      "referenced_records": 49955,
+      "duplicate_payload_bytes_removed": 6935962,
+      "compact_retained_bytes": 11153408,
+      "seal": {
+        "records": 49955,
+        "bytes": 3937474,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6697464170865715,
+        "verify_seconds": 1.003840666031465,
+        "seconds": 1.673587332945317,
+        "physical_sha256": "26829e6e227f55b6019ed9639524e69f43e9f8f44992f685b1668eca53f92055"
+      },
+      "output": "streams/ctd.01.samples/000002.parquet",
+      "seconds": 12.164491791045293,
+      "final_bytes": 3937474
+    },
+    {
+      "input": "streams/ctd.01.samples/000003.sqlite",
+      "compact_inline_bytes": 18550784,
+      "referenced_records": 49955,
+      "duplicate_payload_bytes_removed": 6937180,
+      "compact_retained_bytes": 11153408,
+      "seal": {
+        "records": 49955,
+        "bytes": 3912353,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6572225410491228,
+        "verify_seconds": 0.9924423338379711,
+        "seconds": 1.6496653750073165,
+        "physical_sha256": "a7adcad65bb0a9d658df14ed5097781beef89adbdfc65999141324e36d5855d3"
+      },
+      "output": "streams/ctd.01.samples/000003.parquet",
+      "seconds": 12.04583524982445,
+      "final_bytes": 3912353
+    },
+    {
+      "input": "streams/ctd.01.samples/000004.sqlite",
+      "compact_inline_bytes": 18550784,
+      "referenced_records": 49955,
+      "duplicate_payload_bytes_removed": 6934792,
+      "compact_retained_bytes": 11153408,
+      "seal": {
+        "records": 49955,
+        "bytes": 3909803,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6628269169013947,
+        "verify_seconds": 0.9965717911254615,
+        "seconds": 1.6593992919661105,
+        "physical_sha256": "564e7d7beb2d0b80109bf085a9a8007ab823bad46499c675a863d5927c4807c2"
+      },
+      "output": "streams/ctd.01.samples/000004.parquet",
+      "seconds": 12.034820166183636,
+      "final_bytes": 3909803
+    },
+    {
+      "input": "streams/ctd.01.samples/000005.sqlite",
+      "compact_inline_bytes": 18554880,
+      "referenced_records": 49956,
+      "duplicate_payload_bytes_removed": 6936740,
+      "compact_retained_bytes": 11153408,
+      "seal": {
+        "records": 49956,
+        "bytes": 3857040,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.677424541907385,
+        "verify_seconds": 1.009145291056484,
+        "seconds": 1.686570166843012,
+        "physical_sha256": "d0f854424c393da566d0af9e4afeffbe60d27ada96176a050ee403fcfcca81e6"
+      },
+      "output": "streams/ctd.01.samples/000005.parquet",
+      "seconds": 12.099040749948472,
+      "final_bytes": 3857040
+    },
+    {
+      "input": "streams/ctd.01.samples/000006.sqlite",
+      "compact_inline_bytes": 18518016,
+      "referenced_records": 49955,
+      "duplicate_payload_bytes_removed": 6932522,
+      "compact_retained_bytes": 11153408,
+      "seal": {
+        "records": 49955,
+        "bytes": 3900444,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6683500830549747,
+        "verify_seconds": 0.9996021250262856,
+        "seconds": 1.6679526660591364,
+        "physical_sha256": "f7517ae7ca92dccf63d03d70fa8fc82cf8466db53185f7aa5fc99fae9a908fc3"
+      },
+      "output": "streams/ctd.01.samples/000006.parquet",
+      "seconds": 12.062317166943103,
+      "final_bytes": 3900444
+    },
+    {
+      "input": "streams/ctd.01.samples/000007.sqlite",
+      "compact_inline_bytes": 18534400,
+      "referenced_records": 49956,
+      "duplicate_payload_bytes_removed": 6933350,
+      "compact_retained_bytes": 11153408,
+      "seal": {
+        "records": 49956,
+        "bytes": 3886424,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.666022582910955,
+        "verify_seconds": 1.00136704207398,
+        "seconds": 1.6673901658505201,
+        "physical_sha256": "4b13edae0bc08137a3ec04e5f0484d8c549ccfeffeae75fa1d00c76b90a370b3"
+      },
+      "output": "streams/ctd.01.samples/000007.parquet",
+      "seconds": 12.061516917077824,
+      "final_bytes": 3886424
+    },
+    {
+      "input": "streams/ctd.01.samples/000008.sqlite",
+      "compact_inline_bytes": 18518016,
+      "referenced_records": 49955,
+      "duplicate_payload_bytes_removed": 6929130,
+      "compact_retained_bytes": 11149312,
+      "seal": {
+        "records": 49955,
+        "bytes": 3886963,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6588128749281168,
+        "verify_seconds": 1.001704707974568,
+        "seconds": 1.660518166841939,
+        "physical_sha256": "73b2bb0b891f5c130022d40e13fc644ed8e4a715a2658266a3e6290e8dbfb258"
+      },
+      "output": "streams/ctd.01.samples/000008.parquet",
+      "seconds": 12.075939208036289,
+      "final_bytes": 3886963
+    },
+    {
+      "input": "streams/ctd.01.samples/000009.sqlite",
+      "compact_inline_bytes": 18518016,
+      "referenced_records": 49956,
+      "duplicate_payload_bytes_removed": 6933538,
+      "compact_retained_bytes": 11149312,
+      "seal": {
+        "records": 49956,
+        "bytes": 3893421,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.663238791981712,
+        "verify_seconds": 1.0084933328907937,
+        "seconds": 1.6717329169623554,
+        "physical_sha256": "a69c262171a18f8f8bcd65c5f7536461883427958760adcc881acc94bdfafcce"
+      },
+      "output": "streams/ctd.01.samples/000009.parquet",
+      "seconds": 12.23492187494412,
+      "final_bytes": 3893421
+    },
+    {
+      "input": "streams/ctd.01.samples/000010.sqlite",
+      "compact_inline_bytes": 18509824,
+      "referenced_records": 49955,
+      "duplicate_payload_bytes_removed": 6932538,
+      "compact_retained_bytes": 11153408,
+      "seal": {
+        "records": 49955,
+        "bytes": 3920497,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6797577501274645,
+        "verify_seconds": 1.0054040839895606,
+        "seconds": 1.685162500012666,
+        "physical_sha256": "45458e3a80ae334eba2da172f5935f712f2974044775722d024955048b69db8a"
+      },
+      "output": "streams/ctd.01.samples/000010.parquet",
+      "seconds": 12.209398166975006,
+      "final_bytes": 3920497
+    },
+    {
+      "input": "streams/ctd.01.samples/000011.sqlite",
+      "compact_inline_bytes": 18534400,
+      "referenced_records": 49956,
+      "duplicate_payload_bytes_removed": 6935145,
+      "compact_retained_bytes": 11149312,
+      "seal": {
+        "records": 49956,
+        "bytes": 3905494,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6828682089690119,
+        "verify_seconds": 1.008150540990755,
+        "seconds": 1.6910192091017962,
+        "physical_sha256": "41754c20d6bbfbb317f61b968d0f69528884611221f4a7d500c464c7272523a4"
+      },
+      "output": "streams/ctd.01.samples/000011.parquet",
+      "seconds": 12.18909875000827,
+      "final_bytes": 3905494
+    },
+    {
+      "input": "streams/ctd.01.samples/000012.sqlite",
+      "compact_inline_bytes": 18526208,
+      "referenced_records": 49955,
+      "duplicate_payload_bytes_removed": 6933394,
+      "compact_retained_bytes": 11149312,
+      "seal": {
+        "records": 49955,
+        "bytes": 3929633,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6577424169518054,
+        "verify_seconds": 1.0105073750019073,
+        "seconds": 1.6682502918411046,
+        "physical_sha256": "e3dab28855ed4312707c13d2fb1a5752ba3618de0ce1286224270f6b982c02b4"
+      },
+      "output": "streams/ctd.01.samples/000012.parquet",
+      "seconds": 12.18655729200691,
+      "final_bytes": 3929633
+    },
+    {
+      "input": "streams/ctd.01.samples/000013.sqlite",
+      "compact_inline_bytes": 18534400,
+      "referenced_records": 49955,
+      "duplicate_payload_bytes_removed": 6932471,
+      "compact_retained_bytes": 11149312,
+      "seal": {
+        "records": 49955,
+        "bytes": 3936175,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6622716248966753,
+        "verify_seconds": 1.0086625411640853,
+        "seconds": 1.6709351250901818,
+        "physical_sha256": "f979579003eecb6e3964e94f7a1e0fea57066d261fc93b442d9eaf5a4f3d3f22"
+      },
+      "output": "streams/ctd.01.samples/000013.parquet",
+      "seconds": 12.125616458011791,
+      "final_bytes": 3936175
+    },
+    {
+      "input": "streams/ctd.01.samples/000014.sqlite",
+      "compact_inline_bytes": 18518016,
+      "referenced_records": 49955,
+      "duplicate_payload_bytes_removed": 6935018,
+      "compact_retained_bytes": 11153408,
+      "seal": {
+        "records": 49955,
+        "bytes": 3917758,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6696096248924732,
+        "verify_seconds": 1.0181855829432607,
+        "seconds": 1.6877959158737212,
+        "physical_sha256": "200faea2cc73eab213db01f4225dab0111ee5afac387955e7520f83ca9ab5de1"
+      },
+      "output": "streams/ctd.01.samples/000014.parquet",
+      "seconds": 12.136855541961268,
+      "final_bytes": 3917758
+    },
+    {
+      "input": "streams/ctd.01.samples/000015.sqlite",
+      "compact_inline_bytes": 18526208,
+      "referenced_records": 49955,
+      "duplicate_payload_bytes_removed": 6933236,
+      "compact_retained_bytes": 11149312,
+      "seal": {
+        "records": 49955,
+        "bytes": 3967390,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6717675828840584,
+        "verify_seconds": 1.0028242920525372,
+        "seconds": 1.6745921669062227,
+        "physical_sha256": "93ccb1b53a190dd6fac901ebb668cdf01e74865f50b2c998f6d7aa49ffaeb86d"
+      },
+      "output": "streams/ctd.01.samples/000015.parquet",
+      "seconds": 12.078485750127584,
+      "final_bytes": 3967390
+    },
+    {
+      "input": "streams/ctd.01.samples/000016.sqlite",
+      "compact_inline_bytes": 18485248,
+      "referenced_records": 49955,
+      "duplicate_payload_bytes_removed": 6931398,
+      "compact_retained_bytes": 11149312,
+      "seal": {
+        "records": 49955,
+        "bytes": 3943458,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6768317499663681,
+        "verify_seconds": 1.0026659171562642,
+        "seconds": 1.6794981251005083,
+        "physical_sha256": "6a2e411ccd3dbd6dc5279592651c6ac961d1886b2103221bc4f47c968bd43ae0"
+      },
+      "output": "streams/ctd.01.samples/000016.parquet",
+      "seconds": 12.106669791974127,
+      "final_bytes": 3943458
+    },
+    {
+      "input": "streams/ctd.01.samples/000017.sqlite",
+      "compact_inline_bytes": 18513920,
+      "referenced_records": 49955,
+      "duplicate_payload_bytes_removed": 6934495,
+      "compact_retained_bytes": 11149312,
+      "seal": {
+        "records": 49955,
+        "bytes": 3933345,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6714848750270903,
+        "verify_seconds": 1.0080954160075635,
+        "seconds": 1.6795807080343366,
+        "physical_sha256": "51d4f64fb2d97ffd023e10ae772577751cfe1d5505a63f08c2aef527e85d93b0"
+      },
+      "output": "streams/ctd.01.samples/000017.parquet",
+      "seconds": 12.100125666009262,
+      "final_bytes": 3933345
+    },
+    {
+      "input": "streams/ctd.01.samples/000018.sqlite",
+      "compact_inline_bytes": 18538496,
+      "referenced_records": 49955,
+      "duplicate_payload_bytes_removed": 6937040,
+      "compact_retained_bytes": 11149312,
+      "seal": {
+        "records": 49955,
+        "bytes": 3908617,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6736856668721884,
+        "verify_seconds": 1.0060239171143621,
+        "seconds": 1.6797100419644266,
+        "physical_sha256": "f7c4c8d52dcbf5ed8e0a864b7144a84e4322360c4bb9769589395969c5078681"
+      },
+      "output": "streams/ctd.01.samples/000018.parquet",
+      "seconds": 12.069157167105004,
+      "final_bytes": 3908617
+    },
+    {
+      "input": "streams/ctd.01.samples/000019.sqlite",
+      "compact_inline_bytes": 18526208,
+      "referenced_records": 49956,
+      "duplicate_payload_bytes_removed": 6933930,
+      "compact_retained_bytes": 11149312,
+      "seal": {
+        "records": 49956,
+        "bytes": 3898580,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6768897091969848,
+        "verify_seconds": 1.0079852908384055,
+        "seconds": 1.6848755001556128,
+        "physical_sha256": "d2a247d68f66fafa1b4c4935760ebb7c8f790bb8186c1f64a9a60837a0c00340"
+      },
+      "output": "streams/ctd.01.samples/000019.parquet",
+      "seconds": 12.163113665999845,
+      "final_bytes": 3898580
+    },
+    {
+      "input": "streams/ctd.01.samples/000020.sqlite",
+      "compact_inline_bytes": 18554880,
+      "referenced_records": 49955,
+      "duplicate_payload_bytes_removed": 6935638,
+      "compact_retained_bytes": 11153408,
+      "seal": {
+        "records": 49955,
+        "bytes": 3807534,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6609483340289444,
+        "verify_seconds": 1.0097292908467352,
+        "seconds": 1.6706779170781374,
+        "physical_sha256": "4e6f00daa5e9ffa9b35b7df78c76eac49784c37fb894efb3705143038f0662c1"
+      },
+      "output": "streams/ctd.01.samples/000020.parquet",
+      "seconds": 12.07379400008358,
+      "final_bytes": 3807534
+    },
+    {
+      "input": "streams/ctd.01.samples/000021.sqlite",
+      "compact_inline_bytes": 18542592,
+      "referenced_records": 49955,
+      "duplicate_payload_bytes_removed": 6936073,
+      "compact_retained_bytes": 11153408,
+      "seal": {
+        "records": 49955,
+        "bytes": 3905002,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6651627498213202,
+        "verify_seconds": 1.0027365840505809,
+        "seconds": 1.6678998749703169,
+        "physical_sha256": "b0b1b14b89e26c7ac4c9b04166148a0db5a75aa0bb7d66502e38271be82f9605"
+      },
+      "output": "streams/ctd.01.samples/000021.parquet",
+      "seconds": 11.989211790962145,
+      "final_bytes": 3905002
+    },
+    {
+      "input": "streams/ctd.01.samples/000022.sqlite",
+      "compact_inline_bytes": 18530304,
+      "referenced_records": 49955,
+      "duplicate_payload_bytes_removed": 6931667,
+      "compact_retained_bytes": 11149312,
+      "seal": {
+        "records": 49955,
+        "bytes": 3888668,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6710167911369354,
+        "verify_seconds": 1.00302291684784,
+        "seconds": 1.6740400411654264,
+        "physical_sha256": "9aeb005f28a3ef36f1103b89ac162591f879a1981cd68c2698a5d24129af0dd3"
+      },
+      "output": "streams/ctd.01.samples/000022.parquet",
+      "seconds": 12.10107308300212,
+      "final_bytes": 3888668
+    },
+    {
+      "input": "streams/ctd.01.samples/000023.sqlite",
+      "compact_inline_bytes": 18522112,
+      "referenced_records": 49955,
+      "duplicate_payload_bytes_removed": 6930287,
+      "compact_retained_bytes": 11153408,
+      "seal": {
+        "records": 49955,
+        "bytes": 3903148,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6649317089468241,
+        "verify_seconds": 0.9984158750157803,
+        "seconds": 1.6633480419404805,
+        "physical_sha256": "4f3ccece5aab0ab98fdedcbe914330bc049606ccbdc41ea79f52ef5f5c07c074"
+      },
+      "output": "streams/ctd.01.samples/000023.parquet",
+      "seconds": 12.152692792005837,
+      "final_bytes": 3903148
+    },
+    {
+      "input": "streams/ctd.01.samples/000024.sqlite",
+      "compact_inline_bytes": 18518016,
+      "referenced_records": 49956,
+      "duplicate_payload_bytes_removed": 6932807,
+      "compact_retained_bytes": 11153408,
+      "seal": {
+        "records": 49956,
+        "bytes": 3863785,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6666529579088092,
+        "verify_seconds": 1.0100086671300232,
+        "seconds": 1.676662040874362,
+        "physical_sha256": "13257ec0a19b726b50a00302f93555d9d450f481a8e7f216df1463a7d07c75b6"
+      },
+      "output": "streams/ctd.01.samples/000024.parquet",
+      "seconds": 12.240897166077048,
+      "final_bytes": 3863785
+    },
+    {
+      "input": "streams/ctd.01.samples/000025.sqlite",
+      "compact_inline_bytes": 18513920,
+      "referenced_records": 49955,
+      "duplicate_payload_bytes_removed": 6929987,
+      "compact_retained_bytes": 11149312,
+      "seal": {
+        "records": 49955,
+        "bytes": 3917540,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6575972919818014,
+        "verify_seconds": 1.0036470829509199,
+        "seconds": 1.6612447081133723,
+        "physical_sha256": "39c1866b43ff773943890e5bb99fe2b891fbb162d2674ce855b9673efd0f7917"
+      },
+      "output": "streams/ctd.01.samples/000025.parquet",
+      "seconds": 12.016522665973753,
+      "final_bytes": 3917540
+    },
+    {
+      "input": "streams/ctd.01.samples/000026.sqlite",
+      "compact_inline_bytes": 18509824,
+      "referenced_records": 49956,
+      "duplicate_payload_bytes_removed": 6930020,
+      "compact_retained_bytes": 11149312,
+      "seal": {
+        "records": 49956,
+        "bytes": 3829125,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6575942910276353,
+        "verify_seconds": 1.0001766248606145,
+        "seconds": 1.6577711659483612,
+        "physical_sha256": "efd15ec40ba2975314cb72ac1f9c57fe37da5e599feb04cec04695ea9be2bda8"
+      },
+      "output": "streams/ctd.01.samples/000026.parquet",
+      "seconds": 11.956001042155549,
+      "final_bytes": 3829125
+    },
+    {
+      "input": "streams/ctd.01.samples/000027.sqlite",
+      "compact_inline_bytes": 18513920,
+      "referenced_records": 49956,
+      "duplicate_payload_bytes_removed": 6928455,
+      "compact_retained_bytes": 11149312,
+      "seal": {
+        "records": 49956,
+        "bytes": 3868318,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.657362958882004,
+        "verify_seconds": 1.0022158329375088,
+        "seconds": 1.65957908378914,
+        "physical_sha256": "cbcd2f29b9d2698429f7ffdf4b2f9cd16229800cf888dbeafa1fe9deb8b2a251"
+      },
+      "output": "streams/ctd.01.samples/000027.parquet",
+      "seconds": 11.989761416101828,
+      "final_bytes": 3868318
+    },
+    {
+      "input": "streams/ctd.01.samples/000028.sqlite",
+      "compact_inline_bytes": 18518016,
+      "referenced_records": 49955,
+      "duplicate_payload_bytes_removed": 6931309,
+      "compact_retained_bytes": 11149312,
+      "seal": {
+        "records": 49955,
+        "bytes": 3909405,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6556761250831187,
+        "verify_seconds": 1.0010225840378553,
+        "seconds": 1.65669916709885,
+        "physical_sha256": "4dd07c89287e34eab944f2653ea3ba7aea35f77c218eca126b9345c3ee3765f5"
+      },
+      "output": "streams/ctd.01.samples/000028.parquet",
+      "seconds": 12.055262374924496,
+      "final_bytes": 3909405
+    },
+    {
+      "input": "streams/ctd.01.samples/000029.sqlite",
+      "compact_inline_bytes": 18530304,
+      "referenced_records": 49955,
+      "duplicate_payload_bytes_removed": 6933375,
+      "compact_retained_bytes": 11153408,
+      "seal": {
+        "records": 49955,
+        "bytes": 3892410,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6780424159951508,
+        "verify_seconds": 1.0072453748434782,
+        "seconds": 1.6852882078383118,
+        "physical_sha256": "a65937f62903c4c14c07976ef4a3d8a554b7a3904d93781ce46991b712adb676"
+      },
+      "output": "streams/ctd.01.samples/000029.parquet",
+      "seconds": 12.212316166842356,
+      "final_bytes": 3892410
+    },
+    {
+      "input": "streams/ctd.01.samples/000030.sqlite",
+      "compact_inline_bytes": 18497536,
+      "referenced_records": 49955,
+      "duplicate_payload_bytes_removed": 6930047,
+      "compact_retained_bytes": 11153408,
+      "seal": {
+        "records": 49955,
+        "bytes": 3939253,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6551674171350896,
+        "verify_seconds": 1.0049280000384897,
+        "seconds": 1.6600960830692202,
+        "physical_sha256": "e0e3c9b1f3d3c44fb3f3e467ad1cfac9740eaa423b83fb1ea3fbe2de979466ec"
+      },
+      "output": "streams/ctd.01.samples/000030.parquet",
+      "seconds": 12.139895249856636,
+      "final_bytes": 3939253
+    },
+    {
+      "input": "streams/ctd.01.samples/000031.sqlite",
+      "compact_inline_bytes": 18481152,
+      "referenced_records": 49955,
+      "duplicate_payload_bytes_removed": 6928561,
+      "compact_retained_bytes": 11153408,
+      "seal": {
+        "records": 49955,
+        "bytes": 3995068,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6688842920120806,
+        "verify_seconds": 1.0371341661084443,
+        "seconds": 1.7060188329778612,
+        "physical_sha256": "045cc3fb52e5aa9b6fc51771c5d2c0c4fa9c64d9ed831d79b5d403b63e504bd8"
+      },
+      "output": "streams/ctd.01.samples/000031.parquet",
+      "seconds": 12.01771195908077,
+      "final_bytes": 3995068
+    },
+    {
+      "input": "streams/ctd.01.samples/000032.sqlite",
+      "compact_inline_bytes": 18423808,
+      "referenced_records": 49955,
+      "duplicate_payload_bytes_removed": 6919749,
+      "compact_retained_bytes": 11149312,
+      "seal": {
+        "records": 49955,
+        "bytes": 3978488,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6611141669563949,
+        "verify_seconds": 0.9996105830650777,
+        "seconds": 1.660725082969293,
+        "physical_sha256": "292a7ac01d5cfc68f6b8245ebe5eb11e9de3b137e86904fd9847d9209267c1e1"
+      },
+      "output": "streams/ctd.01.samples/000032.parquet",
+      "seconds": 11.984546959167346,
+      "final_bytes": 3978488
+    },
+    {
+      "input": "streams/ctd.01.samples/000033.sqlite",
+      "compact_inline_bytes": 2334720,
+      "referenced_records": 6379,
+      "duplicate_payload_bytes_removed": 881919,
+      "compact_retained_bytes": 1437696,
+      "seal": {
+        "records": 6379,
+        "bytes": 543049,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.08638645801693201,
+        "verify_seconds": 0.12969229207374156,
+        "seconds": 0.21607937500812113,
+        "physical_sha256": "6f738cb4cf7c48667215595b4239383b5b9c4d23870c2da917579c6812d69e93"
+      },
+      "output": "streams/ctd.01.samples/000033.parquet",
+      "seconds": 1.5264126660767943,
+      "final_bytes": 543049
+    },
+    {
+      "input": "streams/ctd.02.samples/000001.sqlite",
+      "compact_inline_bytes": 18276352,
+      "referenced_records": 49968,
+      "duplicate_payload_bytes_removed": 6897826,
+      "compact_retained_bytes": 11104256,
+      "seal": {
+        "records": 49968,
+        "bytes": 3749873,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.65479416702874,
+        "verify_seconds": 1.0129929999820888,
+        "seconds": 1.6677878750488162,
+        "physical_sha256": "36e54cbb62e200ca65a37b8c4d87d7caa9712872f15f9f5a415c9668cc4a137b"
+      },
+      "output": "streams/ctd.02.samples/000001.parquet",
+      "seconds": 11.967826332896948,
+      "final_bytes": 3749873
+    },
+    {
+      "input": "streams/ctd.02.samples/000002.sqlite",
+      "compact_inline_bytes": 18505728,
+      "referenced_records": 49955,
+      "duplicate_payload_bytes_removed": 6934000,
+      "compact_retained_bytes": 11149312,
+      "seal": {
+        "records": 49955,
+        "bytes": 3938519,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6667392910458148,
+        "verify_seconds": 1.0089922919869423,
+        "seconds": 1.675732791190967,
+        "physical_sha256": "226e78c9bcf9d4398e861d4caa3154cfb2d400bfc8c982ea42e7720e9d6a37b4"
+      },
+      "output": "streams/ctd.02.samples/000002.parquet",
+      "seconds": 12.119869000045583,
+      "final_bytes": 3938519
+    },
+    {
+      "input": "streams/ctd.02.samples/000003.sqlite",
+      "compact_inline_bytes": 18518016,
+      "referenced_records": 49955,
+      "duplicate_payload_bytes_removed": 6931293,
+      "compact_retained_bytes": 11149312,
+      "seal": {
+        "records": 49955,
+        "bytes": 3899614,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6650848330464214,
+        "verify_seconds": 1.0139951668679714,
+        "seconds": 1.6790809170342982,
+        "physical_sha256": "05798705050cbd9241e6550da85dd31f3e86e1255993e4b1ed756e793cd10a1d"
+      },
+      "output": "streams/ctd.02.samples/000003.parquet",
+      "seconds": 12.043141749920323,
+      "final_bytes": 3899614
+    },
+    {
+      "input": "streams/ctd.02.samples/000004.sqlite",
+      "compact_inline_bytes": 18538496,
+      "referenced_records": 49955,
+      "duplicate_payload_bytes_removed": 6933461,
+      "compact_retained_bytes": 11153408,
+      "seal": {
+        "records": 49955,
+        "bytes": 3897614,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6660288751590997,
+        "verify_seconds": 1.017602666048333,
+        "seconds": 1.6836323752067983,
+        "physical_sha256": "c1e29515f053df6f3369e77f4d4a3011f7b6d7b92f697f02662f08832e177e49"
+      },
+      "output": "streams/ctd.02.samples/000004.parquet",
+      "seconds": 12.089905916014686,
+      "final_bytes": 3897614
+    },
+    {
+      "input": "streams/ctd.02.samples/000005.sqlite",
+      "compact_inline_bytes": 18538496,
+      "referenced_records": 49955,
+      "duplicate_payload_bytes_removed": 6934043,
+      "compact_retained_bytes": 11153408,
+      "seal": {
+        "records": 49955,
+        "bytes": 3849830,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6743838340044022,
+        "verify_seconds": 1.014669083058834,
+        "seconds": 1.6890535841230303,
+        "physical_sha256": "f5e0dd68f7cabc47b577bc3dbd2f50eea085d1a441808787c34a6f3c31eea579"
+      },
+      "output": "streams/ctd.02.samples/000005.parquet",
+      "seconds": 12.092987790936604,
+      "final_bytes": 3849830
+    },
+    {
+      "input": "streams/ctd.02.samples/000006.sqlite",
+      "compact_inline_bytes": 18505728,
+      "referenced_records": 49955,
+      "duplicate_payload_bytes_removed": 6931223,
+      "compact_retained_bytes": 11149312,
+      "seal": {
+        "records": 49955,
+        "bytes": 3893120,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6576567091979086,
+        "verify_seconds": 0.9998911658767611,
+        "seconds": 1.6575482501648366,
+        "physical_sha256": "622db2e0811dd8ee2a4c88b39f4d5afb14b4b6ac296a562e2c02b23fb6ef4c59"
+      },
+      "output": "streams/ctd.02.samples/000006.parquet",
+      "seconds": 12.08834100002423,
+      "final_bytes": 3893120
+    },
+    {
+      "input": "streams/ctd.02.samples/000007.sqlite",
+      "compact_inline_bytes": 18530304,
+      "referenced_records": 49955,
+      "duplicate_payload_bytes_removed": 6934374,
+      "compact_retained_bytes": 11149312,
+      "seal": {
+        "records": 49955,
+        "bytes": 3880306,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6855823339428753,
+        "verify_seconds": 1.0353346250485629,
+        "seconds": 1.7209173750597984,
+        "physical_sha256": "7112baec6b0e7da37f8fd81097ad6d2829136af0f344d036100c8e3832684900"
+      },
+      "output": "streams/ctd.02.samples/000007.parquet",
+      "seconds": 12.233830791898072,
+      "final_bytes": 3880306
+    },
+    {
+      "input": "streams/ctd.02.samples/000008.sqlite",
+      "compact_inline_bytes": 18489344,
+      "referenced_records": 49955,
+      "duplicate_payload_bytes_removed": 6930334,
+      "compact_retained_bytes": 11153408,
+      "seal": {
+        "records": 49955,
+        "bytes": 3871746,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6554512910079211,
+        "verify_seconds": 1.0022784168832004,
+        "seconds": 1.657729916041717,
+        "physical_sha256": "dcf8ec6e892ba79d1120ddffe5931e0cccacef50e4e86b8e838bc5aad639f6f7"
+      },
+      "output": "streams/ctd.02.samples/000008.parquet",
+      "seconds": 11.99278908292763,
+      "final_bytes": 3871746
+    },
+    {
+      "input": "streams/ctd.02.samples/000009.sqlite",
+      "compact_inline_bytes": 18522112,
+      "referenced_records": 49956,
+      "duplicate_payload_bytes_removed": 6934194,
+      "compact_retained_bytes": 11149312,
+      "seal": {
+        "records": 49956,
+        "bytes": 3880743,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6666776249185205,
+        "verify_seconds": 1.0133358330931515,
+        "seconds": 1.6800141248386353,
+        "physical_sha256": "ce5ab80ab52fa9d5ba808dd7968fc18735549375ee4c7313b5c38beb8789f221"
+      },
+      "output": "streams/ctd.02.samples/000009.parquet",
+      "seconds": 11.97037283401005,
+      "final_bytes": 3880743
+    },
+    {
+      "input": "streams/ctd.02.samples/000010.sqlite",
+      "compact_inline_bytes": 18526208,
+      "referenced_records": 49955,
+      "duplicate_payload_bytes_removed": 6934688,
+      "compact_retained_bytes": 11149312,
+      "seal": {
+        "records": 49955,
+        "bytes": 3917117,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6568107919301838,
+        "verify_seconds": 1.0199121250770986,
+        "seconds": 1.6767239170148969,
+        "physical_sha256": "689c22ef601d9fc9bb258472537badd0c07a9c5a95a7c486f8816372f99eefae"
+      },
+      "output": "streams/ctd.02.samples/000010.parquet",
+      "seconds": 12.092581416945904,
+      "final_bytes": 3917117
+    },
+    {
+      "input": "streams/ctd.02.samples/000011.sqlite",
+      "compact_inline_bytes": 18546688,
+      "referenced_records": 49956,
+      "duplicate_payload_bytes_removed": 6936753,
+      "compact_retained_bytes": 11149312,
+      "seal": {
+        "records": 49956,
+        "bytes": 3901479,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6628627078607678,
+        "verify_seconds": 1.0162490841466933,
+        "seconds": 1.6791124169249088,
+        "physical_sha256": "ec27913add7b4c371efde386af47a085ac92980eed9b46ebe7888bbabaefe5e5"
+      },
+      "output": "streams/ctd.02.samples/000011.parquet",
+      "seconds": 12.08806029194966,
+      "final_bytes": 3901479
+    },
+    {
+      "input": "streams/ctd.02.samples/000012.sqlite",
+      "compact_inline_bytes": 18534400,
+      "referenced_records": 49955,
+      "duplicate_payload_bytes_removed": 6932870,
+      "compact_retained_bytes": 11153408,
+      "seal": {
+        "records": 49955,
+        "bytes": 3926272,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6714292501565069,
+        "verify_seconds": 1.0251331669278443,
+        "seconds": 1.6965632501523942,
+        "physical_sha256": "44c42831988bdacef0f0a2b8883c9bb8bac3eefa8ae089507c93e141d0f9e7a0"
+      },
+      "output": "streams/ctd.02.samples/000012.parquet",
+      "seconds": 12.069756624987349,
+      "final_bytes": 3926272
+    },
+    {
+      "input": "streams/ctd.02.samples/000013.sqlite",
+      "compact_inline_bytes": 18526208,
+      "referenced_records": 49955,
+      "duplicate_payload_bytes_removed": 6933874,
+      "compact_retained_bytes": 11149312,
+      "seal": {
+        "records": 49955,
+        "bytes": 3927704,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6744449159596115,
+        "verify_seconds": 1.0235360420774668,
+        "seconds": 1.6979817079845816,
+        "physical_sha256": "2981506dd1478fc48563bb22eb23d4111edf1569c1f94e4cf3e8357b1559ff65"
+      },
+      "output": "streams/ctd.02.samples/000013.parquet",
+      "seconds": 12.19092620909214,
+      "final_bytes": 3927704
+    },
+    {
+      "input": "streams/ctd.02.samples/000014.sqlite",
+      "compact_inline_bytes": 18534400,
+      "referenced_records": 49955,
+      "duplicate_payload_bytes_removed": 6934169,
+      "compact_retained_bytes": 11153408,
+      "seal": {
+        "records": 49955,
+        "bytes": 3923699,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6738061248324811,
+        "verify_seconds": 1.0144222911912948,
+        "seconds": 1.6882295408286154,
+        "physical_sha256": "c78ace672a7127cd3857e57befa1577ad652ecb4d1145eb0190994243de33bc3"
+      },
+      "output": "streams/ctd.02.samples/000014.parquet",
+      "seconds": 12.070542792091146,
+      "final_bytes": 3923699
+    },
+    {
+      "input": "streams/ctd.02.samples/000015.sqlite",
+      "compact_inline_bytes": 18501632,
+      "referenced_records": 49955,
+      "duplicate_payload_bytes_removed": 6930916,
+      "compact_retained_bytes": 11149312,
+      "seal": {
+        "records": 49955,
+        "bytes": 3979155,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6675900409463793,
+        "verify_seconds": 1.015967374900356,
+        "seconds": 1.683558290824294,
+        "physical_sha256": "83173aab54d3a7f13032bb20b71b552a9044fb7a6137bf894e0b8a290672cd0c"
+      },
+      "output": "streams/ctd.02.samples/000015.parquet",
+      "seconds": 12.098467624979094,
+      "final_bytes": 3979155
+    },
+    {
+      "input": "streams/ctd.02.samples/000016.sqlite",
+      "compact_inline_bytes": 18513920,
+      "referenced_records": 49955,
+      "duplicate_payload_bytes_removed": 6932803,
+      "compact_retained_bytes": 11149312,
+      "seal": {
+        "records": 49955,
+        "bytes": 3938407,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6723461251240224,
+        "verify_seconds": 1.010659582912922,
+        "seconds": 1.6830066251568496,
+        "physical_sha256": "e1c717260cd34fa352b61fc366f627f7a7c30239bb158764882ec2fc0be0f6bc"
+      },
+      "output": "streams/ctd.02.samples/000016.parquet",
+      "seconds": 12.156455625081435,
+      "final_bytes": 3938407
+    },
+    {
+      "input": "streams/ctd.02.samples/000017.sqlite",
+      "compact_inline_bytes": 18501632,
+      "referenced_records": 49955,
+      "duplicate_payload_bytes_removed": 6931145,
+      "compact_retained_bytes": 11149312,
+      "seal": {
+        "records": 49955,
+        "bytes": 3922853,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6703997910954058,
+        "verify_seconds": 1.0260443340521306,
+        "seconds": 1.696444750064984,
+        "physical_sha256": "e1c996a40e7e1060321fb0e750e7fef4c68060b9e4f3047afd808973b7017b6d"
+      },
+      "output": "streams/ctd.02.samples/000017.parquet",
+      "seconds": 12.073959792032838,
+      "final_bytes": 3922853
+    },
+    {
+      "input": "streams/ctd.02.samples/000018.sqlite",
+      "compact_inline_bytes": 18530304,
+      "referenced_records": 49955,
+      "duplicate_payload_bytes_removed": 6935764,
+      "compact_retained_bytes": 11149312,
+      "seal": {
+        "records": 49955,
+        "bytes": 3898325,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6644664169289172,
+        "verify_seconds": 1.016190208029002,
+        "seconds": 1.6806572498753667,
+        "physical_sha256": "1fc8c84aed824520fd341051772a8a798cbeeddc85c8aa6200f5cee0b2d347ad"
+      },
+      "output": "streams/ctd.02.samples/000018.parquet",
+      "seconds": 12.116036584135145,
+      "final_bytes": 3898325
+    },
+    {
+      "input": "streams/ctd.02.samples/000019.sqlite",
+      "compact_inline_bytes": 18542592,
+      "referenced_records": 49955,
+      "duplicate_payload_bytes_removed": 6934048,
+      "compact_retained_bytes": 11149312,
+      "seal": {
+        "records": 49955,
+        "bytes": 3883029,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6666747920680791,
+        "verify_seconds": 1.0201056248042732,
+        "seconds": 1.6867811249103397,
+        "physical_sha256": "0e9993e2c08b9328e9b7a4626d797b1753af362ebf2586e00fed36b7c5a691ac"
+      },
+      "output": "streams/ctd.02.samples/000019.parquet",
+      "seconds": 12.093296417035162,
+      "final_bytes": 3883029
+    },
+    {
+      "input": "streams/ctd.02.samples/000020.sqlite",
+      "compact_inline_bytes": 18563072,
+      "referenced_records": 49955,
+      "duplicate_payload_bytes_removed": 6935712,
+      "compact_retained_bytes": 11149312,
+      "seal": {
+        "records": 49955,
+        "bytes": 3804556,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6797977921087295,
+        "verify_seconds": 1.0329597499221563,
+        "seconds": 1.7127580421511084,
+        "physical_sha256": "93a6be284622715f08118fb4246817338c1d16ee6d9745c4e36bff338c8a8507"
+      },
+      "output": "streams/ctd.02.samples/000020.parquet",
+      "seconds": 12.246081667020917,
+      "final_bytes": 3804556
+    },
+    {
+      "input": "streams/ctd.02.samples/000021.sqlite",
+      "compact_inline_bytes": 18554880,
+      "referenced_records": 49955,
+      "duplicate_payload_bytes_removed": 6937213,
+      "compact_retained_bytes": 11153408,
+      "seal": {
+        "records": 49955,
+        "bytes": 3900253,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6692274999804795,
+        "verify_seconds": 1.0315688750706613,
+        "seconds": 1.7007967920508236,
+        "physical_sha256": "9c3c70a9ece3e884d39567317ba76723eebbf61304afdfdb2f90b825d343d2c0"
+      },
+      "output": "streams/ctd.02.samples/000021.parquet",
+      "seconds": 12.348217125050724,
+      "final_bytes": 3900253
+    },
+    {
+      "input": "streams/ctd.02.samples/000022.sqlite",
+      "compact_inline_bytes": 18542592,
+      "referenced_records": 49955,
+      "duplicate_payload_bytes_removed": 6930954,
+      "compact_retained_bytes": 11153408,
+      "seal": {
+        "records": 49955,
+        "bytes": 3878054,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6608753749169409,
+        "verify_seconds": 1.0573814159724861,
+        "seconds": 1.718257499858737,
+        "physical_sha256": "449ea613355901f086fed62056aa70291bcf20ffeb109ee835bbcdc6925dff47"
+      },
+      "output": "streams/ctd.02.samples/000022.parquet",
+      "seconds": 12.316921416902915,
+      "final_bytes": 3878054
+    },
+    {
+      "input": "streams/ctd.02.samples/000023.sqlite",
+      "compact_inline_bytes": 18518016,
+      "referenced_records": 49955,
+      "duplicate_payload_bytes_removed": 6932813,
+      "compact_retained_bytes": 11153408,
+      "seal": {
+        "records": 49955,
+        "bytes": 3899327,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.7185528750997037,
+        "verify_seconds": 1.0253457089420408,
+        "seconds": 1.7438990839291364,
+        "physical_sha256": "63d9601d24b75ad04a464c4a58f89a8b58c540b3ec2346b2327fe951fbce893d"
+      },
+      "output": "streams/ctd.02.samples/000023.parquet",
+      "seconds": 12.368987249908969,
+      "final_bytes": 3899327
+    },
+    {
+      "input": "streams/ctd.02.samples/000024.sqlite",
+      "compact_inline_bytes": 18526208,
+      "referenced_records": 49955,
+      "duplicate_payload_bytes_removed": 6933628,
+      "compact_retained_bytes": 11153408,
+      "seal": {
+        "records": 49955,
+        "bytes": 3855164,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6614121659658849,
+        "verify_seconds": 1.0090472919400781,
+        "seconds": 1.6704597079660743,
+        "physical_sha256": "e39561cd7b9e4e8d7ac575884da2ec1a55b5ca8efbfe966d380f7f4b994a909d"
+      },
+      "output": "streams/ctd.02.samples/000024.parquet",
+      "seconds": 12.334989000111818,
+      "final_bytes": 3855164
+    },
+    {
+      "input": "streams/ctd.02.samples/000025.sqlite",
+      "compact_inline_bytes": 18526208,
+      "referenced_records": 49956,
+      "duplicate_payload_bytes_removed": 6933508,
+      "compact_retained_bytes": 11153408,
+      "seal": {
+        "records": 49956,
+        "bytes": 3903949,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6624777498655021,
+        "verify_seconds": 1.017583291977644,
+        "seconds": 1.6800615419633687,
+        "physical_sha256": "bc60d5f4354000b3d2e2b25924af6a0c19c493f142f20662033f5fac43ce41f7"
+      },
+      "output": "streams/ctd.02.samples/000025.parquet",
+      "seconds": 12.343614666024223,
+      "final_bytes": 3903949
+    },
+    {
+      "input": "streams/ctd.02.samples/000026.sqlite",
+      "compact_inline_bytes": 18513920,
+      "referenced_records": 49955,
+      "duplicate_payload_bytes_removed": 6930495,
+      "compact_retained_bytes": 11149312,
+      "seal": {
+        "records": 49955,
+        "bytes": 3826233,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6599624580703676,
+        "verify_seconds": 1.1081159999594092,
+        "seconds": 1.7680790000595152,
+        "physical_sha256": "6513d4a415360e1254b4a7bf1cc6e974b2d8929303962e7304c05a536ee0d4b8"
+      },
+      "output": "streams/ctd.02.samples/000026.parquet",
+      "seconds": 12.244945290964097,
+      "final_bytes": 3826233
+    },
+    {
+      "input": "streams/ctd.02.samples/000027.sqlite",
+      "compact_inline_bytes": 18509824,
+      "referenced_records": 49955,
+      "duplicate_payload_bytes_removed": 6930126,
+      "compact_retained_bytes": 11149312,
+      "seal": {
+        "records": 49955,
+        "bytes": 3857702,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6845342498272657,
+        "verify_seconds": 1.0156584170181304,
+        "seconds": 1.700193207943812,
+        "physical_sha256": "262506ea705dae657a896ab49c8460c2342deed484f720907ec804f784e177fd"
+      },
+      "output": "streams/ctd.02.samples/000027.parquet",
+      "seconds": 12.316966583020985,
+      "final_bytes": 3857702
+    },
+    {
+      "input": "streams/ctd.02.samples/000028.sqlite",
+      "compact_inline_bytes": 18546688,
+      "referenced_records": 49955,
+      "duplicate_payload_bytes_removed": 6932789,
+      "compact_retained_bytes": 11153408,
+      "seal": {
+        "records": 49955,
+        "bytes": 3903436,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6624421251472086,
+        "verify_seconds": 1.0169352078810334,
+        "seconds": 1.6793775830883533,
+        "physical_sha256": "31908755fd90d0e3f4f054bce6819c1365840fedb70f840e1d47b2fd80417978"
+      },
+      "output": "streams/ctd.02.samples/000028.parquet",
+      "seconds": 12.24875112506561,
+      "final_bytes": 3903436
+    },
+    {
+      "input": "streams/ctd.02.samples/000029.sqlite",
+      "compact_inline_bytes": 18497536,
+      "referenced_records": 49955,
+      "duplicate_payload_bytes_removed": 6931423,
+      "compact_retained_bytes": 11149312,
+      "seal": {
+        "records": 49955,
+        "bytes": 3894898,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6625814170110971,
+        "verify_seconds": 1.0191164170391858,
+        "seconds": 1.681698292028159,
+        "physical_sha256": "544bf0af21f8ad9172a4736b9886c8e0b0ea6ec600907e809012b8f5754d7c65"
+      },
+      "output": "streams/ctd.02.samples/000029.parquet",
+      "seconds": 12.05276787513867,
+      "final_bytes": 3894898
+    },
+    {
+      "input": "streams/ctd.02.samples/000030.sqlite",
+      "compact_inline_bytes": 18509824,
+      "referenced_records": 49955,
+      "duplicate_payload_bytes_removed": 6931628,
+      "compact_retained_bytes": 11149312,
+      "seal": {
+        "records": 49955,
+        "bytes": 3928755,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6580747079569846,
+        "verify_seconds": 1.0127497499343008,
+        "seconds": 1.6708248329814523,
+        "physical_sha256": "f0dc5dca0219ec3b1ac67178f02788e184fed781473c3b2b87dbdf7f3e728e46"
+      },
+      "output": "streams/ctd.02.samples/000030.parquet",
+      "seconds": 12.011745958123356,
+      "final_bytes": 3928755
+    },
+    {
+      "input": "streams/ctd.02.samples/000031.sqlite",
+      "compact_inline_bytes": 18485248,
+      "referenced_records": 49955,
+      "duplicate_payload_bytes_removed": 6929188,
+      "compact_retained_bytes": 11153408,
+      "seal": {
+        "records": 49955,
+        "bytes": 4008093,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6636301670223475,
+        "verify_seconds": 1.0085816248320043,
+        "seconds": 1.6722122919745743,
+        "physical_sha256": "de40a56bd575c0039f0d98e924ec9a424bfc1b813cde8d6db2b2511ea5d04c8e"
+      },
+      "output": "streams/ctd.02.samples/000031.parquet",
+      "seconds": 11.976360291009769,
+      "final_bytes": 4008093
+    },
+    {
+      "input": "streams/ctd.02.samples/000032.sqlite",
+      "compact_inline_bytes": 18444288,
+      "referenced_records": 49955,
+      "duplicate_payload_bytes_removed": 6923215,
+      "compact_retained_bytes": 11153408,
+      "seal": {
+        "records": 49955,
+        "bytes": 3984632,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6696090002078563,
+        "verify_seconds": 1.0326760828029364,
+        "seconds": 1.702286000130698,
+        "physical_sha256": "f6198ff666ff3871432271c55a9fe36729f8301101dfd473531eea4a492a8ca4"
+      },
+      "output": "streams/ctd.02.samples/000032.parquet",
+      "seconds": 12.114442833000794,
+      "final_bytes": 3984632
+    },
+    {
+      "input": "streams/ctd.02.samples/000033.sqlite",
+      "compact_inline_bytes": 2154496,
+      "referenced_records": 5875,
+      "duplicate_payload_bytes_removed": 812354,
+      "compact_retained_bytes": 1327104,
+      "seal": {
+        "records": 5875,
+        "bytes": 515455,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.07971033384092152,
+        "verify_seconds": 0.12078183307312429,
+        "seconds": 0.20049287495203316,
+        "physical_sha256": "6225ea39006e0287ded8b56d9daa3177d2b6511848458f49eca8f70412b595df"
+      },
+      "output": "streams/ctd.02.samples/000033.parquet",
+      "seconds": 1.4197219160851091,
+      "final_bytes": 515455
+    },
+    {
+      "input": "streams/flowmeter.01.samples/000001.sqlite",
+      "compact_inline_bytes": 15912960,
+      "referenced_records": 95490,
+      "duplicate_payload_bytes_removed": 3232338,
+      "compact_retained_bytes": 12525568,
+      "seal": {
+        "records": 95490,
+        "bytes": 3639238,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6829971249680966,
+        "verify_seconds": 0.9817893749568611,
+        "seconds": 1.664787249872461,
+        "physical_sha256": "b9126877076fc5bd0988c8522cd75d60b63945c266ade5a28858cd06053d4c77"
+      },
+      "output": "streams/flowmeter.01.samples/000001.parquet",
+      "seconds": 14.906356250168756,
+      "final_bytes": 3639238
+    },
+    {
+      "input": "streams/flowmeter.01.samples/000002.sqlite",
+      "compact_inline_bytes": 15818752,
+      "referenced_records": 94642,
+      "duplicate_payload_bytes_removed": 3203727,
+      "compact_retained_bytes": 12484608,
+      "seal": {
+        "records": 94642,
+        "bytes": 3603399,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6901926251593977,
+        "verify_seconds": 0.9798226249404252,
+        "seconds": 1.6700158331077546,
+        "physical_sha256": "a83b8340cc2d82d5af841a193e8f139bfd6a41b24e524ae023132381720565f3"
+      },
+      "output": "streams/flowmeter.01.samples/000002.parquet",
+      "seconds": 14.721918625058606,
+      "final_bytes": 3603399
+    },
+    {
+      "input": "streams/flowmeter.01.samples/000003.sqlite",
+      "compact_inline_bytes": 15818752,
+      "referenced_records": 94645,
+      "duplicate_payload_bytes_removed": 3203751,
+      "compact_retained_bytes": 12443648,
+      "seal": {
+        "records": 94645,
+        "bytes": 3569073,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6930801251437515,
+        "verify_seconds": 0.9784937088843435,
+        "seconds": 1.6715745420660824,
+        "physical_sha256": "6d9cae14cbdc62e18dfb05f4cc515a5dae993570ce51ada8ccc7dbfbb8b2404f"
+      },
+      "output": "streams/flowmeter.01.samples/000003.parquet",
+      "seconds": 14.67957687517628,
+      "final_bytes": 3569073
+    },
+    {
+      "input": "streams/flowmeter.01.samples/000004.sqlite",
+      "compact_inline_bytes": 15802368,
+      "referenced_records": 94637,
+      "duplicate_payload_bytes_removed": 3203501,
+      "compact_retained_bytes": 12451840,
+      "seal": {
+        "records": 94637,
+        "bytes": 3572241,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6948313750326633,
+        "verify_seconds": 0.9837547079659998,
+        "seconds": 1.6785870830062777,
+        "physical_sha256": "b0874e6d8d7d573c7562f1e3de123dd848c30216ae9ef21716def4a4f4fdb0cd"
+      },
+      "output": "streams/flowmeter.01.samples/000004.parquet",
+      "seconds": 14.7166885829065,
+      "final_bytes": 3572241
+    },
+    {
+      "input": "streams/flowmeter.01.samples/000005.sqlite",
+      "compact_inline_bytes": 15810560,
+      "referenced_records": 94623,
+      "duplicate_payload_bytes_removed": 3203098,
+      "compact_retained_bytes": 12468224,
+      "seal": {
+        "records": 94623,
+        "bytes": 3572509,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6847362499684095,
+        "verify_seconds": 0.9759225419256836,
+        "seconds": 1.6606594170443714,
+        "physical_sha256": "0421006268dd403814df06f4d912ffdc647295c58615fe197fd3e7062bab9bf8"
+      },
+      "output": "streams/flowmeter.01.samples/000005.parquet",
+      "seconds": 14.802918249974027,
+      "final_bytes": 3572509
+    },
+    {
+      "input": "streams/flowmeter.01.samples/000006.sqlite",
+      "compact_inline_bytes": 15822848,
+      "referenced_records": 94682,
+      "duplicate_payload_bytes_removed": 3205260,
+      "compact_retained_bytes": 12480512,
+      "seal": {
+        "records": 94682,
+        "bytes": 3581751,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6875618749763817,
+        "verify_seconds": 0.9834808330051601,
+        "seconds": 1.6710438330192119,
+        "physical_sha256": "fea4c3b6382d900f8e2591e0d0a492d003d5e0739643ecd9ee189dadff6e7ee0"
+      },
+      "output": "streams/flowmeter.01.samples/000006.parquet",
+      "seconds": 14.768015333916992,
+      "final_bytes": 3581751
+    },
+    {
+      "input": "streams/flowmeter.01.samples/000007.sqlite",
+      "compact_inline_bytes": 15839232,
+      "referenced_records": 94690,
+      "duplicate_payload_bytes_removed": 3205244,
+      "compact_retained_bytes": 12505088,
+      "seal": {
+        "records": 94690,
+        "bytes": 3598793,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.6846880419179797,
+        "verify_seconds": 0.9905388748738915,
+        "seconds": 1.6752274169120938,
+        "physical_sha256": "9e6a689d4ea5314681a8dbb4830643d04edc8c01645c9c83810e20deb32ca82d"
+      },
+      "output": "streams/flowmeter.01.samples/000007.parquet",
+      "seconds": 14.818830125033855,
+      "final_bytes": 3598793
+    },
+    {
+      "input": "streams/flowmeter.01.samples/000008.sqlite",
+      "compact_inline_bytes": 15835136,
+      "referenced_records": 94645,
+      "duplicate_payload_bytes_removed": 3203886,
+      "compact_retained_bytes": 12484608,
+      "seal": {
+        "records": 94645,
+        "bytes": 3575380,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.699942332925275,
+        "verify_seconds": 0.9752105830702931,
+        "seconds": 1.6751536659430712,
+        "physical_sha256": "6b340a4e676bdb74068686ab8fd62dee5176904c7944b1f611f3a9eed3919cc4"
+      },
+      "output": "streams/flowmeter.01.samples/000008.parquet",
+      "seconds": 15.021252374863252,
+      "final_bytes": 3575380
+    },
+    {
+      "input": "streams/flowmeter.01.samples/000009.sqlite",
+      "compact_inline_bytes": 7012352,
+      "referenced_records": 42359,
+      "duplicate_payload_bytes_removed": 1433929,
+      "compact_retained_bytes": 5537792,
+      "seal": {
+        "records": 42359,
+        "bytes": 1610984,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.3086718339473009,
+        "verify_seconds": 0.4378225412219763,
+        "seconds": 0.7464948750566691,
+        "physical_sha256": "75f622d74edbe2385184943a8a28e54a3f8632b05159716f3883892b12ca02ed"
+      },
+      "output": "streams/flowmeter.01.samples/000009.parquet",
+      "seconds": 6.51508174999617,
+      "final_bytes": 1610984
+    },
+    {
+      "input": "streams/fluorometer.01.samples/000001.sqlite",
+      "compact_inline_bytes": 10317824,
+      "referenced_records": 46380,
+      "duplicate_payload_bytes_removed": 1959533,
+      "compact_retained_bytes": 8220672,
+      "seal": {
+        "records": 46380,
+        "bytes": 2402434,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.5329663751181215,
+        "verify_seconds": 0.8488431670702994,
+        "seconds": 1.3818100839853287,
+        "physical_sha256": "cee31aa3161420a201225018e9c274c67d9f998eaec485a5d0363d051d082363"
+      },
+      "output": "streams/fluorometer.01.samples/000001.parquet",
+      "seconds": 11.230779082980007,
+      "final_bytes": 2402434
+    },
+    {
+      "input": "streams/fluorometer.01.samples/000002.sqlite",
+      "compact_inline_bytes": 9437184,
+      "referenced_records": 42135,
+      "duplicate_payload_bytes_removed": 1773574,
+      "compact_retained_bytes": 7503872,
+      "seal": {
+        "records": 42135,
+        "bytes": 2197436,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.49098949995823205,
+        "verify_seconds": 0.7741841250099242,
+        "seconds": 1.2651743339374661,
+        "physical_sha256": "ade3556fe08494fcd850853f3898f0a0323d419d983646bac333f065d7aef1c1"
+      },
+      "output": "streams/fluorometer.01.samples/000002.parquet",
+      "seconds": 9.901588917011395,
+      "final_bytes": 2197436
+    },
+    {
+      "input": "streams/fluorometer.02.samples/000001.sqlite",
+      "compact_inline_bytes": 10719232,
+      "referenced_records": 47370,
+      "duplicate_payload_bytes_removed": 2067392,
+      "compact_retained_bytes": 8441856,
+      "seal": {
+        "records": 47370,
+        "bytes": 2507736,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.5404217918403447,
+        "verify_seconds": 0.8704357501119375,
+        "seconds": 1.410858207847923,
+        "physical_sha256": "4725103c2171b0bfc032a8dbeac82eb5ae5530bf8807500d6f22c49eb814d4a8"
+      },
+      "output": "streams/fluorometer.02.samples/000001.parquet",
+      "seconds": 11.13191712507978,
+      "final_bytes": 2507736
+    },
+    {
+      "input": "streams/fluorometer.02.samples/000002.sqlite",
+      "compact_inline_bytes": 9338880,
+      "referenced_records": 40981,
+      "duplicate_payload_bytes_removed": 1797012,
+      "compact_retained_bytes": 7430144,
+      "seal": {
+        "records": 40981,
+        "bytes": 2181959,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.4672732912003994,
+        "verify_seconds": 0.7523408748675138,
+        "seconds": 1.2196147080976516,
+        "physical_sha256": "6a6d5df1a543026b2bc35ecfd8d6f1ab2df06ae31b75bc92f9847e293b671c29"
+      },
+      "output": "streams/fluorometer.02.samples/000002.parquet",
+      "seconds": 9.507124125026166,
+      "final_bytes": 2181959
+    },
+    {
+      "input": "streams/gps.01.samples/000001.sqlite",
+      "compact_inline_bytes": 11747328,
+      "referenced_records": 21213,
+      "duplicate_payload_bytes_removed": 3478399,
+      "compact_retained_bytes": 7925760,
+      "seal": {
+        "records": 21213,
+        "bytes": 2256886,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.557544874958694,
+        "verify_seconds": 0.944511542096734,
+        "seconds": 1.5020570419728756,
+        "physical_sha256": "58b9bf4fb21729e7bc7a5a87cc901ca913a2a05ae8814806a069008e0e5084d3"
+      },
+      "output": "streams/gps.01.samples/000001.parquet",
+      "seconds": 10.362491833046079,
+      "final_bytes": 2256886
+    },
+    {
+      "input": "streams/gps.01.samples/000002.sqlite",
+      "compact_inline_bytes": 11726848,
+      "referenced_records": 21186,
+      "duplicate_payload_bytes_removed": 3497217,
+      "compact_retained_bytes": 7958528,
+      "seal": {
+        "records": 21186,
+        "bytes": 2243204,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.5671882499009371,
+        "verify_seconds": 0.9497104999609292,
+        "seconds": 1.5168995829299092,
+        "physical_sha256": "70eef12d67907465d019b3240cecd97d80a5e1ca62976909a8eb31a9290dfec0"
+      },
+      "output": "streams/gps.01.samples/000002.parquet",
+      "seconds": 10.384152249898762,
+      "final_bytes": 2243204
+    },
+    {
+      "input": "streams/gps.01.samples/000003.sqlite",
+      "compact_inline_bytes": 11755520,
+      "referenced_records": 21176,
+      "duplicate_payload_bytes_removed": 3501191,
+      "compact_retained_bytes": 7974912,
+      "seal": {
+        "records": 21176,
+        "bytes": 2258146,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.5618292498402297,
+        "verify_seconds": 0.9586176672019064,
+        "seconds": 1.5204479589592665,
+        "physical_sha256": "2086d6b1405babfe72a09d7a07849407335a206912ba0169f317259656055881"
+      },
+      "output": "streams/gps.01.samples/000003.parquet",
+      "seconds": 10.399963958188891,
+      "final_bytes": 2258146
+    },
+    {
+      "input": "streams/gps.01.samples/000004.sqlite",
+      "compact_inline_bytes": 11800576,
+      "referenced_records": 21232,
+      "duplicate_payload_bytes_removed": 3463705,
+      "compact_retained_bytes": 7929856,
+      "seal": {
+        "records": 21232,
+        "bytes": 2249705,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.5547478329390287,
+        "verify_seconds": 0.945331959053874,
+        "seconds": 1.5000802078284323,
+        "physical_sha256": "5cbcf10aeff209afd8d67ced399190920391be2de8ce1075233a1caea59a377c"
+      },
+      "output": "streams/gps.01.samples/000004.parquet",
+      "seconds": 10.521627167006955,
+      "final_bytes": 2249705
+    },
+    {
+      "input": "streams/gps.01.samples/000005.sqlite",
+      "compact_inline_bytes": 8380416,
+      "referenced_records": 15014,
+      "duplicate_payload_bytes_removed": 2490048,
+      "compact_retained_bytes": 5668864,
+      "seal": {
+        "records": 15014,
+        "bytes": 1617006,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.3929308329243213,
+        "verify_seconds": 0.677673416910693,
+        "seconds": 1.070604540873319,
+        "physical_sha256": "f71725df36bd738ab651939b5478c718b8a6e8c8dda1b9975cbe37582c4c03eb"
+      },
+      "output": "streams/gps.01.samples/000005.parquet",
+      "seconds": 7.3809442080091685,
+      "final_bytes": 1617006
+    },
+    {
+      "input": "streams/inclinometer.01.samples/000001.sqlite",
+      "compact_inline_bytes": 14180352,
+      "referenced_records": 36059,
+      "duplicate_payload_bytes_removed": 4985510,
+      "compact_retained_bytes": 8663040,
+      "seal": {
+        "records": 36059,
+        "bytes": 2765578,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.5699028330855072,
+        "verify_seconds": 0.8904256669338793,
+        "seconds": 1.4603291251696646,
+        "physical_sha256": "5bc1be68c65bef8df1361676674e735467b0f6ca8120397d4f97aa3fa41035e1"
+      },
+      "output": "streams/inclinometer.01.samples/000001.parquet",
+      "seconds": 10.324829416815192,
+      "final_bytes": 2765578
+    },
+    {
+      "input": "streams/inclinometer.01.samples/000002.sqlite",
+      "compact_inline_bytes": 14430208,
+      "referenced_records": 36012,
+      "duplicate_payload_bytes_removed": 5102285,
+      "compact_retained_bytes": 8708096,
+      "seal": {
+        "records": 36012,
+        "bytes": 2739062,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.5671314159408212,
+        "verify_seconds": 0.8862165841273963,
+        "seconds": 1.4533487500157207,
+        "physical_sha256": "c89eed1a9dc108836b46146cccc1206af0145872c2f587b1282c779c24cf51cc"
+      },
+      "output": "streams/inclinometer.01.samples/000002.parquet",
+      "seconds": 10.610375041142106,
+      "final_bytes": 2739062
+    },
+    {
+      "input": "streams/inclinometer.01.samples/000003.sqlite",
+      "compact_inline_bytes": 14344192,
+      "referenced_records": 36028,
+      "duplicate_payload_bytes_removed": 5075195,
+      "compact_retained_bytes": 8712192,
+      "seal": {
+        "records": 36028,
+        "bytes": 2746930,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.5672895000316203,
+        "verify_seconds": 0.8939374999608845,
+        "seconds": 1.461227625142783,
+        "physical_sha256": "f79d558e3b936f3f6e4837d42491b2fbe867243179bc4b76895289b174e71168"
+      },
+      "output": "streams/inclinometer.01.samples/000003.parquet",
+      "seconds": 10.330501333111897,
+      "final_bytes": 2746930
+    },
+    {
+      "input": "streams/inclinometer.01.samples/000004.sqlite",
+      "compact_inline_bytes": 14180352,
+      "referenced_records": 36056,
+      "duplicate_payload_bytes_removed": 4936115,
+      "compact_retained_bytes": 8704000,
+      "seal": {
+        "records": 36056,
+        "bytes": 2742328,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.5624336667824537,
+        "verify_seconds": 0.884553958196193,
+        "seconds": 1.4469882498960942,
+        "physical_sha256": "76fd20770e1728322df87f91c8d99a4015b9a2c1285f4895d1f0fbdaf219a54f"
+      },
+      "output": "streams/inclinometer.01.samples/000004.parquet",
+      "seconds": 10.606325417058542,
+      "final_bytes": 2742328
+    },
+    {
+      "input": "streams/inclinometer.01.samples/000005.sqlite",
+      "compact_inline_bytes": 14036992,
+      "referenced_records": 36083,
+      "duplicate_payload_bytes_removed": 4855525,
+      "compact_retained_bytes": 8716288,
+      "seal": {
+        "records": 36083,
+        "bytes": 2739813,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.573204749962315,
+        "verify_seconds": 0.8893047920428216,
+        "seconds": 1.4625100418925285,
+        "physical_sha256": "071dd2c6899bf448653483e05429309df762f8ec44213616d6b4ef30ba040444"
+      },
+      "output": "streams/inclinometer.01.samples/000005.parquet",
+      "seconds": 10.304805832915008,
+      "final_bytes": 2739813
+    },
+    {
+      "input": "streams/inclinometer.01.samples/000006.sqlite",
+      "compact_inline_bytes": 5337088,
+      "referenced_records": 13934,
+      "duplicate_payload_bytes_removed": 1820030,
+      "compact_retained_bytes": 3383296,
+      "seal": {
+        "records": 13934,
+        "bytes": 1090008,
+        "row_group_size": 4096,
+        "compression_level": 3,
+        "encode_seconds": 0.2205859578680247,
+        "verify_seconds": 0.3425040829461068,
+        "seconds": 0.5630907078739256,
+        "physical_sha256": "f9008a8c493e8d871c9bfb0db6a280818de3e0fe77cf099df5aa633473d50fa9"
+      },
+      "output": "streams/inclinometer.01.samples/000006.parquet",
+      "seconds": 3.9968004999682307,
+      "final_bytes": 1090008
+    }
+  ],
+  "source_files": 577,
+  "seconds": 1103.2586775000673,
+  "total_bytes": 865913817
+}

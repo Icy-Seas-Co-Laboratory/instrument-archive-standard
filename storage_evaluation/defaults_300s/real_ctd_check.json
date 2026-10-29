@@ -1,0 +1,43 @@
+{
+  "source": "storage_evaluation/benchmark_1800s/B_compact_sqlite/streams/ctd.01.samples/000001.sqlite",
+  "records": 28799,
+  "round_trip_verified": true,
+  "compression_level": 3,
+  "policy": {
+    "mode": "event_time",
+    "seconds": 300.0,
+    "duration_ns": 300000000000,
+    "max_rows": 65536,
+    "untimed_max_rows": 4096
+  },
+  "groups": [
+    {
+      "records": 1131,
+      "span_seconds": 70.62640429
+    },
+    {
+      "records": 4800,
+      "span_seconds": 299.94089508
+    },
+    {
+      "records": 4800,
+      "span_seconds": 299.94090891
+    },
+    {
+      "records": 4800,
+      "span_seconds": 299.94186926
+    },
+    {
+      "records": 4800,
+      "span_seconds": 299.9413271
+    },
+    {
+      "records": 4800,
+      "span_seconds": 299.94158793
+    },
+    {
+      "records": 3668,
+      "span_seconds": 229.19044018
+    }
+  ]
+}

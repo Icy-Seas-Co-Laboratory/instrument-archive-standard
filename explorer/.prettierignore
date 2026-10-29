@@ -1,0 +1,8 @@
+node_modules
+.svelte-kit
+build
+package-lock.json
+.e2e
+playwright-report
+test-results
+docs/screenshots

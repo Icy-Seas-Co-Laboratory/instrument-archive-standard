@@ -1,0 +1,1 @@
+{"version": "0.2.0", "live_layout": "compact", "sealed_format": "parquet", "retention": "source-reference", "qc": "sample-local-on-read-v1"}

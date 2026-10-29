@@ -1,0 +1,26 @@
+{
+  "mode": "A",
+  "conversion": {
+    "wall_seconds": 9.327002000063658,
+    "cpu_seconds": 9.290823999999999,
+    "rss_initial_bytes": 38076416,
+    "rss_sampled_peak_bytes": 53788672,
+    "rss_sampled_peak_increment_bytes": 15712256,
+    "process_lifetime_peak_rss_bytes": 53788672,
+    "rss_sampling_interval_seconds": 0.01
+  },
+  "finalization": {
+    "wall_seconds": 0.15289283310994506,
+    "cpu_seconds": 0.15247300000000052,
+    "rss_initial_bytes": 53755904,
+    "rss_sampled_peak_bytes": 55574528,
+    "rss_sampled_peak_increment_bytes": 1818624,
+    "process_lifetime_peak_rss_bytes": 55574528,
+    "rss_sampling_interval_seconds": 0.01
+  },
+  "bytes": 206812490,
+  "details": [],
+  "records_from_baseline": 84911,
+  "compression_level": null,
+  "row_group_seconds": null
+}

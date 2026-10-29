@@ -1,0 +1,18 @@
+{
+  "mode": "C",
+  "conversion": {
+    "wall_seconds": 0.27747875009663403,
+    "cpu_seconds": 0.274579,
+    "rss_initial_bytes": 38289408,
+    "rss_sampled_peak_bytes": 43892736,
+    "rss_sampled_peak_increment_bytes": 5603328,
+    "process_lifetime_peak_rss_bytes": 43892736,
+    "rss_sampling_interval_seconds": 0.01
+  },
+  "finalization": null,
+  "bytes": 8698818,
+  "details": [],
+  "records_from_baseline": null,
+  "compression_level": 6,
+  "row_group_seconds": null
+}

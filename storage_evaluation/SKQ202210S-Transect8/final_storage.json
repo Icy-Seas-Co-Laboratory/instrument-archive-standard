@@ -1,0 +1,17 @@
+{
+  "source_bytes": 536681383,
+  "archive_bytes": 865913817,
+  "expansion_ratio": 1.6134597629595808,
+  "components": {
+    "other": 399933,
+    "source": 536681383,
+    "parquet": 328832501
+  },
+  "files": 772,
+  "compact_inline_segments_bytes": 1553424384,
+  "compact_reference_segments_bytes": 982163456,
+  "parquet_segments_bytes": 328832501,
+  "removed_duplicate_payload_bytes": 536662864,
+  "referenced_records": 4812716,
+  "conversion_seconds": 1103.2586775000673
+}

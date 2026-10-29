@@ -1,0 +1,6 @@
+{
+  "action": "stream_ingest",
+  "population": "/Users/tbkelly/Documents/GitHub/telemetry-archive-standard/storage_evaluation/benchmark_1800s/A_current_sqlite",
+  "destination": "/Users/tbkelly/Documents/GitHub/telemetry-archive-standard/storage_evaluation/streaming_ingestion/compact",
+  "layout": "compact"
+}

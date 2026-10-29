@@ -1,0 +1,11 @@
+{
+  "archive_bytes": 12563949836,
+  "source_bytes": 536681383,
+  "expansion_including_retained_sources": 23.41,
+  "segments": 95,
+  "conversion_seconds": 855.484,
+  "records_per_second": 5625.7,
+  "configuration_bytes": 55973,
+  "configuration_lines": 1489,
+  "measurement_scope": "One local reference conversion; not a cross-machine benchmark"
+}

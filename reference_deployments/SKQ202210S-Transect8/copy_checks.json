@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "errors": [],
+  "original_restored": true,
+  "copy_method": "APFS clone via cp -cR",
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "segments": 95
+  },
+  "original_unavailable_during_checks": true,
+  "rebuilt_segments": 95,
+  "copied_query_checks_passed": true
+}

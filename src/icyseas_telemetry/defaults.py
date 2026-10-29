@@ -1,0 +1,8 @@
+"""Storage defaults; scientific definitions remain in instruments.toml."""
+
+COMPRESSION_LEVEL = 3
+ROW_GROUP_SECONDS = 300
+MAX_TIME_GROUP_ROWS = 65_536
+UNTIMED_GROUP_ROWS = 4096
+SEGMENT_SECONDS = 3600
+MAX_SEGMENT_BYTES = 128 * 1024 * 1024

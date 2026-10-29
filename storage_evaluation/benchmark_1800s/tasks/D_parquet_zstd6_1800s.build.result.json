@@ -1,0 +1,162 @@
+{
+  "mode": "D",
+  "conversion": {
+    "wall_seconds": 3.1271567090880126,
+    "cpu_seconds": 3.1298559999999997,
+    "rss_initial_bytes": 37928960,
+    "rss_sampled_peak_bytes": 253100032,
+    "rss_sampled_peak_increment_bytes": 215171072,
+    "process_lifetime_peak_rss_bytes": 253100032,
+    "rss_sampling_interval_seconds": 0.01
+  },
+  "finalization": {
+    "wall_seconds": 0.018740207888185978,
+    "cpu_seconds": 0.01831399999999972,
+    "rss_initial_bytes": 253067264,
+    "rss_sampled_peak_bytes": 253263872,
+    "rss_sampled_peak_increment_bytes": 196608,
+    "process_lifetime_peak_rss_bytes": 253263872,
+    "rss_sampling_interval_seconds": 0.01
+  },
+  "bytes": 7838945,
+  "details": [
+    {
+      "file": "streams/ad1216.01.samples/000001.parquet",
+      "row_group_rows": 901,
+      "target_row_group_seconds": 1800,
+      "sealing": {
+        "records": 900,
+        "bytes": 122857,
+        "row_group_size": 901,
+        "compression_level": 6,
+        "encode_seconds": 0.019295291043817997,
+        "verify_seconds": 0.021455750102177262,
+        "seconds": 0.0407515000551939,
+        "physical_sha256": "f2ee8ee7c591c5b75a63c57515b6851cda9777f59f3d9490e86ef037dabf5b4b"
+      }
+    },
+    {
+      "file": "streams/altimeter.01.samples/000001.parquet",
+      "row_group_rows": 5076,
+      "target_row_group_seconds": 1800,
+      "sealing": {
+        "records": 5075,
+        "bytes": 221813,
+        "row_group_size": 5076,
+        "compression_level": 6,
+        "encode_seconds": 0.036964750150218606,
+        "verify_seconds": 0.0469113748986274,
+        "seconds": 0.08387650013901293,
+        "physical_sha256": "1de81d307ce27e73e5b729377b534f2c0ec2c55b334485d06ecf789a11d6818c"
+      }
+    },
+    {
+      "file": "streams/ctd.01.samples/000001.parquet",
+      "row_group_rows": 28801,
+      "target_row_group_seconds": 1800,
+      "sealing": {
+        "records": 28799,
+        "bytes": 2926176,
+        "row_group_size": 28801,
+        "compression_level": 6,
+        "encode_seconds": 0.525565667077899,
+        "verify_seconds": 0.6373372080270201,
+        "seconds": 1.1629035829100758,
+        "physical_sha256": "e55ba833fcece4a3ca94a6f9469325b7dbd3e4ac6c1da1423cf2fbc242dc9a61"
+      }
+    },
+    {
+      "file": "streams/ctd.02.samples/000001.parquet",
+      "row_group_rows": 28801,
+      "target_row_group_seconds": 1800,
+      "sealing": {
+        "records": 28800,
+        "bytes": 2885666,
+        "row_group_size": 28801,
+        "compression_level": 6,
+        "encode_seconds": 0.5141532497946173,
+        "verify_seconds": 0.6295670000836253,
+        "seconds": 1.1437208328861743,
+        "physical_sha256": "3881204b0a388a0739e44b085107c17c1e0158307d605ed1c9bd38a39d8553e1"
+      }
+    },
+    {
+      "file": "streams/flowmeter.01.samples/000001.parquet",
+      "row_group_rows": 14400,
+      "target_row_group_seconds": 1800,
+      "sealing": {
+        "records": 14399,
+        "bytes": 696956,
+        "row_group_size": 14400,
+        "compression_level": 6,
+        "encode_seconds": 0.11686820792965591,
+        "verify_seconds": 0.15654624998569489,
+        "seconds": 0.2734149999450892,
+        "physical_sha256": "882c9e9075e6e8e5fef351c7c3837133fd6c1d69b57b4983eb06a07fdcbdc5ae"
+      }
+    },
+    {
+      "file": "streams/fluorometer.01.samples/000001.parquet",
+      "row_group_rows": 1597,
+      "target_row_group_seconds": 1800,
+      "sealing": {
+        "records": 1596,
+        "bytes": 135142,
+        "row_group_size": 1597,
+        "compression_level": 6,
+        "encode_seconds": 0.023326874943450093,
+        "verify_seconds": 0.031155207892879844,
+        "seconds": 0.05448233289644122,
+        "physical_sha256": "8216ff150eb1e81702ee357ee1e686ca07c25795544ad951ddd745d57025b13d"
+      }
+    },
+    {
+      "file": "streams/fluorometer.02.samples/000001.parquet",
+      "row_group_rows": 1594,
+      "target_row_group_seconds": 1800,
+      "sealing": {
+        "records": 1594,
+        "bytes": 137544,
+        "row_group_size": 1594,
+        "compression_level": 6,
+        "encode_seconds": 0.023226124932989478,
+        "verify_seconds": 0.03093004203401506,
+        "seconds": 0.054156542057171464,
+        "physical_sha256": "cd8fe467825499a085a8990155e520e5e88d2f319c707d2d051408a80348bd20"
+      }
+    },
+    {
+      "file": "streams/gps.01.samples/000001.parquet",
+      "row_group_rows": 1801,
+      "target_row_group_seconds": 1800,
+      "sealing": {
+        "records": 1800,
+        "bytes": 313524,
+        "row_group_size": 1801,
+        "compression_level": 6,
+        "encode_seconds": 0.05864216713234782,
+        "verify_seconds": 0.08896579197607934,
+        "seconds": 0.14760841708630323,
+        "physical_sha256": "6fbb8e9a945c9b39aa17674490ee3d6ad60e8eb262562eb02b8e5b97eadecac8"
+      }
+    },
+    {
+      "file": "streams/inclinometer.01.samples/000001.parquet",
+      "row_group_rows": 2262,
+      "target_row_group_seconds": 1800,
+      "sealing": {
+        "records": 1948,
+        "bytes": 262160,
+        "row_group_size": 2262,
+        "compression_level": 6,
+        "encode_seconds": 0.04102158406749368,
+        "verify_seconds": 0.05124920792877674,
+        "seconds": 0.09227091702632606,
+        "physical_sha256": "fbf8d4cb80a4634fcb988b909748ba352979445aba287b3eccf1404e919cc613"
+      }
+    }
+  ],
+  "records_from_baseline": null,
+  "compression_level": 6,
+  "row_group_seconds": 1800
+}

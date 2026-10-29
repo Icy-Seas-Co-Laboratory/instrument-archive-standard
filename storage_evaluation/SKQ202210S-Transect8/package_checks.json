@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "wheel": "/Users/tbkelly/Documents/GitHub/telemetry-archive-standard/dist/icyseas_telemetry-0.2.0-py3-none-any.whl",
+  "wheel_sha256": "ba0938dd7935e7414eb221ea08b74a934cfb53dd420abf00576ba1a34814ec9f",
+  "modules_match_source": 27,
+  "isolated_installed_wheel_query": {
+    "module": "/var/folders/zv/3z3l_ng961x__d000md_m7sh0000gn/T/tas-wheel-x1_qs6z3/icyseas_telemetry/__init__.py",
+    "value": 12.4745,
+    "event_time_ns": 1658448610404891010
+  }
+}

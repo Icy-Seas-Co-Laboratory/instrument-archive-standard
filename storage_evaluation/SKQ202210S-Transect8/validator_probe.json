@@ -1,0 +1,9 @@
+{
+  "scope": "read-only completed single Parquet segment from unfinished output; not full archive validation",
+  "segment": "streams/ctd.01.samples/000031.parquet",
+  "events": 49955,
+  "logical_samples": 299730,
+  "source_files_hashed": 577,
+  "seconds": 1.9454676660243422,
+  "source_or_pending_output_modified": false
+}

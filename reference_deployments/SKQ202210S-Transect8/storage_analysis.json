@@ -1,0 +1,92 @@
+{
+  "objects_bytes": {
+    "qc_results": 2451136512,
+    "records": 3302174720,
+    "records_event_time": 90943488,
+    "records_receive_time": 46456832,
+    "samples": 2623111168,
+    "samples_channel_time": 1065357312,
+    "segment_meta": 389120,
+    "sqlite_autoindex_qc_results_1": 1464889344,
+    "sqlite_autoindex_records_1": 62775296,
+    "sqlite_autoindex_samples_1": 919060480,
+    "sqlite_autoindex_segment_meta_1": 389120,
+    "sqlite_schema": 389120
+  },
+  "unused_bytes": {
+    "qc_results": 28169508,
+    "records": 143404426,
+    "records_event_time": 11788906,
+    "records_receive_time": 5934310,
+    "samples": 30405777,
+    "samples_channel_time": 114075266,
+    "segment_meta": 362667,
+    "sqlite_autoindex_qc_results_1": 182318247,
+    "sqlite_autoindex_records_1": 8062873,
+    "sqlite_autoindex_samples_1": 114460169,
+    "sqlite_autoindex_segment_meta_1": 384370,
+    "sqlite_schema": 158935
+  },
+  "rows": {
+    "records": 4812716,
+    "samples": 25750239,
+    "qc_results": 51500478
+  },
+  "streams": {
+    "flowmeter.01.samples": {
+      "bytes": 1133502464,
+      "records": 800413,
+      "segments": 9,
+      "representative": "reference_deployments/SKQ202210S-Transect8/archive/streams/flowmeter.01.samples/000007.sqlite"
+    },
+    "inclinometer.01.samples": {
+      "bytes": 722755584,
+      "records": 194172,
+      "segments": 6,
+      "representative": "reference_deployments/SKQ202210S-Transect8/archive/streams/inclinometer.01.samples/000002.sqlite"
+    },
+    "altimeter.01.samples": {
+      "bytes": 270802944,
+      "records": 282156,
+      "segments": 3,
+      "representative": "reference_deployments/SKQ202210S-Transect8/archive/streams/altimeter.01.samples/000002.sqlite"
+    },
+    "ad1216.01.samples": {
+      "bytes": 139243520,
+      "records": 49877,
+      "segments": 2,
+      "representative": "reference_deployments/SKQ202210S-Transect8/archive/streams/ad1216.01.samples/000001.sqlite"
+    },
+    "gps.01.samples": {
+      "bytes": 632012800,
+      "records": 99821,
+      "segments": 5,
+      "representative": "reference_deployments/SKQ202210S-Transect8/archive/streams/gps.01.samples/000002.sqlite"
+    },
+    "fluorometer.01.samples": {
+      "bytes": 256032768,
+      "records": 88515,
+      "segments": 2,
+      "representative": "reference_deployments/SKQ202210S-Transect8/archive/streams/fluorometer.01.samples/000001.sqlite"
+    },
+    "ctd.01.samples": {
+      "bytes": 4311896064,
+      "records": 1604960,
+      "segments": 33,
+      "representative": "reference_deployments/SKQ202210S-Transect8/archive/streams/ctd.01.samples/000024.sqlite"
+    },
+    "fluorometer.02.samples": {
+      "bytes": 250302464,
+      "records": 88351,
+      "segments": 2,
+      "representative": "reference_deployments/SKQ202210S-Transect8/archive/streams/fluorometer.02.samples/000001.sqlite"
+    },
+    "ctd.02.samples": {
+      "bytes": 4310523904,
+      "records": 1604451,
+      "segments": 33,
+      "representative": "reference_deployments/SKQ202210S-Transect8/archive/streams/ctd.02.samples/000011.sqlite"
+    }
+  },
+  "archive_bytes": 12563949836
+}

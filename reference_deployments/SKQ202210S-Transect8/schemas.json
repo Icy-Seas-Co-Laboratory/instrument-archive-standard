@@ -1,0 +1,2166 @@
+{
+  "schema_scope": "publisher, checked against every file",
+  "publishers": {
+    "AD1216 Publisher": {
+      "file_count": 6,
+      "records": 49877,
+      "canonical_header": [
+        "Time",
+        "Raw Oxygen [V]",
+        "Raw PAR [V]",
+        "Raw pH [V]",
+        "Raw Redox [V]",
+        "Received Checksum",
+        "Computed Checksum"
+      ],
+      "header_variants": [
+        {
+          "fields": [
+            "Time",
+            "Raw Oxygen [V]",
+            "Raw PAR [V]",
+            "Raw pH [V]",
+            "Raw Redox [V]",
+            "Received Checksum",
+            "Computed Checksum"
+          ],
+          "occurrences": 2
+        }
+      ],
+      "data_column_counts": {
+        "7": 49877
+      },
+      "columns": [
+        {
+          "index": 0,
+          "header": "Time",
+          "interpretation": "native LabVIEW seconds since 1904-01-01; clock zone unconfirmed"
+        },
+        {
+          "index": 1,
+          "header": "Raw Oxygen [V]",
+          "present": 49877,
+          "missing": 0,
+          "numeric": 49877,
+          "nonfinite": 0,
+          "text": 0,
+          "min": 1.526251526251526,
+          "max": 3.014652014652015,
+          "text_examples": [],
+          "absent_due_to_short_row": 0
+        },
+        {
+          "index": 2,
+          "header": "Raw PAR [V]",
+          "present": 49877,
+          "missing": 0,
+          "numeric": 49877,
+          "nonfinite": 0,
+          "text": 0,
+          "min": 0.0,
+          "max": 4.241758241758242,
+          "text_examples": [],
+          "absent_due_to_short_row": 0
+        },
+        {
+          "index": 3,
+          "header": "Raw pH [V]",
+          "present": 49877,
+          "missing": 0,
+          "numeric": 49877,
+          "nonfinite": 0,
+          "text": 0,
+          "min": 2.525030525030525,
+          "max": 3.236874236874237,
+          "text_examples": [],
+          "absent_due_to_short_row": 0
+        },
+        {
+          "index": 4,
+          "header": "Raw Redox [V]",
+          "present": 49877,
+          "missing": 0,
+          "numeric": 49877,
+          "nonfinite": 0,
+          "text": 0,
+          "min": 1.553113553113553,
+          "max": 2.181929181929182,
+          "text_examples": [],
+          "absent_due_to_short_row": 0
+        },
+        {
+          "index": 5,
+          "header": "Received Checksum",
+          "present": 49877,
+          "missing": 0,
+          "numeric": 49877,
+          "nonfinite": 0,
+          "text": 0,
+          "min": 0.0,
+          "max": 255.0,
+          "text_examples": [],
+          "absent_due_to_short_row": 0
+        },
+        {
+          "index": 6,
+          "header": "Computed Checksum",
+          "present": 49877,
+          "missing": 0,
+          "numeric": 49877,
+          "nonfinite": 0,
+          "text": 0,
+          "min": 0.0,
+          "max": 255.0,
+          "text_examples": [],
+          "absent_due_to_short_row": 0
+        }
+      ],
+      "checksum_comparison": {
+        "compared": 49877,
+        "match": 49877
+      },
+      "message_types": {},
+      "numeric_summary_note": "Non-timestamp numeric extrema use float64 for descriptive profiling; original bytes and exact native timestamp tokens are preserved.",
+      "header_evidence": [
+        {
+          "path": "AD1216 Publisher/AD1216 Publisher-2022-07-21 18-23-43.543.csv",
+          "headers": [
+            [
+              "Time",
+              "Raw Oxygen [V]",
+              "Raw PAR [V]",
+              "Raw pH [V]",
+              "Raw Redox [V]",
+              "Received Checksum",
+              "Computed Checksum"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        },
+        {
+          "path": "AD1216 Publisher/AD1216 Publisher-2022-07-22 17-17-54.205.csv",
+          "headers": [
+            [
+              "Time",
+              "Raw Oxygen [V]",
+              "Raw PAR [V]",
+              "Raw pH [V]",
+              "Raw Redox [V]",
+              "Received Checksum",
+              "Computed Checksum"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        }
+      ],
+      "timestamp_fractional_digit_counts": {
+        "3": 38,
+        "4": 5,
+        "5": 75,
+        "6": 1421,
+        "7": 4342,
+        "8": 43996
+      }
+    },
+    "Altimeter Publisher": {
+      "file_count": 13,
+      "records": 282156,
+      "canonical_header": [
+        "Timestamp",
+        "Altitude"
+      ],
+      "header_variants": [
+        {
+          "fields": [
+            "Timestamp",
+            "Altitude"
+          ],
+          "occurrences": 6
+        }
+      ],
+      "data_column_counts": {
+        "2": 282156
+      },
+      "columns": [
+        {
+          "index": 0,
+          "header": "Timestamp",
+          "interpretation": "native LabVIEW seconds since 1904-01-01; clock zone unconfirmed"
+        },
+        {
+          "index": 1,
+          "header": "Altitude",
+          "present": 282156,
+          "missing": 0,
+          "numeric": 282156,
+          "nonfinite": 0,
+          "text": 0,
+          "min": 0.0,
+          "max": 97.998,
+          "text_examples": [],
+          "absent_due_to_short_row": 0
+        }
+      ],
+      "checksum_comparison": {},
+      "message_types": {},
+      "numeric_summary_note": "Non-timestamp numeric extrema use float64 for descriptive profiling; original bytes and exact native timestamp tokens are preserved.",
+      "header_evidence": [
+        {
+          "path": "Altimeter Publisher/Altimeter Publisher-2022-07-21 18-07-07.274.csv",
+          "headers": [
+            [
+              "Timestamp",
+              "Altitude"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        },
+        {
+          "path": "Altimeter Publisher/Altimeter Publisher-2022-07-21 18-13-35.750.csv",
+          "headers": [
+            [
+              "Timestamp",
+              "Altitude"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        },
+        {
+          "path": "Altimeter Publisher/Altimeter Publisher-2022-07-21 18-15-40.976.csv",
+          "headers": [
+            [
+              "Timestamp",
+              "Altitude"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        },
+        {
+          "path": "Altimeter Publisher/Altimeter Publisher-2022-07-21 18-17-51.046.csv",
+          "headers": [
+            [
+              "Timestamp",
+              "Altitude"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        },
+        {
+          "path": "Altimeter Publisher/Altimeter Publisher-2022-07-21 18-20-49.974.csv",
+          "headers": [
+            [
+              "Timestamp",
+              "Altitude"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        },
+        {
+          "path": "Altimeter Publisher/Altimeter Publisher-2022-07-21 18-23-28.576.csv",
+          "headers": [
+            [
+              "Timestamp",
+              "Altitude"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        }
+      ],
+      "timestamp_fractional_digit_counts": {
+        "0": 1,
+        "2": 1,
+        "3": 3,
+        "4": 47,
+        "5": 711,
+        "6": 7937,
+        "7": 24350,
+        "8": 249106
+      }
+    },
+    "CTD 1 Publisher": {
+      "file_count": 228,
+      "records": 1604960,
+      "canonical_header": [
+        "Time",
+        "Temperature",
+        "Conductivity",
+        "Pressure",
+        "Depth",
+        "Salinity",
+        "Sound Velocity"
+      ],
+      "header_variants": [
+        {
+          "fields": [
+            "Time",
+            "Temperature",
+            "Conductivity",
+            "Pressure",
+            "Depth",
+            "Salinity",
+            "Sound Velocity"
+          ],
+          "occurrences": 8
+        }
+      ],
+      "data_column_counts": {
+        "7": 1604960
+      },
+      "columns": [
+        {
+          "index": 0,
+          "header": "Time",
+          "interpretation": "native LabVIEW seconds since 1904-01-01; clock zone unconfirmed"
+        },
+        {
+          "index": 1,
+          "header": "Temperature",
+          "present": 1604960,
+          "missing": 0,
+          "numeric": 1604960,
+          "nonfinite": 0,
+          "text": 0,
+          "min": 4.0405,
+          "max": 14.2039,
+          "text_examples": [],
+          "absent_due_to_short_row": 0
+        },
+        {
+          "index": 2,
+          "header": "Conductivity",
+          "present": 1604960,
+          "missing": 0,
+          "numeric": 1604960,
+          "nonfinite": 0,
+          "text": 0,
+          "min": 0.23757,
+          "max": 3.83523,
+          "text_examples": [],
+          "absent_due_to_short_row": 0
+        },
+        {
+          "index": 3,
+          "header": "Pressure",
+          "present": 1604960,
+          "missing": 0,
+          "numeric": 1604960,
+          "nonfinite": 0,
+          "text": 0,
+          "min": -0.224,
+          "max": 133.739,
+          "text_examples": [],
+          "absent_due_to_short_row": 0
+        },
+        {
+          "index": 4,
+          "header": "Depth",
+          "present": 1604960,
+          "missing": 0,
+          "numeric": 1604960,
+          "nonfinite": 0,
+          "text": 0,
+          "min": -0.222458208,
+          "max": 132.818474463,
+          "text_examples": [],
+          "absent_due_to_short_row": 0
+        },
+        {
+          "index": 5,
+          "header": "Salinity",
+          "present": 1604960,
+          "missing": 0,
+          "numeric": 1604960,
+          "nonfinite": 0,
+          "text": 0,
+          "min": 1.6678,
+          "max": 33.2718,
+          "text_examples": [],
+          "absent_due_to_short_row": 0
+        },
+        {
+          "index": 6,
+          "header": "Sound Velocity",
+          "present": 1604960,
+          "missing": 0,
+          "numeric": 1604960,
+          "nonfinite": 0,
+          "text": 0,
+          "min": 1456.341,
+          "max": 1498.768,
+          "text_examples": [],
+          "absent_due_to_short_row": 0
+        }
+      ],
+      "checksum_comparison": {},
+      "message_types": {},
+      "numeric_summary_note": "Non-timestamp numeric extrema use float64 for descriptive profiling; original bytes and exact native timestamp tokens are preserved.",
+      "header_evidence": [
+        {
+          "path": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 16-10-10.215.csv",
+          "headers": [
+            [
+              "Time",
+              "Temperature",
+              "Conductivity",
+              "Pressure",
+              "Depth",
+              "Salinity",
+              "Sound Velocity"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        },
+        {
+          "path": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 18-06-38.504.csv",
+          "headers": [
+            [
+              "Time",
+              "Temperature",
+              "Conductivity",
+              "Pressure",
+              "Depth",
+              "Salinity",
+              "Sound Velocity"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        },
+        {
+          "path": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 18-06-48.797.csv",
+          "headers": [
+            [
+              "Time",
+              "Temperature",
+              "Conductivity",
+              "Pressure",
+              "Depth",
+              "Salinity",
+              "Sound Velocity"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        },
+        {
+          "path": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 18-13-28.790.csv",
+          "headers": [
+            [
+              "Time",
+              "Temperature",
+              "Conductivity",
+              "Pressure",
+              "Depth",
+              "Salinity",
+              "Sound Velocity"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        },
+        {
+          "path": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 18-15-33.997.csv",
+          "headers": [
+            [
+              "Time",
+              "Temperature",
+              "Conductivity",
+              "Pressure",
+              "Depth",
+              "Salinity",
+              "Sound Velocity"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        },
+        {
+          "path": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 18-17-44.932.csv",
+          "headers": [
+            [
+              "Time",
+              "Temperature",
+              "Conductivity",
+              "Pressure",
+              "Depth",
+              "Salinity",
+              "Sound Velocity"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        },
+        {
+          "path": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 18-20-43.879.csv",
+          "headers": [
+            [
+              "Time",
+              "Temperature",
+              "Conductivity",
+              "Pressure",
+              "Depth",
+              "Salinity",
+              "Sound Velocity"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        },
+        {
+          "path": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 18-23-21.216.csv",
+          "headers": [
+            [
+              "Time",
+              "Temperature",
+              "Conductivity",
+              "Pressure",
+              "Depth",
+              "Salinity",
+              "Sound Velocity"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        }
+      ],
+      "timestamp_fractional_digit_counts": {
+        "0": 2,
+        "1": 1,
+        "2": 2,
+        "3": 28,
+        "4": 274,
+        "5": 3850,
+        "6": 44680,
+        "7": 139699,
+        "8": 1416424
+      }
+    },
+    "CTD 2 Publisher": {
+      "file_count": 227,
+      "records": 1604451,
+      "canonical_header": [
+        "Time",
+        "Temperature",
+        "Conductivity",
+        "Pressure",
+        "Depth",
+        "Salinity",
+        "Sound Velocity"
+      ],
+      "header_variants": [
+        {
+          "fields": [
+            "Time",
+            "Temperature",
+            "Conductivity",
+            "Pressure",
+            "Depth",
+            "Salinity",
+            "Sound Velocity"
+          ],
+          "occurrences": 8
+        }
+      ],
+      "data_column_counts": {
+        "7": 1604451
+      },
+      "columns": [
+        {
+          "index": 0,
+          "header": "Time",
+          "interpretation": "native LabVIEW seconds since 1904-01-01; clock zone unconfirmed"
+        },
+        {
+          "index": 1,
+          "header": "Temperature",
+          "present": 1604451,
+          "missing": 0,
+          "numeric": 1604451,
+          "nonfinite": 0,
+          "text": 0,
+          "min": 4.0413,
+          "max": 14.2041,
+          "text_examples": [],
+          "absent_due_to_short_row": 0
+        },
+        {
+          "index": 2,
+          "header": "Conductivity",
+          "present": 1604451,
+          "missing": 0,
+          "numeric": 1604451,
+          "nonfinite": 0,
+          "text": 0,
+          "min": 0.19099,
+          "max": 3.834,
+          "text_examples": [],
+          "absent_due_to_short_row": 0
+        },
+        {
+          "index": 3,
+          "header": "Pressure",
+          "present": 1604451,
+          "missing": 0,
+          "numeric": 1604451,
+          "nonfinite": 0,
+          "text": 0,
+          "min": -0.253,
+          "max": 134.094,
+          "text_examples": [],
+          "absent_due_to_short_row": 0
+        },
+        {
+          "index": 4,
+          "header": "Depth",
+          "present": 1604451,
+          "missing": 0,
+          "numeric": 1604451,
+          "nonfinite": 0,
+          "text": 0,
+          "min": -0.251258601,
+          "max": 133.171030998,
+          "text_examples": [],
+          "absent_due_to_short_row": 0
+        },
+        {
+          "index": 5,
+          "header": "Salinity",
+          "present": 1604451,
+          "missing": 0,
+          "numeric": 1604451,
+          "nonfinite": 0,
+          "text": 0,
+          "min": 1.3169,
+          "max": 33.2576,
+          "text_examples": [],
+          "absent_due_to_short_row": 0
+        },
+        {
+          "index": 6,
+          "header": "Sound Velocity",
+          "present": 1604451,
+          "missing": 0,
+          "numeric": 1604451,
+          "nonfinite": 0,
+          "text": 0,
+          "min": 1456.097,
+          "max": 1498.759,
+          "text_examples": [],
+          "absent_due_to_short_row": 0
+        }
+      ],
+      "checksum_comparison": {},
+      "message_types": {},
+      "numeric_summary_note": "Non-timestamp numeric extrema use float64 for descriptive profiling; original bytes and exact native timestamp tokens are preserved.",
+      "header_evidence": [
+        {
+          "path": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 16-10-12.579.csv",
+          "headers": [
+            [
+              "Time",
+              "Temperature",
+              "Conductivity",
+              "Pressure",
+              "Depth",
+              "Salinity",
+              "Sound Velocity"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        },
+        {
+          "path": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 18-06-52.023.csv",
+          "headers": [
+            [
+              "Time",
+              "Temperature",
+              "Conductivity",
+              "Pressure",
+              "Depth",
+              "Salinity",
+              "Sound Velocity"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        },
+        {
+          "path": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 18-13-30.603.csv",
+          "headers": [
+            [
+              "Time",
+              "Temperature",
+              "Conductivity",
+              "Pressure",
+              "Depth",
+              "Salinity",
+              "Sound Velocity"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        },
+        {
+          "path": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 18-15-36.315.csv",
+          "headers": [
+            [
+              "Time",
+              "Temperature",
+              "Conductivity",
+              "Pressure",
+              "Depth",
+              "Salinity",
+              "Sound Velocity"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        },
+        {
+          "path": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 18-17-46.914.csv",
+          "headers": [
+            [
+              "Time",
+              "Temperature",
+              "Conductivity",
+              "Pressure",
+              "Depth",
+              "Salinity",
+              "Sound Velocity"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        },
+        {
+          "path": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 18-20-45.663.csv",
+          "headers": [
+            [
+              "Time",
+              "Temperature",
+              "Conductivity",
+              "Pressure",
+              "Depth",
+              "Salinity",
+              "Sound Velocity"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        },
+        {
+          "path": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 18-23-23.064.csv",
+          "headers": [
+            [
+              "Time",
+              "Temperature",
+              "Conductivity",
+              "Pressure",
+              "Depth",
+              "Salinity",
+              "Sound Velocity"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        },
+        {
+          "path": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 17-17-41.038.csv",
+          "headers": [
+            [
+              "Time",
+              "Temperature",
+              "Conductivity",
+              "Pressure",
+              "Depth",
+              "Salinity",
+              "Sound Velocity"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        }
+      ],
+      "timestamp_fractional_digit_counts": {
+        "3": 28,
+        "4": 316,
+        "5": 3909,
+        "6": 44365,
+        "7": 139478,
+        "8": 1416355
+      }
+    },
+    "Flowmeter Publisher": {
+      "file_count": 32,
+      "records": 800413,
+      "canonical_header": [
+        "Timestamp",
+        "Horizontal Speed",
+        "Vertical Speed"
+      ],
+      "header_variants": [
+        {
+          "fields": [
+            "Timestamp",
+            "Horizontal Speed",
+            "Vertical Speed"
+          ],
+          "occurrences": 7
+        }
+      ],
+      "data_column_counts": {
+        "3": 800413
+      },
+      "columns": [
+        {
+          "index": 0,
+          "header": "Timestamp",
+          "interpretation": "native LabVIEW seconds since 1904-01-01; clock zone unconfirmed"
+        },
+        {
+          "index": 1,
+          "header": "Horizontal Speed",
+          "present": 800413,
+          "missing": 0,
+          "numeric": 800413,
+          "nonfinite": 0,
+          "text": 0,
+          "min": -509.0,
+          "max": 331.0,
+          "text_examples": [],
+          "absent_due_to_short_row": 0
+        },
+        {
+          "index": 2,
+          "header": "Vertical Speed",
+          "present": 800413,
+          "missing": 0,
+          "numeric": 800413,
+          "nonfinite": 0,
+          "text": 0,
+          "min": 61.0,
+          "max": 2937.0,
+          "text_examples": [],
+          "absent_due_to_short_row": 0
+        }
+      ],
+      "checksum_comparison": {},
+      "message_types": {},
+      "numeric_summary_note": "Non-timestamp numeric extrema use float64 for descriptive profiling; original bytes and exact native timestamp tokens are preserved.",
+      "header_evidence": [
+        {
+          "path": "Flowmeter Publisher/Flowmeter Publisher-2022-07-21 18-07-09.011.csv",
+          "headers": [
+            [
+              "Timestamp",
+              "Horizontal Speed",
+              "Vertical Speed"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        },
+        {
+          "path": "Flowmeter Publisher/Flowmeter Publisher-2022-07-21 18-13-37.574.csv",
+          "headers": [
+            [
+              "Timestamp",
+              "Horizontal Speed",
+              "Vertical Speed"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        },
+        {
+          "path": "Flowmeter Publisher/Flowmeter Publisher-2022-07-21 18-15-43.444.csv",
+          "headers": [
+            [
+              "Timestamp",
+              "Horizontal Speed",
+              "Vertical Speed"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        },
+        {
+          "path": "Flowmeter Publisher/Flowmeter Publisher-2022-07-21 18-17-53.127.csv",
+          "headers": [
+            [
+              "Timestamp",
+              "Horizontal Speed",
+              "Vertical Speed"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        },
+        {
+          "path": "Flowmeter Publisher/Flowmeter Publisher-2022-07-21 18-20-52.342.csv",
+          "headers": [
+            [
+              "Timestamp",
+              "Horizontal Speed",
+              "Vertical Speed"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        },
+        {
+          "path": "Flowmeter Publisher/Flowmeter Publisher-2022-07-21 18-23-30.198.csv",
+          "headers": [
+            [
+              "Timestamp",
+              "Horizontal Speed",
+              "Vertical Speed"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        },
+        {
+          "path": "Flowmeter Publisher/Flowmeter Publisher-2022-07-22 17-17-47.392.csv",
+          "headers": [
+            [
+              "Timestamp",
+              "Horizontal Speed",
+              "Vertical Speed"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        }
+      ],
+      "timestamp_fractional_digit_counts": {
+        "0": 1,
+        "2": 1,
+        "3": 13,
+        "4": 142,
+        "5": 1790,
+        "6": 21854,
+        "7": 69063,
+        "8": 707549
+      }
+    },
+    "Fluorometer 1 Publisher": {
+      "file_count": 5,
+      "records": 88515,
+      "canonical_header": [
+        "Time",
+        "Chlorophyll Wavelength",
+        "Chlorophyll",
+        "FDOM Wavelenfth",
+        "FDOM",
+        "Phycocyanin Wavelength",
+        "Phycocyanin"
+      ],
+      "header_variants": [
+        {
+          "fields": [
+            "Time",
+            "Chlorophyll Wavelength",
+            "Chlorophyll",
+            "FDOM Wavelenfth",
+            "FDOM",
+            "Phycocyanin Wavelength",
+            "Phycocyanin"
+          ],
+          "occurrences": 2
+        }
+      ],
+      "data_column_counts": {
+        "7": 88515
+      },
+      "columns": [
+        {
+          "index": 0,
+          "header": "Time",
+          "interpretation": "native LabVIEW seconds since 1904-01-01; clock zone unconfirmed"
+        },
+        {
+          "index": 1,
+          "header": "Chlorophyll Wavelength",
+          "present": 88515,
+          "missing": 0,
+          "numeric": 88515,
+          "nonfinite": 0,
+          "text": 0,
+          "min": 695.0,
+          "max": 695.0,
+          "text_examples": [],
+          "absent_due_to_short_row": 0
+        },
+        {
+          "index": 2,
+          "header": "Chlorophyll",
+          "present": 88515,
+          "missing": 0,
+          "numeric": 88515,
+          "nonfinite": 0,
+          "text": 0,
+          "min": 49.0,
+          "max": 656.0,
+          "text_examples": [],
+          "absent_due_to_short_row": 0
+        },
+        {
+          "index": 3,
+          "header": "FDOM Wavelenfth",
+          "present": 88515,
+          "missing": 0,
+          "numeric": 88515,
+          "nonfinite": 0,
+          "text": 0,
+          "min": 460.0,
+          "max": 460.0,
+          "text_examples": [],
+          "absent_due_to_short_row": 0
+        },
+        {
+          "index": 4,
+          "header": "FDOM",
+          "present": 88515,
+          "missing": 0,
+          "numeric": 88515,
+          "nonfinite": 0,
+          "text": 0,
+          "min": 54.0,
+          "max": 127.0,
+          "text_examples": [],
+          "absent_due_to_short_row": 0
+        },
+        {
+          "index": 5,
+          "header": "Phycocyanin Wavelength",
+          "present": 88515,
+          "missing": 0,
+          "numeric": 88515,
+          "nonfinite": 0,
+          "text": 0,
+          "min": 680.0,
+          "max": 680.0,
+          "text_examples": [],
+          "absent_due_to_short_row": 0
+        },
+        {
+          "index": 6,
+          "header": "Phycocyanin",
+          "present": 88515,
+          "missing": 0,
+          "numeric": 88515,
+          "nonfinite": 0,
+          "text": 0,
+          "min": 43.0,
+          "max": 73.0,
+          "text_examples": [],
+          "absent_due_to_short_row": 0
+        }
+      ],
+      "checksum_comparison": {},
+      "message_types": {},
+      "numeric_summary_note": "Non-timestamp numeric extrema use float64 for descriptive profiling; original bytes and exact native timestamp tokens are preserved.",
+      "header_evidence": [
+        {
+          "path": "Fluorometer 1 Publisher/Fluorometer 1 Publisher-2022-07-21 18-13-46.003.csv",
+          "headers": [
+            [
+              "Time",
+              "Chlorophyll Wavelength",
+              "Chlorophyll",
+              "FDOM Wavelenfth",
+              "FDOM",
+              "Phycocyanin Wavelength",
+              "Phycocyanin"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        },
+        {
+          "path": "Fluorometer 1 Publisher/Fluorometer 1 Publisher-2022-07-21 18-23-39.885.csv",
+          "headers": [
+            [
+              "Time",
+              "Chlorophyll Wavelength",
+              "Chlorophyll",
+              "FDOM Wavelenfth",
+              "FDOM",
+              "Phycocyanin Wavelength",
+              "Phycocyanin"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        }
+      ],
+      "timestamp_fractional_digit_counts": {
+        "3": 2,
+        "4": 6,
+        "5": 213,
+        "6": 2537,
+        "7": 7624,
+        "8": 78133
+      }
+    },
+    "Fluorometer 2 Publisher": {
+      "file_count": 5,
+      "records": 88351,
+      "canonical_header": [
+        "Time",
+        "470nm",
+        "470 Scattering",
+        "532nm",
+        "532 Scattering",
+        "650nm",
+        "650 Scattering"
+      ],
+      "header_variants": [
+        {
+          "fields": [
+            "Time",
+            "470nm",
+            "470 Scattering",
+            "532nm",
+            "532 Scattering",
+            "650nm",
+            "650 Scattering"
+          ],
+          "occurrences": 2
+        }
+      ],
+      "data_column_counts": {
+        "7": 88351
+      },
+      "columns": [
+        {
+          "index": 0,
+          "header": "Time",
+          "interpretation": "native LabVIEW seconds since 1904-01-01; clock zone unconfirmed"
+        },
+        {
+          "index": 1,
+          "header": "470nm",
+          "present": 88351,
+          "missing": 0,
+          "numeric": 88351,
+          "nonfinite": 0,
+          "text": 0,
+          "min": 470.0,
+          "max": 470.0,
+          "text_examples": [],
+          "absent_due_to_short_row": 0
+        },
+        {
+          "index": 2,
+          "header": "470 Scattering",
+          "present": 88351,
+          "missing": 0,
+          "numeric": 88351,
+          "nonfinite": 0,
+          "text": 0,
+          "min": 30.0,
+          "max": 204.0,
+          "text_examples": [],
+          "absent_due_to_short_row": 0
+        },
+        {
+          "index": 3,
+          "header": "532nm",
+          "present": 88351,
+          "missing": 0,
+          "numeric": 88351,
+          "nonfinite": 0,
+          "text": 0,
+          "min": 532.0,
+          "max": 532.0,
+          "text_examples": [],
+          "absent_due_to_short_row": 0
+        },
+        {
+          "index": 4,
+          "header": "532 Scattering",
+          "present": 88351,
+          "missing": 0,
+          "numeric": 88351,
+          "nonfinite": 0,
+          "text": 0,
+          "min": 95.0,
+          "max": 771.0,
+          "text_examples": [],
+          "absent_due_to_short_row": 0
+        },
+        {
+          "index": 5,
+          "header": "650nm",
+          "present": 88351,
+          "missing": 0,
+          "numeric": 88351,
+          "nonfinite": 0,
+          "text": 0,
+          "min": 650.0,
+          "max": 650.0,
+          "text_examples": [],
+          "absent_due_to_short_row": 0
+        },
+        {
+          "index": 6,
+          "header": "650 Scattering",
+          "present": 88351,
+          "missing": 0,
+          "numeric": 88351,
+          "nonfinite": 0,
+          "text": 0,
+          "min": 88.0,
+          "max": 1251.0,
+          "text_examples": [],
+          "absent_due_to_short_row": 0
+        }
+      ],
+      "checksum_comparison": {},
+      "message_types": {},
+      "numeric_summary_note": "Non-timestamp numeric extrema use float64 for descriptive profiling; original bytes and exact native timestamp tokens are preserved.",
+      "header_evidence": [
+        {
+          "path": "Fluorometer 2 Publisher/Fluorometer 2 Publisher-2022-07-21 18-13-47.679.csv",
+          "headers": [
+            [
+              "Time",
+              "470nm",
+              "470 Scattering",
+              "532nm",
+              "532 Scattering",
+              "650nm",
+              "650 Scattering"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        },
+        {
+          "path": "Fluorometer 2 Publisher/Fluorometer 2 Publisher-2022-07-21 18-23-41.737.csv",
+          "headers": [
+            [
+              "Time",
+              "470nm",
+              "470 Scattering",
+              "532nm",
+              "532 Scattering",
+              "650nm",
+              "650 Scattering"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        }
+      ],
+      "timestamp_fractional_digit_counts": {
+        "0": 1,
+        "1": 1,
+        "3": 1,
+        "4": 10,
+        "5": 209,
+        "6": 2487,
+        "7": 7674,
+        "8": 77968
+      }
+    },
+    "GPS Publisher": {
+      "file_count": 19,
+      "records": 99821,
+      "canonical_header": [
+        "Time",
+        "Message Type",
+        "UTC DateTime",
+        "Latitude",
+        "Latitude Hemisphere",
+        "Longitude",
+        "Longitude Hemisphere",
+        "Quality",
+        "Number of Satellites",
+        "Horizontal Dilution Precision",
+        "Antenna Altitude",
+        "Antenna Altitude Unit",
+        "Undulation",
+        "Undulation Unit",
+        "Age",
+        "Age Unit",
+        "Station ID",
+        "Checksum"
+      ],
+      "header_variants": [
+        {
+          "fields": [
+            "Time",
+            "Message Type",
+            "UTC DateTime",
+            "Latitude",
+            "Latitude Hemisphere",
+            "Longitude",
+            "Longitude Hemisphere",
+            "Quality",
+            "Number of Satellites",
+            "Horizontal Dilution Precision",
+            "Antenna Altitude",
+            "Antenna Altitude Unit",
+            "Undulation",
+            "Undulation Unit",
+            "Age",
+            "Age Unit",
+            "Station ID",
+            "Checksum"
+          ],
+          "occurrences": 3
+        }
+      ],
+      "data_column_counts": {
+        "18": 99821
+      },
+      "columns": [
+        {
+          "index": 0,
+          "header": "Time",
+          "interpretation": "native LabVIEW seconds since 1904-01-01; clock zone unconfirmed"
+        },
+        {
+          "index": 1,
+          "header": "Message Type",
+          "present": 99821,
+          "missing": 0,
+          "numeric": 0,
+          "nonfinite": 0,
+          "text": 99821,
+          "min": null,
+          "max": null,
+          "text_examples": [
+            "GPGGA"
+          ],
+          "absent_due_to_short_row": 0
+        },
+        {
+          "index": 2,
+          "header": "UTC DateTime",
+          "present": 99821,
+          "missing": 0,
+          "numeric": 99821,
+          "nonfinite": 0,
+          "text": 0,
+          "min": 0.47,
+          "max": 235959.47,
+          "text_examples": [],
+          "absent_due_to_short_row": 0
+        },
+        {
+          "index": 3,
+          "header": "Latitude",
+          "present": 99821,
+          "missing": 0,
+          "numeric": 99821,
+          "nonfinite": 0,
+          "text": 0,
+          "min": 5747.409901,
+          "max": 5952.16064,
+          "text_examples": [],
+          "absent_due_to_short_row": 0
+        },
+        {
+          "index": 4,
+          "header": "Latitude Hemisphere",
+          "present": 99821,
+          "missing": 0,
+          "numeric": 0,
+          "nonfinite": 0,
+          "text": 99821,
+          "min": null,
+          "max": null,
+          "text_examples": [
+            "N"
+          ],
+          "absent_due_to_short_row": 0
+        },
+        {
+          "index": 5,
+          "header": "Longitude",
+          "present": 99821,
+          "missing": 0,
+          "numeric": 99821,
+          "nonfinite": 0,
+          "text": 0,
+          "min": 14729.728344,
+          "max": 14929.197651,
+          "text_examples": [],
+          "absent_due_to_short_row": 0
+        },
+        {
+          "index": 6,
+          "header": "Longitude Hemisphere",
+          "present": 99821,
+          "missing": 0,
+          "numeric": 0,
+          "nonfinite": 0,
+          "text": 99821,
+          "min": null,
+          "max": null,
+          "text_examples": [
+            "W"
+          ],
+          "absent_due_to_short_row": 0
+        },
+        {
+          "index": 7,
+          "header": "Quality",
+          "present": 99821,
+          "missing": 0,
+          "numeric": 99821,
+          "nonfinite": 0,
+          "text": 0,
+          "min": 2.0,
+          "max": 2.0,
+          "text_examples": [],
+          "absent_due_to_short_row": 0
+        },
+        {
+          "index": 8,
+          "header": "Number of Satellites",
+          "present": 99821,
+          "missing": 0,
+          "numeric": 99821,
+          "nonfinite": 0,
+          "text": 0,
+          "min": 6.0,
+          "max": 12.0,
+          "text_examples": [],
+          "absent_due_to_short_row": 0
+        },
+        {
+          "index": 9,
+          "header": "Horizontal Dilution Precision",
+          "present": 99821,
+          "missing": 0,
+          "numeric": 99821,
+          "nonfinite": 0,
+          "text": 0,
+          "min": 0.7,
+          "max": 5.9,
+          "text_examples": [],
+          "absent_due_to_short_row": 0
+        },
+        {
+          "index": 10,
+          "header": "Antenna Altitude",
+          "present": 99821,
+          "missing": 0,
+          "numeric": 99821,
+          "nonfinite": 0,
+          "text": 0,
+          "min": -0.88,
+          "max": 5.98,
+          "text_examples": [],
+          "absent_due_to_short_row": 0
+        },
+        {
+          "index": 11,
+          "header": "Antenna Altitude Unit",
+          "present": 99821,
+          "missing": 0,
+          "numeric": 0,
+          "nonfinite": 0,
+          "text": 99821,
+          "min": null,
+          "max": null,
+          "text_examples": [
+            "M"
+          ],
+          "absent_due_to_short_row": 0
+        },
+        {
+          "index": 12,
+          "header": "Undulation",
+          "present": 99821,
+          "missing": 0,
+          "numeric": 99821,
+          "nonfinite": 0,
+          "text": 0,
+          "min": 7.93,
+          "max": 10.03,
+          "text_examples": [],
+          "absent_due_to_short_row": 0
+        },
+        {
+          "index": 13,
+          "header": "Undulation Unit",
+          "present": 99821,
+          "missing": 0,
+          "numeric": 0,
+          "nonfinite": 0,
+          "text": 99821,
+          "min": null,
+          "max": null,
+          "text_examples": [
+            "M"
+          ],
+          "absent_due_to_short_row": 0
+        },
+        {
+          "index": 14,
+          "header": "Age",
+          "present": 99821,
+          "missing": 0,
+          "numeric": 99821,
+          "nonfinite": 0,
+          "text": 0,
+          "min": 1.0,
+          "max": 1.4,
+          "text_examples": [],
+          "absent_due_to_short_row": 0
+        },
+        {
+          "index": 15,
+          "header": "Age Unit",
+          "present": 99821,
+          "missing": 0,
+          "numeric": 0,
+          "nonfinite": 0,
+          "text": 99821,
+          "min": null,
+          "max": null,
+          "text_examples": [
+            "seconds"
+          ],
+          "absent_due_to_short_row": 0
+        },
+        {
+          "index": 16,
+          "header": "Station ID",
+          "present": 99821,
+          "missing": 0,
+          "numeric": 99821,
+          "nonfinite": 0,
+          "text": 0,
+          "min": 1.0,
+          "max": 1.0,
+          "text_examples": [],
+          "absent_due_to_short_row": 0
+        },
+        {
+          "index": 17,
+          "header": "Checksum",
+          "present": 99821,
+          "missing": 0,
+          "numeric": 99821,
+          "nonfinite": 0,
+          "text": 0,
+          "min": 4.0,
+          "max": 69.0,
+          "text_examples": [],
+          "absent_due_to_short_row": 0
+        }
+      ],
+      "checksum_comparison": {},
+      "message_types": {
+        "GPGGA": 99821
+      },
+      "numeric_summary_note": "Non-timestamp numeric extrema use float64 for descriptive profiling; original bytes and exact native timestamp tokens are preserved.",
+      "header_evidence": [
+        {
+          "path": "GPS Publisher/GPS Publisher-2022-07-21 18-07-13.021.csv",
+          "headers": [
+            [
+              "Time",
+              "Message Type",
+              "UTC DateTime",
+              "Latitude",
+              "Latitude Hemisphere",
+              "Longitude",
+              "Longitude Hemisphere",
+              "Quality",
+              "Number of Satellites",
+              "Horizontal Dilution Precision",
+              "Antenna Altitude",
+              "Antenna Altitude Unit",
+              "Undulation",
+              "Undulation Unit",
+              "Age",
+              "Age Unit",
+              "Station ID",
+              "Checksum"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        },
+        {
+          "path": "GPS Publisher/GPS Publisher-2022-07-21 18-07-25.507.csv",
+          "headers": [
+            [
+              "Time",
+              "Message Type",
+              "UTC DateTime",
+              "Latitude",
+              "Latitude Hemisphere",
+              "Longitude",
+              "Longitude Hemisphere",
+              "Quality",
+              "Number of Satellites",
+              "Horizontal Dilution Precision",
+              "Antenna Altitude",
+              "Antenna Altitude Unit",
+              "Undulation",
+              "Undulation Unit",
+              "Age",
+              "Age Unit",
+              "Station ID",
+              "Checksum"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        },
+        {
+          "path": "GPS Publisher/GPS Publisher-2022-07-21 18-23-46.289.csv",
+          "headers": [
+            [
+              "Time",
+              "Message Type",
+              "UTC DateTime",
+              "Latitude",
+              "Latitude Hemisphere",
+              "Longitude",
+              "Longitude Hemisphere",
+              "Quality",
+              "Number of Satellites",
+              "Horizontal Dilution Precision",
+              "Antenna Altitude",
+              "Antenna Altitude Unit",
+              "Undulation",
+              "Undulation Unit",
+              "Age",
+              "Age Unit",
+              "Station ID",
+              "Checksum"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        }
+      ],
+      "timestamp_fractional_digit_counts": {
+        "3": 1,
+        "4": 15,
+        "5": 252,
+        "6": 2771,
+        "7": 8755,
+        "8": 88027
+      }
+    },
+    "Inclinometer Publisher": {
+      "file_count": 41,
+      "records": 194172,
+      "canonical_header": [
+        "Timestamp",
+        "AccelrationX [milliG]",
+        "AccelerationY [milliG]",
+        "AccelerationZ [milliG]",
+        "Roll [deg]",
+        "Pitch [deg]",
+        "Temperature [deg C]",
+        "Received Checksum",
+        "Computed Checksum"
+      ],
+      "header_variants": [
+        {
+          "fields": [
+            "Timestamp",
+            "AccelrationX [milliG]",
+            "AccelerationY [milliG]",
+            "AccelerationZ [milliG]",
+            "Roll [deg]",
+            "Pitch [deg]",
+            "Temperature [deg C]",
+            "Received Checksum",
+            "Computed Checksum"
+          ],
+          "occurrences": 15
+        }
+      ],
+      "data_column_counts": {
+        "9": 194172
+      },
+      "columns": [
+        {
+          "index": 0,
+          "header": "Timestamp",
+          "interpretation": "native LabVIEW seconds since 1904-01-01; clock zone unconfirmed"
+        },
+        {
+          "index": 1,
+          "header": "AccelrationX [milliG]",
+          "present": 194172,
+          "missing": 0,
+          "numeric": 194172,
+          "nonfinite": 0,
+          "text": 0,
+          "min": -512.44,
+          "max": 1130.25,
+          "text_examples": [],
+          "absent_due_to_short_row": 0
+        },
+        {
+          "index": 2,
+          "header": "AccelerationY [milliG]",
+          "present": 194172,
+          "missing": 0,
+          "numeric": 194172,
+          "nonfinite": 0,
+          "text": 0,
+          "min": -240.87,
+          "max": 232.56,
+          "text_examples": [],
+          "absent_due_to_short_row": 0
+        },
+        {
+          "index": 3,
+          "header": "AccelerationZ [milliG]",
+          "present": 194172,
+          "missing": 0,
+          "numeric": 194172,
+          "nonfinite": 0,
+          "text": 0,
+          "min": -19.91,
+          "max": 1098.49,
+          "text_examples": [],
+          "absent_due_to_short_row": 0
+        },
+        {
+          "index": 4,
+          "header": "Roll [deg]",
+          "present": 194172,
+          "missing": 0,
+          "numeric": 194172,
+          "nonfinite": 0,
+          "text": 0,
+          "min": -88.495,
+          "max": 82.602,
+          "text_examples": [],
+          "absent_due_to_short_row": 0
+        },
+        {
+          "index": 5,
+          "header": "Pitch [deg]",
+          "present": 194172,
+          "missing": 0,
+          "numeric": 194172,
+          "nonfinite": 0,
+          "text": 0,
+          "min": -179.761,
+          "max": 179.869,
+          "text_examples": [],
+          "absent_due_to_short_row": 0
+        },
+        {
+          "index": 6,
+          "header": "Temperature [deg C]",
+          "present": 194172,
+          "missing": 0,
+          "numeric": 194172,
+          "nonfinite": 0,
+          "text": 0,
+          "min": 10.0,
+          "max": 15.1,
+          "text_examples": [],
+          "absent_due_to_short_row": 0
+        },
+        {
+          "index": 7,
+          "header": "Received Checksum",
+          "present": 194172,
+          "missing": 0,
+          "numeric": 121502,
+          "nonfinite": 0,
+          "text": 72670,
+          "min": 50.0,
+          "max": 59.0,
+          "text_examples": [
+            "5C",
+            "5E",
+            "5F",
+            "5B",
+            "5D",
+            "5A"
+          ],
+          "absent_due_to_short_row": 0
+        },
+        {
+          "index": 8,
+          "header": "Computed Checksum",
+          "present": 194172,
+          "missing": 0,
+          "numeric": 121502,
+          "nonfinite": 0,
+          "text": 72670,
+          "min": 50.0,
+          "max": 59.0,
+          "text_examples": [
+            "5C",
+            "5E",
+            "5F",
+            "5B",
+            "5D",
+            "5A"
+          ],
+          "absent_due_to_short_row": 0
+        }
+      ],
+      "checksum_comparison": {
+        "compared": 194172,
+        "match": 194172
+      },
+      "message_types": {},
+      "numeric_summary_note": "Non-timestamp numeric extrema use float64 for descriptive profiling; original bytes and exact native timestamp tokens are preserved.",
+      "header_evidence": [
+        {
+          "path": "Inclinometer Publisher/Inclinometer Publisher-2022-07-21 16-12-31.752.csv",
+          "headers": [
+            [
+              "Timestamp",
+              "AccelrationX [milliG]",
+              "AccelerationY [milliG]",
+              "AccelerationZ [milliG]",
+              "Roll [deg]",
+              "Pitch [deg]",
+              "Temperature [deg C]",
+              "Received Checksum",
+              "Computed Checksum"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        },
+        {
+          "path": "Inclinometer Publisher/Inclinometer Publisher-2022-07-21 18-06-53.760.csv",
+          "headers": [
+            [
+              "Timestamp",
+              "AccelrationX [milliG]",
+              "AccelerationY [milliG]",
+              "AccelerationZ [milliG]",
+              "Roll [deg]",
+              "Pitch [deg]",
+              "Temperature [deg C]",
+              "Received Checksum",
+              "Computed Checksum"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        },
+        {
+          "path": "Inclinometer Publisher/Inclinometer Publisher-2022-07-21 18-13-32.563.csv",
+          "headers": [
+            [
+              "Timestamp",
+              "AccelrationX [milliG]",
+              "AccelerationY [milliG]",
+              "AccelerationZ [milliG]",
+              "Roll [deg]",
+              "Pitch [deg]",
+              "Temperature [deg C]",
+              "Received Checksum",
+              "Computed Checksum"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        },
+        {
+          "path": "Inclinometer Publisher/Inclinometer Publisher-2022-07-21 18-15-38.481.csv",
+          "headers": [
+            [
+              "Timestamp",
+              "AccelrationX [milliG]",
+              "AccelerationY [milliG]",
+              "AccelerationZ [milliG]",
+              "Roll [deg]",
+              "Pitch [deg]",
+              "Temperature [deg C]",
+              "Received Checksum",
+              "Computed Checksum"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        },
+        {
+          "path": "Inclinometer Publisher/Inclinometer Publisher-2022-07-21 18-17-48.907.csv",
+          "headers": [
+            [
+              "Timestamp",
+              "AccelrationX [milliG]",
+              "AccelerationY [milliG]",
+              "AccelerationZ [milliG]",
+              "Roll [deg]",
+              "Pitch [deg]",
+              "Temperature [deg C]",
+              "Received Checksum",
+              "Computed Checksum"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        },
+        {
+          "path": "Inclinometer Publisher/Inclinometer Publisher-2022-07-21 18-20-47.962.csv",
+          "headers": [
+            [
+              "Timestamp",
+              "AccelrationX [milliG]",
+              "AccelerationY [milliG]",
+              "AccelerationZ [milliG]",
+              "Roll [deg]",
+              "Pitch [deg]",
+              "Temperature [deg C]",
+              "Received Checksum",
+              "Computed Checksum"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        },
+        {
+          "path": "Inclinometer Publisher/Inclinometer Publisher-2022-07-21 18-21-58.245.csv",
+          "headers": [
+            [
+              "Timestamp",
+              "AccelrationX [milliG]",
+              "AccelerationY [milliG]",
+              "AccelerationZ [milliG]",
+              "Roll [deg]",
+              "Pitch [deg]",
+              "Temperature [deg C]",
+              "Received Checksum",
+              "Computed Checksum"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        },
+        {
+          "path": "Inclinometer Publisher/Inclinometer Publisher-2022-07-21 18-23-24.949.csv",
+          "headers": [
+            [
+              "Timestamp",
+              "AccelrationX [milliG]",
+              "AccelerationY [milliG]",
+              "AccelerationZ [milliG]",
+              "Roll [deg]",
+              "Pitch [deg]",
+              "Temperature [deg C]",
+              "Received Checksum",
+              "Computed Checksum"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        },
+        {
+          "path": "Inclinometer Publisher/Inclinometer Publisher-2022-07-21 18-24-35.288.csv",
+          "headers": [
+            [
+              "Timestamp",
+              "AccelrationX [milliG]",
+              "AccelerationY [milliG]",
+              "AccelerationZ [milliG]",
+              "Roll [deg]",
+              "Pitch [deg]",
+              "Temperature [deg C]",
+              "Received Checksum",
+              "Computed Checksum"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        },
+        {
+          "path": "Inclinometer Publisher/Inclinometer Publisher-2022-07-21 18-40-28.047.csv",
+          "headers": [
+            [
+              "Timestamp",
+              "AccelrationX [milliG]",
+              "AccelerationY [milliG]",
+              "AccelerationZ [milliG]",
+              "Roll [deg]",
+              "Pitch [deg]",
+              "Temperature [deg C]",
+              "Received Checksum",
+              "Computed Checksum"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        },
+        {
+          "path": "Inclinometer Publisher/Inclinometer Publisher-2022-07-21 18-42-14.605.csv",
+          "headers": [
+            [
+              "Timestamp",
+              "AccelrationX [milliG]",
+              "AccelerationY [milliG]",
+              "AccelerationZ [milliG]",
+              "Roll [deg]",
+              "Pitch [deg]",
+              "Temperature [deg C]",
+              "Received Checksum",
+              "Computed Checksum"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        },
+        {
+          "path": "Inclinometer Publisher/Inclinometer Publisher-2022-07-21 18-44-53.804.csv",
+          "headers": [
+            [
+              "Timestamp",
+              "AccelrationX [milliG]",
+              "AccelerationY [milliG]",
+              "AccelerationZ [milliG]",
+              "Roll [deg]",
+              "Pitch [deg]",
+              "Temperature [deg C]",
+              "Received Checksum",
+              "Computed Checksum"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        },
+        {
+          "path": "Inclinometer Publisher/Inclinometer Publisher-2022-07-21 18-47-29.476.csv",
+          "headers": [
+            [
+              "Timestamp",
+              "AccelrationX [milliG]",
+              "AccelerationY [milliG]",
+              "AccelerationZ [milliG]",
+              "Roll [deg]",
+              "Pitch [deg]",
+              "Temperature [deg C]",
+              "Received Checksum",
+              "Computed Checksum"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        },
+        {
+          "path": "Inclinometer Publisher/Inclinometer Publisher-2022-07-21 18-56-34.662.csv",
+          "headers": [
+            [
+              "Timestamp",
+              "AccelrationX [milliG]",
+              "AccelerationY [milliG]",
+              "AccelerationZ [milliG]",
+              "Roll [deg]",
+              "Pitch [deg]",
+              "Temperature [deg C]",
+              "Received Checksum",
+              "Computed Checksum"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        },
+        {
+          "path": "Inclinometer Publisher/Inclinometer Publisher-2022-07-21 19-26-42.147.csv",
+          "headers": [
+            [
+              "Timestamp",
+              "AccelrationX [milliG]",
+              "AccelerationY [milliG]",
+              "AccelerationZ [milliG]",
+              "Roll [deg]",
+              "Pitch [deg]",
+              "Temperature [deg C]",
+              "Received Checksum",
+              "Computed Checksum"
+            ]
+          ],
+          "line_numbers": [
+            1
+          ]
+        }
+      ],
+      "timestamp_fractional_digit_counts": {
+        "3": 3,
+        "4": 26,
+        "5": 434,
+        "6": 5375,
+        "7": 16940,
+        "8": 171394
+      }
+    }
+  }
+}

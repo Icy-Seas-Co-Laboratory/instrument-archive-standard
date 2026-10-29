@@ -1,0 +1,504 @@
+{
+  "operations": {
+    "latest": {
+      "fresh_connection_first": {
+        "wall_seconds": 0.18230795790441334,
+        "cpu_seconds": 0.18030899999999997,
+        "rss_initial_bytes": 38748160,
+        "rss_sampled_peak_bytes": 97402880,
+        "rss_sampled_peak_increment_bytes": 58654720,
+        "process_lifetime_peak_rss_bytes": 97550336,
+        "rss_sampling_interval_seconds": 0.01,
+        "retrieval_wall_seconds": 0.18230795790441334
+      },
+      "warm_repeated": [
+        {
+          "wall_seconds": 0.11902220803312957,
+          "cpu_seconds": 0.119083,
+          "rss_initial_bytes": 83951616,
+          "rss_sampled_peak_bytes": 98304000,
+          "rss_sampled_peak_increment_bytes": 14352384,
+          "process_lifetime_peak_rss_bytes": 98336768,
+          "rss_sampling_interval_seconds": 0.01,
+          "retrieval_wall_seconds": 0.11902220803312957
+        },
+        {
+          "wall_seconds": 0.12420749990269542,
+          "cpu_seconds": 0.12428099999999997,
+          "rss_initial_bytes": 86769664,
+          "rss_sampled_peak_bytes": 98385920,
+          "rss_sampled_peak_increment_bytes": 11616256,
+          "process_lifetime_peak_rss_bytes": 98402304,
+          "rss_sampling_interval_seconds": 0.01,
+          "retrieval_wall_seconds": 0.12420749990269542
+        },
+        {
+          "wall_seconds": 0.11829079198651016,
+          "cpu_seconds": 0.11838700000000002,
+          "rss_initial_bytes": 87883776,
+          "rss_sampled_peak_bytes": 98435072,
+          "rss_sampled_peak_increment_bytes": 10551296,
+          "process_lifetime_peak_rss_bytes": 98451456,
+          "rss_sampling_interval_seconds": 0.01,
+          "retrieval_wall_seconds": 0.11829079198651016
+        }
+      ],
+      "warm_median_seconds": 0.11902220803312957,
+      "result": {
+        "age_seconds": 0.047264569,
+        "channel": "ctd.01.temperature",
+        "data_gap": false,
+        "method": "latest",
+        "qc": 2,
+        "reason": null,
+        "source_records": [
+          {
+            "calibration_revision": null,
+            "config_digest": "13a240064cb751035de16ad64ba8706cdb44637707527dd27a96d271f860c580",
+            "record_id": 36841,
+            "sample_id": 221041,
+            "segment_uuid": "4164e476-7b42-4406-8ffd-a580b8396294"
+          }
+        ],
+        "source_timestamps_ns": [
+          1658458429248699190
+        ],
+        "status": "observed",
+        "timestamp_ns": 1658458429295963759,
+        "units": null,
+        "usable": true,
+        "value": 4.7796
+      }
+    },
+    "window_1s": {
+      "fresh_connection_first": {
+        "wall_seconds": 0.10339054209180176,
+        "cpu_seconds": 0.10343599999999997,
+        "rss_initial_bytes": 88981504,
+        "rss_sampled_peak_bytes": 98467840,
+        "rss_sampled_peak_increment_bytes": 9486336,
+        "process_lifetime_peak_rss_bytes": 98467840,
+        "rss_sampling_interval_seconds": 0.01,
+        "retrieval_wall_seconds": 0.10306349978782237
+      },
+      "warm_repeated": [
+        {
+          "wall_seconds": 0.10406195791438222,
+          "cpu_seconds": 0.10413399999999995,
+          "rss_initial_bytes": 90062848,
+          "rss_sampled_peak_bytes": 98533376,
+          "rss_sampled_peak_increment_bytes": 8470528,
+          "process_lifetime_peak_rss_bytes": 98533376,
+          "rss_sampling_interval_seconds": 0.01,
+          "retrieval_wall_seconds": 0.10376337496563792
+        },
+        {
+          "wall_seconds": 0.10407791612669826,
+          "cpu_seconds": 0.10412800000000011,
+          "rss_initial_bytes": 91160576,
+          "rss_sampled_peak_bytes": 98582528,
+          "rss_sampled_peak_increment_bytes": 7421952,
+          "process_lifetime_peak_rss_bytes": 98582528,
+          "rss_sampling_interval_seconds": 0.01,
+          "retrieval_wall_seconds": 0.10377891710959375
+        },
+        {
+          "wall_seconds": 0.10374616598710418,
+          "cpu_seconds": 0.10382500000000006,
+          "rss_initial_bytes": 92258304,
+          "rss_sampled_peak_bytes": 98631680,
+          "rss_sampled_peak_increment_bytes": 6373376,
+          "process_lifetime_peak_rss_bytes": 98631680,
+          "rss_sampling_interval_seconds": 0.01,
+          "retrieval_wall_seconds": 0.10345745808444917
+        }
+      ],
+      "warm_median_seconds": 0.10376337496563792,
+      "result": {
+        "rows": 16,
+        "sha256": "0856aedae186ddf3a71a68a68d2c02aee328344af11131877bc75c1f435edb5b"
+      }
+    },
+    "window_60s": {
+      "fresh_connection_first": {
+        "wall_seconds": 0.12652966706082225,
+        "cpu_seconds": 0.12663200000000008,
+        "rss_initial_bytes": 93356032,
+        "rss_sampled_peak_bytes": 98648064,
+        "rss_sampled_peak_increment_bytes": 5292032,
+        "process_lifetime_peak_rss_bytes": 98664448,
+        "rss_sampling_interval_seconds": 0.01,
+        "retrieval_wall_seconds": 0.1115046669729054
+      },
+      "warm_repeated": [
+        {
+          "wall_seconds": 0.12698791711591184,
+          "cpu_seconds": 0.12709199999999998,
+          "rss_initial_bytes": 96026624,
+          "rss_sampled_peak_bytes": 100548608,
+          "rss_sampled_peak_increment_bytes": 4521984,
+          "process_lifetime_peak_rss_bytes": 100548608,
+          "rss_sampling_interval_seconds": 0.01,
+          "retrieval_wall_seconds": 0.11196700111031532
+        },
+        {
+          "wall_seconds": 0.12798758316785097,
+          "cpu_seconds": 0.128077,
+          "rss_initial_bytes": 97370112,
+          "rss_sampled_peak_bytes": 100581376,
+          "rss_sampled_peak_increment_bytes": 3211264,
+          "process_lifetime_peak_rss_bytes": 100581376,
+          "rss_sampling_interval_seconds": 0.01,
+          "retrieval_wall_seconds": 0.11292304215021431
+        },
+        {
+          "wall_seconds": 0.12718399986624718,
+          "cpu_seconds": 0.1272810000000002,
+          "rss_initial_bytes": 97419264,
+          "rss_sampled_peak_bytes": 100630528,
+          "rss_sampled_peak_increment_bytes": 3211264,
+          "process_lifetime_peak_rss_bytes": 100630528,
+          "rss_sampling_interval_seconds": 0.01,
+          "retrieval_wall_seconds": 0.11199825000949204
+        }
+      ],
+      "warm_median_seconds": 0.11199825000949204,
+      "result": {
+        "rows": 960,
+        "sha256": "b1519f262022a352e568147f9cb53c2a6690b89a497f4a2a5132286c6e9b5648"
+      }
+    },
+    "window_1800s": {
+      "fresh_connection_first": {
+        "wall_seconds": 1.4402882498688996,
+        "cpu_seconds": 1.4412790000000002,
+        "rss_initial_bytes": 98500608,
+        "rss_sampled_peak_bytes": 196018176,
+        "rss_sampled_peak_increment_bytes": 97517568,
+        "process_lifetime_peak_rss_bytes": 199950336,
+        "rss_sampling_interval_seconds": 0.01,
+        "retrieval_wall_seconds": 0.9798668315634131
+      },
+      "warm_repeated": [
+        {
+          "wall_seconds": 1.432444917038083,
+          "cpu_seconds": 1.4335169999999997,
+          "rss_initial_bytes": 162201600,
+          "rss_sampled_peak_bytes": 200097792,
+          "rss_sampled_peak_increment_bytes": 37896192,
+          "process_lifetime_peak_rss_bytes": 200097792,
+          "rss_sampling_interval_seconds": 0.01,
+          "retrieval_wall_seconds": 0.9731530032586306
+        },
+        {
+          "wall_seconds": 1.4312595000956208,
+          "cpu_seconds": 1.4321729999999997,
+          "rss_initial_bytes": 172802048,
+          "rss_sampled_peak_bytes": 200114176,
+          "rss_sampled_peak_increment_bytes": 27312128,
+          "process_lifetime_peak_rss_bytes": 200114176,
+          "rss_sampling_interval_seconds": 0.01,
+          "retrieval_wall_seconds": 0.9707020404748619
+        },
+        {
+          "wall_seconds": 1.4229027919936925,
+          "cpu_seconds": 1.4237790000000006,
+          "rss_initial_bytes": 175964160,
+          "rss_sampled_peak_bytes": 200130560,
+          "rss_sampled_peak_increment_bytes": 24166400,
+          "process_lifetime_peak_rss_bytes": 200130560,
+          "rss_sampling_interval_seconds": 0.01,
+          "retrieval_wall_seconds": 0.9633948763366789
+        }
+      ],
+      "warm_median_seconds": 0.9707020404748619,
+      "result": {
+        "rows": 28799,
+        "sha256": "ee078b8c11902e4024751c989cd5c89532efda6adc06aa174690fa88ac2328ef"
+      }
+    },
+    "synchronized": {
+      "fresh_connection_first": {
+        "wall_seconds": 1.1851635409984738,
+        "cpu_seconds": 1.1860290000000004,
+        "rss_initial_bytes": 181223424,
+        "rss_sampled_peak_bytes": 184647680,
+        "rss_sampled_peak_increment_bytes": 3424256,
+        "process_lifetime_peak_rss_bytes": 200130560,
+        "rss_sampling_interval_seconds": 0.01,
+        "retrieval_wall_seconds": 1.1851635409984738
+      },
+      "warm_repeated": [
+        {
+          "wall_seconds": 1.1955226249992847,
+          "cpu_seconds": 1.1942139999999988,
+          "rss_initial_bytes": 181764096,
+          "rss_sampled_peak_bytes": 181796864,
+          "rss_sampled_peak_increment_bytes": 32768,
+          "process_lifetime_peak_rss_bytes": 200130560,
+          "rss_sampling_interval_seconds": 0.01,
+          "retrieval_wall_seconds": 1.1955226249992847
+        },
+        {
+          "wall_seconds": 1.202551499940455,
+          "cpu_seconds": 1.2028670000000012,
+          "rss_initial_bytes": 171393024,
+          "rss_sampled_peak_bytes": 171917312,
+          "rss_sampled_peak_increment_bytes": 524288,
+          "process_lifetime_peak_rss_bytes": 200130560,
+          "rss_sampling_interval_seconds": 0.01,
+          "retrieval_wall_seconds": 1.202551499940455
+        },
+        {
+          "wall_seconds": 1.1823179579805583,
+          "cpu_seconds": 1.1830759999999998,
+          "rss_initial_bytes": 171884544,
+          "rss_sampled_peak_bytes": 171917312,
+          "rss_sampled_peak_increment_bytes": 32768,
+          "process_lifetime_peak_rss_bytes": 200130560,
+          "rss_sampling_interval_seconds": 0.01,
+          "retrieval_wall_seconds": 1.1823179579805583
+        }
+      ],
+      "warm_median_seconds": 1.1955226249992847,
+      "result": [
+        {
+          "age_seconds": null,
+          "channel": "ad1216.01.oxygen_voltage",
+          "data_gap": false,
+          "method": "none",
+          "qc": null,
+          "reason": "no_exact_observation",
+          "source_records": [],
+          "source_timestamps_ns": [],
+          "status": "unavailable",
+          "timestamp_ns": 1658457529419420549,
+          "units": "V",
+          "usable": false,
+          "value": null
+        },
+        {
+          "age_seconds": null,
+          "channel": "altimeter.01.altitude",
+          "data_gap": false,
+          "method": "none",
+          "qc": null,
+          "reason": "no_exact_observation",
+          "source_records": [],
+          "source_timestamps_ns": [],
+          "status": "unavailable",
+          "timestamp_ns": 1658457529419420549,
+          "units": null,
+          "usable": false,
+          "value": null
+        },
+        {
+          "age_seconds": null,
+          "channel": "ctd.01.temperature",
+          "data_gap": false,
+          "method": "none",
+          "qc": null,
+          "reason": "no_exact_observation",
+          "source_records": [],
+          "source_timestamps_ns": [],
+          "status": "unavailable",
+          "timestamp_ns": 1658457529419420549,
+          "units": null,
+          "usable": false,
+          "value": null
+        },
+        {
+          "age_seconds": null,
+          "channel": "ctd.02.temperature",
+          "data_gap": false,
+          "method": "none",
+          "qc": null,
+          "reason": "no_exact_observation",
+          "source_records": [],
+          "source_timestamps_ns": [],
+          "status": "unavailable",
+          "timestamp_ns": 1658457529419420549,
+          "units": null,
+          "usable": false,
+          "value": null
+        },
+        {
+          "age_seconds": null,
+          "channel": "flowmeter.01.horizontal_speed",
+          "data_gap": false,
+          "method": "none",
+          "qc": null,
+          "reason": "no_exact_observation",
+          "source_records": [],
+          "source_timestamps_ns": [],
+          "status": "unavailable",
+          "timestamp_ns": 1658457529419420549,
+          "units": null,
+          "usable": false,
+          "value": null
+        },
+        {
+          "age_seconds": null,
+          "channel": "fluorometer.01.chlorophyll_wavelength",
+          "data_gap": false,
+          "method": "none",
+          "qc": null,
+          "reason": "no_exact_observation",
+          "source_records": [],
+          "source_timestamps_ns": [],
+          "status": "unavailable",
+          "timestamp_ns": 1658457529419420549,
+          "units": null,
+          "usable": false,
+          "value": null
+        },
+        {
+          "age_seconds": null,
+          "channel": "fluorometer.02.wavelength_470",
+          "data_gap": false,
+          "method": "none",
+          "qc": null,
+          "reason": "no_exact_observation",
+          "source_records": [],
+          "source_timestamps_ns": [],
+          "status": "unavailable",
+          "timestamp_ns": 1658457529419420549,
+          "units": "nm",
+          "usable": false,
+          "value": null
+        },
+        {
+          "age_seconds": null,
+          "channel": "gps.01.message_type",
+          "data_gap": false,
+          "method": "none",
+          "qc": null,
+          "reason": "no_exact_observation",
+          "source_records": [],
+          "source_timestamps_ns": [],
+          "status": "unavailable",
+          "timestamp_ns": 1658457529419420549,
+          "units": null,
+          "usable": false,
+          "value": null
+        },
+        {
+          "age_seconds": null,
+          "channel": "inclinometer.01.acceleration_x",
+          "data_gap": false,
+          "method": "none",
+          "qc": null,
+          "reason": "no_exact_observation",
+          "source_records": [],
+          "source_timestamps_ns": [],
+          "status": "unavailable",
+          "timestamp_ns": 1658457529419420549,
+          "units": "milliG",
+          "usable": false,
+          "value": null
+        }
+      ]
+    },
+    "sequential_stream": {
+      "fresh_connection_first": {
+        "wall_seconds": 1.121611125068739,
+        "cpu_seconds": 1.120394000000001,
+        "rss_initial_bytes": 171884544,
+        "rss_sampled_peak_bytes": 262995968,
+        "rss_sampled_peak_increment_bytes": 91111424,
+        "process_lifetime_peak_rss_bytes": 262995968,
+        "rss_sampling_interval_seconds": 0.01,
+        "retrieval_wall_seconds": 0.7379777047317475
+      },
+      "warm_repeated": [
+        {
+          "wall_seconds": 1.1001029158942401,
+          "cpu_seconds": 1.1009670000000007,
+          "rss_initial_bytes": 261914624,
+          "rss_sampled_peak_bytes": 275202048,
+          "rss_sampled_peak_increment_bytes": 13287424,
+          "process_lifetime_peak_rss_bytes": 275202048,
+          "rss_sampling_interval_seconds": 0.01,
+          "retrieval_wall_seconds": 0.7201427496038377
+        },
+        {
+          "wall_seconds": 1.116230667103082,
+          "cpu_seconds": 1.1168420000000001,
+          "rss_initial_bytes": 275169280,
+          "rss_sampled_peak_bytes": 276709376,
+          "rss_sampled_peak_increment_bytes": 1540096,
+          "process_lifetime_peak_rss_bytes": 276709376,
+          "rss_sampling_interval_seconds": 0.01,
+          "retrieval_wall_seconds": 0.7365589602850378
+        },
+        {
+          "wall_seconds": 1.095270707970485,
+          "cpu_seconds": 1.095763999999999,
+          "rss_initial_bytes": 276676608,
+          "rss_sampled_peak_bytes": 276709376,
+          "rss_sampled_peak_increment_bytes": 32768,
+          "process_lifetime_peak_rss_bytes": 276709376,
+          "rss_sampling_interval_seconds": 0.01,
+          "retrieval_wall_seconds": 0.7120758329983801
+        }
+      ],
+      "warm_median_seconds": 0.7201427496038377,
+      "result": {
+        "rows": 28799,
+        "sha256": "d82c7a39991138c991c532dc44fed480509fb2b58c6f1d3795f8d3045baccc66"
+      }
+    }
+  },
+  "decompression": null,
+  "temporary_materialization_bytes": 0,
+  "logical_equivalence": null,
+  "equivalence_metrics": null,
+  "representative_channel": "ctd.01.temperature",
+  "synchronized_channels": [
+    "ad1216.01.oxygen_voltage",
+    "altimeter.01.altitude",
+    "ctd.01.temperature",
+    "ctd.02.temperature",
+    "flowmeter.01.horizontal_speed",
+    "fluorometer.01.chlorophyll_wavelength",
+    "fluorometer.02.wavelength_470",
+    "gps.01.message_type",
+    "inclinometer.01.acceleration_x"
+  ],
+  "representative_channel_definition": {
+    "key": "ctd.01.temperature",
+    "input_field": "temperature",
+    "value_type": "float64",
+    "units": null,
+    "standard_name": null,
+    "physical": false,
+    "description": "Source-reported value; units and calibration undocumented.",
+    "calibration": null,
+    "qc": {
+      "status": "not_evaluated",
+      "gross_range": null,
+      "rate_of_change": null,
+      "flatline": null
+    },
+    "interpolation": {
+      "method": "none",
+      "max_gap_seconds": null,
+      "max_distance_seconds": null,
+      "max_age_seconds": null,
+      "allowed_qc_flags": [
+        1,
+        2
+      ],
+      "period": 360.0
+    },
+    "metadata": {
+      "source_column": "Temperature",
+      "quantity_kind": "reported_quantity",
+      "units_status": "unknown_or_separate_source_attribute",
+      "calibration_status": "undocumented_no_transformation_applied",
+      "scientific_qc_status": "not_configured_missing_test_only",
+      "interpolation_review": "none_until_clock_units_and_scientific_limits_reviewed"
+    }
+  },
+  "read_cache_caveat": "SQLite connections are reopened by the public API; repeats share process, configuration caches and uncontrolled OS page cache. First reads are not guaranteed cold. retrieval_wall_seconds excludes output verification hashing; wall_seconds includes this bounded consumer hashing. C first use additionally requires the separately measured full decompression; repeats use its temporary materialization."
+}

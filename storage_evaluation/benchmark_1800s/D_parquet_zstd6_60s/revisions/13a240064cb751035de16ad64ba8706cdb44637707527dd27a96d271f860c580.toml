@@ -1,0 +1,1489 @@
+# Generated from verified DPI CSV publisher schemas. Unknown fields are omitted.
+# UUIDs identify deployment/publisher placeholders, not verified physical devices.
+# Identity materialization copies recorded quantities; no scientific calibration is asserted.
+[archive]
+format = "icyseas-tas"
+version = "0.1.0"
+deployment_uuid = "d08a6aef-740f-512d-8289-57bbb630a91e"
+deployment_name = "SKQ202210S-Transect8"
+platform_name = "ISIIS-DPI"
+time_reference = "UTC"
+[archive.metadata]
+source_format = "DPI publisher CSV"
+native_time_format = "LabVIEW decimal seconds since 1904-01-01"
+utc_status = "operator_supplied_offset"
+physical_device_identity_status = "unverified_publisher_placeholders"
+source_timezone = "unknown"
+interpretation_status = "LabVIEW family user identified; UTC epoch interpretation corroborated by GPS time of day; clock discipline and accuracy unverified"
+
+[[instruments]]
+key = "ad1216.01"
+device_uuid = "ebb1ad62-5bf6-5d19-9bd6-4999e6252a61"
+installation_uuid = "5fbbac59-b9ad-5fc1-9a46-bdf9430db188"
+role = "analogue_voltage_publisher"
+[instruments.metadata]
+source_publisher = "AD1216 Publisher"
+identity_status = "publisher_placeholder_not_verified_physical_device"
+manufacturer_status = "unknown"
+model_status = "unknown"
+serial_number_status = "unknown"
+
+[[instruments.streams]]
+key = "ad1216.01.samples"
+uuid = "524adf9b-86a0-581f-b34f-3fe2008c49e5"
+clock_id = "labview_acquisition_clock_unverified"
+timestamp_basis = "acquisition"
+[instruments.streams.metadata]
+original_header = "Time,Raw Oxygen [V],Raw PAR [V],Raw pH [V],Raw Redox [V],Received Checksum,Computed Checksum"
+header_scope = "publisher; rollover files can begin with blank line"
+timestamp_status = "operator_supplied_offset"
+nominal_rate_status = "unknown_observed_intervals_in_timing_report"
+[instruments.streams.parser]
+type = "csv"
+delimiter = ","
+has_header = false
+fieldnames = ["labview_timestamp", "oxygen_voltage", "par_voltage", "ph_voltage", "redox_voltage", "received_checksum", "computed_checksum"]
+timestamp_field = "labview_timestamp"
+timestamp_format = "labview"
+timestamp_utc_offset_seconds = 0
+integrity_equal_fields = ["received_checksum", "computed_checksum"]
+[instruments.streams.parser.types]
+labview_timestamp = "text"
+oxygen_voltage = "float64"
+par_voltage = "float64"
+ph_voltage = "float64"
+redox_voltage = "float64"
+received_checksum = "text"
+computed_checksum = "text"
+
+[[instruments.streams.channels]]
+key = "ad1216.01.oxygen_voltage"
+input_field = "oxygen_voltage"
+value_type = "float64"
+physical = true
+description = "Units explicitly documented in source header; calibration undocumented."
+units = "V"
+[instruments.streams.channels.metadata]
+source_column = "Raw Oxygen [V]"
+quantity_kind = "engineering_quantity"
+units_status = "header_documented"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments.streams.channels]]
+key = "ad1216.01.par_voltage"
+input_field = "par_voltage"
+value_type = "float64"
+physical = true
+description = "Units explicitly documented in source header; calibration undocumented."
+units = "V"
+[instruments.streams.channels.metadata]
+source_column = "Raw PAR [V]"
+quantity_kind = "engineering_quantity"
+units_status = "header_documented"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments.streams.channels]]
+key = "ad1216.01.ph_voltage"
+input_field = "ph_voltage"
+value_type = "float64"
+physical = true
+description = "Units explicitly documented in source header; calibration undocumented."
+units = "V"
+[instruments.streams.channels.metadata]
+source_column = "Raw pH [V]"
+quantity_kind = "engineering_quantity"
+units_status = "header_documented"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments.streams.channels]]
+key = "ad1216.01.redox_voltage"
+input_field = "redox_voltage"
+value_type = "float64"
+physical = true
+description = "Units explicitly documented in source header; calibration undocumented."
+units = "V"
+[instruments.streams.channels.metadata]
+source_column = "Raw Redox [V]"
+quantity_kind = "engineering_quantity"
+units_status = "header_documented"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments.streams.channels]]
+key = "ad1216.01.received_checksum"
+input_field = "received_checksum"
+value_type = "text"
+physical = false
+description = "Preserved as text, including leading zeroes and original formatting."
+[instruments.streams.channels.metadata]
+source_column = "Received Checksum"
+quantity_kind = "integrity_diagnostic"
+units_status = "unknown_or_separate_source_attribute"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments.streams.channels]]
+key = "ad1216.01.computed_checksum"
+input_field = "computed_checksum"
+value_type = "text"
+physical = false
+description = "Preserved as text, including leading zeroes and original formatting."
+[instruments.streams.channels.metadata]
+source_column = "Computed Checksum"
+quantity_kind = "integrity_diagnostic"
+units_status = "unknown_or_separate_source_attribute"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments]]
+key = "altimeter.01"
+device_uuid = "9d26261b-13e4-527c-b1e2-547b4daa42e1"
+installation_uuid = "8bc4c0ee-3804-5826-b8b2-3a95c1937e74"
+role = "altimeter_publisher"
+[instruments.metadata]
+source_publisher = "Altimeter Publisher"
+identity_status = "publisher_placeholder_not_verified_physical_device"
+manufacturer_status = "unknown"
+model_status = "unknown"
+serial_number_status = "unknown"
+
+[[instruments.streams]]
+key = "altimeter.01.samples"
+uuid = "3087a6c2-da95-58d6-9b8b-4938e64db1a8"
+clock_id = "labview_acquisition_clock_unverified"
+timestamp_basis = "acquisition"
+[instruments.streams.metadata]
+original_header = "Timestamp,Altitude"
+header_scope = "publisher; rollover files can begin with blank line"
+timestamp_status = "operator_supplied_offset"
+nominal_rate_status = "unknown_observed_intervals_in_timing_report"
+[instruments.streams.parser]
+type = "csv"
+delimiter = ","
+has_header = false
+fieldnames = ["labview_timestamp", "altitude"]
+timestamp_field = "labview_timestamp"
+timestamp_format = "labview"
+timestamp_utc_offset_seconds = 0
+[instruments.streams.parser.types]
+labview_timestamp = "text"
+altitude = "float64"
+
+[[instruments.streams.channels]]
+key = "altimeter.01.altitude"
+input_field = "altitude"
+value_type = "float64"
+physical = false
+description = "Source-reported value; units and calibration undocumented."
+[instruments.streams.channels.metadata]
+source_column = "Altitude"
+quantity_kind = "reported_quantity"
+units_status = "unknown_or_separate_source_attribute"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments]]
+key = "ctd.01"
+device_uuid = "44be0ef7-dc20-5bed-9c3c-591e995d25ad"
+installation_uuid = "788ba757-a838-5240-9971-1d90b58b31ee"
+role = "ctd_publisher"
+[instruments.metadata]
+source_publisher = "CTD 1 Publisher"
+identity_status = "publisher_placeholder_not_verified_physical_device"
+manufacturer_status = "unknown"
+model_status = "unknown"
+serial_number_status = "unknown"
+
+[[instruments.streams]]
+key = "ctd.01.samples"
+uuid = "8969282e-2e0b-589f-b525-c7b9c8423584"
+clock_id = "labview_acquisition_clock_unverified"
+timestamp_basis = "acquisition"
+[instruments.streams.metadata]
+original_header = "Time,Temperature,Conductivity,Pressure,Depth,Salinity,Sound Velocity"
+header_scope = "publisher; rollover files can begin with blank line"
+timestamp_status = "operator_supplied_offset"
+nominal_rate_status = "unknown_observed_intervals_in_timing_report"
+[instruments.streams.parser]
+type = "csv"
+delimiter = ","
+has_header = false
+fieldnames = ["labview_timestamp", "temperature", "conductivity", "pressure", "depth", "salinity", "sound_velocity"]
+timestamp_field = "labview_timestamp"
+timestamp_format = "labview"
+timestamp_utc_offset_seconds = 0
+[instruments.streams.parser.types]
+labview_timestamp = "text"
+temperature = "float64"
+conductivity = "float64"
+pressure = "float64"
+depth = "float64"
+salinity = "float64"
+sound_velocity = "float64"
+
+[[instruments.streams.channels]]
+key = "ctd.01.temperature"
+input_field = "temperature"
+value_type = "float64"
+physical = false
+description = "Source-reported value; units and calibration undocumented."
+[instruments.streams.channels.metadata]
+source_column = "Temperature"
+quantity_kind = "reported_quantity"
+units_status = "unknown_or_separate_source_attribute"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments.streams.channels]]
+key = "ctd.01.conductivity"
+input_field = "conductivity"
+value_type = "float64"
+physical = false
+description = "Source-reported value; units and calibration undocumented."
+[instruments.streams.channels.metadata]
+source_column = "Conductivity"
+quantity_kind = "reported_quantity"
+units_status = "unknown_or_separate_source_attribute"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments.streams.channels]]
+key = "ctd.01.pressure"
+input_field = "pressure"
+value_type = "float64"
+physical = false
+description = "Source-reported value; units and calibration undocumented."
+[instruments.streams.channels.metadata]
+source_column = "Pressure"
+quantity_kind = "reported_quantity"
+units_status = "unknown_or_separate_source_attribute"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments.streams.channels]]
+key = "ctd.01.depth"
+input_field = "depth"
+value_type = "float64"
+physical = false
+description = "Source-reported value; units and calibration undocumented."
+[instruments.streams.channels.metadata]
+source_column = "Depth"
+quantity_kind = "reported_quantity"
+units_status = "unknown_or_separate_source_attribute"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments.streams.channels]]
+key = "ctd.01.salinity"
+input_field = "salinity"
+value_type = "float64"
+physical = false
+description = "Source-reported value; units and calibration undocumented."
+[instruments.streams.channels.metadata]
+source_column = "Salinity"
+quantity_kind = "reported_quantity"
+units_status = "unknown_or_separate_source_attribute"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments.streams.channels]]
+key = "ctd.01.sound_velocity"
+input_field = "sound_velocity"
+value_type = "float64"
+physical = false
+description = "Source-reported value; units and calibration undocumented."
+[instruments.streams.channels.metadata]
+source_column = "Sound Velocity"
+quantity_kind = "reported_quantity"
+units_status = "unknown_or_separate_source_attribute"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments]]
+key = "ctd.02"
+device_uuid = "787b391c-607e-5264-b167-b478d71db767"
+installation_uuid = "c5e8e369-65e8-5740-b71d-e0ab4fa4b6f4"
+role = "ctd_publisher"
+[instruments.metadata]
+source_publisher = "CTD 2 Publisher"
+identity_status = "publisher_placeholder_not_verified_physical_device"
+manufacturer_status = "unknown"
+model_status = "unknown"
+serial_number_status = "unknown"
+
+[[instruments.streams]]
+key = "ctd.02.samples"
+uuid = "5f937bf4-1159-548a-8da0-bb402391dad5"
+clock_id = "labview_acquisition_clock_unverified"
+timestamp_basis = "acquisition"
+[instruments.streams.metadata]
+original_header = "Time,Temperature,Conductivity,Pressure,Depth,Salinity,Sound Velocity"
+header_scope = "publisher; rollover files can begin with blank line"
+timestamp_status = "operator_supplied_offset"
+nominal_rate_status = "unknown_observed_intervals_in_timing_report"
+[instruments.streams.parser]
+type = "csv"
+delimiter = ","
+has_header = false
+fieldnames = ["labview_timestamp", "temperature", "conductivity", "pressure", "depth", "salinity", "sound_velocity"]
+timestamp_field = "labview_timestamp"
+timestamp_format = "labview"
+timestamp_utc_offset_seconds = 0
+[instruments.streams.parser.types]
+labview_timestamp = "text"
+temperature = "float64"
+conductivity = "float64"
+pressure = "float64"
+depth = "float64"
+salinity = "float64"
+sound_velocity = "float64"
+
+[[instruments.streams.channels]]
+key = "ctd.02.temperature"
+input_field = "temperature"
+value_type = "float64"
+physical = false
+description = "Source-reported value; units and calibration undocumented."
+[instruments.streams.channels.metadata]
+source_column = "Temperature"
+quantity_kind = "reported_quantity"
+units_status = "unknown_or_separate_source_attribute"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments.streams.channels]]
+key = "ctd.02.conductivity"
+input_field = "conductivity"
+value_type = "float64"
+physical = false
+description = "Source-reported value; units and calibration undocumented."
+[instruments.streams.channels.metadata]
+source_column = "Conductivity"
+quantity_kind = "reported_quantity"
+units_status = "unknown_or_separate_source_attribute"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments.streams.channels]]
+key = "ctd.02.pressure"
+input_field = "pressure"
+value_type = "float64"
+physical = false
+description = "Source-reported value; units and calibration undocumented."
+[instruments.streams.channels.metadata]
+source_column = "Pressure"
+quantity_kind = "reported_quantity"
+units_status = "unknown_or_separate_source_attribute"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments.streams.channels]]
+key = "ctd.02.depth"
+input_field = "depth"
+value_type = "float64"
+physical = false
+description = "Source-reported value; units and calibration undocumented."
+[instruments.streams.channels.metadata]
+source_column = "Depth"
+quantity_kind = "reported_quantity"
+units_status = "unknown_or_separate_source_attribute"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments.streams.channels]]
+key = "ctd.02.salinity"
+input_field = "salinity"
+value_type = "float64"
+physical = false
+description = "Source-reported value; units and calibration undocumented."
+[instruments.streams.channels.metadata]
+source_column = "Salinity"
+quantity_kind = "reported_quantity"
+units_status = "unknown_or_separate_source_attribute"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments.streams.channels]]
+key = "ctd.02.sound_velocity"
+input_field = "sound_velocity"
+value_type = "float64"
+physical = false
+description = "Source-reported value; units and calibration undocumented."
+[instruments.streams.channels.metadata]
+source_column = "Sound Velocity"
+quantity_kind = "reported_quantity"
+units_status = "unknown_or_separate_source_attribute"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments]]
+key = "flowmeter.01"
+device_uuid = "e6da0b1c-33a4-5dcb-82e5-7f73a185c86b"
+installation_uuid = "a969c6c4-02d4-585c-93c3-804ba6daa2a6"
+role = "flowmeter_publisher"
+[instruments.metadata]
+source_publisher = "Flowmeter Publisher"
+identity_status = "publisher_placeholder_not_verified_physical_device"
+manufacturer_status = "unknown"
+model_status = "unknown"
+serial_number_status = "unknown"
+
+[[instruments.streams]]
+key = "flowmeter.01.samples"
+uuid = "a866a005-b05d-5594-90d7-874aff2bb676"
+clock_id = "labview_acquisition_clock_unverified"
+timestamp_basis = "acquisition"
+[instruments.streams.metadata]
+original_header = "Timestamp,Horizontal Speed,Vertical Speed"
+header_scope = "publisher; rollover files can begin with blank line"
+timestamp_status = "operator_supplied_offset"
+nominal_rate_status = "unknown_observed_intervals_in_timing_report"
+[instruments.streams.parser]
+type = "csv"
+delimiter = ","
+has_header = false
+fieldnames = ["labview_timestamp", "horizontal_speed", "vertical_speed"]
+timestamp_field = "labview_timestamp"
+timestamp_format = "labview"
+timestamp_utc_offset_seconds = 0
+[instruments.streams.parser.types]
+labview_timestamp = "text"
+horizontal_speed = "int64"
+vertical_speed = "int64"
+
+[[instruments.streams.channels]]
+key = "flowmeter.01.horizontal_speed"
+input_field = "horizontal_speed"
+value_type = "int64"
+physical = false
+description = "Source-reported value; units and calibration undocumented."
+[instruments.streams.channels.metadata]
+source_column = "Horizontal Speed"
+quantity_kind = "reported_quantity"
+units_status = "unknown_or_separate_source_attribute"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments.streams.channels]]
+key = "flowmeter.01.vertical_speed"
+input_field = "vertical_speed"
+value_type = "int64"
+physical = false
+description = "Source-reported value; units and calibration undocumented."
+[instruments.streams.channels.metadata]
+source_column = "Vertical Speed"
+quantity_kind = "reported_quantity"
+units_status = "unknown_or_separate_source_attribute"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments]]
+key = "fluorometer.01"
+device_uuid = "41e69ee4-9df5-52fc-ab60-cffd9170034c"
+installation_uuid = "2838e8bd-55d7-5087-9b03-218f2c5a1fc0"
+role = "fluorometer_publisher"
+[instruments.metadata]
+source_publisher = "Fluorometer 1 Publisher"
+identity_status = "publisher_placeholder_not_verified_physical_device"
+manufacturer_status = "unknown"
+model_status = "unknown"
+serial_number_status = "unknown"
+
+[[instruments.streams]]
+key = "fluorometer.01.samples"
+uuid = "7e4b75c1-05c8-547b-8ca4-4ca77e3e9685"
+clock_id = "labview_acquisition_clock_unverified"
+timestamp_basis = "acquisition"
+[instruments.streams.metadata]
+original_header = "Time,Chlorophyll Wavelength,Chlorophyll,FDOM Wavelenfth,FDOM,Phycocyanin Wavelength,Phycocyanin"
+header_scope = "publisher; rollover files can begin with blank line"
+timestamp_status = "operator_supplied_offset"
+nominal_rate_status = "unknown_observed_intervals_in_timing_report"
+[instruments.streams.parser]
+type = "csv"
+delimiter = ","
+has_header = false
+fieldnames = ["labview_timestamp", "chlorophyll_wavelength", "chlorophyll_signal", "fdom_wavelength", "fdom_signal", "phycocyanin_wavelength", "phycocyanin_signal"]
+timestamp_field = "labview_timestamp"
+timestamp_format = "labview"
+timestamp_utc_offset_seconds = 0
+[instruments.streams.parser.types]
+labview_timestamp = "text"
+chlorophyll_wavelength = "int64"
+chlorophyll_signal = "int64"
+fdom_wavelength = "int64"
+fdom_signal = "int64"
+phycocyanin_wavelength = "int64"
+phycocyanin_signal = "int64"
+
+[[instruments.streams.channels]]
+key = "fluorometer.01.chlorophyll_wavelength"
+input_field = "chlorophyll_wavelength"
+value_type = "int64"
+physical = false
+description = "Source-reported value; units and calibration undocumented."
+[instruments.streams.channels.metadata]
+source_column = "Chlorophyll Wavelength"
+quantity_kind = "reported_quantity"
+units_status = "unknown_or_separate_source_attribute"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments.streams.channels]]
+key = "fluorometer.01.chlorophyll_signal"
+input_field = "chlorophyll_signal"
+value_type = "int64"
+physical = false
+description = "Source-reported value; units and calibration undocumented."
+[instruments.streams.channels.metadata]
+source_column = "Chlorophyll"
+quantity_kind = "reported_quantity"
+units_status = "unknown_or_separate_source_attribute"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments.streams.channels]]
+key = "fluorometer.01.fdom_wavelength"
+input_field = "fdom_wavelength"
+value_type = "int64"
+physical = false
+description = "Source-reported value; units and calibration undocumented."
+[instruments.streams.channels.metadata]
+source_column = "FDOM Wavelenfth"
+quantity_kind = "reported_quantity"
+units_status = "unknown_or_separate_source_attribute"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments.streams.channels]]
+key = "fluorometer.01.fdom_signal"
+input_field = "fdom_signal"
+value_type = "int64"
+physical = false
+description = "Source-reported value; units and calibration undocumented."
+[instruments.streams.channels.metadata]
+source_column = "FDOM"
+quantity_kind = "reported_quantity"
+units_status = "unknown_or_separate_source_attribute"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments.streams.channels]]
+key = "fluorometer.01.phycocyanin_wavelength"
+input_field = "phycocyanin_wavelength"
+value_type = "int64"
+physical = false
+description = "Source-reported value; units and calibration undocumented."
+[instruments.streams.channels.metadata]
+source_column = "Phycocyanin Wavelength"
+quantity_kind = "reported_quantity"
+units_status = "unknown_or_separate_source_attribute"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments.streams.channels]]
+key = "fluorometer.01.phycocyanin_signal"
+input_field = "phycocyanin_signal"
+value_type = "int64"
+physical = false
+description = "Source-reported value; units and calibration undocumented."
+[instruments.streams.channels.metadata]
+source_column = "Phycocyanin"
+quantity_kind = "reported_quantity"
+units_status = "unknown_or_separate_source_attribute"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments]]
+key = "fluorometer.02"
+device_uuid = "18446f8e-48be-53b4-8c62-0c929e168e9b"
+installation_uuid = "bf4f2348-a2fa-5215-a524-1792694f6b0f"
+role = "scattering_publisher"
+[instruments.metadata]
+source_publisher = "Fluorometer 2 Publisher"
+identity_status = "publisher_placeholder_not_verified_physical_device"
+manufacturer_status = "unknown"
+model_status = "unknown"
+serial_number_status = "unknown"
+
+[[instruments.streams]]
+key = "fluorometer.02.samples"
+uuid = "6086ecb4-0d4d-5127-86a8-56c03944edcc"
+clock_id = "labview_acquisition_clock_unverified"
+timestamp_basis = "acquisition"
+[instruments.streams.metadata]
+original_header = "Time,470nm,470 Scattering,532nm,532 Scattering,650nm,650 Scattering"
+header_scope = "publisher; rollover files can begin with blank line"
+timestamp_status = "operator_supplied_offset"
+nominal_rate_status = "unknown_observed_intervals_in_timing_report"
+[instruments.streams.parser]
+type = "csv"
+delimiter = ","
+has_header = false
+fieldnames = ["labview_timestamp", "wavelength_470", "scattering_470", "wavelength_532", "scattering_532", "wavelength_650", "scattering_650"]
+timestamp_field = "labview_timestamp"
+timestamp_format = "labview"
+timestamp_utc_offset_seconds = 0
+[instruments.streams.parser.types]
+labview_timestamp = "text"
+wavelength_470 = "int64"
+scattering_470 = "int64"
+wavelength_532 = "int64"
+scattering_532 = "int64"
+wavelength_650 = "int64"
+scattering_650 = "int64"
+
+[[instruments.streams.channels]]
+key = "fluorometer.02.wavelength_470"
+input_field = "wavelength_470"
+value_type = "int64"
+physical = true
+description = "Source header states nm; wavelength attribute, not a calibrated scattering measurement."
+units = "nm"
+[instruments.streams.channels.metadata]
+source_column = "470nm"
+quantity_kind = "reported_attribute"
+units_status = "header_documented"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments.streams.channels]]
+key = "fluorometer.02.scattering_470"
+input_field = "scattering_470"
+value_type = "int64"
+physical = false
+description = "Source-reported value; units and calibration undocumented."
+[instruments.streams.channels.metadata]
+source_column = "470 Scattering"
+quantity_kind = "reported_quantity"
+units_status = "unknown_or_separate_source_attribute"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments.streams.channels]]
+key = "fluorometer.02.wavelength_532"
+input_field = "wavelength_532"
+value_type = "int64"
+physical = true
+description = "Source header states nm; wavelength attribute, not a calibrated scattering measurement."
+units = "nm"
+[instruments.streams.channels.metadata]
+source_column = "532nm"
+quantity_kind = "reported_attribute"
+units_status = "header_documented"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments.streams.channels]]
+key = "fluorometer.02.scattering_532"
+input_field = "scattering_532"
+value_type = "int64"
+physical = false
+description = "Source-reported value; units and calibration undocumented."
+[instruments.streams.channels.metadata]
+source_column = "532 Scattering"
+quantity_kind = "reported_quantity"
+units_status = "unknown_or_separate_source_attribute"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments.streams.channels]]
+key = "fluorometer.02.wavelength_650"
+input_field = "wavelength_650"
+value_type = "int64"
+physical = true
+description = "Source header states nm; wavelength attribute, not a calibrated scattering measurement."
+units = "nm"
+[instruments.streams.channels.metadata]
+source_column = "650nm"
+quantity_kind = "reported_attribute"
+units_status = "header_documented"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments.streams.channels]]
+key = "fluorometer.02.scattering_650"
+input_field = "scattering_650"
+value_type = "int64"
+physical = false
+description = "Source-reported value; units and calibration undocumented."
+[instruments.streams.channels.metadata]
+source_column = "650 Scattering"
+quantity_kind = "reported_quantity"
+units_status = "unknown_or_separate_source_attribute"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments]]
+key = "gps.01"
+device_uuid = "14107759-3361-594a-b092-23d7e9a7dd4e"
+installation_uuid = "c4dc2224-3a7e-52e1-8303-9bc32b7ca8be"
+role = "navigation_publisher"
+[instruments.metadata]
+source_publisher = "GPS Publisher"
+identity_status = "publisher_placeholder_not_verified_physical_device"
+manufacturer_status = "unknown"
+model_status = "unknown"
+serial_number_status = "unknown"
+
+[[instruments.streams]]
+key = "gps.01.samples"
+uuid = "6b6809bb-7107-5f0e-b75c-5d87cefc51e8"
+clock_id = "labview_acquisition_clock_unverified"
+timestamp_basis = "acquisition"
+[instruments.streams.metadata]
+original_header = "Time,Message Type,UTC DateTime,Latitude,Latitude Hemisphere,Longitude,Longitude Hemisphere,Quality,Number of Satellites,Horizontal Dilution Precision,Antenna Altitude,Antenna Altitude Unit,Undulation,Undulation Unit,Age,Age Unit,Station ID,Checksum"
+header_scope = "publisher; rollover files can begin with blank line"
+timestamp_status = "operator_supplied_offset"
+nominal_rate_status = "unknown_observed_intervals_in_timing_report"
+[instruments.streams.parser]
+type = "csv"
+delimiter = ","
+has_header = false
+fieldnames = ["labview_timestamp", "message_type", "utc_time_of_day", "latitude_native", "latitude_hemisphere", "longitude_native", "longitude_hemisphere", "quality", "satellites", "hdop", "antenna_altitude", "antenna_altitude_unit", "undulation", "undulation_unit", "age", "age_unit", "station_id", "checksum"]
+timestamp_field = "labview_timestamp"
+timestamp_format = "labview"
+timestamp_utc_offset_seconds = 0
+[instruments.streams.parser.types]
+labview_timestamp = "text"
+message_type = "text"
+utc_time_of_day = "text"
+latitude_native = "float64"
+latitude_hemisphere = "text"
+longitude_native = "float64"
+longitude_hemisphere = "text"
+quality = "int64"
+satellites = "int64"
+hdop = "float64"
+antenna_altitude = "float64"
+antenna_altitude_unit = "text"
+undulation = "float64"
+undulation_unit = "text"
+age = "float64"
+age_unit = "text"
+station_id = "text"
+checksum = "text"
+
+[[instruments.streams.channels]]
+key = "gps.01.message_type"
+input_field = "message_type"
+value_type = "text"
+physical = false
+description = "Preserved as text, including leading zeroes and original formatting."
+[instruments.streams.channels.metadata]
+source_column = "Message Type"
+quantity_kind = "reported_attribute"
+units_status = "unknown_or_separate_source_attribute"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments.streams.channels]]
+key = "gps.01.utc_time_of_day"
+input_field = "utc_time_of_day"
+value_type = "text"
+physical = false
+description = "Preserved as text, including leading zeroes and original formatting."
+[instruments.streams.channels.metadata]
+source_column = "UTC DateTime"
+quantity_kind = "reported_attribute"
+units_status = "unknown_or_separate_source_attribute"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments.streams.channels]]
+key = "gps.01.latitude_native"
+input_field = "latitude_native"
+value_type = "float64"
+physical = false
+description = "Native GPGGA-like coordinate notation; no conversion to decimal degrees applied."
+[instruments.streams.channels.metadata]
+source_column = "Latitude"
+quantity_kind = "reported_quantity"
+units_status = "unknown_or_separate_source_attribute"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments.streams.channels]]
+key = "gps.01.latitude_hemisphere"
+input_field = "latitude_hemisphere"
+value_type = "text"
+physical = false
+description = "Preserved as text, including leading zeroes and original formatting."
+[instruments.streams.channels.metadata]
+source_column = "Latitude Hemisphere"
+quantity_kind = "reported_attribute"
+units_status = "unknown_or_separate_source_attribute"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments.streams.channels]]
+key = "gps.01.longitude_native"
+input_field = "longitude_native"
+value_type = "float64"
+physical = false
+description = "Native GPGGA-like coordinate notation; no conversion to decimal degrees applied."
+[instruments.streams.channels.metadata]
+source_column = "Longitude"
+quantity_kind = "reported_quantity"
+units_status = "unknown_or_separate_source_attribute"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments.streams.channels]]
+key = "gps.01.longitude_hemisphere"
+input_field = "longitude_hemisphere"
+value_type = "text"
+physical = false
+description = "Preserved as text, including leading zeroes and original formatting."
+[instruments.streams.channels.metadata]
+source_column = "Longitude Hemisphere"
+quantity_kind = "reported_attribute"
+units_status = "unknown_or_separate_source_attribute"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments.streams.channels]]
+key = "gps.01.quality"
+input_field = "quality"
+value_type = "int64"
+physical = false
+description = "Source-reported value; units and calibration undocumented."
+[instruments.streams.channels.metadata]
+source_column = "Quality"
+quantity_kind = "reported_quantity"
+units_status = "unknown_or_separate_source_attribute"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments.streams.channels]]
+key = "gps.01.satellites"
+input_field = "satellites"
+value_type = "int64"
+physical = false
+description = "Source-reported value; units and calibration undocumented."
+[instruments.streams.channels.metadata]
+source_column = "Number of Satellites"
+quantity_kind = "reported_quantity"
+units_status = "unknown_or_separate_source_attribute"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments.streams.channels]]
+key = "gps.01.hdop"
+input_field = "hdop"
+value_type = "float64"
+physical = false
+description = "Source-reported value; units and calibration undocumented."
+[instruments.streams.channels.metadata]
+source_column = "Horizontal Dilution Precision"
+quantity_kind = "reported_quantity"
+units_status = "unknown_or_separate_source_attribute"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments.streams.channels]]
+key = "gps.01.antenna_altitude"
+input_field = "antenna_altitude"
+value_type = "float64"
+physical = false
+description = "Source-reported value; units and calibration undocumented."
+[instruments.streams.channels.metadata]
+source_column = "Antenna Altitude"
+quantity_kind = "reported_quantity"
+units_status = "unknown_or_separate_source_attribute"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments.streams.channels]]
+key = "gps.01.antenna_altitude_unit"
+input_field = "antenna_altitude_unit"
+value_type = "text"
+physical = false
+description = "Preserved as text, including leading zeroes and original formatting."
+[instruments.streams.channels.metadata]
+source_column = "Antenna Altitude Unit"
+quantity_kind = "reported_attribute"
+units_status = "unknown_or_separate_source_attribute"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments.streams.channels]]
+key = "gps.01.undulation"
+input_field = "undulation"
+value_type = "float64"
+physical = false
+description = "Source-reported value; units and calibration undocumented."
+[instruments.streams.channels.metadata]
+source_column = "Undulation"
+quantity_kind = "reported_quantity"
+units_status = "unknown_or_separate_source_attribute"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments.streams.channels]]
+key = "gps.01.undulation_unit"
+input_field = "undulation_unit"
+value_type = "text"
+physical = false
+description = "Preserved as text, including leading zeroes and original formatting."
+[instruments.streams.channels.metadata]
+source_column = "Undulation Unit"
+quantity_kind = "reported_attribute"
+units_status = "unknown_or_separate_source_attribute"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments.streams.channels]]
+key = "gps.01.age"
+input_field = "age"
+value_type = "float64"
+physical = false
+description = "Source-reported value; units and calibration undocumented."
+[instruments.streams.channels.metadata]
+source_column = "Age"
+quantity_kind = "reported_quantity"
+units_status = "unknown_or_separate_source_attribute"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments.streams.channels]]
+key = "gps.01.age_unit"
+input_field = "age_unit"
+value_type = "text"
+physical = false
+description = "Preserved as text, including leading zeroes and original formatting."
+[instruments.streams.channels.metadata]
+source_column = "Age Unit"
+quantity_kind = "reported_attribute"
+units_status = "unknown_or_separate_source_attribute"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments.streams.channels]]
+key = "gps.01.station_id"
+input_field = "station_id"
+value_type = "text"
+physical = false
+description = "Preserved as text, including leading zeroes and original formatting."
+[instruments.streams.channels.metadata]
+source_column = "Station ID"
+quantity_kind = "reported_attribute"
+units_status = "unknown_or_separate_source_attribute"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments.streams.channels]]
+key = "gps.01.checksum"
+input_field = "checksum"
+value_type = "text"
+physical = false
+description = "Preserved as text, including leading zeroes and original formatting."
+[instruments.streams.channels.metadata]
+source_column = "Checksum"
+quantity_kind = "integrity_diagnostic"
+units_status = "unknown_or_separate_source_attribute"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments]]
+key = "inclinometer.01"
+device_uuid = "30d7263d-c3b1-5202-a12c-6b7d3c51bd50"
+installation_uuid = "a1839a9a-b360-5e73-a61b-a21ed49a1e0c"
+role = "attitude_publisher"
+[instruments.metadata]
+source_publisher = "Inclinometer Publisher"
+identity_status = "publisher_placeholder_not_verified_physical_device"
+manufacturer_status = "unknown"
+model_status = "unknown"
+serial_number_status = "unknown"
+
+[[instruments.streams]]
+key = "inclinometer.01.samples"
+uuid = "e9bcc08f-db84-5b82-95af-5c1488ea264a"
+clock_id = "labview_acquisition_clock_unverified"
+timestamp_basis = "acquisition"
+[instruments.streams.metadata]
+original_header = "Timestamp,AccelrationX [milliG],AccelerationY [milliG],AccelerationZ [milliG],Roll [deg],Pitch [deg],Temperature [deg C],Received Checksum,Computed Checksum"
+header_scope = "publisher; rollover files can begin with blank line"
+timestamp_status = "operator_supplied_offset"
+nominal_rate_status = "unknown_observed_intervals_in_timing_report"
+[instruments.streams.parser]
+type = "csv"
+delimiter = ","
+has_header = false
+fieldnames = ["labview_timestamp", "acceleration_x", "acceleration_y", "acceleration_z", "roll", "pitch", "temperature", "received_checksum", "computed_checksum"]
+timestamp_field = "labview_timestamp"
+timestamp_format = "labview"
+timestamp_utc_offset_seconds = 0
+integrity_equal_fields = ["received_checksum", "computed_checksum"]
+[instruments.streams.parser.types]
+labview_timestamp = "text"
+acceleration_x = "float64"
+acceleration_y = "float64"
+acceleration_z = "float64"
+roll = "float64"
+pitch = "float64"
+temperature = "float64"
+received_checksum = "text"
+computed_checksum = "text"
+
+[[instruments.streams.channels]]
+key = "inclinometer.01.acceleration_x"
+input_field = "acceleration_x"
+value_type = "float64"
+physical = true
+description = "Units explicitly documented in source header; calibration undocumented."
+units = "milliG"
+[instruments.streams.channels.metadata]
+source_column = "AccelrationX [milliG]"
+quantity_kind = "engineering_quantity"
+units_status = "header_documented"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments.streams.channels]]
+key = "inclinometer.01.acceleration_y"
+input_field = "acceleration_y"
+value_type = "float64"
+physical = true
+description = "Units explicitly documented in source header; calibration undocumented."
+units = "milliG"
+[instruments.streams.channels.metadata]
+source_column = "AccelerationY [milliG]"
+quantity_kind = "engineering_quantity"
+units_status = "header_documented"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments.streams.channels]]
+key = "inclinometer.01.acceleration_z"
+input_field = "acceleration_z"
+value_type = "float64"
+physical = true
+description = "Units explicitly documented in source header; calibration undocumented."
+units = "milliG"
+[instruments.streams.channels.metadata]
+source_column = "AccelerationZ [milliG]"
+quantity_kind = "engineering_quantity"
+units_status = "header_documented"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments.streams.channels]]
+key = "inclinometer.01.roll"
+input_field = "roll"
+value_type = "float64"
+physical = true
+description = "Units explicitly documented in source header; calibration undocumented."
+units = "deg"
+[instruments.streams.channels.metadata]
+source_column = "Roll [deg]"
+quantity_kind = "engineering_quantity"
+units_status = "header_documented"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments.streams.channels]]
+key = "inclinometer.01.pitch"
+input_field = "pitch"
+value_type = "float64"
+physical = true
+description = "Units explicitly documented in source header; calibration undocumented."
+units = "deg"
+[instruments.streams.channels.metadata]
+source_column = "Pitch [deg]"
+quantity_kind = "engineering_quantity"
+units_status = "header_documented"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments.streams.channels]]
+key = "inclinometer.01.temperature"
+input_field = "temperature"
+value_type = "float64"
+physical = true
+description = "Units explicitly documented in source header; calibration undocumented."
+units = "deg C"
+[instruments.streams.channels.metadata]
+source_column = "Temperature [deg C]"
+quantity_kind = "engineering_quantity"
+units_status = "header_documented"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments.streams.channels]]
+key = "inclinometer.01.received_checksum"
+input_field = "received_checksum"
+value_type = "text"
+physical = false
+description = "Preserved as text, including leading zeroes and original formatting."
+[instruments.streams.channels.metadata]
+source_column = "Received Checksum"
+quantity_kind = "integrity_diagnostic"
+units_status = "unknown_or_separate_source_attribute"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]
+
+[[instruments.streams.channels]]
+key = "inclinometer.01.computed_checksum"
+input_field = "computed_checksum"
+value_type = "text"
+physical = false
+description = "Preserved as text, including leading zeroes and original formatting."
+[instruments.streams.channels.metadata]
+source_column = "Computed Checksum"
+quantity_kind = "integrity_diagnostic"
+units_status = "unknown_or_separate_source_attribute"
+calibration_status = "undocumented_no_transformation_applied"
+scientific_qc_status = "not_configured_missing_test_only"
+interpolation_review = "none_until_clock_units_and_scientific_limits_reviewed"
+[instruments.streams.channels.qc]
+status = "not_evaluated"
+[instruments.streams.channels.interpolation]
+method = "none"
+allowed_qc_flags = [1, 2]

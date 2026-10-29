@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "original_archive_unchanged": true,
+  "copy_method": "APFS clone, every file independently hashed; no external source path needed",
+  "copy_seconds": 0.15399008290842175,
+  "files_byte_identical": 772,
+  "query_without_catalog": true,
+  "rebuilt_segments": 95,
+  "generic_queries_and_native_bytes_match": true,
+  "cli": {
+    "inspect": {
+      "passed": true,
+      "items": 1
+    },
+    "channels": {
+      "passed": true,
+      "items": 58
+    },
+    "raw": {
+      "passed": true,
+      "items": 1
+    },
+    "latest": {
+      "passed": true,
+      "items": 1
+    },
+    "series": {
+      "passed": true,
+      "items": 3
+    }
+  }
+}

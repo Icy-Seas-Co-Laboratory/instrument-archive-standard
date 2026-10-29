@@ -1,0 +1,99 @@
+running egg_info
+writing src/icyseas_telemetry.egg-info/PKG-INFO
+writing dependency_links to src/icyseas_telemetry.egg-info/dependency_links.txt
+writing entry points to src/icyseas_telemetry.egg-info/entry_points.txt
+writing requirements to src/icyseas_telemetry.egg-info/requires.txt
+writing top-level names to src/icyseas_telemetry.egg-info/top_level.txt
+reading manifest file 'src/icyseas_telemetry.egg-info/SOURCES.txt'
+adding license file 'LICENSE'
+writing manifest file 'src/icyseas_telemetry.egg-info/SOURCES.txt'
+running bdist_wheel
+running build
+running build_py
+copying src/icyseas_telemetry/config.py -> build/lib/icyseas_telemetry
+running egg_info
+writing src/icyseas_telemetry.egg-info/PKG-INFO
+writing dependency_links to src/icyseas_telemetry.egg-info/dependency_links.txt
+writing entry points to src/icyseas_telemetry.egg-info/entry_points.txt
+writing requirements to src/icyseas_telemetry.egg-info/requires.txt
+writing top-level names to src/icyseas_telemetry.egg-info/top_level.txt
+reading manifest file 'src/icyseas_telemetry.egg-info/SOURCES.txt'
+adding license file 'LICENSE'
+writing manifest file 'src/icyseas_telemetry.egg-info/SOURCES.txt'
+installing to build/bdist.macosx-26.0-arm64/wheel
+running install
+running install_lib
+creating build/bdist.macosx-26.0-arm64/wheel
+creating build/bdist.macosx-26.0-arm64/wheel/icyseas_telemetry
+copying build/lib/icyseas_telemetry/ingestion.py -> build/bdist.macosx-26.0-arm64/wheel/./icyseas_telemetry
+copying build/lib/icyseas_telemetry/columnar.py -> build/bdist.macosx-26.0-arm64/wheel/./icyseas_telemetry
+copying build/lib/icyseas_telemetry/config.py -> build/bdist.macosx-26.0-arm64/wheel/./icyseas_telemetry
+copying build/lib/icyseas_telemetry/query.py -> build/bdist.macosx-26.0-arm64/wheel/./icyseas_telemetry
+copying build/lib/icyseas_telemetry/interpolation.py -> build/bdist.macosx-26.0-arm64/wheel/./icyseas_telemetry
+copying build/lib/icyseas_telemetry/timeutil.py -> build/bdist.macosx-26.0-arm64/wheel/./icyseas_telemetry
+copying build/lib/icyseas_telemetry/qc.py -> build/bdist.macosx-26.0-arm64/wheel/./icyseas_telemetry
+copying build/lib/icyseas_telemetry/storage_audit.py -> build/bdist.macosx-26.0-arm64/wheel/./icyseas_telemetry
+copying build/lib/icyseas_telemetry/dpi_registry.py -> build/bdist.macosx-26.0-arm64/wheel/./icyseas_telemetry
+copying build/lib/icyseas_telemetry/optimization.py -> build/bdist.macosx-26.0-arm64/wheel/./icyseas_telemetry
+copying build/lib/icyseas_telemetry/compact.py -> build/bdist.macosx-26.0-arm64/wheel/./icyseas_telemetry
+copying build/lib/icyseas_telemetry/__init__.py -> build/bdist.macosx-26.0-arm64/wheel/./icyseas_telemetry
+copying build/lib/icyseas_telemetry/parsers.py -> build/bdist.macosx-26.0-arm64/wheel/./icyseas_telemetry
+copying build/lib/icyseas_telemetry/storage_benchmark.py -> build/bdist.macosx-26.0-arm64/wheel/./icyseas_telemetry
+copying build/lib/icyseas_telemetry/identities.py -> build/bdist.macosx-26.0-arm64/wheel/./icyseas_telemetry
+copying build/lib/icyseas_telemetry/api.py -> build/bdist.macosx-26.0-arm64/wheel/./icyseas_telemetry
+copying build/lib/icyseas_telemetry/cli.py -> build/bdist.macosx-26.0-arm64/wheel/./icyseas_telemetry
+copying build/lib/icyseas_telemetry/compact_validation.py -> build/bdist.macosx-26.0-arm64/wheel/./icyseas_telemetry
+copying build/lib/icyseas_telemetry/storage.py -> build/bdist.macosx-26.0-arm64/wheel/./icyseas_telemetry
+copying build/lib/icyseas_telemetry/archive.py -> build/bdist.macosx-26.0-arm64/wheel/./icyseas_telemetry
+copying build/lib/icyseas_telemetry/dpi_convert.py -> build/bdist.macosx-26.0-arm64/wheel/./icyseas_telemetry
+copying build/lib/icyseas_telemetry/dpi_profile.py -> build/bdist.macosx-26.0-arm64/wheel/./icyseas_telemetry
+copying build/lib/icyseas_telemetry/demo.py -> build/bdist.macosx-26.0-arm64/wheel/./icyseas_telemetry
+creating build/bdist.macosx-26.0-arm64/wheel/icyseas_telemetry/data
+copying build/lib/icyseas_telemetry/data/instruments.toml -> build/bdist.macosx-26.0-arm64/wheel/./icyseas_telemetry/data
+copying build/lib/icyseas_telemetry/__main__.py -> build/bdist.macosx-26.0-arm64/wheel/./icyseas_telemetry
+copying build/lib/icyseas_telemetry/dpi_checks.py -> build/bdist.macosx-26.0-arm64/wheel/./icyseas_telemetry
+copying build/lib/icyseas_telemetry/calibration.py -> build/bdist.macosx-26.0-arm64/wheel/./icyseas_telemetry
+copying build/lib/icyseas_telemetry/validation.py -> build/bdist.macosx-26.0-arm64/wheel/./icyseas_telemetry
+running install_egg_info
+Copying src/icyseas_telemetry.egg-info to build/bdist.macosx-26.0-arm64/wheel/./icyseas_telemetry-0.2.0-py3.14.egg-info
+running install_scripts
+creating build/bdist.macosx-26.0-arm64/wheel/icyseas_telemetry-0.2.0.dist-info/WHEEL
+creating '/Users/tbkelly/Documents/GitHub/telemetry-archive-standard/dist/.tmp-cdsxc5w2/icyseas_telemetry-0.2.0-py3-none-any.whl' and adding 'build/bdist.macosx-26.0-arm64/wheel' to it
+adding 'icyseas_telemetry/__init__.py'
+adding 'icyseas_telemetry/__main__.py'
+adding 'icyseas_telemetry/api.py'
+adding 'icyseas_telemetry/archive.py'
+adding 'icyseas_telemetry/calibration.py'
+adding 'icyseas_telemetry/cli.py'
+adding 'icyseas_telemetry/columnar.py'
+adding 'icyseas_telemetry/compact.py'
+adding 'icyseas_telemetry/compact_validation.py'
+adding 'icyseas_telemetry/config.py'
+adding 'icyseas_telemetry/demo.py'
+adding 'icyseas_telemetry/dpi_checks.py'
+adding 'icyseas_telemetry/dpi_convert.py'
+adding 'icyseas_telemetry/dpi_profile.py'
+adding 'icyseas_telemetry/dpi_registry.py'
+adding 'icyseas_telemetry/identities.py'
+adding 'icyseas_telemetry/ingestion.py'
+adding 'icyseas_telemetry/interpolation.py'
+adding 'icyseas_telemetry/optimization.py'
+adding 'icyseas_telemetry/parsers.py'
+adding 'icyseas_telemetry/qc.py'
+adding 'icyseas_telemetry/query.py'
+adding 'icyseas_telemetry/storage.py'
+adding 'icyseas_telemetry/storage_audit.py'
+adding 'icyseas_telemetry/storage_benchmark.py'
+adding 'icyseas_telemetry/timeutil.py'
+adding 'icyseas_telemetry/validation.py'
+adding 'icyseas_telemetry/data/instruments.toml'
+adding 'icyseas_telemetry-0.2.0.dist-info/licenses/LICENSE'
+adding 'icyseas_telemetry-0.2.0.dist-info/METADATA'
+adding 'icyseas_telemetry-0.2.0.dist-info/WHEEL'
+adding 'icyseas_telemetry-0.2.0.dist-info/entry_points.txt'
+adding 'icyseas_telemetry-0.2.0.dist-info/top_level.txt'
+adding 'icyseas_telemetry-0.2.0.dist-info/RECORD'
+removing build/bdist.macosx-26.0-arm64/wheel
+Successfully built icyseas_telemetry-0.2.0-py3-none-any.whl
+* Getting build dependencies for wheel...
+* Building wheel...

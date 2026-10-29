@@ -1,0 +1,85 @@
+{
+  "passed": true,
+  "segment_uuid": "4164e476-7b42-4406-8ffd-a580b8396294",
+  "algorithm": {
+    "name": "tas-logical-equivalence-pickle4-no-memo-v2",
+    "record_fields": [
+      "record_id",
+      "acquisition_number",
+      "acquisition_time_ns",
+      "event_time_ns",
+      "receive_time_ns",
+      "source_timestamp",
+      "source_sequence",
+      "clock_id",
+      "timestamp_basis",
+      "timestamp_uncertainty_ns",
+      "native_payload",
+      "payload_encoding",
+      "source_provenance",
+      "parsing_status",
+      "diagnostics"
+    ],
+    "sample_fields": [
+      "sample_id",
+      "record_id",
+      "channel_key",
+      "event_time_ns",
+      "value_type",
+      "value_integer",
+      "value_real",
+      "value_text",
+      "value_blob",
+      "native_type",
+      "native_integer",
+      "native_real",
+      "native_text",
+      "native_blob",
+      "qc",
+      "qc_evaluation_state",
+      "calibration_revision",
+      "processing_version",
+      "acquisition_number",
+      "acquisition_time_ns",
+      "receive_time_ns",
+      "qc_results"
+    ],
+    "normalization": [
+      "JSON key order",
+      "provenance retained_path"
+    ],
+    "decoder_sources": {
+      "storage": "0b4d07b8737c707415ba231d43c8c6f850996588ffb35bd3695810399328ffb2",
+      "compact": "784bd0e46c0551116f81ed65d6e48a3af6574100e9aea2ce280c03ee2b531799",
+      "columnar": "4b50df5e278deb05f574858ef715f9dcdcb50769515b0033786ed069ba2c38d1",
+      "calibration": "69a457cb0684b6a696c53eb26a5d8416a819c9f72b878c14deb8009d4c6a298f",
+      "qc": "60a91b62c778ad24b9909897b65a6263e674df76ca66dd09848bbe68b9cc726d"
+    }
+  },
+  "baseline_sha256": "8768548ecca9210462d29ec602af5ce8de16019e55b7dcb1227482385dd30056",
+  "candidate_sha256": "0734c52d8d38adea263fd37ae9b51f9fba281dd176fd9b7e2a01638831d49c8e",
+  "records_equal": true,
+  "samples_equal": true,
+  "segment_metadata_equal": true,
+  "baseline_records": {
+    "rows": 49968,
+    "sha256": "7af8f85a1ea4393de34cd3b3dbec50ba10ccffa92f7503d144cc44b48c8b56ae",
+    "native_payload_bytes": 6868438
+  },
+  "candidate_records": {
+    "rows": 49968,
+    "sha256": "7af8f85a1ea4393de34cd3b3dbec50ba10ccffa92f7503d144cc44b48c8b56ae",
+    "native_payload_bytes": 6868438
+  },
+  "baseline_samples": {
+    "rows": 299808,
+    "sha256": "ea0d2a9ef5142cdfd194b1434d671a0f979aa6794684b7fe34c48651f1c35f02",
+    "native_payload_bytes": 0
+  },
+  "candidate_samples": {
+    "rows": 299808,
+    "sha256": "ea0d2a9ef5142cdfd194b1434d671a0f979aa6794684b7fe34c48651f1c35f02",
+    "native_payload_bytes": 0
+  },
+  "elapsed_seconds": 12.538
+}

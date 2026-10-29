@@ -1,0 +1,116 @@
+{
+  "scope": "One largest segment per stream; weighted projection, not a full rebuild",
+  "streams": {
+    "flowmeter.01.samples": {
+      "representative_records": 94690,
+      "channels": 2,
+      "provenance_bytes_per_record": 432.6165592987644,
+      "narrow_bytes": 16531456,
+      "wide_bytes": 12922880,
+      "round_trip": "Exact record fields/raw payloads, values and per-test flags verified in both layouts",
+      "source_segment": "reference_deployments/SKQ202210S-Transect8/archive/streams/flowmeter.01.samples/000007.sqlite",
+      "narrow_projected_stream_bytes": 139740123,
+      "wide_projected_stream_bytes": 109236890
+    },
+    "inclinometer.01.samples": {
+      "representative_records": 36012,
+      "channels": 8,
+      "provenance_bytes_per_record": 443.8467177607464,
+      "narrow_bytes": 17534976,
+      "wide_bytes": 11743232,
+      "round_trip": "Exact record fields/raw payloads, values and per-test flags verified in both layouts",
+      "source_segment": "reference_deployments/SKQ202210S-Transect8/archive/streams/inclinometer.01.samples/000002.sqlite",
+      "narrow_projected_stream_bytes": 94546300,
+      "wide_projected_stream_bytes": 63317973
+    },
+    "altimeter.01.samples": {
+      "representative_records": 139602,
+      "channels": 1,
+      "provenance_bytes_per_record": 432.68189567484706,
+      "narrow_bytes": 21311488,
+      "wide_bytes": 18391040,
+      "round_trip": "Exact record fields/raw payloads, values and per-test flags verified in both layouts",
+      "source_segment": "reference_deployments/SKQ202210S-Transect8/archive/streams/altimeter.01.samples/000002.sqlite",
+      "narrow_projected_stream_bytes": 43073625,
+      "wide_projected_stream_bytes": 37170974
+    },
+    "ad1216.01.samples": {
+      "representative_records": 48050,
+      "channels": 6,
+      "provenance_bytes_per_record": 419.86214360041623,
+      "narrow_bytes": 18509824,
+      "wide_bytes": 12898304,
+      "round_trip": "Exact record fields/raw payloads, values and per-test flags verified in both layouts",
+      "source_segment": "reference_deployments/SKQ202210S-Transect8/archive/streams/ad1216.01.samples/000001.sqlite",
+      "narrow_projected_stream_bytes": 19213621,
+      "wide_projected_stream_bytes": 13388735
+    },
+    "gps.01.samples": {
+      "representative_records": 21186,
+      "channels": 17,
+      "provenance_bytes_per_record": 407.84367034834327,
+      "narrow_bytes": 16101376,
+      "wide_bytes": 9179136,
+      "round_trip": "Exact record fields/raw payloads, values and per-test flags verified in both layouts",
+      "source_segment": "reference_deployments/SKQ202210S-Transect8/archive/streams/gps.01.samples/000002.sqlite",
+      "narrow_projected_stream_bytes": 75864035,
+      "wide_projected_stream_bytes": 43248869
+    },
+    "fluorometer.01.samples": {
+      "representative_records": 46380,
+      "channels": 6,
+      "provenance_bytes_per_record": 448.52005174644245,
+      "narrow_bytes": 13230080,
+      "wide_bytes": 7745536,
+      "round_trip": "Exact record fields/raw payloads, values and per-test flags verified in both layouts",
+      "source_segment": "reference_deployments/SKQ202210S-Transect8/archive/streams/fluorometer.01.samples/000001.sqlite",
+      "narrow_projected_stream_bytes": 25249257,
+      "wide_projected_stream_bytes": 14782150
+    },
+    "ctd.01.samples": {
+      "representative_records": 49956,
+      "channels": 6,
+      "provenance_bytes_per_record": 415.8453038674033,
+      "narrow_bytes": 21614592,
+      "wide_bytes": 15765504,
+      "round_trip": "Exact record fields/raw payloads, values and per-test flags verified in both layouts",
+      "source_segment": "reference_deployments/SKQ202210S-Transect8/archive/streams/ctd.01.samples/000024.sqlite",
+      "narrow_projected_stream_bytes": 694422203,
+      "wide_projected_stream_bytes": 506505791
+    },
+    "fluorometer.02.samples": {
+      "representative_records": 47370,
+      "channels": 6,
+      "provenance_bytes_per_record": 448.5087397086764,
+      "narrow_bytes": 13611008,
+      "wide_bytes": 7987200,
+      "round_trip": "Exact record fields/raw payloads, values and per-test flags verified in both layouts",
+      "source_segment": "reference_deployments/SKQ202210S-Transect8/archive/streams/fluorometer.02.samples/000001.sqlite",
+      "narrow_projected_stream_bytes": 25386240,
+      "wide_projected_stream_bytes": 14897131
+    },
+    "ctd.02.samples": {
+      "representative_records": 49956,
+      "channels": 6,
+      "provenance_bytes_per_record": 415.8453038674033,
+      "narrow_bytes": 21614592,
+      "wide_bytes": 15806464,
+      "round_trip": "Exact record fields/raw payloads, values and per-test flags verified in both layouts",
+      "source_segment": "reference_deployments/SKQ202210S-Transect8/archive/streams/ctd.02.samples/000011.sqlite",
+      "narrow_projected_stream_bytes": 694201973,
+      "wide_projected_stream_bytes": 507660681
+    }
+  },
+  "unchanged_nonsegment_bytes": 536877324,
+  "source_bytes": 536681383,
+  "projections": {
+    "narrow": {
+      "total_bytes": 2348574701,
+      "source_multiple": 4.376
+    },
+    "wide": {
+      "total_bytes": 1847086518,
+      "source_multiple": 3.442
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "valid": true,
+  "errors": [],
+  "warnings": [],
+  "segments": 95,
+  "source_files_verified": 577,
+  "qc_policy": "compact QC derived at retrieval from immutable configuration; legacy QC retained",
+  "elapsed_seconds": 138.9399360420648
+}

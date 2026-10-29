@@ -1,0 +1,730 @@
+{
+  "passed": true,
+  "scope": "bounded source-backed query checks; not full reconciliation",
+  "errors": [],
+  "streams": {
+    "ad1216.01.samples": {
+      "channel": "ad1216.01.oxygen_voltage",
+      "first": {
+        "record_id": 1,
+        "sample_id": 1,
+        "segment_uuid": "68336eba-adc0-4a13-90db-a7aa27a9d718",
+        "event_time_ns": 1658456629295963760,
+        "source_timestamp": "3741301429.29596376",
+        "value": 2.561660561660561,
+        "qc": 2,
+        "raw_sha256": "2712e9bc438e400809a416e9b3141a19d74d4337966cc642de59459e6604cb79",
+        "source_provenance": {
+          "source_relative_path": "AD1216 Publisher/AD1216 Publisher-2022-07-21 18-23-43.543.csv",
+          "source_name": "AD1216 Publisher-2022-07-21 18-23-43.543.csv",
+          "sha256": "7405cd70d83856b7477519398f54eea18bbb231cf1b4f6be4909c4ca857cb3f5",
+          "ordinal": 2,
+          "retained_path": "sources/7405cd70d83856b7477519398f54eea18bbb231cf1b4f6be4909c4ca857cb3f5-AD1216 Publisher-2022-07-21 18-23-43.543.csv",
+          "mapping": "dpi-publisher-csv-v1"
+        }
+      },
+      "last": {
+        "record_id": 1827,
+        "sample_id": 10957,
+        "segment_uuid": "28e6db8d-8780-4250-845d-1fb2f39c6608",
+        "event_time_ns": 1658556417295856000,
+        "source_timestamp": "3741401217.295856",
+        "value": 2.713064713064713,
+        "qc": 2,
+        "raw_sha256": "1a265fbeb453c25fe4b4935ed2b9a4ae1a867b1dd98f338f1fcd90923eb20311",
+        "source_provenance": {
+          "source_relative_path": "AD1216 Publisher/AD1216 Publisher-2022-07-22 17-17-54.205.csv",
+          "source_name": "AD1216 Publisher-2022-07-22 17-17-54.205.csv",
+          "sha256": "100a2060dd69158351a7ef23c2f324e66492f572f82cdfe5f3f5b1c9cd7547f4",
+          "ordinal": 8671,
+          "retained_path": "sources/100a2060dd69158351a7ef23c2f324e66492f572f82cdfe5f3f5b1c9cd7547f4-AD1216 Publisher-2022-07-22 17-17-54.205.csv",
+          "mapping": "dpi-publisher-csv-v1"
+        }
+      },
+      "latest_at": "2022-07-23T06:06:57.295856000Z",
+      "half_open_boundary_passed": true
+    },
+    "altimeter.01.samples": {
+      "channel": "altimeter.01.altitude",
+      "first": {
+        "record_id": 1,
+        "sample_id": 1,
+        "segment_uuid": "e4bc659c-9a03-4abc-bb82-cece63370302",
+        "event_time_ns": 1658455627997756960,
+        "source_timestamp": "3741300427.99775696",
+        "value": 0.0,
+        "qc": 2,
+        "raw_sha256": "25280b3282cea7df9a5fd2000c593c56ebb76fec3f2a6c8ed00f96bf8406d514",
+        "source_provenance": {
+          "source_relative_path": "Altimeter Publisher/Altimeter Publisher-2022-07-21 18-07-07.274.csv",
+          "source_name": "Altimeter Publisher-2022-07-21 18-07-07.274.csv",
+          "sha256": "50154adbef61bad88e26d619002aee5dc0463fe30eb100138d9dcee67d8faedb",
+          "ordinal": 2,
+          "retained_path": "sources/50154adbef61bad88e26d619002aee5dc0463fe30eb100138d9dcee67d8faedb-Altimeter Publisher-2022-07-21 18-07-07.274.csv",
+          "mapping": "dpi-publisher-csv-v1"
+        }
+      },
+      "last": {
+        "record_id": 2455,
+        "sample_id": 2455,
+        "segment_uuid": "96164868-873d-4e0f-962b-17543564ad02",
+        "event_time_ns": 1658556432739803790,
+        "source_timestamp": "3741401232.73980379",
+        "value": 0.0,
+        "qc": 2,
+        "raw_sha256": "10a289a7eb769f582dbdf8b990c3e252baf3f3b306f77741df9bbfd8ecacd495",
+        "source_provenance": {
+          "source_relative_path": "Altimeter Publisher/Altimeter Publisher-2022-07-22 19-09-30.984.csv",
+          "source_name": "Altimeter Publisher-2022-07-22 19-09-30.984.csv",
+          "sha256": "c7106e9409c3dfe99a503046d8bfabf028b5e632b533f2cdaa44dbd4d8ad75f5",
+          "ordinal": 30058,
+          "retained_path": "sources/c7106e9409c3dfe99a503046d8bfabf028b5e632b533f2cdaa44dbd4d8ad75f5-Altimeter Publisher-2022-07-22 19-09-30.984.csv",
+          "mapping": "dpi-publisher-csv-v1"
+        }
+      },
+      "latest_at": "2022-07-23T06:07:12.739803790Z",
+      "half_open_boundary_passed": true
+    },
+    "ctd.01.samples": {
+      "channel": "ctd.01.temperature",
+      "first": {
+        "record_id": 1,
+        "sample_id": 1,
+        "segment_uuid": "4164e476-7b42-4406-8ffd-a580b8396294",
+        "event_time_ns": 1658448610404891010,
+        "source_timestamp": "3741293410.40489101",
+        "value": 12.4745,
+        "qc": 2,
+        "raw_sha256": "3aaf28b768dfe7f080effb1c7079333bc417df2f033b8811b011fa641a524f37",
+        "source_provenance": {
+          "source_relative_path": "CTD 1 Publisher/CTD 1 Publisher-2022-07-21 16-10-10.215.csv",
+          "source_name": "CTD 1 Publisher-2022-07-21 16-10-10.215.csv",
+          "sha256": "7d3ac04f551761a0dc7a9e116b53900c959ec6ed5f97d6882843ac5b3d61383b",
+          "ordinal": 2,
+          "retained_path": "sources/7d3ac04f551761a0dc7a9e116b53900c959ec6ed5f97d6882843ac5b3d61383b-CTD 1 Publisher-2022-07-21 16-10-10.215.csv",
+          "mapping": "dpi-publisher-csv-v1"
+        }
+      },
+      "last": {
+        "record_id": 6379,
+        "sample_id": 38269,
+        "segment_uuid": "aae16339-4a4c-4a81-8eeb-eb4655a5d11e",
+        "event_time_ns": 1658556439363989830,
+        "source_timestamp": "3741401239.36398983",
+        "value": 13.0621,
+        "qc": 2,
+        "raw_sha256": "cf76ec7aba452149015187e82d52884f8769e303833491be8b93f587c839abb7",
+        "source_provenance": {
+          "source_relative_path": "CTD 1 Publisher/CTD 1 Publisher-2022-07-22 22-06-51.378.csv",
+          "source_name": "CTD 1 Publisher-2022-07-22 22-06-51.378.csv",
+          "sha256": "5b3adcba2b8084fce396b41722bd3331ff4ec00454a12765d2af639df1630678",
+          "ordinal": 449,
+          "retained_path": "sources/5b3adcba2b8084fce396b41722bd3331ff4ec00454a12765d2af639df1630678-CTD 1 Publisher-2022-07-22 22-06-51.378.csv",
+          "mapping": "dpi-publisher-csv-v1"
+        }
+      },
+      "latest_at": "2022-07-23T06:07:19.363989830Z",
+      "half_open_boundary_passed": true
+    },
+    "ctd.02.samples": {
+      "channel": "ctd.02.temperature",
+      "first": {
+        "record_id": 1,
+        "sample_id": 1,
+        "segment_uuid": "84e87cc5-ed5a-4bb2-9176-281fde91bee7",
+        "event_time_ns": 1658448612755788800,
+        "source_timestamp": "3741293412.7557888",
+        "value": 12.9721,
+        "qc": 2,
+        "raw_sha256": "041ec3f5a7055eefa07589b003e859614b66a1b59c5efa76ed713dd187e61034",
+        "source_provenance": {
+          "source_relative_path": "CTD 2 Publisher/CTD 2 Publisher-2022-07-21 16-10-12.579.csv",
+          "source_name": "CTD 2 Publisher-2022-07-21 16-10-12.579.csv",
+          "sha256": "52c18dc44a40374b2a664eddae0694e48f38d1bafffe64869252719004907268",
+          "ordinal": 2,
+          "retained_path": "sources/52c18dc44a40374b2a664eddae0694e48f38d1bafffe64869252719004907268-CTD 2 Publisher-2022-07-21 16-10-12.579.csv",
+          "mapping": "dpi-publisher-csv-v1"
+        }
+      },
+      "last": {
+        "record_id": 5875,
+        "sample_id": 35245,
+        "segment_uuid": "ad8cc233-854c-4d19-b645-f73665e5c080",
+        "event_time_ns": 1658556437659406180,
+        "source_timestamp": "3741401237.65940618",
+        "value": 12.8711,
+        "qc": 2,
+        "raw_sha256": "3638e9d64b42781e71eeba587fac13daa4ee9fc0a8ac6e192088965fba3757c7",
+        "source_provenance": {
+          "source_relative_path": "CTD 2 Publisher/CTD 2 Publisher-2022-07-22 22-05-08.468.csv",
+          "source_name": "CTD 2 Publisher-2022-07-22 22-05-08.468.csv",
+          "sha256": "f2c702a5199351c578a34b9e50c28dfe77969bc8bc61163a18eba14a28c20685",
+          "ordinal": 2069,
+          "retained_path": "sources/f2c702a5199351c578a34b9e50c28dfe77969bc8bc61163a18eba14a28c20685-CTD 2 Publisher-2022-07-22 22-05-08.468.csv",
+          "mapping": "dpi-publisher-csv-v1"
+        }
+      },
+      "latest_at": "2022-07-23T06:07:17.659406180Z",
+      "half_open_boundary_passed": true
+    },
+    "flowmeter.01.samples": {
+      "channel": "flowmeter.01.horizontal_speed",
+      "first": {
+        "record_id": 1,
+        "sample_id": 1,
+        "segment_uuid": "4aa563f2-4076-4526-a3a4-61f2d9e3d89d",
+        "event_time_ns": 1658455629326410770,
+        "source_timestamp": "3741300429.32641077",
+        "value": -86,
+        "qc": 2,
+        "raw_sha256": "433bd3a43518b9037f2183e765cccc13d089a46d5b98257d164b615469db774b",
+        "source_provenance": {
+          "source_relative_path": "Flowmeter Publisher/Flowmeter Publisher-2022-07-21 18-07-09.011.csv",
+          "source_name": "Flowmeter Publisher-2022-07-21 18-07-09.011.csv",
+          "sha256": "37abcb9fe021e5281ee3ed634e9c98d6fa364186a7cb74fe9f18677226b5089f",
+          "ordinal": 2,
+          "retained_path": "sources/37abcb9fe021e5281ee3ed634e9c98d6fa364186a7cb74fe9f18677226b5089f-Flowmeter Publisher-2022-07-21 18-07-09.011.csv",
+          "mapping": "dpi-publisher-csv-v1"
+        }
+      },
+      "last": {
+        "record_id": 42359,
+        "sample_id": 84717,
+        "segment_uuid": "b0c605ed-42a8-490f-90af-05686f05efe4",
+        "event_time_ns": 1658556431059789180,
+        "source_timestamp": "3741401231.05978918",
+        "value": -198,
+        "qc": 2,
+        "raw_sha256": "7e86d5f11c0b55fbf87146097a18e96bc06c3d4ddd096e955cd6db8b349e91a3",
+        "source_provenance": {
+          "source_relative_path": "Flowmeter Publisher/Flowmeter Publisher-2022-07-22 21-31-28.243.csv",
+          "source_name": "Flowmeter Publisher-2022-07-22 21-31-28.243.csv",
+          "sha256": "708d82b08472ddfff258d7d30d79fcb2b145d87e693e5e2c729c07df5dd586a3",
+          "ordinal": 17143,
+          "retained_path": "sources/708d82b08472ddfff258d7d30d79fcb2b145d87e693e5e2c729c07df5dd586a3-Flowmeter Publisher-2022-07-22 21-31-28.243.csv",
+          "mapping": "dpi-publisher-csv-v1"
+        }
+      },
+      "latest_at": "2022-07-23T06:07:11.059789180Z",
+      "half_open_boundary_passed": true
+    },
+    "fluorometer.01.samples": {
+      "channel": "fluorometer.01.chlorophyll_wavelength",
+      "first": {
+        "record_id": 1,
+        "sample_id": 1,
+        "segment_uuid": "f3b70272-0c84-4329-9947-96bef277dd0d",
+        "event_time_ns": 1658456029108970160,
+        "source_timestamp": "3741300829.10897016",
+        "value": 695,
+        "qc": 2,
+        "raw_sha256": "85cab32d44d6458d8848756786000778ea08646e9b3772d88d35194cc4e8a505",
+        "source_provenance": {
+          "source_relative_path": "Fluorometer 1 Publisher/Fluorometer 1 Publisher-2022-07-21 18-13-46.003.csv",
+          "source_name": "Fluorometer 1 Publisher-2022-07-21 18-13-46.003.csv",
+          "sha256": "31e8815ed6de9e58cef5b2dcace61e42703bc6a5f2db27429c947a88450f76d5",
+          "ordinal": 2,
+          "retained_path": "sources/31e8815ed6de9e58cef5b2dcace61e42703bc6a5f2db27429c947a88450f76d5-Fluorometer 1 Publisher-2022-07-21 18-13-46.003.csv",
+          "mapping": "dpi-publisher-csv-v1"
+        }
+      },
+      "last": {
+        "record_id": 42135,
+        "sample_id": 252805,
+        "segment_uuid": "da5495af-309c-4b46-935d-fa425a199b92",
+        "event_time_ns": 1658556421783339020,
+        "source_timestamp": "3741401221.78333902",
+        "value": 695,
+        "qc": 2,
+        "raw_sha256": "6280f4790b2dde035297882111c49726ea07cfb3457cdab12892795cec8e2a0c",
+        "source_provenance": {
+          "source_relative_path": "Fluorometer 1 Publisher/Fluorometer 1 Publisher-2022-07-22 17-12-39.256.csv",
+          "source_name": "Fluorometer 1 Publisher-2022-07-22 17-12-39.256.csv",
+          "sha256": "1a54184ccd91dccf57631a44f051766de66e1c1fbd58a187e9f9703d4c07179f",
+          "ordinal": 15665,
+          "retained_path": "sources/1a54184ccd91dccf57631a44f051766de66e1c1fbd58a187e9f9703d4c07179f-Fluorometer 1 Publisher-2022-07-22 17-12-39.256.csv",
+          "mapping": "dpi-publisher-csv-v1"
+        }
+      },
+      "latest_at": "2022-07-23T06:07:01.783339020Z",
+      "half_open_boundary_passed": true
+    },
+    "fluorometer.02.samples": {
+      "channel": "fluorometer.02.wavelength_470",
+      "first": {
+        "record_id": 1,
+        "sample_id": 1,
+        "segment_uuid": "e373c712-b936-4741-b602-daafadda71d6",
+        "event_time_ns": 1658456030053837780,
+        "source_timestamp": "3741300830.05383778",
+        "value": 470,
+        "qc": 2,
+        "raw_sha256": "21495d66df74d226a4fc5405c1d93137192b951728d78786b6f9e1bec64e155a",
+        "source_provenance": {
+          "source_relative_path": "Fluorometer 2 Publisher/Fluorometer 2 Publisher-2022-07-21 18-13-47.679.csv",
+          "source_name": "Fluorometer 2 Publisher-2022-07-21 18-13-47.679.csv",
+          "sha256": "0c84c5d0f23e6f35e7c8dfd4dd19f48febe75a2fa64c19640d74b96493a36585",
+          "ordinal": 2,
+          "retained_path": "sources/0c84c5d0f23e6f35e7c8dfd4dd19f48febe75a2fa64c19640d74b96493a36585-Fluorometer 2 Publisher-2022-07-21 18-13-47.679.csv",
+          "mapping": "dpi-publisher-csv-v1"
+        }
+      },
+      "last": {
+        "record_id": 40981,
+        "sample_id": 245881,
+        "segment_uuid": "af6d12c5-6328-4da3-94bc-448d34b15a97",
+        "event_time_ns": 1658556420223862170,
+        "source_timestamp": "3741401220.22386217",
+        "value": 470,
+        "qc": 2,
+        "raw_sha256": "810bd2fde9316a14e8dd396e001f7bc74dd4969439af24d079ec6956e6be0c21",
+        "source_provenance": {
+          "source_relative_path": "Fluorometer 2 Publisher/Fluorometer 2 Publisher-2022-07-22 16-26-09.903.csv",
+          "source_name": "Fluorometer 2 Publisher-2022-07-22 16-26-09.903.csv",
+          "sha256": "677c26e1ef02a432e9468252396f9a5ffdd208c087ed26d90cff34204f2ef2fb",
+          "ordinal": 18099,
+          "retained_path": "sources/677c26e1ef02a432e9468252396f9a5ffdd208c087ed26d90cff34204f2ef2fb-Fluorometer 2 Publisher-2022-07-22 16-26-09.903.csv",
+          "mapping": "dpi-publisher-csv-v1"
+        }
+      },
+      "latest_at": "2022-07-23T06:07:00.223862170Z",
+      "half_open_boundary_passed": true
+    },
+    "gps.01.samples": {
+      "channel": "gps.01.message_type",
+      "first": {
+        "record_id": 1,
+        "sample_id": 1,
+        "segment_uuid": "47fac19c-974a-4cae-b2dc-88a1333db69d",
+        "event_time_ns": 1658455634105721000,
+        "source_timestamp": "3741300434.105721",
+        "value": "GPGGA",
+        "qc": 2,
+        "raw_sha256": "3d39188e4c0d64c3bf868da178b1b12b068fda7a727da38965bb7f621c111e7b",
+        "source_provenance": {
+          "source_relative_path": "GPS Publisher/GPS Publisher-2022-07-21 18-07-13.021.csv",
+          "source_name": "GPS Publisher-2022-07-21 18-07-13.021.csv",
+          "sha256": "c50caef269e57c6b4aa474d310c9788cd6e883eb9a0ff73fb9a27a7fd3e23e49",
+          "ordinal": 2,
+          "retained_path": "sources/c50caef269e57c6b4aa474d310c9788cd6e883eb9a0ff73fb9a27a7fd3e23e49-GPS Publisher-2022-07-21 18-07-13.021.csv",
+          "mapping": "dpi-publisher-csv-v1"
+        }
+      },
+      "last": {
+        "record_id": 15014,
+        "sample_id": 255222,
+        "segment_uuid": "129af034-b8f8-4a1b-95e4-fae467ae69c6",
+        "event_time_ns": 1658556413784478190,
+        "source_timestamp": "3741401213.78447819",
+        "value": "GPGGA",
+        "qc": 2,
+        "raw_sha256": "74e85486f6883a9987352845605c0997062d7cb55ac8628210e900b6f6f2d83f",
+        "source_provenance": {
+          "source_relative_path": "GPS Publisher/GPS Publisher-2022-07-22 21-33-13.798.csv",
+          "source_name": "GPS Publisher-2022-07-22 21-33-13.798.csv",
+          "sha256": "a0b24c85ae5ae332176572a30d85abf418870938d952e6fb0fe049dbdb668b43",
+          "ordinal": 2021,
+          "retained_path": "sources/a0b24c85ae5ae332176572a30d85abf418870938d952e6fb0fe049dbdb668b43-GPS Publisher-2022-07-22 21-33-13.798.csv",
+          "mapping": "dpi-publisher-csv-v1"
+        }
+      },
+      "latest_at": "2022-07-23T06:06:53.784478190Z",
+      "half_open_boundary_passed": true
+    },
+    "inclinometer.01.samples": {
+      "channel": "inclinometer.01.temperature",
+      "first": {
+        "record_id": 1,
+        "sample_id": 6,
+        "segment_uuid": "07823213-5e1e-44a2-897e-80094ebfcaeb",
+        "event_time_ns": 1658448752816998960,
+        "source_timestamp": "3741293552.81699896",
+        "value": 10.1,
+        "qc": 2,
+        "raw_sha256": "93ab0515fd2a82a9465a6ffa7dc2b464217d48531333727b1db4d6670cab1c55",
+        "source_provenance": {
+          "source_relative_path": "Inclinometer Publisher/Inclinometer Publisher-2022-07-21 16-12-31.752.csv",
+          "source_name": "Inclinometer Publisher-2022-07-21 16-12-31.752.csv",
+          "sha256": "23723e01878d8f5714b63b82480461b1be9fe2a6a98fab4198bcf9de015773db",
+          "ordinal": 2,
+          "retained_path": "sources/23723e01878d8f5714b63b82480461b1be9fe2a6a98fab4198bcf9de015773db-Inclinometer Publisher-2022-07-21 16-12-31.752.csv",
+          "mapping": "dpi-publisher-csv-v1"
+        }
+      },
+      "last": {
+        "record_id": 13934,
+        "sample_id": 111470,
+        "segment_uuid": "19d9091c-5f76-42a2-b17a-6f22a863155f",
+        "event_time_ns": 1658556434435651780,
+        "source_timestamp": "3741401234.43565178",
+        "value": 15.0,
+        "qc": 2,
+        "raw_sha256": "daaba7bbf89479b8bed382e357bc07978647e32c0ee315c6c18cdbad794a8b01",
+        "source_provenance": {
+          "source_relative_path": "Inclinometer Publisher/Inclinometer Publisher-2022-07-22 21-52-41.754.csv",
+          "source_name": "Inclinometer Publisher-2022-07-22 21-52-41.754.csv",
+          "sha256": "45a72a82212b8a29cee223123c6994896942ef6219fca10e8ab280a33f301dc5",
+          "ordinal": 1743,
+          "retained_path": "sources/45a72a82212b8a29cee223123c6994896942ef6219fca10e8ab280a33f301dc5-Inclinometer Publisher-2022-07-22 21-52-41.754.csv",
+          "mapping": "dpi-publisher-csv-v1"
+        }
+      },
+      "latest_at": "2022-07-23T06:07:14.435651780Z",
+      "half_open_boundary_passed": true
+    }
+  },
+  "http": {
+    "/v1/archive": {
+      "status_code": 200,
+      "returned_items": 1
+    },
+    "/v1/channels": {
+      "status_code": 200,
+      "returned_items": 58
+    },
+    "/v1/channels/ctd.01.temperature/latest": {
+      "status_code": 200,
+      "returned_items": 1
+    },
+    "/v1/records": {
+      "status_code": 200,
+      "returned_items": 1
+    },
+    "/v1/observations": {
+      "status_code": 200,
+      "returned_items": 1
+    },
+    "/v1/at": {
+      "status_code": 200,
+      "returned_items": 14
+    },
+    "/v1/series": {
+      "status_code": 200,
+      "returned_items": 3
+    }
+  },
+  "synchronized": {
+    "timestamp": "2022-07-22T00:10:10.404891010Z",
+    "values": [
+      {
+        "channel": "ctd.01.temperature",
+        "value": 12.4745,
+        "units": null,
+        "timestamp_ns": 1658448610404891010,
+        "source_timestamps_ns": [
+          1658448610404891010
+        ],
+        "source_records": [
+          {
+            "segment_uuid": "4164e476-7b42-4406-8ffd-a580b8396294",
+            "record_id": 1,
+            "sample_id": 1,
+            "config_digest": "13a240064cb751035de16ad64ba8706cdb44637707527dd27a96d271f860c580",
+            "calibration_revision": null
+          }
+        ],
+        "method": "exact",
+        "status": "observed",
+        "qc": 2,
+        "usable": true,
+        "reason": null,
+        "age_seconds": null
+      },
+      {
+        "channel": "ctd.01.conductivity",
+        "value": 0.24258,
+        "units": null,
+        "timestamp_ns": 1658448610404891010,
+        "source_timestamps_ns": [
+          1658448610404891010
+        ],
+        "source_records": [
+          {
+            "segment_uuid": "4164e476-7b42-4406-8ffd-a580b8396294",
+            "record_id": 1,
+            "sample_id": 2,
+            "config_digest": "13a240064cb751035de16ad64ba8706cdb44637707527dd27a96d271f860c580",
+            "calibration_revision": null
+          }
+        ],
+        "method": "exact",
+        "status": "observed",
+        "qc": 2,
+        "usable": true,
+        "reason": null,
+        "age_seconds": null
+      },
+      {
+        "channel": "ctd.01.pressure",
+        "value": -0.214,
+        "units": null,
+        "timestamp_ns": 1658448610404891010,
+        "source_timestamps_ns": [
+          1658448610404891010
+        ],
+        "source_records": [
+          {
+            "segment_uuid": "4164e476-7b42-4406-8ffd-a580b8396294",
+            "record_id": 1,
+            "sample_id": 3,
+            "config_digest": "13a240064cb751035de16ad64ba8706cdb44637707527dd27a96d271f860c580",
+            "calibration_revision": null
+          }
+        ],
+        "method": "exact",
+        "status": "observed",
+        "qc": 2,
+        "usable": true,
+        "reason": null,
+        "age_seconds": null
+      },
+      {
+        "channel": "ctd.01.depth",
+        "value": -0.212527038,
+        "units": null,
+        "timestamp_ns": 1658448610404891010,
+        "source_timestamps_ns": [
+          1658448610404891010
+        ],
+        "source_records": [
+          {
+            "segment_uuid": "4164e476-7b42-4406-8ffd-a580b8396294",
+            "record_id": 1,
+            "sample_id": 4,
+            "config_digest": "13a240064cb751035de16ad64ba8706cdb44637707527dd27a96d271f860c580",
+            "calibration_revision": null
+          }
+        ],
+        "method": "exact",
+        "status": "observed",
+        "qc": 2,
+        "usable": true,
+        "reason": null,
+        "age_seconds": null
+      },
+      {
+        "channel": "ctd.01.salinity",
+        "value": 1.677,
+        "units": null,
+        "timestamp_ns": 1658448610404891010,
+        "source_timestamps_ns": [
+          1658448610404891010
+        ],
+        "source_records": [
+          {
+            "segment_uuid": "4164e476-7b42-4406-8ffd-a580b8396294",
+            "record_id": 1,
+            "sample_id": 5,
+            "config_digest": "13a240064cb751035de16ad64ba8706cdb44637707527dd27a96d271f860c580",
+            "calibration_revision": null
+          }
+        ],
+        "method": "exact",
+        "status": "observed",
+        "qc": 2,
+        "usable": true,
+        "reason": null,
+        "age_seconds": null
+      },
+      {
+        "channel": "ctd.01.sound_velocity",
+        "value": 1458.857,
+        "units": null,
+        "timestamp_ns": 1658448610404891010,
+        "source_timestamps_ns": [
+          1658448610404891010
+        ],
+        "source_records": [
+          {
+            "segment_uuid": "4164e476-7b42-4406-8ffd-a580b8396294",
+            "record_id": 1,
+            "sample_id": 6,
+            "config_digest": "13a240064cb751035de16ad64ba8706cdb44637707527dd27a96d271f860c580",
+            "calibration_revision": null
+          }
+        ],
+        "method": "exact",
+        "status": "observed",
+        "qc": 2,
+        "usable": true,
+        "reason": null,
+        "age_seconds": null
+      },
+      {
+        "channel": "ad1216.01.oxygen_voltage",
+        "value": null,
+        "units": "V",
+        "timestamp_ns": 1658448610404891010,
+        "source_timestamps_ns": [],
+        "source_records": [],
+        "method": "none",
+        "status": "unavailable",
+        "qc": null,
+        "usable": false,
+        "reason": "no_exact_observation",
+        "age_seconds": null
+      },
+      {
+        "channel": "altimeter.01.altitude",
+        "value": null,
+        "units": null,
+        "timestamp_ns": 1658448610404891010,
+        "source_timestamps_ns": [],
+        "source_records": [],
+        "method": "none",
+        "status": "unavailable",
+        "qc": null,
+        "usable": false,
+        "reason": "no_exact_observation",
+        "age_seconds": null
+      },
+      {
+        "channel": "ctd.02.temperature",
+        "value": null,
+        "units": null,
+        "timestamp_ns": 1658448610404891010,
+        "source_timestamps_ns": [],
+        "source_records": [],
+        "method": "none",
+        "status": "unavailable",
+        "qc": null,
+        "usable": false,
+        "reason": "no_exact_observation",
+        "age_seconds": null
+      },
+      {
+        "channel": "flowmeter.01.horizontal_speed",
+        "value": null,
+        "units": null,
+        "timestamp_ns": 1658448610404891010,
+        "source_timestamps_ns": [],
+        "source_records": [],
+        "method": "none",
+        "status": "unavailable",
+        "qc": null,
+        "usable": false,
+        "reason": "no_exact_observation",
+        "age_seconds": null
+      },
+      {
+        "channel": "fluorometer.01.chlorophyll_wavelength",
+        "value": null,
+        "units": null,
+        "timestamp_ns": 1658448610404891010,
+        "source_timestamps_ns": [],
+        "source_records": [],
+        "method": "none",
+        "status": "unavailable",
+        "qc": null,
+        "usable": false,
+        "reason": "no_exact_observation",
+        "age_seconds": null
+      },
+      {
+        "channel": "fluorometer.02.wavelength_470",
+        "value": null,
+        "units": "nm",
+        "timestamp_ns": 1658448610404891010,
+        "source_timestamps_ns": [],
+        "source_records": [],
+        "method": "none",
+        "status": "unavailable",
+        "qc": null,
+        "usable": false,
+        "reason": "no_exact_observation",
+        "age_seconds": null
+      },
+      {
+        "channel": "gps.01.message_type",
+        "value": null,
+        "units": null,
+        "timestamp_ns": 1658448610404891010,
+        "source_timestamps_ns": [],
+        "source_records": [],
+        "method": "none",
+        "status": "unavailable",
+        "qc": null,
+        "usable": false,
+        "reason": "no_exact_observation",
+        "age_seconds": null
+      },
+      {
+        "channel": "inclinometer.01.temperature",
+        "value": null,
+        "units": "deg C",
+        "timestamp_ns": 1658448610404891010,
+        "source_timestamps_ns": [],
+        "source_records": [],
+        "method": "none",
+        "status": "unavailable",
+        "qc": null,
+        "usable": false,
+        "reason": "no_exact_observation",
+        "age_seconds": null
+      }
+    ]
+  },
+  "series_1_hz": {
+    "points": [
+      {
+        "timestamp_ns": 1658448610404891011,
+        "values": [
+          {
+            "channel": "ctd.01.temperature",
+            "value": null,
+            "units": null,
+            "timestamp_ns": 1658448610404891011,
+            "source_timestamps_ns": [],
+            "source_records": [],
+            "method": "none",
+            "status": "unavailable",
+            "qc": null,
+            "usable": false,
+            "reason": "no_exact_observation",
+            "age_seconds": null
+          }
+        ]
+      },
+      {
+        "timestamp_ns": 1658448611404891011,
+        "values": [
+          {
+            "channel": "ctd.01.temperature",
+            "value": null,
+            "units": null,
+            "timestamp_ns": 1658448611404891011,
+            "source_timestamps_ns": [],
+            "source_records": [],
+            "method": "none",
+            "status": "unavailable",
+            "qc": null,
+            "usable": false,
+            "reason": "no_exact_observation",
+            "age_seconds": null
+          }
+        ]
+      },
+      {
+        "timestamp_ns": 1658448612404891011,
+        "values": [
+          {
+            "channel": "ctd.01.temperature",
+            "value": null,
+            "units": null,
+            "timestamp_ns": 1658448612404891011,
+            "source_timestamps_ns": [],
+            "source_records": [],
+            "method": "none",
+            "status": "unavailable",
+            "qc": null,
+            "usable": false,
+            "reason": "no_exact_observation",
+            "age_seconds": null
+          }
+        ]
+      }
+    ],
+    "unavailable_points": 3,
+    "interpretation": "regular grid requests do not authorize interpolation"
+  }
+}

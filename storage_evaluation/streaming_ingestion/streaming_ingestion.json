@@ -1,0 +1,746 @@
+{
+  "variants": {
+    "legacy": {
+      "layout": "legacy",
+      "records": 84911,
+      "archive_setup": {
+        "wall_seconds": 0.01869120798073709,
+        "cpu_seconds": 0.018388000000000015,
+        "rss_initial_bytes": 38027264,
+        "rss_sampled_peak_bytes": 39993344,
+        "rss_sampled_peak_increment_bytes": 1966080,
+        "process_lifetime_peak_rss_bytes": 39993344,
+        "rss_sampling_interval_seconds": 0.01
+      },
+      "writer_setup": {
+        "wall_seconds": 0.013779040891677141,
+        "cpu_seconds": 0.013796000000000003,
+        "rss_initial_bytes": 39960576,
+        "rss_sampled_peak_bytes": 40288256,
+        "rss_sampled_peak_increment_bytes": 327680,
+        "process_lifetime_peak_rss_bytes": 40288256,
+        "rss_sampling_interval_seconds": 0.01
+      },
+      "streaming_ingestion": {
+        "wall_seconds": 14.157286833971739,
+        "cpu_seconds": 13.988626,
+        "rss_initial_bytes": 40255488,
+        "rss_sampled_peak_bytes": 68222976,
+        "rss_sampled_peak_increment_bytes": 27967488,
+        "process_lifetime_peak_rss_bytes": 68222976,
+        "rss_sampling_interval_seconds": 0.01
+      },
+      "records_per_second": 5997.6887517916275,
+      "batch_records": 1000,
+      "sealing": {
+        "wall_seconds": 1.6864883329253644,
+        "cpu_seconds": 1.683380999999999,
+        "rss_initial_bytes": 68190208,
+        "rss_sampled_peak_bytes": 68747264,
+        "rss_sampled_peak_increment_bytes": 557056,
+        "process_lifetime_peak_rss_bytes": 68747264,
+        "rss_sampling_interval_seconds": 0.01
+      },
+      "bytes_before_sealing_including_wal": 244503621,
+      "bytes_after_sealing": 208328662,
+      "verification": {
+        "ad1216.01.samples": {
+          "records": 900,
+          "payload_sha256": "b1cb6bf1147f1dcac27a203fd96a08502615ff9db6ffa647742d249e93352606",
+          "sample_count": 5400,
+          "minimum_time": 1658456629295963760,
+          "maximum_time": 1658458427295753000,
+          "first_last_scientific_observations": {
+            "ad1216.01.oxygen_voltage": {
+              "rows": 2,
+              "sha256": "6b7f38f0775ac0167c0412c87cf33a1f08a9777a3a7df798e419973b1dffe177"
+            },
+            "ad1216.01.par_voltage": {
+              "rows": 2,
+              "sha256": "b6eb82b2888aa68a8067597ac82fe31d68d360fc092b36e98381023676f8cf0e"
+            },
+            "ad1216.01.ph_voltage": {
+              "rows": 2,
+              "sha256": "5bfe2c00fadbd3b0c54b4aebba9a374738e92ca50469f0ebd717912d00ee33d5"
+            },
+            "ad1216.01.redox_voltage": {
+              "rows": 2,
+              "sha256": "ed6689a70a20b683725c504da1bf1ced6fd9bdd0c20924be44b0bee171344b96"
+            },
+            "ad1216.01.received_checksum": {
+              "rows": 2,
+              "sha256": "1dc8d159c8b33b8771a97328e2d034119a67801634e43e20e5e3b06235ef760e"
+            },
+            "ad1216.01.computed_checksum": {
+              "rows": 2,
+              "sha256": "0959cc68ada358388e8d705c0d19a04eae60f3e26d78bafbd9d04430f4f237dd"
+            }
+          }
+        },
+        "altimeter.01.samples": {
+          "records": 5075,
+          "payload_sha256": "5a28da7e2a4662caf90a22842bbe6b358f7824e40616f2e838ed1071881912cc",
+          "sample_count": 5075,
+          "minimum_time": 1658456629516353130,
+          "maximum_time": 1658458429278651240,
+          "first_last_scientific_observations": {
+            "altimeter.01.altitude": {
+              "rows": 2,
+              "sha256": "9c0eb9c2c87c761ab873041bbc4df22f4864e260ab70953fa34fe6c37c53a2e6"
+            }
+          }
+        },
+        "ctd.01.samples": {
+          "records": 28799,
+          "payload_sha256": "5a514860e4499d4aac1bfd3b197fc28e9fe0ade1c67c52941d890fb18fd92362",
+          "sample_count": 172794,
+          "minimum_time": 1658456629350875850,
+          "maximum_time": 1658458429248699190,
+          "first_last_scientific_observations": {
+            "ctd.01.temperature": {
+              "rows": 2,
+              "sha256": "d0041c682f171514995ee0f598ec96cd603330f1747ceec38ced9d7c3101a6a9"
+            },
+            "ctd.01.conductivity": {
+              "rows": 2,
+              "sha256": "c68a10c0056bf15cc61e078c61fff13102b6e6be8f0e3374a657d20a81fd8eb6"
+            },
+            "ctd.01.pressure": {
+              "rows": 2,
+              "sha256": "de60fe50461eb6a30db6ace272e21627201aa5d40d2cb4986094591a556bef85"
+            },
+            "ctd.01.depth": {
+              "rows": 2,
+              "sha256": "c26580e776011f1dc9411950b1ab3ad876df7d8ce5ada5365a810ba949a109ea"
+            },
+            "ctd.01.salinity": {
+              "rows": 2,
+              "sha256": "a6eedf8743504adcc6dd994f45e10418763ec8112f3340da2e32e3ebb50d6ede"
+            },
+            "ctd.01.sound_velocity": {
+              "rows": 2,
+              "sha256": "261b86ef913f2ca061a694d4c5a19ba86e7306899695c14704e4d0a16c5d2aee"
+            }
+          }
+        },
+        "ctd.02.samples": {
+          "records": 28800,
+          "payload_sha256": "c442035bde94facdb163a56ceffd6892c1106cb1ff8fdfcf470dd67981c33e83",
+          "sample_count": 172800,
+          "minimum_time": 1658456629312936780,
+          "maximum_time": 1658458429251694200,
+          "first_last_scientific_observations": {
+            "ctd.02.temperature": {
+              "rows": 2,
+              "sha256": "2425486ee885d380eb12b323915761602899fa17a06bf5fe74f1f1e476096fcc"
+            },
+            "ctd.02.conductivity": {
+              "rows": 2,
+              "sha256": "d842e7024955aa817c962eedbaa6f2c6e6ce666172b8514d335a94ee24c7743a"
+            },
+            "ctd.02.pressure": {
+              "rows": 2,
+              "sha256": "bbd85b42e7c63cca4ea01d79a62ccf42412bbfcb2d70bf7b0ea52e6faf5b45d8"
+            },
+            "ctd.02.depth": {
+              "rows": 2,
+              "sha256": "53ba4b54b2483dbc82e139efdd192a9a3bd829f5f0dd396ded75e4231fc6d513"
+            },
+            "ctd.02.salinity": {
+              "rows": 2,
+              "sha256": "e88db6af0a0c174b5dd9887c4d79b85d728f79a4b01e4a015ee10a0c102fd598"
+            },
+            "ctd.02.sound_velocity": {
+              "rows": 2,
+              "sha256": "02a49046c2a1f3534bd1a9d92159d2eca4de07c1a01dfc57baf5197644d7093b"
+            }
+          }
+        },
+        "flowmeter.01.samples": {
+          "records": 14399,
+          "payload_sha256": "b41a443f06e3b39de545e15c512bcf00dd7946fdfe55c3a7ea44d090ccda4533",
+          "sample_count": 28798,
+          "minimum_time": 1658456629379829880,
+          "maximum_time": 1658458429199778080,
+          "first_last_scientific_observations": {
+            "flowmeter.01.horizontal_speed": {
+              "rows": 2,
+              "sha256": "c3973a2172cdfdf8eee991ba81ccaec77d70618567812402f9e5aecbdcc93b4a"
+            },
+            "flowmeter.01.vertical_speed": {
+              "rows": 2,
+              "sha256": "736964d41a4f6583def3c75676a1adb06db008b7a09c8c87410107a72a161ca4"
+            }
+          }
+        },
+        "fluorometer.01.samples": {
+          "records": 1596,
+          "payload_sha256": "1e44403a5b05f27f4b7cd47601faf51722c1eaec75b5a154442978999554100e",
+          "sample_count": 9576,
+          "minimum_time": 1658456629676161760,
+          "maximum_time": 1658458428195372100,
+          "first_last_scientific_observations": {
+            "fluorometer.01.chlorophyll_wavelength": {
+              "rows": 2,
+              "sha256": "5c1657daffc8a36b498e1b37d56d23e47367d8344981977b21933b296a14c7d2"
+            },
+            "fluorometer.01.chlorophyll_signal": {
+              "rows": 2,
+              "sha256": "0a6a800559155786efccb0d9fa1d2f4b1d793fbe4a5fe5e986d229d0c6d78067"
+            },
+            "fluorometer.01.fdom_wavelength": {
+              "rows": 2,
+              "sha256": "946dc8444c5bad71ac8e1829d3c44e284a60496fddcfc9f1ba42ba3dbf96e4a6"
+            },
+            "fluorometer.01.fdom_signal": {
+              "rows": 2,
+              "sha256": "742d1dd34fe408e9f3f6c9493998b4b2371805d09fdb1bdb5159c3b4aef03c1b"
+            },
+            "fluorometer.01.phycocyanin_wavelength": {
+              "rows": 2,
+              "sha256": "9661888de94adc47b0a41fa56da28753b61f1521ab99027235b294727817bd74"
+            },
+            "fluorometer.01.phycocyanin_signal": {
+              "rows": 2,
+              "sha256": "7182cf45a474845b29fa66e987daff8a4cdc4004623bc9d254adef4b1feb972f"
+            }
+          }
+        },
+        "fluorometer.02.samples": {
+          "records": 1594,
+          "payload_sha256": "a41951178f17760b1489304886a42bb776ce582716c95340dd1d1c276d793d98",
+          "sample_count": 9564,
+          "minimum_time": 1658456629562265870,
+          "maximum_time": 1658458429221743110,
+          "first_last_scientific_observations": {
+            "fluorometer.02.wavelength_470": {
+              "rows": 2,
+              "sha256": "1e427676b794347b3dfce9969fc95a5a7c5bbd58b5fdf7782cc8d2dac3f89358"
+            },
+            "fluorometer.02.scattering_470": {
+              "rows": 2,
+              "sha256": "0d24a80291ec73fcd2cfd865c7515bb6070d8ae0988430b31fc8d54080aa8048"
+            },
+            "fluorometer.02.wavelength_532": {
+              "rows": 2,
+              "sha256": "333baf3a41b8129e290e6b377dc525698a4ffd0f953ccfde427751cf54263336"
+            },
+            "fluorometer.02.scattering_532": {
+              "rows": 2,
+              "sha256": "9153a792e942327ca98dcfe61a01ccc30e1243fce19d936fa5b483879c4bf08a"
+            },
+            "fluorometer.02.wavelength_650": {
+              "rows": 2,
+              "sha256": "def10cae4bc3e81478e4f6bad7144e863d696b46701aba2124a573b30dbe4aa0"
+            },
+            "fluorometer.02.scattering_650": {
+              "rows": 2,
+              "sha256": "0ef29466c3c6b0d9a289143b376eb44d759c3e36e2a785f753f67096bbecb86c"
+            }
+          }
+        },
+        "gps.01.samples": {
+          "records": 1800,
+          "payload_sha256": "80460e26dcc2a241c3ab6a19748dfd69b4924d9681f370b0237b3e254246c117",
+          "sample_count": 30600,
+          "minimum_time": 1658456630112283230,
+          "maximum_time": 1658458429124889850,
+          "first_last_scientific_observations": {
+            "gps.01.message_type": {
+              "rows": 2,
+              "sha256": "5897486800c88e81395fe5da9e7e14465b9a73f2993ca9298fbb7adc0e797960"
+            },
+            "gps.01.utc_time_of_day": {
+              "rows": 2,
+              "sha256": "3195a6263fbe6d59a933da5ec39b89ed754d7b3c6b751a987bbd98892694cafb"
+            },
+            "gps.01.latitude_native": {
+              "rows": 2,
+              "sha256": "1afcf44b5d7ce52b1f19afd057d74f52c82ab07a955b5aa5f498a0a4a4e65873"
+            },
+            "gps.01.latitude_hemisphere": {
+              "rows": 2,
+              "sha256": "263b118165598f85a00712ac4d560bc4c50a96d849b41b6fafb14e58bebc9ffc"
+            },
+            "gps.01.longitude_native": {
+              "rows": 2,
+              "sha256": "5c5ebe681048030e8efb88ebee895a0fca0d4b87b1d4ed97ecae71ae8f75424f"
+            },
+            "gps.01.longitude_hemisphere": {
+              "rows": 2,
+              "sha256": "d2647d0f05de4f14c855c84e6d5cfdea4131c288655b43fa19c339c922a351ba"
+            },
+            "gps.01.quality": {
+              "rows": 2,
+              "sha256": "bb96bec1a235c3878dfb52c6f0127c292be1bd2a7831d11cd8fe7313dedd92d4"
+            },
+            "gps.01.satellites": {
+              "rows": 2,
+              "sha256": "cfdff31b41d78b8f08e19669e92e279aba9b19b60dbd66fbe308b48725e2cb0b"
+            },
+            "gps.01.hdop": {
+              "rows": 2,
+              "sha256": "336528d6d15ebc89c9919cd8e7db6e2157b3e088a10b0b0d4f9e84dc2f1da305"
+            },
+            "gps.01.antenna_altitude": {
+              "rows": 2,
+              "sha256": "60195a8a07b7b74615bf3153b8fa2b95ff9c149247c78686b63e857601093ac2"
+            },
+            "gps.01.antenna_altitude_unit": {
+              "rows": 2,
+              "sha256": "598d7d87113d9d151a55a25da422a67e174e114e5ef93bddb76b9928c406585c"
+            },
+            "gps.01.undulation": {
+              "rows": 2,
+              "sha256": "e0484d1015e9fc2020731c9c1aeaf1bad8924f7bf86b95c2c0c0b8837a82de2d"
+            },
+            "gps.01.undulation_unit": {
+              "rows": 2,
+              "sha256": "b077f2cd6b6e7fe21389911a1de9294e84634d8950d0749b91148f963c66389e"
+            },
+            "gps.01.age": {
+              "rows": 2,
+              "sha256": "6c865c57f4030c8e4eb36acc0e24be8e63b382308a31ff6efceb3a2590c1f8e3"
+            },
+            "gps.01.age_unit": {
+              "rows": 2,
+              "sha256": "496720d33e777679f1187df7d40b6b1bdebe128648f931332391ffbca07dcd07"
+            },
+            "gps.01.station_id": {
+              "rows": 2,
+              "sha256": "aae3397d204828512ee795e062716987b25709e0f590d9e4be1c0b7c7b946986"
+            },
+            "gps.01.checksum": {
+              "rows": 2,
+              "sha256": "59c7a7aea2f767d176f5731171420b73b479fb6930a56c22bd9da784a4c49de5"
+            }
+          }
+        },
+        "inclinometer.01.samples": {
+          "records": 1948,
+          "payload_sha256": "d6d5e37fa2f5f1ad3ebe8bb58e647d712ac5ed851b3a33576df58724509c612a",
+          "sample_count": 15584,
+          "minimum_time": 1658456629389812950,
+          "maximum_time": 1658458179638525960,
+          "first_last_scientific_observations": {
+            "inclinometer.01.acceleration_x": {
+              "rows": 2,
+              "sha256": "1f6fc89891870d560831caea9185dd00eb90cd2c192f8ccf07eef5d447ce0bea"
+            },
+            "inclinometer.01.acceleration_y": {
+              "rows": 2,
+              "sha256": "4e1b2411e5484e8c59b2e79be3adbf732da2d51f91a2f195a0ef04bdba94103d"
+            },
+            "inclinometer.01.acceleration_z": {
+              "rows": 2,
+              "sha256": "7ee719e12f85cc7989e41c3308f8be0f7a373713957d429fc19532fe4e6f975f"
+            },
+            "inclinometer.01.roll": {
+              "rows": 2,
+              "sha256": "f4f8b9cab38166d01fc34f6a811eb33b4964faeccbb30997d20766c87d746952"
+            },
+            "inclinometer.01.pitch": {
+              "rows": 2,
+              "sha256": "02a2a58b9c950a1e5312acffbf6c1f68473a05aa3473699403e4348eaf24bf1a"
+            },
+            "inclinometer.01.temperature": {
+              "rows": 2,
+              "sha256": "c79ca910aef572922f0636d375796b075ef813ed8240e05cb780618975bcfcab"
+            },
+            "inclinometer.01.received_checksum": {
+              "rows": 2,
+              "sha256": "4749d1510c1def3cd808d8c74fadcdc7139f41fdfc2951f35ce7758ab68bb73c"
+            },
+            "inclinometer.01.computed_checksum": {
+              "rows": 2,
+              "sha256": "a12c176dc26338d8402d3fbbc847a39b3e3d2776fc7c1827c67a558e0c95b8db"
+            }
+          }
+        }
+      },
+      "verification_metrics": {
+        "wall_seconds": 2.1640749170910567,
+        "cpu_seconds": 2.1662089999999985,
+        "rss_initial_bytes": 68534272,
+        "rss_sampled_peak_bytes": 68665344,
+        "rss_sampled_peak_increment_bytes": 131072,
+        "process_lifetime_peak_rss_bytes": 68747264,
+        "rss_sampling_interval_seconds": 0.01
+      },
+      "method": "Actual ArchiveWriter.append parsing/calibration pipeline; same native payloads, original event/receive timestamps and source provenance; fresh acquisition wall times and local IDs. Append timing includes bounded source-population reads, batching and catalog updates, excludes setup/sealing/verification. Inline payload retention; no duplicate full source copies.",
+      "equivalent_population_and_scientific_probes": true
+    },
+    "compact": {
+      "layout": "compact",
+      "records": 84911,
+      "archive_setup": {
+        "wall_seconds": 0.018549166852608323,
+        "cpu_seconds": 0.018377000000000004,
+        "rss_initial_bytes": 38109184,
+        "rss_sampled_peak_bytes": 40026112,
+        "rss_sampled_peak_increment_bytes": 1916928,
+        "process_lifetime_peak_rss_bytes": 40026112,
+        "rss_sampling_interval_seconds": 0.01
+      },
+      "writer_setup": {
+        "wall_seconds": 0.01354033313691616,
+        "cpu_seconds": 0.013551000000000007,
+        "rss_initial_bytes": 39993344,
+        "rss_sampled_peak_bytes": 40321024,
+        "rss_sampled_peak_increment_bytes": 327680,
+        "process_lifetime_peak_rss_bytes": 40321024,
+        "rss_sampling_interval_seconds": 0.01
+      },
+      "streaming_ingestion": {
+        "wall_seconds": 12.173517124960199,
+        "cpu_seconds": 12.157729,
+        "rss_initial_bytes": 40288256,
+        "rss_sampled_peak_bytes": 60227584,
+        "rss_sampled_peak_increment_bytes": 19939328,
+        "process_lifetime_peak_rss_bytes": 60227584,
+        "rss_sampling_interval_seconds": 0.01
+      },
+      "records_per_second": 6975.05898487637,
+      "batch_records": 1000,
+      "sealing": {
+        "wall_seconds": 0.3039682910311967,
+        "cpu_seconds": 0.3014109999999999,
+        "rss_initial_bytes": 60194816,
+        "rss_sampled_peak_bytes": 60211200,
+        "rss_sampled_peak_increment_bytes": 16384,
+        "process_lifetime_peak_rss_bytes": 60243968,
+        "rss_sampling_interval_seconds": 0.01
+      },
+      "bytes_before_sealing_including_wal": 31828242,
+      "bytes_after_sealing": 27068387,
+      "verification": {
+        "ad1216.01.samples": {
+          "records": 900,
+          "payload_sha256": "b1cb6bf1147f1dcac27a203fd96a08502615ff9db6ffa647742d249e93352606",
+          "sample_count": 5400,
+          "minimum_time": 1658456629295963760,
+          "maximum_time": 1658458427295753000,
+          "first_last_scientific_observations": {
+            "ad1216.01.oxygen_voltage": {
+              "rows": 2,
+              "sha256": "6b7f38f0775ac0167c0412c87cf33a1f08a9777a3a7df798e419973b1dffe177"
+            },
+            "ad1216.01.par_voltage": {
+              "rows": 2,
+              "sha256": "b6eb82b2888aa68a8067597ac82fe31d68d360fc092b36e98381023676f8cf0e"
+            },
+            "ad1216.01.ph_voltage": {
+              "rows": 2,
+              "sha256": "5bfe2c00fadbd3b0c54b4aebba9a374738e92ca50469f0ebd717912d00ee33d5"
+            },
+            "ad1216.01.redox_voltage": {
+              "rows": 2,
+              "sha256": "ed6689a70a20b683725c504da1bf1ced6fd9bdd0c20924be44b0bee171344b96"
+            },
+            "ad1216.01.received_checksum": {
+              "rows": 2,
+              "sha256": "1dc8d159c8b33b8771a97328e2d034119a67801634e43e20e5e3b06235ef760e"
+            },
+            "ad1216.01.computed_checksum": {
+              "rows": 2,
+              "sha256": "0959cc68ada358388e8d705c0d19a04eae60f3e26d78bafbd9d04430f4f237dd"
+            }
+          }
+        },
+        "altimeter.01.samples": {
+          "records": 5075,
+          "payload_sha256": "5a28da7e2a4662caf90a22842bbe6b358f7824e40616f2e838ed1071881912cc",
+          "sample_count": 5075,
+          "minimum_time": 1658456629516353130,
+          "maximum_time": 1658458429278651240,
+          "first_last_scientific_observations": {
+            "altimeter.01.altitude": {
+              "rows": 2,
+              "sha256": "9c0eb9c2c87c761ab873041bbc4df22f4864e260ab70953fa34fe6c37c53a2e6"
+            }
+          }
+        },
+        "ctd.01.samples": {
+          "records": 28799,
+          "payload_sha256": "5a514860e4499d4aac1bfd3b197fc28e9fe0ade1c67c52941d890fb18fd92362",
+          "sample_count": 172794,
+          "minimum_time": 1658456629350875850,
+          "maximum_time": 1658458429248699190,
+          "first_last_scientific_observations": {
+            "ctd.01.temperature": {
+              "rows": 2,
+              "sha256": "d0041c682f171514995ee0f598ec96cd603330f1747ceec38ced9d7c3101a6a9"
+            },
+            "ctd.01.conductivity": {
+              "rows": 2,
+              "sha256": "c68a10c0056bf15cc61e078c61fff13102b6e6be8f0e3374a657d20a81fd8eb6"
+            },
+            "ctd.01.pressure": {
+              "rows": 2,
+              "sha256": "de60fe50461eb6a30db6ace272e21627201aa5d40d2cb4986094591a556bef85"
+            },
+            "ctd.01.depth": {
+              "rows": 2,
+              "sha256": "c26580e776011f1dc9411950b1ab3ad876df7d8ce5ada5365a810ba949a109ea"
+            },
+            "ctd.01.salinity": {
+              "rows": 2,
+              "sha256": "a6eedf8743504adcc6dd994f45e10418763ec8112f3340da2e32e3ebb50d6ede"
+            },
+            "ctd.01.sound_velocity": {
+              "rows": 2,
+              "sha256": "261b86ef913f2ca061a694d4c5a19ba86e7306899695c14704e4d0a16c5d2aee"
+            }
+          }
+        },
+        "ctd.02.samples": {
+          "records": 28800,
+          "payload_sha256": "c442035bde94facdb163a56ceffd6892c1106cb1ff8fdfcf470dd67981c33e83",
+          "sample_count": 172800,
+          "minimum_time": 1658456629312936780,
+          "maximum_time": 1658458429251694200,
+          "first_last_scientific_observations": {
+            "ctd.02.temperature": {
+              "rows": 2,
+              "sha256": "2425486ee885d380eb12b323915761602899fa17a06bf5fe74f1f1e476096fcc"
+            },
+            "ctd.02.conductivity": {
+              "rows": 2,
+              "sha256": "d842e7024955aa817c962eedbaa6f2c6e6ce666172b8514d335a94ee24c7743a"
+            },
+            "ctd.02.pressure": {
+              "rows": 2,
+              "sha256": "bbd85b42e7c63cca4ea01d79a62ccf42412bbfcb2d70bf7b0ea52e6faf5b45d8"
+            },
+            "ctd.02.depth": {
+              "rows": 2,
+              "sha256": "53ba4b54b2483dbc82e139efdd192a9a3bd829f5f0dd396ded75e4231fc6d513"
+            },
+            "ctd.02.salinity": {
+              "rows": 2,
+              "sha256": "e88db6af0a0c174b5dd9887c4d79b85d728f79a4b01e4a015ee10a0c102fd598"
+            },
+            "ctd.02.sound_velocity": {
+              "rows": 2,
+              "sha256": "02a49046c2a1f3534bd1a9d92159d2eca4de07c1a01dfc57baf5197644d7093b"
+            }
+          }
+        },
+        "flowmeter.01.samples": {
+          "records": 14399,
+          "payload_sha256": "b41a443f06e3b39de545e15c512bcf00dd7946fdfe55c3a7ea44d090ccda4533",
+          "sample_count": 28798,
+          "minimum_time": 1658456629379829880,
+          "maximum_time": 1658458429199778080,
+          "first_last_scientific_observations": {
+            "flowmeter.01.horizontal_speed": {
+              "rows": 2,
+              "sha256": "c3973a2172cdfdf8eee991ba81ccaec77d70618567812402f9e5aecbdcc93b4a"
+            },
+            "flowmeter.01.vertical_speed": {
+              "rows": 2,
+              "sha256": "736964d41a4f6583def3c75676a1adb06db008b7a09c8c87410107a72a161ca4"
+            }
+          }
+        },
+        "fluorometer.01.samples": {
+          "records": 1596,
+          "payload_sha256": "1e44403a5b05f27f4b7cd47601faf51722c1eaec75b5a154442978999554100e",
+          "sample_count": 9576,
+          "minimum_time": 1658456629676161760,
+          "maximum_time": 1658458428195372100,
+          "first_last_scientific_observations": {
+            "fluorometer.01.chlorophyll_wavelength": {
+              "rows": 2,
+              "sha256": "5c1657daffc8a36b498e1b37d56d23e47367d8344981977b21933b296a14c7d2"
+            },
+            "fluorometer.01.chlorophyll_signal": {
+              "rows": 2,
+              "sha256": "0a6a800559155786efccb0d9fa1d2f4b1d793fbe4a5fe5e986d229d0c6d78067"
+            },
+            "fluorometer.01.fdom_wavelength": {
+              "rows": 2,
+              "sha256": "946dc8444c5bad71ac8e1829d3c44e284a60496fddcfc9f1ba42ba3dbf96e4a6"
+            },
+            "fluorometer.01.fdom_signal": {
+              "rows": 2,
+              "sha256": "742d1dd34fe408e9f3f6c9493998b4b2371805d09fdb1bdb5159c3b4aef03c1b"
+            },
+            "fluorometer.01.phycocyanin_wavelength": {
+              "rows": 2,
+              "sha256": "9661888de94adc47b0a41fa56da28753b61f1521ab99027235b294727817bd74"
+            },
+            "fluorometer.01.phycocyanin_signal": {
+              "rows": 2,
+              "sha256": "7182cf45a474845b29fa66e987daff8a4cdc4004623bc9d254adef4b1feb972f"
+            }
+          }
+        },
+        "fluorometer.02.samples": {
+          "records": 1594,
+          "payload_sha256": "a41951178f17760b1489304886a42bb776ce582716c95340dd1d1c276d793d98",
+          "sample_count": 9564,
+          "minimum_time": 1658456629562265870,
+          "maximum_time": 1658458429221743110,
+          "first_last_scientific_observations": {
+            "fluorometer.02.wavelength_470": {
+              "rows": 2,
+              "sha256": "1e427676b794347b3dfce9969fc95a5a7c5bbd58b5fdf7782cc8d2dac3f89358"
+            },
+            "fluorometer.02.scattering_470": {
+              "rows": 2,
+              "sha256": "0d24a80291ec73fcd2cfd865c7515bb6070d8ae0988430b31fc8d54080aa8048"
+            },
+            "fluorometer.02.wavelength_532": {
+              "rows": 2,
+              "sha256": "333baf3a41b8129e290e6b377dc525698a4ffd0f953ccfde427751cf54263336"
+            },
+            "fluorometer.02.scattering_532": {
+              "rows": 2,
+              "sha256": "9153a792e942327ca98dcfe61a01ccc30e1243fce19d936fa5b483879c4bf08a"
+            },
+            "fluorometer.02.wavelength_650": {
+              "rows": 2,
+              "sha256": "def10cae4bc3e81478e4f6bad7144e863d696b46701aba2124a573b30dbe4aa0"
+            },
+            "fluorometer.02.scattering_650": {
+              "rows": 2,
+              "sha256": "0ef29466c3c6b0d9a289143b376eb44d759c3e36e2a785f753f67096bbecb86c"
+            }
+          }
+        },
+        "gps.01.samples": {
+          "records": 1800,
+          "payload_sha256": "80460e26dcc2a241c3ab6a19748dfd69b4924d9681f370b0237b3e254246c117",
+          "sample_count": 30600,
+          "minimum_time": 1658456630112283230,
+          "maximum_time": 1658458429124889850,
+          "first_last_scientific_observations": {
+            "gps.01.message_type": {
+              "rows": 2,
+              "sha256": "5897486800c88e81395fe5da9e7e14465b9a73f2993ca9298fbb7adc0e797960"
+            },
+            "gps.01.utc_time_of_day": {
+              "rows": 2,
+              "sha256": "3195a6263fbe6d59a933da5ec39b89ed754d7b3c6b751a987bbd98892694cafb"
+            },
+            "gps.01.latitude_native": {
+              "rows": 2,
+              "sha256": "1afcf44b5d7ce52b1f19afd057d74f52c82ab07a955b5aa5f498a0a4a4e65873"
+            },
+            "gps.01.latitude_hemisphere": {
+              "rows": 2,
+              "sha256": "263b118165598f85a00712ac4d560bc4c50a96d849b41b6fafb14e58bebc9ffc"
+            },
+            "gps.01.longitude_native": {
+              "rows": 2,
+              "sha256": "5c5ebe681048030e8efb88ebee895a0fca0d4b87b1d4ed97ecae71ae8f75424f"
+            },
+            "gps.01.longitude_hemisphere": {
+              "rows": 2,
+              "sha256": "d2647d0f05de4f14c855c84e6d5cfdea4131c288655b43fa19c339c922a351ba"
+            },
+            "gps.01.quality": {
+              "rows": 2,
+              "sha256": "bb96bec1a235c3878dfb52c6f0127c292be1bd2a7831d11cd8fe7313dedd92d4"
+            },
+            "gps.01.satellites": {
+              "rows": 2,
+              "sha256": "cfdff31b41d78b8f08e19669e92e279aba9b19b60dbd66fbe308b48725e2cb0b"
+            },
+            "gps.01.hdop": {
+              "rows": 2,
+              "sha256": "336528d6d15ebc89c9919cd8e7db6e2157b3e088a10b0b0d4f9e84dc2f1da305"
+            },
+            "gps.01.antenna_altitude": {
+              "rows": 2,
+              "sha256": "60195a8a07b7b74615bf3153b8fa2b95ff9c149247c78686b63e857601093ac2"
+            },
+            "gps.01.antenna_altitude_unit": {
+              "rows": 2,
+              "sha256": "598d7d87113d9d151a55a25da422a67e174e114e5ef93bddb76b9928c406585c"
+            },
+            "gps.01.undulation": {
+              "rows": 2,
+              "sha256": "e0484d1015e9fc2020731c9c1aeaf1bad8924f7bf86b95c2c0c0b8837a82de2d"
+            },
+            "gps.01.undulation_unit": {
+              "rows": 2,
+              "sha256": "b077f2cd6b6e7fe21389911a1de9294e84634d8950d0749b91148f963c66389e"
+            },
+            "gps.01.age": {
+              "rows": 2,
+              "sha256": "6c865c57f4030c8e4eb36acc0e24be8e63b382308a31ff6efceb3a2590c1f8e3"
+            },
+            "gps.01.age_unit": {
+              "rows": 2,
+              "sha256": "496720d33e777679f1187df7d40b6b1bdebe128648f931332391ffbca07dcd07"
+            },
+            "gps.01.station_id": {
+              "rows": 2,
+              "sha256": "aae3397d204828512ee795e062716987b25709e0f590d9e4be1c0b7c7b946986"
+            },
+            "gps.01.checksum": {
+              "rows": 2,
+              "sha256": "59c7a7aea2f767d176f5731171420b73b479fb6930a56c22bd9da784a4c49de5"
+            }
+          }
+        },
+        "inclinometer.01.samples": {
+          "records": 1948,
+          "payload_sha256": "d6d5e37fa2f5f1ad3ebe8bb58e647d712ac5ed851b3a33576df58724509c612a",
+          "sample_count": 15584,
+          "minimum_time": 1658456629389812950,
+          "maximum_time": 1658458179638525960,
+          "first_last_scientific_observations": {
+            "inclinometer.01.acceleration_x": {
+              "rows": 2,
+              "sha256": "1f6fc89891870d560831caea9185dd00eb90cd2c192f8ccf07eef5d447ce0bea"
+            },
+            "inclinometer.01.acceleration_y": {
+              "rows": 2,
+              "sha256": "4e1b2411e5484e8c59b2e79be3adbf732da2d51f91a2f195a0ef04bdba94103d"
+            },
+            "inclinometer.01.acceleration_z": {
+              "rows": 2,
+              "sha256": "7ee719e12f85cc7989e41c3308f8be0f7a373713957d429fc19532fe4e6f975f"
+            },
+            "inclinometer.01.roll": {
+              "rows": 2,
+              "sha256": "f4f8b9cab38166d01fc34f6a811eb33b4964faeccbb30997d20766c87d746952"
+            },
+            "inclinometer.01.pitch": {
+              "rows": 2,
+              "sha256": "02a2a58b9c950a1e5312acffbf6c1f68473a05aa3473699403e4348eaf24bf1a"
+            },
+            "inclinometer.01.temperature": {
+              "rows": 2,
+              "sha256": "c79ca910aef572922f0636d375796b075ef813ed8240e05cb780618975bcfcab"
+            },
+            "inclinometer.01.received_checksum": {
+              "rows": 2,
+              "sha256": "4749d1510c1def3cd808d8c74fadcdc7139f41fdfc2951f35ce7758ab68bb73c"
+            },
+            "inclinometer.01.computed_checksum": {
+              "rows": 2,
+              "sha256": "a12c176dc26338d8402d3fbbc847a39b3e3d2776fc7c1827c67a558e0c95b8db"
+            }
+          }
+        }
+      },
+      "verification_metrics": {
+        "wall_seconds": 3.9794552091043442,
+        "cpu_seconds": 4.005599999999999,
+        "rss_initial_bytes": 59998208,
+        "rss_sampled_peak_bytes": 60162048,
+        "rss_sampled_peak_increment_bytes": 163840,
+        "process_lifetime_peak_rss_bytes": 60243968,
+        "rss_sampling_interval_seconds": 0.01
+      },
+      "method": "Actual ArchiveWriter.append parsing/calibration pipeline; same native payloads, original event/receive timestamps and source provenance; fresh acquisition wall times and local IDs. Append timing includes bounded source-population reads, batching and catalog updates, excludes setup/sealing/verification. Inline payload retention; no duplicate full source copies.",
+      "equivalent_population_and_scientific_probes": true
+    }
+  },
+  "all_verified": true,
+  "host_isolation": "Other local work and OS caches are uncontrolled; these are measured workstation results, not isolated throughput limits."
+}

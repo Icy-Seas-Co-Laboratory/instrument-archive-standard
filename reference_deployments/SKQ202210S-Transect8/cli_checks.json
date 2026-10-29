@@ -1,0 +1,14 @@
+{
+  "inspect": {
+    "exit_code": 0,
+    "records": 4812716
+  },
+  "channels": {
+    "exit_code": 0,
+    "records": 58
+  },
+  "query": {
+    "exit_code": 0,
+    "records": 16
+  }
+}
