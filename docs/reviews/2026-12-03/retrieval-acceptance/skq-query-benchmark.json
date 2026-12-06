@@ -1,0 +1,92 @@
+[
+  {
+    "name": "original",
+    "seconds": 0.7681457079888787,
+    "values": 1068,
+    "series": [
+      {
+        "channel": "altimeter_publisher.Altitude",
+        "available": 0,
+        "statuses": {
+          "unavailable": 356
+        }
+      },
+      {
+        "channel": "ctd_1_publisher.Temperature",
+        "available": 0,
+        "statuses": {
+          "unavailable": 356
+        }
+      },
+      {
+        "channel": "ctd_1_publisher.Conductivity",
+        "available": 0,
+        "statuses": {
+          "unavailable": 356
+        }
+      }
+    ]
+  },
+  {
+    "name": "nearest30s",
+    "seconds": 0.7461664589936845,
+    "values": 1068,
+    "series": [
+      {
+        "channel": "altimeter_publisher.Altitude",
+        "available": 36,
+        "statuses": {
+          "unavailable": 320,
+          "observed": 36
+        }
+      },
+      {
+        "channel": "ctd_1_publisher.Temperature",
+        "available": 27,
+        "statuses": {
+          "unavailable": 329,
+          "observed": 27
+        }
+      },
+      {
+        "channel": "ctd_1_publisher.Conductivity",
+        "available": 27,
+        "statuses": {
+          "unavailable": 329,
+          "observed": 27
+        }
+      }
+    ]
+  },
+  {
+    "name": "previous30s",
+    "seconds": 0.7902944579836912,
+    "values": 1068,
+    "series": [
+      {
+        "channel": "altimeter_publisher.Altitude",
+        "available": 35,
+        "statuses": {
+          "unavailable": 321,
+          "held": 35
+        }
+      },
+      {
+        "channel": "ctd_1_publisher.Temperature",
+        "available": 27,
+        "statuses": {
+          "unavailable": 329,
+          "held": 27
+        }
+      },
+      {
+        "channel": "ctd_1_publisher.Conductivity",
+        "available": 27,
+        "statuses": {
+          "unavailable": 329,
+          "held": 27
+        }
+      }
+    ]
+  }
+]

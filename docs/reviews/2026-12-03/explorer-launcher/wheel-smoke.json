@@ -1,0 +1,12 @@
+{
+  "wheel_sha256": "8754c98f41251073cddd77b311bd6f940cae037c9ed34e9f148b1bcbbf5cc787",
+  "packaged_assets_verified": 29,
+  "no_stale_assets": true,
+  "runtime_node_absent": true,
+  "runtime_from_extracted_wheel": true,
+  "spa_deep_link": true,
+  "sample_created_and_validated": true,
+  "sample_records": 634,
+  "duplicate_reuses_instance": true,
+  "graceful_shutdown": true
+}

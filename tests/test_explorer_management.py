@@ -13,7 +13,10 @@ import pytest
 
 from icyseas_telemetry import Archive
 from icyseas_telemetry.cli import main, parser
-from icyseas_telemetry.explorer_management import BuildRequest, ExplorerManager, contained_path, create_explorer_app
+from icyseas_telemetry.explorer_management import (
+    BuildRequest, ExplorerManager, PublisherBuildRequest, PublisherPreflightRequest,
+    contained_path, create_explorer_app,
+)
 from icyseas_telemetry.ingestion import ArchiveWriter
 
 EXAMPLE = Path(__file__).resolve().parents[1] / "examples/isiis_dpi/instruments.toml"
@@ -136,14 +139,14 @@ def test_real_ingestion_job_persists_and_only_registers_valid_completed_archive(
 def test_job_progress_and_failure_are_pollable_and_failed_archive_unregistered(manager, monkeypatch):
     entered = threading.Event()
     release = threading.Event()
-    original = ArchiveWriter.ingest
+    original = ArchiveWriter.append
 
     def fail_after_start(self, *args, **kwargs):
         entered.set()
         assert release.wait(5)
         raise RuntimeError("Synthetic source read failure")
 
-    monkeypatch.setattr(ArchiveWriter, "ingest", fail_after_start)
+    monkeypatch.setattr(ArchiveWriter, "append", fail_after_start)
     job = manager.build(request("failed"))
     assert entered.wait(5)
     running = manager.job(job["id"])
@@ -156,7 +159,7 @@ def test_job_progress_and_failure_are_pollable_and_failed_archive_unregistered(m
     assert final["sources"][0]["status"] == "failed"
     assert final["archive_id"] is None and manager.archives() == []
     assert final["validation"] is not None
-    monkeypatch.setattr(ArchiveWriter, "ingest", original)
+    monkeypatch.setattr(ArchiveWriter, "append", original)
 
 
 def test_restart_marks_running_and_queued_jobs_interrupted(manager):
@@ -216,13 +219,13 @@ def test_http_registration_errors_jobs_metadata_and_cli(manager, monkeypatch):
 
 
 def test_failed_source_reports_durable_counts_after_batch_rollback(manager, monkeypatch):
-    original = ArchiveWriter.ingest
+    original = ArchiveWriter.append
 
     def fail_after_ingest(self, *args, **kwargs):
         original(self, *args, **kwargs)
         raise RuntimeError("Failure before source commit")
 
-    monkeypatch.setattr(ArchiveWriter, "ingest", fail_after_ingest)
+    monkeypatch.setattr(ArchiveWriter, "append", fail_after_ingest)
     queued = manager.build(request("rolled-back"))
     job = finish(manager, queued["id"])
     assert job["status"] == "failed"
@@ -464,3 +467,95 @@ def test_successful_import_does_not_validate_the_same_archive_twice(manager, mon
     assert job["status"] == "completed", job
     assert len(calls) == 1
     assert manager.archives()[0]["validation"]["valid"]
+
+
+def publisher_fixture(root):
+    from icyseas_telemetry.dpi_registry import PUBLISHERS
+    source = root / "cruise" / "publishers"
+    publisher = source / "CTD 1 Publisher"
+    publisher.mkdir(parents=True)
+    original = publisher / "ctd.csv"
+    original.write_bytes(PUBLISHERS[publisher.name].header.encode() + b"\r\n" +
+                         b"3740446904.66475105,12,34,10,9,33,1450\r\n")
+    ancillary = source / "Basler Camera"
+    ancillary.mkdir()
+    (ancillary / "events.csv").write_bytes(b"*** START LOGGER *** diagnostic bytes")
+    return source, original
+
+
+def test_publisher_preflight_build_and_separate_verification_results(manager):
+    _, original = publisher_fixture(manager.import_root)
+    report = manager.publisher_preflight(PublisherPreflightRequest(path="cruise/publishers", time_reference="labview-system"))
+    assert report["ready"] and report["time_reference"] == "labview-system"
+    assert "source_root" not in report and "configuration" not in report
+    assert report["totals"]["records"] == 1 and report["totals"]["ancillary_files"] == 1
+    queued = manager.build_publishers(PublisherBuildRequest(name="publisher-archive", preflight_id=report["id"]))
+    job = finish(manager, queued["id"])
+    assert job["status"] == "completed", job
+    assert job["record_count"] == job["total_sources"] == job["completed_sources"] == 1
+    assert job["validation"]["valid"] and job["reconciliation"]["passed"]
+    assert job["scientific_acceptance"] == "not_evaluated" and job["gps_correction_applied"] is False
+    assert job["import_result"]["parsed_records"] == 1 and job["import_result"]["rejected_records"] == 0
+    archive = manager.open_archive(job["archive_id"])
+    assert archive.records()[0]["native_payload"] in original.read_bytes()
+    assert archive.config.archive.version == "0.2.0"
+    assert len(list((archive.root / "sources").iterdir())) == 2
+
+
+def test_publisher_preflight_blockers_and_stale_input_never_register(manager):
+    source, original = publisher_fixture(manager.import_root)
+    unknown = source / "Unknown Publisher"
+    unknown.mkdir()
+    (unknown / "data.csv").write_text("Time,x\n3740446904.66475105,1\n")
+    blocked = manager.publisher_preflight(PublisherPreflightRequest(path="cruise/publishers"))
+    assert not blocked["ready"]
+    with pytest.raises(HTTPException) as failure:
+        manager.build_publishers(PublisherBuildRequest(name="blocked", preflight_id=blocked["id"]))
+    assert failure.value.status_code == 422 and not manager.list_jobs()
+    shutil.rmtree(unknown)
+    ready = manager.publisher_preflight(PublisherPreflightRequest(path="cruise/publishers"))
+    original.write_bytes(original.read_bytes().replace(b",12,", b",13,"))
+    queued = manager.build_publishers(PublisherBuildRequest(name="stale", preflight_id=ready["id"]))
+    job = finish(manager, queued["id"])
+    assert job["status"] == "failed" and not job["archive_id"]
+    assert "Source changed" in job["errors"][0]
+    assert manager.archives() == []
+
+
+def test_publisher_api_path_confinement_and_real_job(tmp_path):
+    app = create_explorer_app(tmp_path / "archives", tmp_path / "imports", tmp_path / "state")
+    publisher_fixture(app.state.explorer.import_root)
+    with TestClient(app) as client:
+        for path in ["../publishers", "/etc", "cruise/../publishers"]:
+            assert client.post("/explorer/publishers/preflight", json={"path": path}).status_code == 422
+        response = client.post("/explorer/publishers/preflight", json={"path": "cruise/publishers", "time_reference": "labview-system"})
+        assert response.status_code == 200 and response.json()["ready"]
+        submitted = client.post("/explorer/publishers/jobs", json={"name": "api-publishers", "preflight_id": response.json()["id"]})
+        assert submitted.status_code == 202
+        job = finish(app.state.explorer, submitted.json()["id"])
+        assert job["status"] == "completed" and job["reconciliation"]["passed"]
+
+
+def test_selected_publisher_root_itself_can_be_preflighted_and_built(manager):
+    source, original = publisher_fixture(manager.import_root)
+    manager.import_root = source
+    before = original.read_bytes()
+    result = manager.publisher_preflight(PublisherPreflightRequest(path=".", time_reference="labview-system"))
+    assert result["ready"] and result["path"] == "."
+    queued = manager.build_publishers(PublisherBuildRequest(name="selected-root", preflight_id=result["id"]))
+    job = finish(manager, queued["id"])
+    assert job["status"] == "completed", job
+    assert job["reconciliation"]["passed"] and job["record_count"] == 1
+    assert original.read_bytes() == before
+
+
+def test_publisher_preflight_from_a_previous_source_root_cannot_be_reused(manager, tmp_path):
+    source, _ = publisher_fixture(manager.import_root)
+    manager.import_root = source
+    result = manager.publisher_preflight(PublisherPreflightRequest(path=".", time_reference="labview-system"))
+    alternate = tmp_path / "another drive with identical files"
+    shutil.copytree(source, alternate)
+    manager.import_root = alternate
+    with pytest.raises(ValueError, match="Source folder changed"):
+        manager.build_publishers(PublisherBuildRequest(name="stale-root", preflight_id=result["id"]))
+    assert not (manager.archive_root / "stale-root").exists()

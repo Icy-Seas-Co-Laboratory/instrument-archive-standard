@@ -4,6 +4,7 @@ from __future__ import annotations
 import base64
 import csv
 import json
+import itertools
 import math
 import os
 from pathlib import Path
@@ -394,11 +395,14 @@ class ArchiveWriter:
         else:
             storage.update_catalog(self.root, path, info=info)
         return {"segment": path.relative_to(self.root).as_posix(), "record_id": record_id,
-                "acquisition_number": number, "samples": len(samples), "diagnostics": diagnostics}
+                "acquisition_number": number, "samples": len(samples), "diagnostics": diagnostics,
+                "parsed_records": int(parsed.valid), "rejected_records": int(not parsed.valid),
+                "invalid_fields": sum(message.startswith("invalid_field:") for message in parsed.diagnostics),
+                "missing_fields": sum(value is None for value in parsed.fields.values()) if parsed.valid else 0}
 
     def ingest(self, stream: str, source: str | Path, *, retain_original: bool = False,
                sidecar: str | Path | None = None, has_header: bool | None = None,
-               skip_blank_lines: bool = False) -> dict:
+               skip_blank_lines: bool = False, batch_size: int = 1000) -> dict:
         """Import through the stream's parser, with optional CSV source framing.
 
         Rolling CSV sources may share a reviewed schema while only their first
@@ -406,7 +410,10 @@ class ArchiveWriter:
         original source ordinals, and are retained in record provenance. Blank
         logical records are skipped only when requested; quoted empty fields
         and malformed headers still pass through the ordinary TAS parser.
+        Outside an explicit caller-owned batch, commit bounded record chunks.
         """
+        if isinstance(batch_size, bool) or not isinstance(batch_size, int) or not 1 <= batch_size <= 10000:
+            raise ValueError("batch_size must be an integer from 1 to 10000")
         if not self._batching:
             self._refresh()
         if stream not in self.config.streams():
@@ -467,20 +474,23 @@ class ArchiveWriter:
                 iterator = iter_csv_records(file, config.delimiter)
             else:
                 iterator = iter(file.readline, b"")
-            for ordinal, payload in enumerate(iterator, start=1):
-                if skip_blank_lines and not payload.strip():
-                    continue
-                if first_record:
-                    first_record = False
-                    if config.type == "csv" and parser.config.has_header and parser.is_header(payload):
-                        continue
-                provenance = {"source_name": source.name, "sha256": checksum, "ordinal": ordinal, "retained_path": relative}
-                if overrides:
-                    provenance["parser_overrides"] = overrides
-                if sidecar_provenance:
-                    provenance["timestamp_sidecar"] = sidecar_provenance
-                self.append(stream, payload, event_time_ns=timestamps.get(ordinal), timestamp_basis="reconstructed" if ordinal in timestamps else None, provenance=provenance)
-                count += 1
+            numbered = enumerate(iterator, start=1)
+            while chunk := list(itertools.islice(numbered, batch_size)):
+                with nullcontext() if self._batching else self.batch():
+                    for ordinal, payload in chunk:
+                        if skip_blank_lines and not payload.strip():
+                            continue
+                        if first_record:
+                            first_record = False
+                            if config.type == "csv" and parser.config.has_header and parser.is_header(payload):
+                                continue
+                        provenance = {"source_name": source.name, "sha256": checksum, "ordinal": ordinal, "retained_path": relative}
+                        if overrides:
+                            provenance["parser_overrides"] = overrides
+                        if sidecar_provenance:
+                            provenance["timestamp_sidecar"] = sidecar_provenance
+                        self.append(stream, payload, event_time_ns=timestamps.get(ordinal), timestamp_basis="reconstructed" if ordinal in timestamps else None, provenance=provenance)
+                        count += 1
         result = {"records": count, "sha256": checksum, "retained_path": relative}
         if overrides:
             result["parser_overrides"] = overrides

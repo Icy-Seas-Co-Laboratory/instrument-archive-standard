@@ -17,7 +17,7 @@ import sqlite3
 import stat
 import threading
 import time
-from typing import Any
+from typing import Any, Literal
 from uuid import uuid4
 
 from fastapi import FastAPI, HTTPException, Request
@@ -86,6 +86,7 @@ def _archive_snapshot(root: Path) -> dict:
             for entry in scan:
                 info = entry.stat(follow_symlinks=False)
                 label = Path(entry.path).relative_to(root).as_posix()
+                analysis_metadata = label == 'analysis' or label.startswith('analysis/')
                 if stat.S_ISLNK(info.st_mode):
                     raise ValueError("Archive contains a symlink or an escaping path")
                 stamp = [info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns, info.st_mode]
@@ -95,13 +96,17 @@ def _archive_snapshot(root: Path) -> dict:
                 if stat.S_ISDIR(info.st_mode):
                     # Child paths capture membership changes; directory mtimes
                     # also change for disposable SQLite coordination files.
-                    entries.append([label, [info.st_dev, info.st_ino, info.st_mode]])
+                    if not analysis_metadata:
+                        entries.append([label, [info.st_dev, info.st_ino, info.st_mode]])
                     pending.append(Path(entry.path))
                 elif stat.S_ISREG(info.st_mode):
+                    if label == '.writer.lock':
+                        continue
                     sqlite_sidecar = label.startswith("streams/") or label.startswith("catalog.sqlite-")
                     if sqlite_sidecar and (label.endswith(".sqlite-shm") or (label.endswith(".sqlite-wal") and info.st_size == 0)):
                         continue
-                    entries.append([label, stamp])
+                    if not analysis_metadata:
+                        entries.append([label, stamp])
                     size += info.st_size
                     files[label] = stamp
                 else:
@@ -144,6 +149,18 @@ class BuildRequest(BaseModel):
     retain_original: bool = True
 
 
+class PublisherPreflightRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    path: str = Field(min_length=1, max_length=1024)
+    time_reference: Literal["unresolved", "labview-system"] = "unresolved"
+
+
+class PublisherBuildRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    name: str = Field(min_length=1, max_length=80, pattern=r"^[A-Za-z0-9][A-Za-z0-9_-]*$")
+    preflight_id: str = Field(pattern=r"^[a-f0-9]{32}$")
+
+
 class ExplorerManager:
     def __init__(self, archive_root: str | Path, import_root: str | Path, state_root: str | Path):
         self.archive_root = Path(archive_root).resolve()
@@ -153,6 +170,8 @@ class ExplorerManager:
             root.mkdir(parents=True, exist_ok=True)
         self.jobs_root = self.state_root / "jobs"
         self.jobs_root.mkdir(exist_ok=True)
+        self.preflights_root = self.state_root / "publisher-preflights"
+        self.preflights_root.mkdir(exist_ok=True)
         self.registry_file = self.state_root / "archives.json"
         self._lock = threading.RLock()
         self.registry: dict[str, dict] = json.loads(self.registry_file.read_text()) if self.registry_file.exists() else {}
@@ -162,20 +181,30 @@ class ExplorerManager:
         self._validation_locks: dict[str, threading.Lock] = {}
         self._validation_completed: dict[str, int] = {}
         self._validating: set[str] = set()
-        self.jobs: dict[str, dict] = {}
-        for path in self.jobs_root.glob("*.json"):
+        self.jobs = self._read_jobs(self.jobs_root)
+        self._executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="tas-import")
+
+    @staticmethod
+    def _read_jobs(root: Path) -> dict[str, dict]:
+        jobs = {}
+        for path in root.glob("*.json"):
             job = json.loads(path.read_text())
             if job["status"] in {"queued", "running"}:
                 job.update(status="interrupted", updated_at=_now())
-                job["errors"].append("Server stopped before this import completed; partial archive was not registered. Start a new job with a new name.")
+                recovery = ("Resume this assessment with tas publishers build --resume."
+                            if job.get("kind") == "publishers" else "Start a new job with a new name.")
+                job["errors"].append("Server stopped before this import completed; partial archive was not registered. " + recovery)
                 for source in job.get("sources", []):
                     if source["status"] == "running":
                         source["status"] = "interrupted"
                 _save(path, job)
-            self.jobs[job["id"]] = job
-        self._executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="tas-import")
+            jobs[job["id"]] = job
+        return jobs
 
     def close(self) -> None:
+        if getattr(self, "_friendly_shutdown", False) and any(job["status"] in {"queued", "running"} for job in self.jobs.values()):
+            print("Finishing active imports before closing Explorer. This can take several minutes; "
+                  "keep this window open to preserve the current work.", flush=True)
         self._executor.shutdown(wait=True)
 
     def _archive_lock(self, archive_id: str, *, validation: bool = False):
@@ -428,6 +457,127 @@ class ExplorerManager:
         with self._lock:
             return deepcopy(list(self.jobs.values()))
 
+    def _publisher_source(self, label: str) -> Path:
+        # A single explicit sentinel means the selected source folder itself.
+        # All other paths retain the normal traversal/symlink checks.
+        if label == ".":
+            if not self.import_root.is_dir():
+                raise ValueError("The selected source folder is unavailable")
+            return self.import_root
+        return contained_path(self.import_root, label, directory=True)
+
+    def publisher_preflight(self, request: PublisherPreflightRequest) -> dict:
+        """Full source inspection is explicit and runs outside the catalog lock."""
+        from .publisher_preflight import preflight_publishers
+        source = self._publisher_source(request.path)
+        report = preflight_publishers(source, time_reference=request.time_reference)
+        token = uuid4().hex
+        _save(self.preflights_root / f"{token}.json", {"path": request.path, "report": report})
+        return _wire({"id": token, "path": request.path,
+                      **{key: value for key, value in report.items()
+                         if key not in {"source_root", "configuration"}}})
+
+    def build_publishers(self, request: PublisherBuildRequest) -> dict:
+        cached = self.preflights_root / f"{request.preflight_id}.json"
+        if not cached.is_file():
+            raise ValueError("Publisher preflight is unavailable; scan the source directory again")
+        evidence = json.loads(cached.read_text())
+        report = evidence["report"]
+        if not report["ready"]:
+            raise HTTPException(422, {"message": "Publisher preflight has unresolved blockers", "errors": report["errors"]})
+        source = self._publisher_source(evidence["path"])
+        if str(source) != report.get("source_root"):
+            raise ValueError("Source folder changed. Run publisher preflight again before building an archive.")
+        destination = contained_path(self.archive_root, request.name, directory=True, exists=False)
+        with self._lock:
+            if destination.exists() or any(item["name"] == request.name for item in self.jobs.values()):
+                raise HTTPException(409, "Archive name already exists; select a new name")
+            if sum(item["status"] in {"queued", "running"} for item in self.jobs.values()) >= 8:
+                raise HTTPException(429, "Import queue is full")
+            now = _now()
+            sources = [{"path": item["path"], "stream": item["stream_key"],
+                        "status": "queued", "record_count": 0}
+                       for item in sorted(report["files"], key=lambda value: (value.get("stream_key") or "", value["path"]))
+                       if item["classification"] == "telemetry"]
+            job = {"id": uuid4().hex, "name": request.name, "kind": "publishers",
+                   "archive_root": str(self.archive_root), "import_root": str(self.import_root),
+                   "source_root": evidence["path"], "preflight_id": request.preflight_id,
+                   "status": "queued", "phase": "preflight", "archive_id": None,
+                   "created_at": now, "updated_at": now, "record_count": 0,
+                   "provisional_record_count": 0, "completed_sources": 0,
+                   "total_sources": len(sources), "sources": sources,
+                   "warnings": report.get("warnings", [])[:MAX_MESSAGES], "errors": [],
+                   "validation": None, "reconciliation": None, "preflight_totals": report["totals"],
+                   "scientific_acceptance": "not_evaluated", "gps_correction_applied": False}
+            self.jobs[job["id"]] = job
+            self._persist(job)
+            self._executor.submit(self._run_publishers, job["id"], evidence)
+            return deepcopy(job)
+
+    def _run_publishers(self, job_id: str, evidence: dict) -> None:
+        from .publisher_conversion import build_publishers
+        with self._lock:
+            job = self.jobs[job_id]
+            job.update(status="running", phase="preflight")
+            self._persist(job)
+        last_save = time.monotonic()
+
+        def progress(event):
+            nonlocal last_save
+            with self._lock:
+                phase = event.get("phase", event.get("state", event.get("status", "importing")))
+                changed = job.get("phase") != phase
+                job["phase"] = phase
+                job["record_count"] = event.get("committed_records", job["record_count"])
+                job["provisional_record_count"] = event.get("record_count", job["record_count"])
+                job["completed_sources"] = event.get("completed_sources", job["completed_sources"])
+                path = event.get("path")
+                if path is not None:
+                    for index, item in enumerate(job["sources"]):
+                        if item["path"] == path:
+                            item["record_count"] = event.get("source_committed_records", item["record_count"])
+                            item["status"] = "completed" if job["completed_sources"] > index else "running"
+                            break
+                if changed or time.monotonic() - last_save >= 0.5:
+                    self._persist(job)
+                    last_save = time.monotonic()
+
+        try:
+            source = self._publisher_source(evidence["path"])
+            destination = contained_path(self.archive_root, job["name"], directory=True, exists=False)
+            result = build_publishers(source, destination, preflight=evidence["report"], callback=progress)
+            if result["status"] != "complete":
+                raise ValueError("Publisher import did not complete verification")
+            archive = Archive.open(destination / "archive")
+            # The conversion evidence already separates structural integrity
+            # from full source reconciliation. Registration must validate the
+            # same snapshot before making it visible in the catalog.
+            reconciliation = json.loads((destination / "reconciliation.json").read_text())
+            validation = result.get("validation", reconciliation.get("archive_validation"))
+            if validation is None or not isinstance(validation.get("valid"), bool):
+                validation = archive.validate()
+            if not validation["valid"] or not reconciliation["passed"]:
+                raise ValueError("Publisher preservation verification failed")
+            registered = self.register(job["name"] + "/archive",
+                                       _validated=(validation, _archive_snapshot(archive.root)["fingerprint"]))
+            with self._lock:
+                job.update(status="completed", phase="complete", archive_id=registered["id"],
+                           completed_sources=job["total_sources"],
+                           record_count=reconciliation.get("records", job["record_count"]),
+                           validation=validation, reconciliation=reconciliation)
+                job["import_result"] = {key: result.get("import", {}).get(key, report_count)
+                                        for key, report_count in evidence["report"]["totals"].items()
+                                        if key in {"parsed_records", "rejected_records", "invalid_fields", "missing_fields"}}
+                job["provisional_record_count"] = job["record_count"]
+                for item in job["sources"]:
+                    item["status"] = "completed"
+                self._persist(job)
+        except Exception as exc:
+            with self._lock:
+                job.update(status="failed", phase="failed")
+                job["errors"].append(str(exc))
+                self._persist(job)
+
     def build(self, request: BuildRequest) -> dict:
         configuration = contained_path(self.import_root, request.config)
         if configuration.stat().st_size > 2 * 1024 * 1024:
@@ -453,6 +603,7 @@ class ExplorerManager:
                 raise HTTPException(429, "Import queue is full")
             now = _now()
             job = {"id": uuid4().hex, "name": request.name, "config": request.config,
+                "archive_root": str(self.archive_root), "import_root": str(self.import_root),
                 "status": "queued", "archive_id": None, "created_at": now, "updated_at": now,
                 "completed_sources": 0, "total_sources": len(request.sources), "record_count": 0,
                 "warnings": [], "errors": [], "validation": None,
@@ -473,39 +624,47 @@ class ExplorerManager:
             configuration = contained_path(self.import_root, job["config"])
             destination = contained_path(self.archive_root, job["name"], directory=True, exists=False)
             archive = Archive.create(destination, configuration)
-            with archive.writer() as writer:
-                original_append = writer.append
-                last_save = time.monotonic()
+            from .import_service import ImportSource, import_files
+            selections = [ImportSource(
+                path=contained_path(self.import_root, item["path"]), stream=item["stream"],
+                source_relative_path=item["path"], has_header=item.get("has_header"),
+                skip_blank_lines=item.get("skip_blank_lines", False),
+            ) for item in job["sources"]]
+            last_save = time.monotonic()
 
-                def progress(*args, **kwargs):
-                    nonlocal last_save
-                    result = original_append(*args, **kwargs)
-                    with self._lock:
-                        job["record_count"] += 1
-                        current["record_count"] += 1
-                        for diagnostic in result.get("diagnostics", []):
-                            message = str(diagnostic)
-                            if message not in job["warnings"] and len(job["warnings"]) < MAX_MESSAGES:
-                                job["warnings"].append(message)
-                        if time.monotonic() - last_save >= 0.5:
-                            self._persist(job)
-                            last_save = time.monotonic()
-                    return result
+            def progress(event):
+                nonlocal last_save, current
+                with self._lock:
+                    previous_phase = job.get("phase")
+                    job["phase"] = event.get("state", "importing")
+                    job["record_count"] = event.get("committed_records", job["record_count"])
+                    job["provisional_record_count"] = event.get("record_count", job["record_count"])
+                    job["completed_sources"] = event.get("completed_sources", job["completed_sources"])
+                    index = event.get("source_index")
+                    if isinstance(index, int) and 0 <= index < len(job["sources"]):
+                        current = job["sources"][index]
+                        current["status"] = "completed" if job["completed_sources"] > index else "running"
+                        current["record_count"] = event.get("source_committed_records", current["record_count"])
+                    for diagnostic in event.get("diagnostics", []):
+                        message = str(diagnostic)
+                        if message not in job["warnings"] and len(job["warnings"]) < MAX_MESSAGES:
+                            job["warnings"].append(message)
+                    if previous_phase != job["phase"] or time.monotonic() - last_save >= 0.5:
+                        self._persist(job)
+                        last_save = time.monotonic()
 
-                writer.append = progress
-                for current in job["sources"]:
-                    with self._lock:
-                        current["status"] = "running"
-                        self._persist(job)
-                    source = contained_path(self.import_root, current["path"])
-                    with writer.batch():
-                        writer.ingest(current["stream"], source, retain_original=retain_original,
-                                      has_header=current.get("has_header"), skip_blank_lines=current.get("skip_blank_lines", False))
-                    with self._lock:
-                        current["status"] = "completed"
-                        job["completed_sources"] += 1
-                        self._persist(job)
-                writer.seal()
+            imported = import_files(archive, selections, batch_size=1000,
+                                    retain_original=retain_original, callback=progress,
+                                    seal=True, verify=False)
+            with self._lock:
+                job["import_result"] = imported
+                job["record_count"] = imported["committed_records"]
+                job["provisional_record_count"] = imported["committed_records"]
+                job["completed_sources"] = len(job["sources"])
+                job["phase"] = "validating"
+                for item, result in zip(job["sources"], imported["sources"]):
+                    item.update(status="completed", record_count=result.get("committed_records", result.get("records", 0)))
+                self._persist(job)
             validation_fingerprint = _archive_snapshot(archive.root)["fingerprint"]
             validation = archive.validate()
             with self._lock:
@@ -515,7 +674,7 @@ class ExplorerManager:
                 raise ValueError("Imported archive failed validation")
             registered = self.register(job["name"], _validated=(validation, validation_fingerprint))
             with self._lock:
-                job.update(status="completed", archive_id=registered["id"])
+                job.update(status="completed", phase="complete", archive_id=registered["id"])
                 self._persist(job)
         except Exception as exc:
             with self._lock:
@@ -540,8 +699,11 @@ class ExplorerManager:
                 self._persist(job)
 
 
-def create_explorer_app(archive_root: str | Path, import_root: str | Path, state_root: str | Path) -> FastAPI:
+def create_explorer_app(archive_root: str | Path, import_root: str | Path, state_root: str | Path,
+                        *, workspace=None) -> FastAPI:
     manager = ExplorerManager(archive_root, import_root, state_root)
+    if workspace is not None:
+        workspace.attach(manager)
 
     @asynccontextmanager
     async def lifespan(_app):
@@ -589,12 +751,28 @@ def create_explorer_app(archive_root: str | Path, import_root: str | Path, state
     def build(body: BuildRequest):
         return manager.build(body)
 
+    @app.post("/explorer/publishers/preflight")
+    def publisher_preflight(body: PublisherPreflightRequest):
+        return manager.publisher_preflight(body)
+
+    @app.post("/explorer/publishers/jobs", status_code=202)
+    def publisher_build(body: PublisherBuildRequest):
+        return manager.build_publishers(body)
+
     @app.get("/explorer/jobs/{job_id}")
     def job(job_id: str):
         return manager.job(job_id)
 
     from .explorer_config import create_configuration_router
     from .explorer_queries import create_science_router
-    app.include_router(create_configuration_router(manager.import_root))
-    app.include_router(create_science_router(manager.open_archive))
+    from .explorer_exports import create_export_router
+    from .explorer_workspace import create_workspace_router
+    from .manual_flags import create_manual_flag_router
+    from .analysis_profiles import create_analysis_profile_router
+    app.include_router(create_workspace_router(manager, workspace))
+    app.include_router(create_configuration_router(lambda: manager.import_root))
+    app.include_router(create_analysis_profile_router(manager))
+    app.include_router(create_manual_flag_router(manager))
+    app.include_router(create_export_router(manager.open_archive, manager.state_root / "query-cache"))
+    app.include_router(create_science_router(manager.open_archive, cache_root=manager.state_root / 'query-cache'))
     return app

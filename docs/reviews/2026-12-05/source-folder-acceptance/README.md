@@ -1,0 +1,21 @@
+# Source folder choice from archive building — 2026-12-05
+
+The build page previously displayed only the files below the remembered import root. Native folder choice existed on the Archives workspace card, but the ingestion page did not expose it and used misleading server-oriented copy for local desktop users.
+
+The new Source logs folder panel shows the full active location and opens the existing native chooser on the desktop app or local launcher. A shortcut beside Input sources opens the same chooser. The tree remains scoped to the selected folder and its descendants; it does not enumerate the whole filesystem. Fixed-root browser connections explain that files belong to the service, with local app/launcher guidance.
+
+Cancellation and same-folder selection preserve the setup draft, relative selections, and mappings. A changed folder resets generic selections, stream mappings, configuration selection, setup component state, and publisher preflight; the archive name remains. Source-dependent controls are inert while choosing/refreshing. Discovery and configuration choices reload from the newly selected root. Delayed configuration-created callbacks are bound to their prior source root and cannot replace the new selection. Folder choices continue to respect active imports and are remembered across restarts.
+
+Publisher directory is optional: blank scans the selected source folder itself. The API uses the explicit sentinel `.` only for this directory operation, leaving ordinary path containment/traversal checks intact. Publisher preflight/build/worker paths all use that selected-root resolution. A cached preflight from another absolute source root is rejected before queueing, even when relative filenames and bytes are identical. No scientific parsing, clock normalization, or retrieval processing semantics changed.
+
+## Validation
+
+- Full Python suite: **653 tests passed**. New coverage builds a complete generic archive from a separately selected folder outside the original import root, verifies source bytes and persisted location, builds publisher logs from the selected folder itself, and rejects stale preflight after switching roots.
+- Frontend: **88 tests passed**; Svelte check has zero errors/warnings; ESLint clean. Coverage includes chooser capabilities/active-import states and blank-subfolder preflight.
+- Browser: **31 workflows passed**. The new chooser workflow mocks only the native selection boundary and directory listing, verifies cancellation and same-folder draft preservation, then tests changed-root clearing, new source discovery, retained archive name, disabled stale submissions, and 390px layout. Backend folder selection and actual imports are independently exercised with real temporary filesystem roots.
+- The full browser suite's new test initially assumed the first configuration was the fixture configuration after earlier tests created additional TOMLs. It now selects its known fixture explicitly. The complete suite then passed.
+- Final app and read-only mounted DMG pass the frozen-runtime acceptance checks with no Python/Node on PATH. New smoke coverage selects a real folder outside the prior input root, discovers its logs, preflights and imports publishers using `.`, rejects stale preflight after another root switch, checks original bytes, and verifies the selected folder after backend restart. Existing authentication, Parquet, 20,001-point query, CSV/pages/manifests, profiles, manual flagging, persistence, metadata-cache, and shutdown checks remain. Strict/deep signatures pass; the disk image is detached afterward.
+
+Evidence: python-tests.txt, frontend-tests.txt, frontend-check.txt, browser-tests.txt, app-runtime.json, dmg-runtime.json, bundle-manifest.json, and SHA256SUMS. Desktop/mobile screenshots were visually inspected: source-folder-desktop.png and source-folder-mobile.png.
+
+The installer remains a local ad hoc-signed Apple Silicon development build, not a public notarized release. Other native platforms were not built locally. Original user logs, archives, and the installed app were not replaced or edited. Usage details are in ../../../explorer-launcher.md and ../../../publisher-ingestion.md, plus the app's Help page.

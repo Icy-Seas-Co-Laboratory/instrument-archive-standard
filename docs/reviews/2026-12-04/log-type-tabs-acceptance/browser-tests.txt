@@ -1,0 +1,41 @@
+
+> tas-explorer@0.1.0 test:e2e
+> playwright test
+
+
+Running 30 tests using 1 worker
+
+(node:44730) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/e2e/explorer.spec.ts:85:1 › registers a validated real archive and surfaces an invalid archive diagnostic (445ms)
+  ✓   2 tests/e2e/explorer.spec.ts:102:1 › handles a disconnected service and offers a retry (122ms)
+  ✓   3 tests/e2e/explorer.spec.ts:117:1 › discovers channels, plots separate units, filters QC, inspects source records, and exports native CSV (1.8s)
+  ✓   4 tests/e2e/explorer.spec.ts:184:1 › distinguishes interpolated evaluations, regular grids, and actual latest observations (1.4s)
+  ✓   5 tests/e2e/explorer.spec.ts:239:1 › shows no observations for an empty archive (508ms)
+  ✓   6 tests/e2e/explorer.spec.ts:258:1 › plots and exports more than ten thousand exact regular-grid evaluations (2.0s)
+  ✓   7 tests/e2e/explorer.spec.ts:293:1 › cancels expensive work while retaining completed plots (728ms)
+  ✓   8 tests/e2e/explorer.spec.ts:327:1 › bounds a large real series on the server while native CSV remains full resolution (4.0s)
+  ✓   9 tests/e2e/explorer.spec.ts:373:1 › imports server-side sources in a persisted real job and preserves nanosecond timestamps (1.7s)
+  ✓  10 tests/e2e/explorer.spec.ts:400:1 › shows persisted job errors and warnings without requiring an open import request (156ms)
+  ✓  11 tests/e2e/explorer.spec.ts:435:1 › queries a zoomed range from chart selection and pans through the archive (1.3s)
+  ✓  12 tests/e2e/explorer.spec.ts:460:1 › keeps the catalog and scientific explorer usable at a mobile viewport (586ms)
+  ✓  13 tests/e2e/explorer.spec.ts:481:1 › creates a validated instrument configuration from unconfigured CSV and imports native counts (2.7s)
+  ✓  14 tests/e2e/explorer.spec.ts:545:1 › does not infer numeric timestamp units and preserves explicit nanoseconds (2.3s)
+  ✓  15 tests/e2e/explorer.spec.ts:580:1 › selects nested folders recursively, marks partial selections, guards mixed sources, and groups twenty chunks for import (3.3s)
+  ✓  16 tests/e2e/explorer.spec.ts:666:1 › renders bulk source mapping controls only when opened and preserves mappings while collapsed (470ms)
+  ✓  17 tests/e2e/explorer.spec.ts:710:1 › bounds the automatic first query for a deployment with broad coverage (179ms)
+  ✓  18 tests/e2e/log-type-tabs.spec.ts:3:1 › builds all log types from independent tabs and keeps hidden clock choices blocking (2.2s)
+  ✓  19 tests/e2e/log-type-tabs.spec.ts:53:1 › retains instrument drafts across tabs, reviews scoped copying, and restores saved local drafts (592ms)
+  ✓  20 tests/e2e/progressive.spec.ts:31:1 › renders each completed channel and updates selection without refetching or cancelling other channels (1.2s)
+  ✓  21 tests/e2e/progressive.spec.ts:101:1 › ignores an old range result even when its transport ignores cancellation (645ms)
+  ✓  22 tests/e2e/progressive.spec.ts:165:1 › keeps successful plots available and retries only a failed channel (774ms)
+  ✓  23 tests/e2e/progressive.spec.ts:195:1 › forwards cancellation before query arrival through the actual proxy (15ms)
+  ✓  24 tests/e2e/publishers.spec.ts:33:1 › preflights and builds real publisher logs with exact system time and complete reconciliation (1.7s)
+  ✓  25 tests/e2e/publishers.spec.ts:119:1 › shows unresolved publisher preflight blockers and prevents archive construction (453ms)
+  ✓  26 tests/e2e/retrieval.spec.ts:44:1 › configures reusable retrieval on a dedicated page and requires explicit queries after profile handoff (3.5s)
+  ✓  27 tests/e2e/retrieval.spec.ts:275:1 › does not start unbounded queries when overview catalog bounds are unavailable (577ms)
+  ✓  28 tests/e2e/retrieval.spec.ts:322:1 › waits for exact coverage bounds before enabling queries or CSV export (1.0s)
+  ✓  29 tests/e2e/review-flags.spec.ts:3:1 › reviews a selected plot period across displayed and hidden channels with backend QC and audit (2.7s)
+  ✓  30 tests/e2e/workspace.spec.ts:4:1 › shows workspace folders, opens a real sample, and explains the operator workflow (948ms)
+
+  30 passed (44.4s)

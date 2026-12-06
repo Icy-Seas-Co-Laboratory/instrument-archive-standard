@@ -5,12 +5,16 @@
   import type { ChannelSeries, Observation } from '$lib/types';
   import { quality, shown, utc } from '$lib/format';
   import { plotData, accepts } from '$lib/plot-data';
+  import { selectedRange, timestampNs } from '$lib/manual-flags';
   let {
     series,
     originNs,
     native = false,
     filter = 'all',
     highlight = true,
+    flagMode = false,
+    draftRange,
+    queryRange,
     oninspect,
     onrange
   }: {
@@ -19,6 +23,9 @@
     native?: boolean;
     filter?: string;
     highlight?: boolean;
+    flagMode?: boolean;
+    draftRange?: { start: string; end: string };
+    queryRange?: { start?: string; end?: string };
     oninspect: (row: Observation) => void;
     onrange: (start: string, end: string) => void;
   } = $props();
@@ -51,17 +58,28 @@
       points: nextPoints
     } = plotData(series, origin, native, filter, highlight);
     points = nextPoints;
+    let emptyRange: [number, number] | undefined;
+    if (!x.length && queryRange?.start && queryRange.end) {
+      try {
+        const a = Number(timestampNs(queryRange.start) - origin) / 1e9;
+        const b = Number(timestampNs(queryRange.end) - origin) / 1e9;
+        if (b > a) emptyRange = [a, b];
+      } catch {
+        /* timestamps are authoritatively validated by TAS */
+      }
+    }
     const opts: uPlot.Options = {
       width: Math.max(280, container.clientWidth),
       height: 230,
       padding: [18, 18, 0, 0],
       cursor: {
-        sync: { key: 'tas-time', scales: ['x', null] },
+        sync: { key: flagMode ? `tas-flag-${series.channel}` : 'tas-time', scales: ['x', null] },
         drag: { x: true, y: false, setScale: false }
       },
       scales: {
         x: {
           time: false,
+          ...(emptyRange ? { range: emptyRange } : {}),
           ...(x.length === 1 ? { range: [x[0] - 0.5, x[0] + 0.5] as [number, number] } : {})
         },
         y: { auto: true }
@@ -90,7 +108,7 @@
       series: [
         {},
         {
-          label: series.channel,
+          label: series.display_name ?? series.channel,
           stroke: '#147d91',
           width: 1.5,
           spanGaps: false,
@@ -115,6 +133,48 @@
         }
       ],
       hooks: {
+        drawClear: [
+          (u) => {
+            const bands = (series.manual_flags ?? [])
+              .filter((f) => f.active && f.channels.includes(series.channel))
+              .map((f) => ({ start: f.start_ns, end: f.end_ns, flag: f.flag, draft: false }));
+            if (draftRange) {
+              // A draft is display state only; backend validation and flagging occur on save/retrieval.
+              try {
+                bands.push({
+                  start: timestampNs(draftRange.start).toString(),
+                  end: timestampNs(draftRange.end).toString(),
+                  flag: 3,
+                  draft: true
+                });
+              } catch {
+                /* incomplete form */
+              }
+            }
+            const ctx = u.ctx;
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(u.bbox.left, u.bbox.top, u.bbox.width, u.bbox.height);
+            ctx.clip();
+            for (const band of bands) {
+              const left = u.valToPos(Number(BigInt(band.start) - origin) / 1e9, 'x', true);
+              const right = u.valToPos(Number(BigInt(band.end) - origin) / 1e9, 'x', true);
+              if (!Number.isFinite(left) || !Number.isFinite(right)) continue;
+              ctx.fillStyle = band.draft
+                ? '#147d9120'
+                : band.flag === 4
+                  ? '#bf485722'
+                  : '#b7791525';
+              ctx.fillRect(left, u.bbox.top, right - left, u.bbox.height);
+              if (band.draft) {
+                ctx.strokeStyle = '#147d91';
+                ctx.setLineDash([5, 4]);
+                ctx.strokeRect(left, u.bbox.top, right - left, u.bbox.height);
+              }
+            }
+            ctx.restore();
+          }
+        ],
         setCursor: [
           (u) => {
             const i = u.cursor.idx;
@@ -125,12 +185,14 @@
         setSelect: [
           (u) => {
             if (u.select.width > 3) {
-              const left = u.posToVal(u.select.left, 'x'),
-                right = u.posToVal(u.select.left + u.select.width, 'x');
-              onrange(
-                utc((origin + BigInt(Math.round(left * 1e9))).toString()),
-                utc((origin + BigInt(Math.round(right * 1e9))).toString())
+              const range = selectedRange(
+                origin,
+                u.posToVal(u.select.left, 'x'),
+                u.posToVal(u.select.left + u.select.width, 'x'),
+                u.scales.x.min!,
+                u.scales.x.max!
               );
+              if (range) onrange(utc(range[0]), utc(range[1]));
             }
           }
         ]
@@ -139,7 +201,7 @@
     plot = new uPlot(opts, [x, y, suspect, fail], container);
     const inspect = () => {
       const idx = plot?.cursor.idx;
-      if (idx != null && points[idx]) oninspect(points[idx]!);
+      if (!flagMode && idx != null && points[idx]) oninspect(points[idx]!);
     };
     plot.over.addEventListener('click', inspect);
   }
@@ -161,7 +223,7 @@
   <div class="plot-heading">
     <label
       ><input type="checkbox" bind:checked={visible} /> <span class="line-key"></span><strong
-        >{series.channel}</strong
+        >{series.display_name ?? series.channel}</strong
       ></label
     ><span class="unit-tag"
       >{displayUnits.length > 1
@@ -180,12 +242,20 @@
       remain available in the observation browser and CSV; those observations are left as gaps in
       the plot.
     </p>{/if}
+  {#if series.manual_flags?.length}<p class="plot-note" aria-label="Manual flag bands">
+      Shaded periods: suspect (amber), fail (red) · {series.manual_flags.length} interval(s) · archive
+      system time. {#if series.manual_flags_revision}<span title={series.manual_flags_revision}
+          >Revision {series.manual_flags_revision.slice(0, 12)}</span
+        >{/if}
+    </p>{/if}
   <div bind:this={container} class="plot-canvas"></div>
   <div class="plot-readout">
     <span
       >{hover
         ? utc(hover.event_time_ns ?? hover.timestamp_ns)
-        : 'Hover to inspect · Drag to zoom · Use arrows to pan'}</span
+        : flagMode
+          ? 'Drag to select a manual flag period · No zoom in flag mode'
+          : 'Hover to inspect · Drag to zoom · Use arrows to pan'}</span
     >{#if hover}<strong
         >{shown(native ? hover.native_value : hover.value)}
         {(native ? hover.native_units : hover.units) ?? ''}</strong
@@ -196,10 +266,10 @@
       >{/if}
   </div>
   {#if series.downsampled}<p class="plot-note">
-      Resolution limited on server · extrema, quality flags and gap boundaries retained where
-      possible.{#if series.omitted_anomalies || series.gaps_omitted}
+      Overview of {series.total_points.toLocaleString()} observations — zoom for detail. Extrema and selected
+      quality and gap markers are shown.{#if series.omitted_anomalies || series.gaps_omitted}
         {series.omitted_anomalies} quality observations{series.gaps_omitted
-          ? ` and ${series.gaps_omitted} gaps`
+          ? ` and ${series.gaps_omitted} gap markers`
           : ''} omitted. Zoom in to inspect.{/if} CSV retains full requested resolution.
     </p>{/if}
 </section>

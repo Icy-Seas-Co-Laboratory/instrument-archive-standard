@@ -1,0 +1,31 @@
+{
+  "candidate": "working tree; launcher implementation layered on publisher milestone",
+  "files": {
+    "Open TAS Explorer.command": "3f419f73648bd99e69ae3b03233e96e55dc39a9dea09843c4b993a6e5bfa9772",
+    "Open TAS Explorer.bat": "e5fcda063ce544b4cea4a363d3a4e6060bb1bfe42172679a4b697eeea422c88a",
+    "scripts/launch_explorer.py": "dd2434281e6d3125141e6ea7e6861355d1b0f455b0a7d1d0321591acece0acca",
+    "setup.py": "e5d6ee8a9223bb131f34251a9d525dc8b1795b6f79a86f1f71d659e9d8586a06",
+    "pyproject.toml": "d866fd36c7ff2ed2a14fd22a1c0b624ea5f887c38f63fab212d53b8cb04959c0",
+    "src/icyseas_telemetry/explorer_launcher.py": "f2555c4f4ce4d40fb60752ff069d72f28abbb5c54f4091560efe43b7a7e4ddb3",
+    "src/icyseas_telemetry/explorer_workspace.py": "02a6c86c29e914f57dc4f0df2d914b1b719d85d33574d0422fd0b8c8588de7b0",
+    "src/icyseas_telemetry/explorer_management.py": "f0cbe39cd1376ffda188913b2368790e399e0ec134c4a4e9b34857a19e071d07",
+    "src/icyseas_telemetry/explorer_config.py": "239ecd912c99e4ae09da6e0a1747351fc0ea56010032b8ae5d2e9b0b1f8f517e",
+    "src/icyseas_telemetry/cli.py": "d012a457c04604adc37b615fd06c309b80b6fd9722924969f3e397ee506c2b8c",
+    "explorer/scripts/build-local.mjs": "8a567406d32f9f7e140e204313fbf6a0af4ca0a8026335d9cef0f72dec71f95c",
+    "explorer/svelte.config.js": "01ef64db59e97802fa5196898982efd0f9617a64b202a6b3ff8df352c9ee8114",
+    "explorer/package.json": "24f7659d535162a4b241b98f8d7d2f964538ba650590c56f2df99c239c2de3b0",
+    "explorer/package-lock.json": "7fe7be1a5fc0b8dcbba1bec207f843406303db02581bd899893394572180a12b",
+    "explorer/src/routes/+layout.ts": "cff198cec567e59507ea53217b6bc64ff4e9ca04263f911f9f38a8a5b8f6aedc",
+    "explorer/src/routes/+layout.svelte": "aa13c3db5fb00c0c445a2bd2bdc771b714a044f87d3506633ee6e2848d2f61f7",
+    "explorer/src/routes/+page.svelte": "0017bee7e48b8fe2adc8a9a5ff5515abd685d767a8009496cec0ba39d01d2eb6",
+    "explorer/src/routes/help/+page.svelte": "52d43e75a853b834e8f4b9b8d7eebc95a6edae1972d12897c34bfe5299967336",
+    "explorer/src/lib/components/WorkspaceSetup.svelte": "289502415ef9dc527e729dcef31b92853ce449efff43984610f1365920dd3536",
+    "explorer/src/lib/api.ts": "a50bb24398586a80ec78ef9e949d48d8c1e4b0f4f018eef86038b7e480cd8912",
+    "explorer/src/lib/types.ts": "b5525149e2b6591f68b3e744ba14cd606b412322fb4aec56b3b4acc0137056e3",
+    "tests/test_explorer_launcher.py": "ab9e0b1a8f6925aa6172f8bef1658c9995784583c4ca7c774569080f4e10590f",
+    "tests/test_explorer_bootstrap.py": "94ba65232b586016c7f4ae17efbce1afbe3c770a2b791097a22db5ca1d6730c2",
+    "explorer/src/lib/components/WorkspaceSetup.test.ts": "da563b65d176176c100dbbd2d2a10c6c7126f3f566841eac9da32ff170f19a9c",
+    "explorer/tests/e2e/workspace.spec.ts": "b794bb9f247d9610ae828cbccb0d63efb17a8e740c66aacc6d61a20b6b3a740f",
+    "explorer/playwright.config.ts": "58928a2f59ad966a38571bff7612b11ac10a63a5746200e37f9ce563fd9e5050"
+  }
+}

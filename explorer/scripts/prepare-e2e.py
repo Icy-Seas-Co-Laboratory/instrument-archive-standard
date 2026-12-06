@@ -9,6 +9,7 @@ import shutil
 
 from icyseas_telemetry import Archive
 from icyseas_telemetry.demo import create_demo
+from icyseas_telemetry.dpi_registry import PUBLISHERS
 from icyseas_telemetry.timeutil import format_ns, parse_ns
 
 workspace = Path(__file__).resolve().parents[1] / '.e2e'
@@ -28,7 +29,7 @@ large_source = workspace / 'large-ctd.csv'
 large_start = parse_ns('2026-01-02T00:00:00Z')
 large_source.write_text('timestamp,temperature_count,salinity,pressure\n' + ''.join(
     f'{format_ns(large_start + i * 50_000_000)},{1000 + i % 200},34.2,{10 + (i % 100) / 100}\n'
-    for i in range(5000)
+    for i in range(20000)
 ))
 with large.writer() as writer:
     writer.ingest('ctd.01.csv', large_source, retain_original=True)
@@ -67,5 +68,37 @@ nested.mkdir(parents=True)
 (nested / 'other.csv').write_text(
     'timestamp,salinity\n2026-01-02T00:00:00.000000001Z,34.2\n'
 )
+# Publisher-specific fixtures are isolated from the generic batch/configuration
+# fixtures. Retained logger bytes are intentionally not ordinary CSV records.
+publishers = imports / 'publisher-ready' / 'publishers'
+ctd_publisher = publishers / 'CTD 1 Publisher'
+incl_publisher = publishers / 'Inclinometer Publisher'
+camera_logger = publishers / 'Basler Camera'
+for directory in (ctd_publisher, incl_publisher, camera_logger):
+    directory.mkdir(parents=True)
+(ctd_publisher / '001.csv').write_bytes(
+    PUBLISHERS['CTD 1 Publisher'].header.encode() + b'\r\n'
+    b'3740446904.66475105,12.5,1,2,3,4,5\r\n'
+)
+(ctd_publisher / '002.csv').write_bytes(
+    b'\r\n3740446905.66475105,12.6,1,2,3,4,5\r\n'
+)
+(incl_publisher / 'positional.csv').write_bytes(
+    PUBLISHERS['Inclinometer Publisher'].header.encode() + b'\r\n'
+    b'3740446904.66475105,001,002,3.14,4,5,6,7,5B,62\r\n'
+)
+(camera_logger / 'logger.csv').write_bytes(
+    b'**** START LOGGER ****{"status":true,"source":"camera logger evidence"}'
+)
+blocked_publishers = imports / 'publisher-blocked' / 'publishers'
+known = blocked_publishers / 'CTD 1 Publisher'
+unknown = blocked_publishers / 'Unreviewed Publisher'
+known.mkdir(parents=True)
+unknown.mkdir(parents=True)
+(known / 'known.csv').write_bytes(
+    PUBLISHERS['CTD 1 Publisher'].header.encode() + b'\r\n'
+    b'3740446904.66475105,12.5,1,2,3,4,5\r\n'
+)
+(unknown / 'unreviewed.csv').write_bytes(b'3740446904.66475105,1,2,3\r\n')
 (workspace / 'fixture.json').write_text(json.dumps({'archive_root': str(archives), 'import_root': str(imports)}))
 print(f'Prepared real TAS browser fixtures in {workspace}')

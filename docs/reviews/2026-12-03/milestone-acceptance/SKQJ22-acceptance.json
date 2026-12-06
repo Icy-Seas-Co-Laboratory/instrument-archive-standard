@@ -1,0 +1,997 @@
+{
+  "source_scope": "SKQJ22/publishers",
+  "source_bytes": 527073477,
+  "source_files": 653,
+  "records": 4789223,
+  "samples": 25289315,
+  "clock": {
+    "representation": "LabVIEW decimal seconds since 1904-01-01",
+    "time_reference": "labview-system",
+    "normalization_offset_seconds": 0,
+    "clock_domain": "publisher_computer_system_clock",
+    "synchronization_status": "unverified_not_GPS_corrected",
+    "gps_correction_applied": false
+  },
+  "configuration_sha256": "d51c345063f3345d2b8fb22c5a468caad073225748db8e4aeed729dc62f4e328",
+  "sqlite_validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "segments": 17,
+    "source_files_verified": 653,
+    "qc_policy": "compact QC derived at retrieval from immutable configuration; legacy QC retained"
+  },
+  "sqlite_reconciliation": {
+    "version": 1,
+    "passed": true,
+    "streams": {
+      "ad1216.01.samples": {
+        "records": 63765,
+        "samples": 382590,
+        "accounting": {
+          "framing_headers": 11,
+          "source_records": 63765,
+          "parsed_records": 63765,
+          "source_samples": 382590,
+          "framing_blanks": 4,
+          "archive_records": 63765,
+          "archive_samples": 382590
+        },
+        "profiles": [
+          "dpi.ad1216.01.v1"
+        ],
+        "checks": {
+          "record_count": true,
+          "sample_count": true,
+          "payload_bytes_and_order": true,
+          "native_and_normalized_timestamps": true,
+          "source_file_hash_ordinal_and_profile": true,
+          "record_identity_clock_status_and_diagnostics": true,
+          "every_typed_value_channel_and_qc": true,
+          "every_sample_timestamp": true,
+          "individual_qc_results": true,
+          "coverage": true
+        },
+        "source_digests": {
+          "payload": "3aba7ab41a56eb46ea721a4ca5649322adc99961b6d1e095f05ae0bb64f59f49",
+          "time": "5890c406cf356330d4759c16d6aa08549fd20d9c8cc43471c2bd56b55e8ba398",
+          "provenance": "317e4e50188235db1e6b706eeda19419365c8e7463dba80fcf4d805fab504f9c",
+          "record_metadata": "a6dbd542f1f4442cd7777ec8a402b51befc659c59703853264d5d70e4ac1d96c",
+          "samples": "9dca9bdfd08b138ff66b660163bbfec88ffaa0e2fb565934b99f8125e6129b4d",
+          "sample_times": "279889cdec92bd70d3f43ed7138edd684c7dd3d58cc8efaa3c2fa623338d192d",
+          "qc": "3e119ea813221b02d3c79cdb6bae0ec0dd15b9dbc3bb573d56ee553c581ea650"
+        },
+        "archive_digests": {
+          "payload": "3aba7ab41a56eb46ea721a4ca5649322adc99961b6d1e095f05ae0bb64f59f49",
+          "time": "5890c406cf356330d4759c16d6aa08549fd20d9c8cc43471c2bd56b55e8ba398",
+          "provenance": "317e4e50188235db1e6b706eeda19419365c8e7463dba80fcf4d805fab504f9c",
+          "record_metadata": "a6dbd542f1f4442cd7777ec8a402b51befc659c59703853264d5d70e4ac1d96c",
+          "samples": "9dca9bdfd08b138ff66b660163bbfec88ffaa0e2fb565934b99f8125e6129b4d",
+          "sample_times": "279889cdec92bd70d3f43ed7138edd684c7dd3d58cc8efaa3c2fa623338d192d",
+          "qc": "3e119ea813221b02d3c79cdb6bae0ec0dd15b9dbc3bb573d56ee553c581ea650"
+        }
+      },
+      "altimeter.01.samples": {
+        "records": 360672,
+        "samples": 360672,
+        "accounting": {
+          "framing_headers": 12,
+          "source_records": 360672,
+          "parsed_records": 360672,
+          "source_samples": 360672,
+          "framing_blanks": 8,
+          "archive_records": 360672,
+          "archive_samples": 360672
+        },
+        "profiles": [
+          "dpi.altimeter.01.v1"
+        ],
+        "checks": {
+          "record_count": true,
+          "sample_count": true,
+          "payload_bytes_and_order": true,
+          "native_and_normalized_timestamps": true,
+          "source_file_hash_ordinal_and_profile": true,
+          "record_identity_clock_status_and_diagnostics": true,
+          "every_typed_value_channel_and_qc": true,
+          "every_sample_timestamp": true,
+          "individual_qc_results": true,
+          "coverage": true
+        },
+        "source_digests": {
+          "payload": "798fcaf06f28d0ce23762e064d105a3b72ed7da7d7c884d37743da0d441e38b6",
+          "time": "177aae047006610748b9f80ef6389e3d6f60de28b3b43bc2b8ef144a0365aff8",
+          "provenance": "1214b7cd4ce8e66d7550fa8668ae4f142d1812613f4a9d7797a1cf70657456c2",
+          "record_metadata": "8295df7aa2303e9ed567448d3652b22c3a9fa681deb97623a59576b35285563e",
+          "samples": "b0fa92b5ac0dcd9f46748f1e9c293a2ce11b19ff93d79335a3fcb481971d8b38",
+          "sample_times": "f361b350a6ad2dbeba0f7f842125d6b98073c94db8532d12834f39d945fbad08",
+          "qc": "9fd3c1b7d0b6828a1d2ed33c04f4f5ba40e005cb04c8e06568add933df28ca1e"
+        },
+        "archive_digests": {
+          "payload": "798fcaf06f28d0ce23762e064d105a3b72ed7da7d7c884d37743da0d441e38b6",
+          "time": "177aae047006610748b9f80ef6389e3d6f60de28b3b43bc2b8ef144a0365aff8",
+          "provenance": "1214b7cd4ce8e66d7550fa8668ae4f142d1812613f4a9d7797a1cf70657456c2",
+          "record_metadata": "8295df7aa2303e9ed567448d3652b22c3a9fa681deb97623a59576b35285563e",
+          "samples": "b0fa92b5ac0dcd9f46748f1e9c293a2ce11b19ff93d79335a3fcb481971d8b38",
+          "sample_times": "f361b350a6ad2dbeba0f7f842125d6b98073c94db8532d12834f39d945fbad08",
+          "qc": "9fd3c1b7d0b6828a1d2ed33c04f4f5ba40e005cb04c8e06568add933df28ca1e"
+        }
+      },
+      "ctd.01.samples": {
+        "records": 1559927,
+        "samples": 9359562,
+        "accounting": {
+          "framing_headers": 11,
+          "source_records": 1559927,
+          "parsed_records": 1559927,
+          "source_samples": 9359562,
+          "framing_blanks": 210,
+          "archive_records": 1559927,
+          "archive_samples": 9359562
+        },
+        "profiles": [
+          "dpi.ctd.01.v1"
+        ],
+        "checks": {
+          "record_count": true,
+          "sample_count": true,
+          "payload_bytes_and_order": true,
+          "native_and_normalized_timestamps": true,
+          "source_file_hash_ordinal_and_profile": true,
+          "record_identity_clock_status_and_diagnostics": true,
+          "every_typed_value_channel_and_qc": true,
+          "every_sample_timestamp": true,
+          "individual_qc_results": true,
+          "coverage": true
+        },
+        "source_digests": {
+          "payload": "76f90529667f6b83a16c9dbf0cf3b91efe66e24ffc50256860d23a817eb6dc98",
+          "time": "31a9b2ca9436ae5eab287ec83ccc89c37fe2d2570d2847a848a749e7c59b0ee8",
+          "provenance": "80c4231d55a7f5f34f28b7bd65a365a90bbec4190e6316db7577b754d6912a84",
+          "record_metadata": "bcbc611711ae88e005431ecc7f8dc42dca71445315b78f44fe2676866d18c987",
+          "samples": "3557f42c6edb26e5f44a4d2bbad947f247620755a4459b5861ac3bac074ef5db",
+          "sample_times": "18df397de560f3a5a77463ce29d9a0f1167884305e4c64b08e16ae5f16eacaca",
+          "qc": "4f56f767b9d1dd4099ed4167e7709135dfd4c8cc932b896f739d1104355c3be2"
+        },
+        "archive_digests": {
+          "payload": "76f90529667f6b83a16c9dbf0cf3b91efe66e24ffc50256860d23a817eb6dc98",
+          "time": "31a9b2ca9436ae5eab287ec83ccc89c37fe2d2570d2847a848a749e7c59b0ee8",
+          "provenance": "80c4231d55a7f5f34f28b7bd65a365a90bbec4190e6316db7577b754d6912a84",
+          "record_metadata": "bcbc611711ae88e005431ecc7f8dc42dca71445315b78f44fe2676866d18c987",
+          "samples": "3557f42c6edb26e5f44a4d2bbad947f247620755a4459b5861ac3bac074ef5db",
+          "sample_times": "18df397de560f3a5a77463ce29d9a0f1167884305e4c64b08e16ae5f16eacaca",
+          "qc": "4f56f767b9d1dd4099ed4167e7709135dfd4c8cc932b896f739d1104355c3be2"
+        }
+      },
+      "ctd.02.samples": {
+        "records": 1567802,
+        "samples": 9406812,
+        "accounting": {
+          "framing_headers": 10,
+          "source_records": 1567802,
+          "parsed_records": 1567802,
+          "source_samples": 9406812,
+          "framing_blanks": 210,
+          "archive_records": 1567802,
+          "archive_samples": 9406812
+        },
+        "profiles": [
+          "dpi.ctd.02.v1"
+        ],
+        "checks": {
+          "record_count": true,
+          "sample_count": true,
+          "payload_bytes_and_order": true,
+          "native_and_normalized_timestamps": true,
+          "source_file_hash_ordinal_and_profile": true,
+          "record_identity_clock_status_and_diagnostics": true,
+          "every_typed_value_channel_and_qc": true,
+          "every_sample_timestamp": true,
+          "individual_qc_results": true,
+          "coverage": true
+        },
+        "source_digests": {
+          "payload": "2806e9b50e6f7fde42bdfdfc5206f1819732bf9ca52957dfc92bd44f96534ca4",
+          "time": "8af39800bac2451eed73ad19b6eb3a448473995408fae3e14f757f321fd44617",
+          "provenance": "44384df422f88013a431785c44417357415cb70bc83dbbbc761a5f97708e195b",
+          "record_metadata": "5ed692a9d7ca5964f77de7fb1cea8f92e9f9776c3e663f1d1e837c8aed4c5091",
+          "samples": "b4c361338a15c541be11651cc50d1bb34f1625ca7d16e314acadb604152b3504",
+          "sample_times": "5d6749fc3432678401a1b6b026ea3490441007b686a42d96ee3daae5a0c959ea",
+          "qc": "748580e346822740f1e3b012399c5a13892f7a070b699cf97902e992fbee1ded"
+        },
+        "archive_digests": {
+          "payload": "2806e9b50e6f7fde42bdfdfc5206f1819732bf9ca52957dfc92bd44f96534ca4",
+          "time": "8af39800bac2451eed73ad19b6eb3a448473995408fae3e14f757f321fd44617",
+          "provenance": "44384df422f88013a431785c44417357415cb70bc83dbbbc761a5f97708e195b",
+          "record_metadata": "5ed692a9d7ca5964f77de7fb1cea8f92e9f9776c3e663f1d1e837c8aed4c5091",
+          "samples": "b4c361338a15c541be11651cc50d1bb34f1625ca7d16e314acadb604152b3504",
+          "sample_times": "5d6749fc3432678401a1b6b026ea3490441007b686a42d96ee3daae5a0c959ea",
+          "qc": "748580e346822740f1e3b012399c5a13892f7a070b699cf97902e992fbee1ded"
+        }
+      },
+      "flowmeter.01.samples": {
+        "records": 774834,
+        "samples": 1549668,
+        "accounting": {
+          "framing_headers": 8,
+          "source_records": 774834,
+          "parsed_records": 774834,
+          "source_samples": 1549668,
+          "framing_blanks": 23,
+          "archive_records": 774834,
+          "archive_samples": 1549668
+        },
+        "profiles": [
+          "dpi.flowmeter.01.v1"
+        ],
+        "checks": {
+          "record_count": true,
+          "sample_count": true,
+          "payload_bytes_and_order": true,
+          "native_and_normalized_timestamps": true,
+          "source_file_hash_ordinal_and_profile": true,
+          "record_identity_clock_status_and_diagnostics": true,
+          "every_typed_value_channel_and_qc": true,
+          "every_sample_timestamp": true,
+          "individual_qc_results": true,
+          "coverage": true
+        },
+        "source_digests": {
+          "payload": "7b17285167fb637a31f3b771d6f85fb736a712ecd683f2e36630e509c5c762fe",
+          "time": "a3e523aadd43cc21e6e127e3f6e058ac71f549933574057f9471b1f44d7d972d",
+          "provenance": "bfafc072a5dcc484a9667bfcec3a3caa725c81abafc97299605fe14932348851",
+          "record_metadata": "850d6afc14916e635fd025af013971e0306ae2b02c85c8e456a866c56e94d069",
+          "samples": "c2371176f919f81f58ee5c324af4da3af3ae41bfd1422eefb90af07a58f7b67d",
+          "sample_times": "81cc414d5839853eb10f2ae821b7a592e45f14953acb2e6c043bf851c83dddf1",
+          "qc": "e307edec1b2836c97a4593ce63ec042e1fcf0381532659abe83bd5132a84e465"
+        },
+        "archive_digests": {
+          "payload": "7b17285167fb637a31f3b771d6f85fb736a712ecd683f2e36630e509c5c762fe",
+          "time": "a3e523aadd43cc21e6e127e3f6e058ac71f549933574057f9471b1f44d7d972d",
+          "provenance": "bfafc072a5dcc484a9667bfcec3a3caa725c81abafc97299605fe14932348851",
+          "record_metadata": "850d6afc14916e635fd025af013971e0306ae2b02c85c8e456a866c56e94d069",
+          "samples": "c2371176f919f81f58ee5c324af4da3af3ae41bfd1422eefb90af07a58f7b67d",
+          "sample_times": "81cc414d5839853eb10f2ae821b7a592e45f14953acb2e6c043bf851c83dddf1",
+          "qc": "e307edec1b2836c97a4593ce63ec042e1fcf0381532659abe83bd5132a84e465"
+        }
+      },
+      "fluorometer.01.samples": {
+        "records": 85039,
+        "samples": 510234,
+        "accounting": {
+          "framing_headers": 6,
+          "source_records": 85039,
+          "parsed_records": 85039,
+          "source_samples": 510234,
+          "framing_blanks": 2,
+          "archive_records": 85039,
+          "archive_samples": 510234
+        },
+        "profiles": [
+          "dpi.fluorometer.01.v1"
+        ],
+        "checks": {
+          "record_count": true,
+          "sample_count": true,
+          "payload_bytes_and_order": true,
+          "native_and_normalized_timestamps": true,
+          "source_file_hash_ordinal_and_profile": true,
+          "record_identity_clock_status_and_diagnostics": true,
+          "every_typed_value_channel_and_qc": true,
+          "every_sample_timestamp": true,
+          "individual_qc_results": true,
+          "coverage": true
+        },
+        "source_digests": {
+          "payload": "1d352291c30393799b2bfd9366bdef1c1da4dd92255c20feb36a306662282e8c",
+          "time": "a74219eb86f5271ac3fdef4eb5a392730d9fa03ced7e502aaf7f7a26ac65e794",
+          "provenance": "ace7edba9efe76c0c3d99dbdf34873ce466239452e3026569d4a503a216018c2",
+          "record_metadata": "e0874dbf96c45be8265d3c7454a9a29ead26ba1a2803d9a373aff90819e30ded",
+          "samples": "902336d86c29a23144691da38e0f5e4d82396731895aca81b976614dcdb05ff7",
+          "sample_times": "0c72959d7db1a8efb0eecc92b0574930410c840129876955f955d141be3a9d12",
+          "qc": "0fefea36ee320f3e74283b3f6b56f9142f09beca09cb0dd7f597b07752ccc259"
+        },
+        "archive_digests": {
+          "payload": "1d352291c30393799b2bfd9366bdef1c1da4dd92255c20feb36a306662282e8c",
+          "time": "a74219eb86f5271ac3fdef4eb5a392730d9fa03ced7e502aaf7f7a26ac65e794",
+          "provenance": "ace7edba9efe76c0c3d99dbdf34873ce466239452e3026569d4a503a216018c2",
+          "record_metadata": "e0874dbf96c45be8265d3c7454a9a29ead26ba1a2803d9a373aff90819e30ded",
+          "samples": "902336d86c29a23144691da38e0f5e4d82396731895aca81b976614dcdb05ff7",
+          "sample_times": "0c72959d7db1a8efb0eecc92b0574930410c840129876955f955d141be3a9d12",
+          "qc": "0fefea36ee320f3e74283b3f6b56f9142f09beca09cb0dd7f597b07752ccc259"
+        }
+      },
+      "fluorometer.02.samples": {
+        "records": 84812,
+        "samples": 508872,
+        "accounting": {
+          "framing_headers": 6,
+          "source_records": 84812,
+          "parsed_records": 84812,
+          "source_samples": 508872,
+          "framing_blanks": 2,
+          "archive_records": 84812,
+          "archive_samples": 508872
+        },
+        "profiles": [
+          "dpi.fluorometer.02.v1"
+        ],
+        "checks": {
+          "record_count": true,
+          "sample_count": true,
+          "payload_bytes_and_order": true,
+          "native_and_normalized_timestamps": true,
+          "source_file_hash_ordinal_and_profile": true,
+          "record_identity_clock_status_and_diagnostics": true,
+          "every_typed_value_channel_and_qc": true,
+          "every_sample_timestamp": true,
+          "individual_qc_results": true,
+          "coverage": true
+        },
+        "source_digests": {
+          "payload": "ac743a0c503347aff77ca001e94243dbf20cd61eec2bd54d612e9a40464e3408",
+          "time": "007cf8a97428b9d1212d51b9f2f9c934a17e23f5ebc3cc2d0dfba9fa96dc6acc",
+          "provenance": "200366c629a83f3fe0beed6b2ed61f7215d0beb45c1db53964c00c0d0eeb5540",
+          "record_metadata": "a03d3915aa03da65d5e23d06b04137abbae36f365f3ced71b8d6f2c37d6628ea",
+          "samples": "648253d461b18aad50c1ad76de7be96ebec1a734a2dc3e796b5d85dc935246cb",
+          "sample_times": "2233c327863fbaa6a5e6438dd5b12dc733010bb51577f91f4a42111641b0565a",
+          "qc": "08165378472c95bfebf062c6712c0078dd6b4b9cfc81ff8716f32d24d84feafc"
+        },
+        "archive_digests": {
+          "payload": "ac743a0c503347aff77ca001e94243dbf20cd61eec2bd54d612e9a40464e3408",
+          "time": "007cf8a97428b9d1212d51b9f2f9c934a17e23f5ebc3cc2d0dfba9fa96dc6acc",
+          "provenance": "200366c629a83f3fe0beed6b2ed61f7215d0beb45c1db53964c00c0d0eeb5540",
+          "record_metadata": "a03d3915aa03da65d5e23d06b04137abbae36f365f3ced71b8d6f2c37d6628ea",
+          "samples": "648253d461b18aad50c1ad76de7be96ebec1a734a2dc3e796b5d85dc935246cb",
+          "sample_times": "2233c327863fbaa6a5e6438dd5b12dc733010bb51577f91f4a42111641b0565a",
+          "qc": "08165378472c95bfebf062c6712c0078dd6b4b9cfc81ff8716f32d24d84feafc"
+        }
+      },
+      "gps.01.samples": {
+        "records": 96881,
+        "samples": 1646977,
+        "accounting": {
+          "framing_headers": 9,
+          "source_records": 96881,
+          "parsed_records": 96881,
+          "source_samples": 1646977,
+          "framing_blanks": 13,
+          "archive_records": 96881,
+          "archive_samples": 1646977
+        },
+        "profiles": [
+          "dpi.gps.01.v1"
+        ],
+        "checks": {
+          "record_count": true,
+          "sample_count": true,
+          "payload_bytes_and_order": true,
+          "native_and_normalized_timestamps": true,
+          "source_file_hash_ordinal_and_profile": true,
+          "record_identity_clock_status_and_diagnostics": true,
+          "every_typed_value_channel_and_qc": true,
+          "every_sample_timestamp": true,
+          "individual_qc_results": true,
+          "coverage": true
+        },
+        "source_digests": {
+          "payload": "fc5605bd78909095cc1ccfcc0c474129e6e15a141186d50c322c76547b94b590",
+          "time": "083c335ba7df4cbbfee72c5d3edcc29b5f00668ae1527613d364bc92416cd996",
+          "provenance": "32a82072414561c02b9c79cac9e7d06b5cdd7a108a3a3a7a0f6da66ca0c4034d",
+          "record_metadata": "15a9050ed895923e54fc27e9ae3ccfdb9382bf906bbc772ed4afda1fdbc0930d",
+          "samples": "a200c9b95b8f3de2320177e12978e0921777e06a64b667a1388b85c6bd788ad0",
+          "sample_times": "b423b6c41d2d751ffe6fd02acae84e0a0337533d1b28a8f86344f87337d163bf",
+          "qc": "e12c3930f6ab9b9112c5f46fad8330900ed96bbb3c7b7c9f076ce2e09b422670"
+        },
+        "archive_digests": {
+          "payload": "fc5605bd78909095cc1ccfcc0c474129e6e15a141186d50c322c76547b94b590",
+          "time": "083c335ba7df4cbbfee72c5d3edcc29b5f00668ae1527613d364bc92416cd996",
+          "provenance": "32a82072414561c02b9c79cac9e7d06b5cdd7a108a3a3a7a0f6da66ca0c4034d",
+          "record_metadata": "15a9050ed895923e54fc27e9ae3ccfdb9382bf906bbc772ed4afda1fdbc0930d",
+          "samples": "a200c9b95b8f3de2320177e12978e0921777e06a64b667a1388b85c6bd788ad0",
+          "sample_times": "b423b6c41d2d751ffe6fd02acae84e0a0337533d1b28a8f86344f87337d163bf",
+          "qc": "e12c3930f6ab9b9112c5f46fad8330900ed96bbb3c7b7c9f076ce2e09b422670"
+        }
+      },
+      "inclinometer.01.samples": {
+        "records": 195491,
+        "samples": 1563928,
+        "accounting": {
+          "framing_headers": 11,
+          "source_records": 195491,
+          "parsed_records": 195491,
+          "source_samples": 1563928,
+          "framing_blanks": 24,
+          "archive_records": 195491,
+          "archive_samples": 1563928
+        },
+        "profiles": [
+          "dpi.inclinometer.01.v1"
+        ],
+        "checks": {
+          "record_count": true,
+          "sample_count": true,
+          "payload_bytes_and_order": true,
+          "native_and_normalized_timestamps": true,
+          "source_file_hash_ordinal_and_profile": true,
+          "record_identity_clock_status_and_diagnostics": true,
+          "every_typed_value_channel_and_qc": true,
+          "every_sample_timestamp": true,
+          "individual_qc_results": true,
+          "coverage": true
+        },
+        "source_digests": {
+          "payload": "e621bd1e2e94af6d9cbcdd4fd8681662e616c290756c9e5e6330a5af045168f7",
+          "time": "850015440fce7dcf2c82fe8ea14e3ae2061019ef45a5a95b7b2bfb0818083f2f",
+          "provenance": "74f2e556fd6b5d1fd3b461315f297a7d2dd50e3702c4ab5d1a42f4d4821424b1",
+          "record_metadata": "71cf15c8da92c565052c7fed6c0e99d25e09105f719687b975aae0018f3bacae",
+          "samples": "cc26c3b3163de39a7f84c943ed9235b28c4c08eebc9f45ea07ba8b82bea754d9",
+          "sample_times": "50d99b6b46c387af294dff2c2afdd787669f225ef9648d6493d5834962984581",
+          "qc": "bb3f21927a4abf5a6284f0cc2bc445dfc0c8b4840beef284ed7694650ac02aa0"
+        },
+        "archive_digests": {
+          "payload": "e621bd1e2e94af6d9cbcdd4fd8681662e616c290756c9e5e6330a5af045168f7",
+          "time": "850015440fce7dcf2c82fe8ea14e3ae2061019ef45a5a95b7b2bfb0818083f2f",
+          "provenance": "74f2e556fd6b5d1fd3b461315f297a7d2dd50e3702c4ab5d1a42f4d4821424b1",
+          "record_metadata": "71cf15c8da92c565052c7fed6c0e99d25e09105f719687b975aae0018f3bacae",
+          "samples": "cc26c3b3163de39a7f84c943ed9235b28c4c08eebc9f45ea07ba8b82bea754d9",
+          "sample_times": "50d99b6b46c387af294dff2c2afdd787669f225ef9648d6493d5834962984581",
+          "qc": "bb3f21927a4abf5a6284f0cc2bc445dfc0c8b4840beef284ed7694650ac02aa0"
+        }
+      }
+    },
+    "errors": [],
+    "full_record_reconciliation": true,
+    "source_files_verified": 653,
+    "ancillary_files_verified": 73,
+    "gps_correction_applied": false,
+    "clock_accuracy_verified": false,
+    "scientific_acceptance": "not_evaluated",
+    "records": 4789223,
+    "samples": 25289315,
+    "archive_validation": {
+      "valid": null,
+      "note": "separately requested"
+    }
+  },
+  "parquet_validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "segments": 17,
+    "source_files_verified": 653,
+    "qc_policy": "compact QC derived at retrieval from immutable configuration; legacy QC retained"
+  },
+  "parquet_reconciliation": {
+    "version": 1,
+    "passed": true,
+    "streams": {
+      "ad1216.01.samples": {
+        "records": 63765,
+        "samples": 382590,
+        "accounting": {
+          "framing_headers": 11,
+          "source_records": 63765,
+          "parsed_records": 63765,
+          "source_samples": 382590,
+          "framing_blanks": 4,
+          "archive_records": 63765,
+          "archive_samples": 382590
+        },
+        "profiles": [
+          "dpi.ad1216.01.v1"
+        ],
+        "checks": {
+          "record_count": true,
+          "sample_count": true,
+          "payload_bytes_and_order": true,
+          "native_and_normalized_timestamps": true,
+          "source_file_hash_ordinal_and_profile": true,
+          "record_identity_clock_status_and_diagnostics": true,
+          "every_typed_value_channel_and_qc": true,
+          "every_sample_timestamp": true,
+          "individual_qc_results": true,
+          "coverage": true
+        },
+        "source_digests": {
+          "payload": "3aba7ab41a56eb46ea721a4ca5649322adc99961b6d1e095f05ae0bb64f59f49",
+          "time": "5890c406cf356330d4759c16d6aa08549fd20d9c8cc43471c2bd56b55e8ba398",
+          "provenance": "317e4e50188235db1e6b706eeda19419365c8e7463dba80fcf4d805fab504f9c",
+          "record_metadata": "a6dbd542f1f4442cd7777ec8a402b51befc659c59703853264d5d70e4ac1d96c",
+          "samples": "9dca9bdfd08b138ff66b660163bbfec88ffaa0e2fb565934b99f8125e6129b4d",
+          "sample_times": "279889cdec92bd70d3f43ed7138edd684c7dd3d58cc8efaa3c2fa623338d192d",
+          "qc": "3e119ea813221b02d3c79cdb6bae0ec0dd15b9dbc3bb573d56ee553c581ea650"
+        },
+        "archive_digests": {
+          "payload": "3aba7ab41a56eb46ea721a4ca5649322adc99961b6d1e095f05ae0bb64f59f49",
+          "time": "5890c406cf356330d4759c16d6aa08549fd20d9c8cc43471c2bd56b55e8ba398",
+          "provenance": "317e4e50188235db1e6b706eeda19419365c8e7463dba80fcf4d805fab504f9c",
+          "record_metadata": "a6dbd542f1f4442cd7777ec8a402b51befc659c59703853264d5d70e4ac1d96c",
+          "samples": "9dca9bdfd08b138ff66b660163bbfec88ffaa0e2fb565934b99f8125e6129b4d",
+          "sample_times": "279889cdec92bd70d3f43ed7138edd684c7dd3d58cc8efaa3c2fa623338d192d",
+          "qc": "3e119ea813221b02d3c79cdb6bae0ec0dd15b9dbc3bb573d56ee553c581ea650"
+        }
+      },
+      "altimeter.01.samples": {
+        "records": 360672,
+        "samples": 360672,
+        "accounting": {
+          "framing_headers": 12,
+          "source_records": 360672,
+          "parsed_records": 360672,
+          "source_samples": 360672,
+          "framing_blanks": 8,
+          "archive_records": 360672,
+          "archive_samples": 360672
+        },
+        "profiles": [
+          "dpi.altimeter.01.v1"
+        ],
+        "checks": {
+          "record_count": true,
+          "sample_count": true,
+          "payload_bytes_and_order": true,
+          "native_and_normalized_timestamps": true,
+          "source_file_hash_ordinal_and_profile": true,
+          "record_identity_clock_status_and_diagnostics": true,
+          "every_typed_value_channel_and_qc": true,
+          "every_sample_timestamp": true,
+          "individual_qc_results": true,
+          "coverage": true
+        },
+        "source_digests": {
+          "payload": "798fcaf06f28d0ce23762e064d105a3b72ed7da7d7c884d37743da0d441e38b6",
+          "time": "177aae047006610748b9f80ef6389e3d6f60de28b3b43bc2b8ef144a0365aff8",
+          "provenance": "1214b7cd4ce8e66d7550fa8668ae4f142d1812613f4a9d7797a1cf70657456c2",
+          "record_metadata": "8295df7aa2303e9ed567448d3652b22c3a9fa681deb97623a59576b35285563e",
+          "samples": "b0fa92b5ac0dcd9f46748f1e9c293a2ce11b19ff93d79335a3fcb481971d8b38",
+          "sample_times": "f361b350a6ad2dbeba0f7f842125d6b98073c94db8532d12834f39d945fbad08",
+          "qc": "9fd3c1b7d0b6828a1d2ed33c04f4f5ba40e005cb04c8e06568add933df28ca1e"
+        },
+        "archive_digests": {
+          "payload": "798fcaf06f28d0ce23762e064d105a3b72ed7da7d7c884d37743da0d441e38b6",
+          "time": "177aae047006610748b9f80ef6389e3d6f60de28b3b43bc2b8ef144a0365aff8",
+          "provenance": "1214b7cd4ce8e66d7550fa8668ae4f142d1812613f4a9d7797a1cf70657456c2",
+          "record_metadata": "8295df7aa2303e9ed567448d3652b22c3a9fa681deb97623a59576b35285563e",
+          "samples": "b0fa92b5ac0dcd9f46748f1e9c293a2ce11b19ff93d79335a3fcb481971d8b38",
+          "sample_times": "f361b350a6ad2dbeba0f7f842125d6b98073c94db8532d12834f39d945fbad08",
+          "qc": "9fd3c1b7d0b6828a1d2ed33c04f4f5ba40e005cb04c8e06568add933df28ca1e"
+        }
+      },
+      "ctd.01.samples": {
+        "records": 1559927,
+        "samples": 9359562,
+        "accounting": {
+          "framing_headers": 11,
+          "source_records": 1559927,
+          "parsed_records": 1559927,
+          "source_samples": 9359562,
+          "framing_blanks": 210,
+          "archive_records": 1559927,
+          "archive_samples": 9359562
+        },
+        "profiles": [
+          "dpi.ctd.01.v1"
+        ],
+        "checks": {
+          "record_count": true,
+          "sample_count": true,
+          "payload_bytes_and_order": true,
+          "native_and_normalized_timestamps": true,
+          "source_file_hash_ordinal_and_profile": true,
+          "record_identity_clock_status_and_diagnostics": true,
+          "every_typed_value_channel_and_qc": true,
+          "every_sample_timestamp": true,
+          "individual_qc_results": true,
+          "coverage": true
+        },
+        "source_digests": {
+          "payload": "76f90529667f6b83a16c9dbf0cf3b91efe66e24ffc50256860d23a817eb6dc98",
+          "time": "31a9b2ca9436ae5eab287ec83ccc89c37fe2d2570d2847a848a749e7c59b0ee8",
+          "provenance": "80c4231d55a7f5f34f28b7bd65a365a90bbec4190e6316db7577b754d6912a84",
+          "record_metadata": "bcbc611711ae88e005431ecc7f8dc42dca71445315b78f44fe2676866d18c987",
+          "samples": "3557f42c6edb26e5f44a4d2bbad947f247620755a4459b5861ac3bac074ef5db",
+          "sample_times": "18df397de560f3a5a77463ce29d9a0f1167884305e4c64b08e16ae5f16eacaca",
+          "qc": "4f56f767b9d1dd4099ed4167e7709135dfd4c8cc932b896f739d1104355c3be2"
+        },
+        "archive_digests": {
+          "payload": "76f90529667f6b83a16c9dbf0cf3b91efe66e24ffc50256860d23a817eb6dc98",
+          "time": "31a9b2ca9436ae5eab287ec83ccc89c37fe2d2570d2847a848a749e7c59b0ee8",
+          "provenance": "80c4231d55a7f5f34f28b7bd65a365a90bbec4190e6316db7577b754d6912a84",
+          "record_metadata": "bcbc611711ae88e005431ecc7f8dc42dca71445315b78f44fe2676866d18c987",
+          "samples": "3557f42c6edb26e5f44a4d2bbad947f247620755a4459b5861ac3bac074ef5db",
+          "sample_times": "18df397de560f3a5a77463ce29d9a0f1167884305e4c64b08e16ae5f16eacaca",
+          "qc": "4f56f767b9d1dd4099ed4167e7709135dfd4c8cc932b896f739d1104355c3be2"
+        }
+      },
+      "ctd.02.samples": {
+        "records": 1567802,
+        "samples": 9406812,
+        "accounting": {
+          "framing_headers": 10,
+          "source_records": 1567802,
+          "parsed_records": 1567802,
+          "source_samples": 9406812,
+          "framing_blanks": 210,
+          "archive_records": 1567802,
+          "archive_samples": 9406812
+        },
+        "profiles": [
+          "dpi.ctd.02.v1"
+        ],
+        "checks": {
+          "record_count": true,
+          "sample_count": true,
+          "payload_bytes_and_order": true,
+          "native_and_normalized_timestamps": true,
+          "source_file_hash_ordinal_and_profile": true,
+          "record_identity_clock_status_and_diagnostics": true,
+          "every_typed_value_channel_and_qc": true,
+          "every_sample_timestamp": true,
+          "individual_qc_results": true,
+          "coverage": true
+        },
+        "source_digests": {
+          "payload": "2806e9b50e6f7fde42bdfdfc5206f1819732bf9ca52957dfc92bd44f96534ca4",
+          "time": "8af39800bac2451eed73ad19b6eb3a448473995408fae3e14f757f321fd44617",
+          "provenance": "44384df422f88013a431785c44417357415cb70bc83dbbbc761a5f97708e195b",
+          "record_metadata": "5ed692a9d7ca5964f77de7fb1cea8f92e9f9776c3e663f1d1e837c8aed4c5091",
+          "samples": "b4c361338a15c541be11651cc50d1bb34f1625ca7d16e314acadb604152b3504",
+          "sample_times": "5d6749fc3432678401a1b6b026ea3490441007b686a42d96ee3daae5a0c959ea",
+          "qc": "748580e346822740f1e3b012399c5a13892f7a070b699cf97902e992fbee1ded"
+        },
+        "archive_digests": {
+          "payload": "2806e9b50e6f7fde42bdfdfc5206f1819732bf9ca52957dfc92bd44f96534ca4",
+          "time": "8af39800bac2451eed73ad19b6eb3a448473995408fae3e14f757f321fd44617",
+          "provenance": "44384df422f88013a431785c44417357415cb70bc83dbbbc761a5f97708e195b",
+          "record_metadata": "5ed692a9d7ca5964f77de7fb1cea8f92e9f9776c3e663f1d1e837c8aed4c5091",
+          "samples": "b4c361338a15c541be11651cc50d1bb34f1625ca7d16e314acadb604152b3504",
+          "sample_times": "5d6749fc3432678401a1b6b026ea3490441007b686a42d96ee3daae5a0c959ea",
+          "qc": "748580e346822740f1e3b012399c5a13892f7a070b699cf97902e992fbee1ded"
+        }
+      },
+      "flowmeter.01.samples": {
+        "records": 774834,
+        "samples": 1549668,
+        "accounting": {
+          "framing_headers": 8,
+          "source_records": 774834,
+          "parsed_records": 774834,
+          "source_samples": 1549668,
+          "framing_blanks": 23,
+          "archive_records": 774834,
+          "archive_samples": 1549668
+        },
+        "profiles": [
+          "dpi.flowmeter.01.v1"
+        ],
+        "checks": {
+          "record_count": true,
+          "sample_count": true,
+          "payload_bytes_and_order": true,
+          "native_and_normalized_timestamps": true,
+          "source_file_hash_ordinal_and_profile": true,
+          "record_identity_clock_status_and_diagnostics": true,
+          "every_typed_value_channel_and_qc": true,
+          "every_sample_timestamp": true,
+          "individual_qc_results": true,
+          "coverage": true
+        },
+        "source_digests": {
+          "payload": "7b17285167fb637a31f3b771d6f85fb736a712ecd683f2e36630e509c5c762fe",
+          "time": "a3e523aadd43cc21e6e127e3f6e058ac71f549933574057f9471b1f44d7d972d",
+          "provenance": "bfafc072a5dcc484a9667bfcec3a3caa725c81abafc97299605fe14932348851",
+          "record_metadata": "850d6afc14916e635fd025af013971e0306ae2b02c85c8e456a866c56e94d069",
+          "samples": "c2371176f919f81f58ee5c324af4da3af3ae41bfd1422eefb90af07a58f7b67d",
+          "sample_times": "81cc414d5839853eb10f2ae821b7a592e45f14953acb2e6c043bf851c83dddf1",
+          "qc": "e307edec1b2836c97a4593ce63ec042e1fcf0381532659abe83bd5132a84e465"
+        },
+        "archive_digests": {
+          "payload": "7b17285167fb637a31f3b771d6f85fb736a712ecd683f2e36630e509c5c762fe",
+          "time": "a3e523aadd43cc21e6e127e3f6e058ac71f549933574057f9471b1f44d7d972d",
+          "provenance": "bfafc072a5dcc484a9667bfcec3a3caa725c81abafc97299605fe14932348851",
+          "record_metadata": "850d6afc14916e635fd025af013971e0306ae2b02c85c8e456a866c56e94d069",
+          "samples": "c2371176f919f81f58ee5c324af4da3af3ae41bfd1422eefb90af07a58f7b67d",
+          "sample_times": "81cc414d5839853eb10f2ae821b7a592e45f14953acb2e6c043bf851c83dddf1",
+          "qc": "e307edec1b2836c97a4593ce63ec042e1fcf0381532659abe83bd5132a84e465"
+        }
+      },
+      "fluorometer.01.samples": {
+        "records": 85039,
+        "samples": 510234,
+        "accounting": {
+          "framing_headers": 6,
+          "source_records": 85039,
+          "parsed_records": 85039,
+          "source_samples": 510234,
+          "framing_blanks": 2,
+          "archive_records": 85039,
+          "archive_samples": 510234
+        },
+        "profiles": [
+          "dpi.fluorometer.01.v1"
+        ],
+        "checks": {
+          "record_count": true,
+          "sample_count": true,
+          "payload_bytes_and_order": true,
+          "native_and_normalized_timestamps": true,
+          "source_file_hash_ordinal_and_profile": true,
+          "record_identity_clock_status_and_diagnostics": true,
+          "every_typed_value_channel_and_qc": true,
+          "every_sample_timestamp": true,
+          "individual_qc_results": true,
+          "coverage": true
+        },
+        "source_digests": {
+          "payload": "1d352291c30393799b2bfd9366bdef1c1da4dd92255c20feb36a306662282e8c",
+          "time": "a74219eb86f5271ac3fdef4eb5a392730d9fa03ced7e502aaf7f7a26ac65e794",
+          "provenance": "ace7edba9efe76c0c3d99dbdf34873ce466239452e3026569d4a503a216018c2",
+          "record_metadata": "e0874dbf96c45be8265d3c7454a9a29ead26ba1a2803d9a373aff90819e30ded",
+          "samples": "902336d86c29a23144691da38e0f5e4d82396731895aca81b976614dcdb05ff7",
+          "sample_times": "0c72959d7db1a8efb0eecc92b0574930410c840129876955f955d141be3a9d12",
+          "qc": "0fefea36ee320f3e74283b3f6b56f9142f09beca09cb0dd7f597b07752ccc259"
+        },
+        "archive_digests": {
+          "payload": "1d352291c30393799b2bfd9366bdef1c1da4dd92255c20feb36a306662282e8c",
+          "time": "a74219eb86f5271ac3fdef4eb5a392730d9fa03ced7e502aaf7f7a26ac65e794",
+          "provenance": "ace7edba9efe76c0c3d99dbdf34873ce466239452e3026569d4a503a216018c2",
+          "record_metadata": "e0874dbf96c45be8265d3c7454a9a29ead26ba1a2803d9a373aff90819e30ded",
+          "samples": "902336d86c29a23144691da38e0f5e4d82396731895aca81b976614dcdb05ff7",
+          "sample_times": "0c72959d7db1a8efb0eecc92b0574930410c840129876955f955d141be3a9d12",
+          "qc": "0fefea36ee320f3e74283b3f6b56f9142f09beca09cb0dd7f597b07752ccc259"
+        }
+      },
+      "fluorometer.02.samples": {
+        "records": 84812,
+        "samples": 508872,
+        "accounting": {
+          "framing_headers": 6,
+          "source_records": 84812,
+          "parsed_records": 84812,
+          "source_samples": 508872,
+          "framing_blanks": 2,
+          "archive_records": 84812,
+          "archive_samples": 508872
+        },
+        "profiles": [
+          "dpi.fluorometer.02.v1"
+        ],
+        "checks": {
+          "record_count": true,
+          "sample_count": true,
+          "payload_bytes_and_order": true,
+          "native_and_normalized_timestamps": true,
+          "source_file_hash_ordinal_and_profile": true,
+          "record_identity_clock_status_and_diagnostics": true,
+          "every_typed_value_channel_and_qc": true,
+          "every_sample_timestamp": true,
+          "individual_qc_results": true,
+          "coverage": true
+        },
+        "source_digests": {
+          "payload": "ac743a0c503347aff77ca001e94243dbf20cd61eec2bd54d612e9a40464e3408",
+          "time": "007cf8a97428b9d1212d51b9f2f9c934a17e23f5ebc3cc2d0dfba9fa96dc6acc",
+          "provenance": "200366c629a83f3fe0beed6b2ed61f7215d0beb45c1db53964c00c0d0eeb5540",
+          "record_metadata": "a03d3915aa03da65d5e23d06b04137abbae36f365f3ced71b8d6f2c37d6628ea",
+          "samples": "648253d461b18aad50c1ad76de7be96ebec1a734a2dc3e796b5d85dc935246cb",
+          "sample_times": "2233c327863fbaa6a5e6438dd5b12dc733010bb51577f91f4a42111641b0565a",
+          "qc": "08165378472c95bfebf062c6712c0078dd6b4b9cfc81ff8716f32d24d84feafc"
+        },
+        "archive_digests": {
+          "payload": "ac743a0c503347aff77ca001e94243dbf20cd61eec2bd54d612e9a40464e3408",
+          "time": "007cf8a97428b9d1212d51b9f2f9c934a17e23f5ebc3cc2d0dfba9fa96dc6acc",
+          "provenance": "200366c629a83f3fe0beed6b2ed61f7215d0beb45c1db53964c00c0d0eeb5540",
+          "record_metadata": "a03d3915aa03da65d5e23d06b04137abbae36f365f3ced71b8d6f2c37d6628ea",
+          "samples": "648253d461b18aad50c1ad76de7be96ebec1a734a2dc3e796b5d85dc935246cb",
+          "sample_times": "2233c327863fbaa6a5e6438dd5b12dc733010bb51577f91f4a42111641b0565a",
+          "qc": "08165378472c95bfebf062c6712c0078dd6b4b9cfc81ff8716f32d24d84feafc"
+        }
+      },
+      "gps.01.samples": {
+        "records": 96881,
+        "samples": 1646977,
+        "accounting": {
+          "framing_headers": 9,
+          "source_records": 96881,
+          "parsed_records": 96881,
+          "source_samples": 1646977,
+          "framing_blanks": 13,
+          "archive_records": 96881,
+          "archive_samples": 1646977
+        },
+        "profiles": [
+          "dpi.gps.01.v1"
+        ],
+        "checks": {
+          "record_count": true,
+          "sample_count": true,
+          "payload_bytes_and_order": true,
+          "native_and_normalized_timestamps": true,
+          "source_file_hash_ordinal_and_profile": true,
+          "record_identity_clock_status_and_diagnostics": true,
+          "every_typed_value_channel_and_qc": true,
+          "every_sample_timestamp": true,
+          "individual_qc_results": true,
+          "coverage": true
+        },
+        "source_digests": {
+          "payload": "fc5605bd78909095cc1ccfcc0c474129e6e15a141186d50c322c76547b94b590",
+          "time": "083c335ba7df4cbbfee72c5d3edcc29b5f00668ae1527613d364bc92416cd996",
+          "provenance": "32a82072414561c02b9c79cac9e7d06b5cdd7a108a3a3a7a0f6da66ca0c4034d",
+          "record_metadata": "15a9050ed895923e54fc27e9ae3ccfdb9382bf906bbc772ed4afda1fdbc0930d",
+          "samples": "a200c9b95b8f3de2320177e12978e0921777e06a64b667a1388b85c6bd788ad0",
+          "sample_times": "b423b6c41d2d751ffe6fd02acae84e0a0337533d1b28a8f86344f87337d163bf",
+          "qc": "e12c3930f6ab9b9112c5f46fad8330900ed96bbb3c7b7c9f076ce2e09b422670"
+        },
+        "archive_digests": {
+          "payload": "fc5605bd78909095cc1ccfcc0c474129e6e15a141186d50c322c76547b94b590",
+          "time": "083c335ba7df4cbbfee72c5d3edcc29b5f00668ae1527613d364bc92416cd996",
+          "provenance": "32a82072414561c02b9c79cac9e7d06b5cdd7a108a3a3a7a0f6da66ca0c4034d",
+          "record_metadata": "15a9050ed895923e54fc27e9ae3ccfdb9382bf906bbc772ed4afda1fdbc0930d",
+          "samples": "a200c9b95b8f3de2320177e12978e0921777e06a64b667a1388b85c6bd788ad0",
+          "sample_times": "b423b6c41d2d751ffe6fd02acae84e0a0337533d1b28a8f86344f87337d163bf",
+          "qc": "e12c3930f6ab9b9112c5f46fad8330900ed96bbb3c7b7c9f076ce2e09b422670"
+        }
+      },
+      "inclinometer.01.samples": {
+        "records": 195491,
+        "samples": 1563928,
+        "accounting": {
+          "framing_headers": 11,
+          "source_records": 195491,
+          "parsed_records": 195491,
+          "source_samples": 1563928,
+          "framing_blanks": 24,
+          "archive_records": 195491,
+          "archive_samples": 1563928
+        },
+        "profiles": [
+          "dpi.inclinometer.01.v1"
+        ],
+        "checks": {
+          "record_count": true,
+          "sample_count": true,
+          "payload_bytes_and_order": true,
+          "native_and_normalized_timestamps": true,
+          "source_file_hash_ordinal_and_profile": true,
+          "record_identity_clock_status_and_diagnostics": true,
+          "every_typed_value_channel_and_qc": true,
+          "every_sample_timestamp": true,
+          "individual_qc_results": true,
+          "coverage": true
+        },
+        "source_digests": {
+          "payload": "e621bd1e2e94af6d9cbcdd4fd8681662e616c290756c9e5e6330a5af045168f7",
+          "time": "850015440fce7dcf2c82fe8ea14e3ae2061019ef45a5a95b7b2bfb0818083f2f",
+          "provenance": "74f2e556fd6b5d1fd3b461315f297a7d2dd50e3702c4ab5d1a42f4d4821424b1",
+          "record_metadata": "71cf15c8da92c565052c7fed6c0e99d25e09105f719687b975aae0018f3bacae",
+          "samples": "cc26c3b3163de39a7f84c943ed9235b28c4c08eebc9f45ea07ba8b82bea754d9",
+          "sample_times": "50d99b6b46c387af294dff2c2afdd787669f225ef9648d6493d5834962984581",
+          "qc": "bb3f21927a4abf5a6284f0cc2bc445dfc0c8b4840beef284ed7694650ac02aa0"
+        },
+        "archive_digests": {
+          "payload": "e621bd1e2e94af6d9cbcdd4fd8681662e616c290756c9e5e6330a5af045168f7",
+          "time": "850015440fce7dcf2c82fe8ea14e3ae2061019ef45a5a95b7b2bfb0818083f2f",
+          "provenance": "74f2e556fd6b5d1fd3b461315f297a7d2dd50e3702c4ab5d1a42f4d4821424b1",
+          "record_metadata": "71cf15c8da92c565052c7fed6c0e99d25e09105f719687b975aae0018f3bacae",
+          "samples": "cc26c3b3163de39a7f84c943ed9235b28c4c08eebc9f45ea07ba8b82bea754d9",
+          "sample_times": "50d99b6b46c387af294dff2c2afdd787669f225ef9648d6493d5834962984581",
+          "qc": "bb3f21927a4abf5a6284f0cc2bc445dfc0c8b4840beef284ed7694650ac02aa0"
+        }
+      }
+    },
+    "errors": [],
+    "full_record_reconciliation": true,
+    "source_files_verified": 653,
+    "ancillary_files_verified": 73,
+    "gps_correction_applied": false,
+    "clock_accuracy_verified": false,
+    "scientific_acceptance": "not_evaluated",
+    "records": 4789223,
+    "samples": 25289315,
+    "archive_validation": {
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "segments": 17,
+      "source_files_verified": 653,
+      "qc_policy": "compact QC derived at retrieval from immutable configuration; legacy QC retained"
+    }
+  },
+  "relocated_validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "segments": 17,
+    "source_files_verified": 653,
+    "qc_policy": "compact QC derived at retrieval from immutable configuration; legacy QC retained"
+  },
+  "relocated_query_checks": {
+    "ad1216.01.oxygen_voltage": 3,
+    "ad1216.01.par_voltage": 3,
+    "ad1216.01.ph_voltage": 3,
+    "ad1216.01.redox_voltage": 3,
+    "ad1216.01.received_checksum": 3,
+    "ad1216.01.computed_checksum": 3,
+    "altimeter.01.altitude": 3,
+    "ctd.01.temperature": 3,
+    "ctd.01.conductivity": 3,
+    "ctd.01.pressure": 3,
+    "ctd.01.depth": 3,
+    "ctd.01.salinity": 3,
+    "ctd.01.sound_velocity": 3,
+    "ctd.02.temperature": 3,
+    "ctd.02.conductivity": 3,
+    "ctd.02.pressure": 3,
+    "ctd.02.depth": 3,
+    "ctd.02.salinity": 3,
+    "ctd.02.sound_velocity": 3,
+    "flowmeter.01.horizontal_speed": 3,
+    "flowmeter.01.vertical_speed": 3,
+    "fluorometer.01.chlorophyll_wavelength": 3,
+    "fluorometer.01.chlorophyll_signal": 3,
+    "fluorometer.01.fdom_wavelength": 3,
+    "fluorometer.01.fdom_signal": 3,
+    "fluorometer.01.phycocyanin_wavelength": 3,
+    "fluorometer.01.phycocyanin_signal": 3,
+    "fluorometer.02.wavelength_470": 3,
+    "fluorometer.02.scattering_470": 3,
+    "fluorometer.02.wavelength_532": 3,
+    "fluorometer.02.scattering_532": 3,
+    "fluorometer.02.wavelength_650": 3,
+    "fluorometer.02.scattering_650": 3,
+    "gps.01.message_type": 3,
+    "gps.01.utc_time_of_day": 3,
+    "gps.01.latitude_native": 3,
+    "gps.01.latitude_hemisphere": 3,
+    "gps.01.longitude_native": 3,
+    "gps.01.longitude_hemisphere": 3,
+    "gps.01.quality": 3,
+    "gps.01.satellites": 3,
+    "gps.01.hdop": 3,
+    "gps.01.antenna_altitude": 3,
+    "gps.01.antenna_altitude_unit": 3,
+    "gps.01.undulation": 3,
+    "gps.01.undulation_unit": 3,
+    "gps.01.age": 3,
+    "gps.01.age_unit": 3,
+    "gps.01.station_id": 3,
+    "gps.01.checksum": 3,
+    "inclinometer.01.acceleration_x": 3,
+    "inclinometer.01.acceleration_y": 3,
+    "inclinometer.01.acceleration_z": 3,
+    "inclinometer.01.roll": 3,
+    "inclinometer.01.pitch": 3,
+    "inclinometer.01.temperature": 3,
+    "inclinometer.01.received_checksum": 3,
+    "inclinometer.01.computed_checksum": 3
+  },
+  "source_files_hashes_unchanged": true,
+  "archive_bytes": {
+    "sqlite": 2070137486,
+    "parquet": 869372488
+  },
+  "measurements": {
+    "sqlite_build_including_verification_seconds": 1392.838,
+    "sqlite_build_measurement_scope": "resumed run after controlled interruption",
+    "parquet_export_including_validation_seconds": 502.975,
+    "parquet_full_reconciliation_seconds": 686.634,
+    "relocation_catalog_rebuild_validation_and_queries_seconds": 100.937
+  },
+  "scientific_acceptance": "not_evaluated",
+  "gps_correction_applied": false,
+  "passed": true,
+  "input_snapshot_note": {
+    "source_scope": "SKQJ22/publishers",
+    "source_additions": [
+      ".DS_Store"
+    ],
+    "source_removals": [],
+    "all_original_input_hashes_unchanged": true,
+    "frozen_snapshot_matches_preflight": true,
+    "record_and_observation_checks_in_initial_run_passed": true,
+    "originals_modified_by_acceptance": false,
+    "scope": "Original 653-file preflight snapshot; added Finder metadata was not silently incorporated"
+  }
+}

@@ -98,7 +98,7 @@
           .toLowerCase()
           .includes(normalized)) as file (file.path)}{@render renderFile(file)}{/each}
     {#if !sources.length}<p class="notice">
-        No source files found in the configured import root.
+        No source files found in this source folder. Choose another folder or add your logs here.
       </p>{:else if normalized && !sources.some((file) => file.path
           .toLowerCase()
           .includes(normalized))}<p class="notice">No folders or files match this filter.</p>{/if}

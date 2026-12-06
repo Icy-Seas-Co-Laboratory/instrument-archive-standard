@@ -1,5 +1,61 @@
 # TAS Explorer verification
 
+## Large selections 2026-12-03
+
+Selections above 10,000 now use bounded streaming evaluation, adaptive overviews, reusable summaries, full-resolution pages, and background exports. Progress/cancellation preserve completed plots. The existing scientific processing and exact timestamp contracts remain unchanged.
+
+| Check | Result |
+| --- | --- |
+| Full Python suite | 498 passed; existing test-client deprecation warning |
+| Frontend tests | 46 passed |
+| Svelte / TypeScript, ESLint | Passed; 0 type errors/warnings |
+| Static local and Node production builds | Passed |
+| Full browser suites, single Python / production Node | 24 passed each |
+| Cruise channel selections | 1,559,927 and 1,662,633 observations, passed |
+| Cached populated zooms | 516,098 and 556,477 observations, about 0.13 seconds locally |
+| Sealed Parquet pages and full export | 12,005 observations, passed |
+| Wheel runtime without Node | 20,001-point grid / complete export, passed |
+
+See the [acceptance report](../../docs/reviews/2026-12-03/large-query-acceptance/RESULTS.md) for measurement scope, first-scan timings, evidence, and limits. The [large-data guide](../../docs/explorer-large-datasets.md) explains the workflow. Inspected [overview and full-resolution browser](screenshots/large-data-overview.png).
+
+## Local launcher and first use 2026-12-03
+
+The single Python app, repository double-click entrypoints, persistent folder selection, sample-data action, and operator Help page are implemented. The installed browser interface runs without Node; the separate Node development/production workflow remains supported.
+
+| Check | Result |
+| --- | --- |
+| Full Python suite | 466 passed; existing test-client deprecation warning |
+| Frontend suite | 37 passed |
+| Svelte / TypeScript, ESLint | Passed; 0 type errors/warnings |
+| Static and Node production builds | Passed |
+| Full browser suite against single Python app | 22 passed |
+| Full browser suite against Node production app | 22 passed |
+| Real repository/macOS startup, duplicate launch, shutdown | Passed |
+| Actual wheel asset hashes and runtime with Node absent | Passed |
+
+See the [launcher acceptance report](../../docs/reviews/2026-12-03/explorer-launcher/RESULTS.md) for measured scope and platform limits, and the [operator guide](../../docs/explorer-launcher.md) for launch and data-folder instructions. Inspected screenshots: [first-use screen](screenshots/launcher-home.png), [mobile help](screenshots/launcher-help-mobile.png).
+
+## Publisher ingestion milestone 2026-12-03
+
+The publisher panel now exercises complete preflight, explicit system-clock interpretation, compact builds, retained ancillary logs, and source reconciliation. Unknown layouts block construction; unresolved positional fields remain labeled as scientifically unidentified. No GPS correction is applied.
+
+| Check | Result |
+| --- | --- |
+| Full Python suite | 443 passed; existing test-client deprecation warning |
+| Svelte / TypeScript | 0 errors, 0 warnings |
+| ESLint | Passed |
+| Frontend unit/component tests | 33 passed |
+| Production build | Passed |
+| Full browser suite against development | 21 passed |
+| Full browser suite against production Node build | 21 passed |
+| Publisher panels at 1280px and 390px | Ready and blocked flows passed without document overflow |
+
+The new browser tests use actual source files, parsers, storage, and APIs. They verify exact nanoseconds in the inspector, provisional positional text, whole-file camera-log retention, persisted completion, and separate reconciliation results. Backend tests cover interruption and abrupt process death, rotation commits before journal publication, input binding changes, all-empty CSV acquisitions, initialization recovery, concurrent build/reconciliation ownership, and source/record/value corruption.
+
+Inspected screenshots: [publisher preflight](screenshots/publisher-preflight.png), [mobile publisher preflight](screenshots/publisher-preflight-mobile.png). The [publisher guide](../../docs/publisher-ingestion.md) documents the workflow and CLI recovery. The earlier sections below record historical verification at their stated dates.
+
+## Initial Explorer verification 2026-10-21
+
 Verified locally on 2026-10-21 with Python 3.14.7 and Node 24.5.0.
 
 | Check | Result |

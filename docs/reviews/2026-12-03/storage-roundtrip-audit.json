@@ -1,0 +1,22 @@
+{
+  "SKQJ22": {
+    "sampled_source_files": 27,
+    "records": 214,
+    "compact_sqlite_exact": true,
+    "parquet_exact": true,
+    "python_and_http_exact_with_lossless_integer_decoder": true,
+    "source_payloads_and_timestamp_text_preserved": true,
+    "records_rejected_by_existing_schema": 0,
+    "structural_validation_passed": true
+  },
+  "SKQS22": {
+    "sampled_source_files": 27,
+    "records": 216,
+    "compact_sqlite_exact": true,
+    "parquet_exact": true,
+    "python_and_http_exact_with_lossless_integer_decoder": true,
+    "source_payloads_and_timestamp_text_preserved": true,
+    "records_rejected_by_existing_schema": 8,
+    "structural_validation_passed": true
+  }
+}

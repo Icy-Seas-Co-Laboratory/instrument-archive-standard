@@ -61,9 +61,10 @@ describe('configuration setup', () => {
     expect(screen.getByText('No instrument configuration found.')).toBeInTheDocument();
     await inspect();
     expect(screen.getByLabelText('Platform name')).toHaveValue('Unknown platform');
+    expect(screen.getByText(/Calibration, scientific QC thresholds/)).toBeInTheDocument();
+    await fireEvent.click(screen.getByRole('tab', { name: /Instrument 1/ }));
     expect(screen.getByLabelText('Units reading 1')).toHaveValue('');
     expect(screen.getByText(/Event time remains unknown/)).toBeInTheDocument();
-    expect(screen.getByText(/Calibration, scientific QC thresholds/)).toBeInTheDocument();
   });
   it('saves the validated preview bytes and prevents saving stale definitions', async () => {
     vi.spyOn(api, 'probeConfiguration').mockResolvedValue(structuredClone(probe));
@@ -106,6 +107,7 @@ describe('configuration setup', () => {
       oncreated: vi.fn()
     });
     await inspect();
+    await fireEvent.click(screen.getByRole('tab', { name: /Instrument 1/ }));
     await fireEvent.click(screen.getByRole('checkbox', { name: 'Source has a header 1' }));
     await fireEvent.click(screen.getByRole('checkbox', { name: 'Treat NA as missing 1' }));
     const name = screen.getByLabelText('Source field name reading 1');
@@ -148,4 +150,59 @@ describe('configuration setup', () => {
     await waitFor(() => expect(inspected).toHaveBeenCalledTimes(3), { timeout: 2500 });
     expect(screen.getByLabelText('Deployment name')).toHaveValue('Operator deployment');
   });
+});
+
+it('keeps independent log-type drafts and validates unresolved clocks in unopened tabs', async () => {
+  const first = { ...structuredClone(probe.streams[0]), group_label: 'ADC' };
+  const second = {
+    ...structuredClone(first),
+    source: 'ctd.csv',
+    stream_key: 'ctd.records',
+    instrument_key: 'ctd',
+    group_label: 'CTD1',
+    timestamp_field: 'reading'
+  };
+  vi.spyOn(api, 'probeConfiguration').mockResolvedValue({
+    ...structuredClone(probe),
+    streams: [first, second]
+  });
+  const validate = vi.spyOn(api, 'previewConfiguration').mockResolvedValue(preview);
+  render(ConfigurationBuilder, {
+    sources: [{ path: 'sensor.csv', label: 'sensor.csv' }],
+    missing: true,
+    oncreated: vi.fn()
+  });
+  await inspect();
+  expect(screen.getByRole('tab', { name: /CTD1.*Clock choice needed/ })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Create & use configuration' })).toBeDisabled();
+  expect(validate).not.toHaveBeenCalled();
+  await fireEvent.click(screen.getByRole('tab', { name: /^ADC / }));
+  await fireEvent.input(screen.getByLabelText('Units reading 1'), { target: { value: 'V' } });
+  expect(screen.queryByLabelText('Units reading 2')).not.toBeInTheDocument();
+  await fireEvent.click(screen.getByRole('tab', { name: /^CTD1 / }));
+  await fireEvent.input(screen.getByLabelText('Units reading 2'), {
+    target: { value: 'degree_Celsius' }
+  });
+  await fireEvent.change(screen.getByLabelText('Timestamp interpretation 2'), {
+    target: { value: 'unix' }
+  });
+  await fireEvent.change(screen.getByLabelText('Unix time unit 2'), { target: { value: 'ns' } });
+  await fireEvent.click(screen.getByRole('tab', { name: /^ADC / }));
+  expect(screen.getByLabelText('Units reading 1')).toHaveValue('V');
+  await waitFor(
+    () => expect(screen.getByRole('button', { name: 'Create & use configuration' })).toBeEnabled(),
+    { timeout: 2500 }
+  );
+  const submitted = validate.mock.calls.at(-1)![0];
+  expect(submitted.streams.map((stream) => stream.fields[0].units)).toEqual([
+    'V',
+    'degree_Celsius'
+  ]);
+  expect(submitted.streams[1].timestamp_unit).toBe('ns');
+  const tab = screen.getByRole('tab', { name: /^ADC / });
+  await fireEvent.keyDown(tab, { key: 'End' });
+  expect(screen.getByRole('tab', { name: /^CTD1 / })).toHaveAttribute('aria-selected', 'true');
+  expect(screen.getByLabelText('Units reading 2')).toHaveValue('degree_Celsius');
+  await fireEvent.keyDown(screen.getByRole('tab', { name: /^CTD1 / }), { key: 'Home' });
+  expect(screen.getByLabelText('Deployment name')).toBeInTheDocument();
 });

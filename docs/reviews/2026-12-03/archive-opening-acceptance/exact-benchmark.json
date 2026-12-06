@@ -1,0 +1,110 @@
+{
+  "cold_exact_seconds": 12.018289082974661,
+  "warm_exact_after_memory_clear_seconds": 0.027006291988072917,
+  "channels": 83,
+  "stream_records": 4789227,
+  "segments_scanned": 20,
+  "segment_timings": [
+    {
+      "path": "streams/ad1216_publisher.records/000001.sqlite",
+      "seconds": 0.12153345800470561,
+      "records": 63765
+    },
+    {
+      "path": "streams/altimeter_publisher.records/000001.sqlite",
+      "seconds": 0.3032125419995282,
+      "records": 360672
+    },
+    {
+      "path": "streams/ctd_1_publisher.records/000001.sqlite",
+      "seconds": 1.6580432080081664,
+      "records": 361822
+    },
+    {
+      "path": "streams/ctd_1_publisher.records/000002.sqlite",
+      "seconds": 1.0287054580112454,
+      "records": 359109
+    },
+    {
+      "path": "streams/ctd_1_publisher.records/000003.sqlite",
+      "seconds": 1.008697791985469,
+      "records": 359326
+    },
+    {
+      "path": "streams/ctd_1_publisher.records/000004.sqlite",
+      "seconds": 0.897735417005606,
+      "records": 358745
+    },
+    {
+      "path": "streams/ctd_1_publisher.records/000005.sqlite",
+      "seconds": 0.23359341599280015,
+      "records": 120925
+    },
+    {
+      "path": "streams/ctd_1_publisher.records_2/000001.sqlite",
+      "seconds": 0.001229582994710654,
+      "records": 1
+    },
+    {
+      "path": "streams/ctd_2_publisher.records/000001.sqlite",
+      "seconds": 1.0080995830066968,
+      "records": 362931
+    },
+    {
+      "path": "streams/ctd_2_publisher.records/000002.sqlite",
+      "seconds": 1.0171574160049204,
+      "records": 359221
+    },
+    {
+      "path": "streams/ctd_2_publisher.records/000003.sqlite",
+      "seconds": 0.9981247920077294,
+      "records": 359430
+    },
+    {
+      "path": "streams/ctd_2_publisher.records/000004.sqlite",
+      "seconds": 0.8247181249898858,
+      "records": 358919
+    },
+    {
+      "path": "streams/ctd_2_publisher.records/000005.sqlite",
+      "seconds": 0.24607166700297967,
+      "records": 127301
+    },
+    {
+      "path": "streams/flowmeter_publisher.records/000001.sqlite",
+      "seconds": 0.9339780840091407,
+      "records": 763025
+    },
+    {
+      "path": "streams/flowmeter_publisher.records/000002.sqlite",
+      "seconds": 0.01618133398005739,
+      "records": 11809
+    },
+    {
+      "path": "streams/fluorometer_1_publisher.records/000001.sqlite",
+      "seconds": 0.21658970799762756,
+      "records": 85039
+    },
+    {
+      "path": "streams/fluorometer_2_publisher.records/000001.sqlite",
+      "seconds": 0.2220024169946555,
+      "records": 84812
+    },
+    {
+      "path": "streams/gps_publisher.records/000001.sqlite",
+      "seconds": 0.5502158329763915,
+      "records": 96881
+    },
+    {
+      "path": "streams/gps_publisher.records_2/000001.sqlite",
+      "seconds": 0.002988750027725473,
+      "records": 3
+    },
+    {
+      "path": "streams/inclinometer_publisher.records/000001.sqlite",
+      "seconds": 0.6642545830109157,
+      "records": 195491
+    }
+  ],
+  "warm_segment_scans": 0
+}

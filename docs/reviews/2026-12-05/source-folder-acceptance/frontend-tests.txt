@@ -1,0 +1,17 @@
+
+> tas-explorer@0.1.0 test
+> vitest run
+
+
+ RUN  v5.0.5 /Users/tbkelly/Documents/GitHub/telemetry-archive-standard/explorer
+
+
+ Test Files  24 passed (24)
+      Tests  88 passed (88)
+   Start at  13:53:36
+   Duration  6.55s (environment 43%, tests 25%, transform 13%, import 11%, setup 8%)
+
+Environment  jsdom was created 24 times · 13.54s total, 43% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+

@@ -1,5 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import { goto } from '$app/navigation';
+  import WorkspaceSetup from '$lib/components/WorkspaceSetup.svelte';
   import { api } from '$lib/api';
   import type { ArchiveSummary, Candidates } from '$lib/types';
   import { bytes, utc, errorMessage } from '$lib/format';
@@ -59,6 +61,7 @@
     </div>
     <a class="button primary" href="/ingestion">＋ Build an archive</a>
   </div>
+  <WorkspaceSetup onrefresh={load} oncreated={(archive) => goto(`/archives/${archive.id}`)} />
   <div class="stat-strip">
     <div>
       <span>REGISTERED ARCHIVES</span><strong>{archives.length.toString().padStart(2, '0')}</strong>
@@ -147,16 +150,17 @@
               </p>{/each}<a class="card-open" href={`/archives/${archive.id}`}
               >Open explorer <span>→</span></a
             >
+            <a class="button" href={`/archives/${archive.id}/settings`}>Archive settings</a>
           </article>{/each}
       </div>{/if}
   </section>
-  <section class="register-panel">
+  <section class="register-panel" id="existing-archive">
     <div>
       <div class="eyebrow">BRING YOUR OWN ARCHIVE</div>
       <h2>Register existing archive</h2>
       <p>
-        Choose an archive inside the configured server storage root.<br />TAS validates its
-        structure and integrity before registration.
+        Select an archive from your archives folder. TAS checks its integrity before adding it to
+        your catalog. Large archives can take several minutes.
       </p>
     </div>
     <form

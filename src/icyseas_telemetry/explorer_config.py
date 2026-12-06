@@ -15,7 +15,7 @@ import math
 import os
 from pathlib import Path
 import re
-from typing import Annotated, Any, Literal
+from typing import Annotated, Any, Callable, Literal
 from uuid import uuid4
 
 from fastapi import APIRouter, HTTPException
@@ -802,19 +802,22 @@ def save_configuration(root: Path, request: SaveRequest) -> dict:
     return {"path": filename, "label": filename, "streams": [{"key": stream.key, "label": stream.key} for stream in config.streams().values()]}
 
 
-def create_configuration_router(import_root: Path) -> APIRouter:
+def create_configuration_router(import_root: Path | Callable[[], Path]) -> APIRouter:
     router = APIRouter(prefix="/explorer/configurations", tags=["Configuration builder"])
+
+    def current_root() -> Path:
+        return import_root() if callable(import_root) else import_root
 
     @router.post("/probe")
     def probe(body: ProbeRequest):
-        return probe_sources(import_root, body.sources)
+        return probe_sources(current_root(), body.sources)
 
     @router.post("/preview")
     def preview(body: PreviewRequest):
-        return preview_configuration(import_root, body)
+        return preview_configuration(current_root(), body)
 
     @router.post("", status_code=201)
     def save(body: SaveRequest):
-        return save_configuration(import_root, body)
+        return save_configuration(current_root(), body)
 
     return router

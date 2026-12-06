@@ -100,6 +100,22 @@
       <dt>Aggregate quality</dt>
       <dd>{row.qc == null ? 'Unavailable' : `${row.qc} · ${quality[row.qc]}`}</dd>
     </div>
+    {#if row.analysis_profile_digest}<div>
+        <dt>Retrieval analysis</dt>
+        <dd class="mono">{row.analysis_profile_digest}</dd>
+      </div>
+      <div>
+        <dt>Original source quality</dt>
+        <dd>
+          {row.source_qc == null ? 'Unavailable' : `${row.source_qc} · ${quality[row.source_qc]}`}
+        </dd>
+      </div>
+      <div>
+        <dt>Processed output quality</dt>
+        <dd>
+          {row.output_qc == null ? 'Unavailable' : `${row.output_qc} · ${quality[row.output_qc]}`}
+        </dd>
+      </div>{/if}
     <div>
       <dt>QC evaluation</dt>
       <dd>
@@ -114,6 +130,38 @@
         <dd>{row.age_seconds} seconds</dd>
       </div>{/if}
   </dl>
+  {#if row.manual_flags?.length || row.source_manual_flags?.length}<section
+      aria-label="Manual quality evidence"
+    >
+      <h4>Manual quality evidence</h4>
+      <p class="muted">
+        Original archived quality: {row.original_qc == null
+          ? 'Unavailable'
+          : `${row.original_qc} · ${quality[row.original_qc]}`}. Manual decisions are applied by
+        retrieval; source records remain preserved.
+      </p>
+      {#each [{ title: 'Evaluation time intervals', flags: row.manual_flags ?? [] }, { title: 'Contributing source intervals', flags: row.source_manual_flags ?? [] }] as group (group.title)}
+        {#if group.flags.length}<h5>{group.title}</h5>
+          {#each group.flags as flag (flag.id)}<div class="notice">
+              <strong>{flag.flag} · {quality[flag.flag]}</strong>
+              <p>{flag.reason}</p>
+              <small class="mono">{utc(flag.start_ns)} → {utc(flag.end_ns)} (exclusive)</small>
+              <p>{flag.reviewer ?? 'Reviewer not supplied'} · {flag.id}</p>
+            </div>{/each}{/if}
+      {/each}
+    </section>{/if}
+  {#if row.analysis_profile_digest}<details open>
+      <summary>Analysis context and output tests</summary>
+      <pre>{JSON.stringify(
+          {
+            context: row.analysis_context,
+            source_qc_results: row.source_qc_results,
+            output_qc_results: row.output_qc_results
+          },
+          null,
+          2
+        )}</pre>
+    </details>{/if}
   {#if row.status === 'interpolated' || row.status === 'held'}<div class="notice warning">
       <strong>{row.status === 'interpolated' ? 'Interpolated estimate' : 'Held value'}</strong>
       <p>This is a temporal evaluation. Supporting archived observations:</p>

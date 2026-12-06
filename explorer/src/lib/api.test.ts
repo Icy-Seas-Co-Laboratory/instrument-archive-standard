@@ -54,11 +54,78 @@ describe('typed API adapter', () => {
   });
   it('removes the cancellation listener after a query completes', async () => {
     const controller = new AbortController();
-    const fetcher = vi.fn().mockResolvedValue(new Response('{}'));
+    const fetcher = vi
+      .fn()
+      .mockResolvedValue(
+        new Response(
+          JSON.stringify({
+            job_id: 'one',
+            status: 'completed',
+            processed_points: 1,
+            result: { mode: 'native', series: [], max_points: 1200 }
+          })
+        )
+      );
     vi.stubGlobal('fetch', fetcher);
     await api.query('archive', { channels: ['a'], mode: 'native' }, controller.signal);
     controller.abort();
     expect(fetcher).toHaveBeenCalledTimes(1);
+  });
+  it('polls a background query and reports progress without changing exact timestamps', async () => {
+    const fetcher = vi
+      .fn()
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify({ job_id: 'one', status: 'running', processed_points: 10001 }))
+      )
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            job_id: 'one',
+            status: 'completed',
+            processed_points: 20000,
+            result: {
+              mode: 'series',
+              max_points: 1200,
+              series: [{ rows: [{ timestamp_ns: '1767312000000000001' }] }]
+            }
+          })
+        )
+      );
+    vi.stubGlobal('fetch', fetcher);
+    const progress = vi.fn();
+    const result = await api.query(
+      'archive',
+      { channels: ['a'], mode: 'series', step_seconds: 0.000000001 },
+      undefined,
+      progress
+    );
+    expect(fetcher.mock.calls[0][0]).toBe('/api/tas/archives/archive/query/start');
+    expect(fetcher.mock.calls[1][0]).toBe('/api/tas/archives/archive/query/jobs/one');
+    expect(progress.mock.calls[0][0].processed_points).toBe(10001);
+    expect(result.series[0].rows[0].timestamp_ns).toBe('1767312000000000001');
+  });
+  it('cancels the known worker when aborted during polling', async () => {
+    const controller = new AbortController();
+    const fetcher = vi
+      .fn()
+      .mockImplementation((url: string) =>
+        Promise.resolve(
+          new Response(
+            JSON.stringify(
+              url.endsWith('/cancel')
+                ? {}
+                : { job_id: 'known', status: 'running', processed_points: 1 }
+            )
+          )
+        )
+      );
+    vi.stubGlobal('fetch', fetcher);
+    const pending = api.query('archive', { channels: ['a'], mode: 'native' }, controller.signal);
+    const rejected = expect(pending).rejects.toBeDefined();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    controller.abort();
+    await rejected;
+    expect(fetcher.mock.calls[1][0]).toBe('/api/tas/archives/archive/query/jobs/known/cancel');
   });
   it('builds a full-resolution streamed export URL independent of plot limits', () => {
     const url = api.exportUrl('a', {

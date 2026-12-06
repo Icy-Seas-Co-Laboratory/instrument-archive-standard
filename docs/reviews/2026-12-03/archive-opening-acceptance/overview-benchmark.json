@@ -1,0 +1,11 @@
+{
+  "seconds": 0.027200917014852166,
+  "channels": 83,
+  "streams": 11,
+  "metadata_detail": "overview",
+  "coverage_status": "estimated",
+  "channel_counts_all_unknown": true,
+  "segment_connections": 0,
+  "segment_aggregate_scans": 0,
+  "published_records": 4789227
+}

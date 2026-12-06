@@ -130,4 +130,94 @@ describe('progressive channel queries', () => {
     expect(h.changed).toHaveBeenCalledTimes(count);
     expect(h.calls).toHaveLength(2);
   });
+  it('keeps previous plots visible while a replacement is running or cancelled', async () => {
+    const h = harness();
+    h.queue.run({ ...range, channels: ['a'] });
+    await flush();
+    h.calls[0].resolve(answer('a'));
+    await flush();
+    h.queue.run({ ...range, channels: ['a'], start: '2' });
+    await flush();
+    expect(h.state.series.map((s) => s.channel)).toEqual(['a']);
+    expect(h.state.stale).toEqual(['a']);
+    h.queue.cancel();
+    expect(h.state.pending).toEqual([]);
+    expect(h.state.cancelled).toBe(true);
+    expect(h.state.series.map((s) => s.channel)).toEqual(['a']);
+    expect(h.calls[1].signal.aborted).toBe(true);
+  });
+  it('bounds retained rows across many channels without fetching completed channels again', async () => {
+    const channels = Array.from({ length: 75 }, (_, i) => `sensor.${i}`);
+    const fetcher = vi.fn(async (query: QueryRequest) => {
+      const response = answer(query.channels[0]);
+      response.series[0].rows = Array.from({ length: 3000 }, (_, i) => ({
+        timestamp_ns: String(i),
+        value: i,
+        units: null,
+        qc: 2
+      }));
+      response.series[0].total_points = 3000;
+      response.series[0].returned_points = 3000;
+      return response;
+    });
+    let latest: QueryProgress | undefined;
+    const queue = new ProgressiveQuery(fetcher, (state) => {
+      latest = state;
+      expect(state.series.reduce((sum, series) => sum + series.rows.length, 0)).toBeLessThanOrEqual(
+        12000
+      );
+    });
+    queue.run({ ...range, channels });
+    await flush();
+    expect(latest?.series).toHaveLength(75);
+    expect(fetcher).toHaveBeenCalledTimes(75);
+    queue.select(channels.slice(0, 2), 1200);
+    expect(fetcher).toHaveBeenCalledTimes(75);
+    queue.dispose();
+  });
+});
+
+describe('analysis query identity', () => {
+  it('freezes draft settings for queued channels and clears plots from a different profile', async () => {
+    const h = harness();
+    const profile = {
+      schema_version: 1 as const,
+      name: 'First',
+      description: '',
+      channels: { a: { smoothing: { method: 'none' as const } } }
+    };
+    h.queue.run({ ...range, analysis: profile });
+    profile.name = 'Edited after submission';
+    await flush();
+    expect(h.calls[0].query.analysis?.name).toBe('First');
+    h.calls[0].resolve(answer('a'));
+    await flush();
+    expect(h.calls[2].query.analysis?.name).toBe('First');
+    expect(h.state.series).toHaveLength(1);
+    h.queue.run({ ...range, analysis: { ...profile, name: 'Second' } });
+    expect(h.state.series).toHaveLength(0);
+    expect(h.calls[1].signal.aborted).toBe(true);
+    h.calls[1].resolve(answer('b'));
+    await flush();
+    expect(h.state.series).toHaveLength(0);
+    h.queue.dispose();
+  });
+});
+
+it('clears old results and stops pending requests when a profile is selected without running it', async () => {
+  const h = harness();
+  h.queue.run(range);
+  await flush();
+  h.calls[0].resolve(answer('a'));
+  await flush();
+  expect(h.state.series).toHaveLength(1);
+  h.queue.clear();
+  expect(h.state.query).toBeNull();
+  expect(h.state.series).toHaveLength(0);
+  expect(h.state.pending).toHaveLength(0);
+  expect(h.calls[1].signal.aborted).toBe(true);
+  h.calls[1].resolve(answer('b'));
+  await flush();
+  expect(h.state.series).toHaveLength(0);
+  h.queue.dispose();
 });

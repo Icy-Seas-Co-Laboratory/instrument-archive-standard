@@ -1,0 +1,73 @@
+{
+  "benchmark": "bounded ordinary writer.ingest compact SQLite comparison",
+  "date": "2026-12-03",
+  "baseline_commit": "fcc467fb470c6480ad56380cb542fb6657fe971c",
+  "candidate": "working tree",
+  "fixture": {
+    "records": 10000,
+    "stream": "ctd.01.samples",
+    "channels": 6,
+    "seed_source_relative_path": "SKQJ22/publishers/CTD 1 Publisher/CTD 1 Publisher-2022-07-06 17-22-24.353.csv",
+    "seed_source_inventory_sha256": "49df609bb72dd463b3a01b84b872af7ed3e9207c71d51cca6d49fe738face19f",
+    "seed_payload_sha256": "adc4ec0a39be160d2a28b39031435007ce454e6858e05cac978bd3b3b9bad2e2",
+    "timestamp_generation": "Exact source LabVIEW start plus synthetic 0.001-second increments; measurement field text copied verbatim; not a measured sampling rate",
+    "configuration_sha256": "e972fb9c919b9e383f0977eecf5a3da7fcab3673cd8004166bf266df2aaf78e5",
+    "source_fixture_sha256": "2b8c1ba46cb16f5411a08f2d2fb079d9357a9fb8d118d453511c13bc478ff45d",
+    "source_fixture_bytes": 1040000
+  },
+  "settings": {
+    "layout": "compact",
+    "retain_original": true,
+    "sealing_included": true,
+    "baseline_batching": "HEAD default ordinary writer.ingest, per-record commits",
+    "candidate_batch_size": 1000,
+    "segment_limits": "unchanged defaults",
+    "measurement_interval": "Archive.create through writer.ingest, seal, and writer close; logical digesting and validation excluded from wall timing"
+  },
+  "runs": [
+    {
+      "variant": "baseline",
+      "python": "3.14.7",
+      "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+      "wall_seconds_create_ingest_seal": 8.658147374982946,
+      "peak_process_rss_bytes_at_end_of_ingest": 48381952,
+      "records": 10000,
+      "samples": 60000,
+      "record_digest_sha256": "8e47b0624d01804976a24bd8376284c17da3033616840d5a878655d584c7e810",
+      "sample_digest_sha256": "b13fd9da37c56c914544d87c48526b02c62b8c4afebc4eeacd6a84d04b18c7d4",
+      "source_sha256": "2b8c1ba46cb16f5411a08f2d2fb079d9357a9fb8d118d453511c13bc478ff45d",
+      "structural_validation_passed": true,
+      "archive_bytes": 4358557
+    },
+    {
+      "variant": "candidate",
+      "python": "3.14.7",
+      "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+      "wall_seconds_create_ingest_seal": 1.4719437080202624,
+      "peak_process_rss_bytes_at_end_of_ingest": 46432256,
+      "records": 10000,
+      "samples": 60000,
+      "record_digest_sha256": "8e47b0624d01804976a24bd8376284c17da3033616840d5a878655d584c7e810",
+      "sample_digest_sha256": "b13fd9da37c56c914544d87c48526b02c62b8c4afebc4eeacd6a84d04b18c7d4",
+      "source_sha256": "2b8c1ba46cb16f5411a08f2d2fb079d9357a9fb8d118d453511c13bc478ff45d",
+      "structural_validation_passed": true,
+      "archive_bytes": 4358557
+    }
+  ],
+  "equivalence": {
+    "record_counts": true,
+    "sample_counts": true,
+    "logical_payload_time_provenance_record_digest": true,
+    "logical_native_value_derived_value_qc_sample_digest": true,
+    "source_fixture_hash_unchanged": true,
+    "seed_source_stat_unchanged": true
+  },
+  "candidate_wall_time_speedup_ratio": 5.882118540136291,
+  "notes": [
+    "One run per variant in baseline-then-candidate order.",
+    "Concurrent full-cruise background builds and operating-system cache state affect timings; this is an illustrative local measurement, not a capacity guarantee.",
+    "Peak RSS is process high-water memory including Python/TAS imports, captured immediately after ingestion/sealing and before digest verification; macOS resource.ru_maxrss is reported in bytes.",
+    "Source hashes are content digests. Dynamic archive acquisition wall-clock timestamps and physical SQLite bytes are deliberately excluded from logical equivalence.",
+    "Baseline tracked src files were extracted with git show into an isolated temporary directory; PYTHONPATH selected each implementation using the existing virtual environment. No checkout, installation, or HEAD change was performed."
+  ]
+}

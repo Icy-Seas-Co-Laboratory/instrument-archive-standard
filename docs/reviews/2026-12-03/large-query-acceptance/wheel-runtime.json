@@ -1,0 +1,11 @@
+{
+  "wheel_sha256": "e2459adb3258a751b97980ca2760f7bbcc39c97053777b4e0c3e5c55974bf3e0",
+  "assets_verified": 29,
+  "no_node_runtime": true,
+  "large_grid_points": 20001,
+  "bounded_overview_points": 20,
+  "full_resolution_pages_verified": 2000,
+  "export_rows": 20001,
+  "graceful_shutdown": true,
+  "passed": true
+}

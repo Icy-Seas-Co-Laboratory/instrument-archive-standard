@@ -1,0 +1,13 @@
+
+> tas-explorer@0.1.0 test
+> vitest run
+
+
+ RUN  v5.0.5 /Users/tbkelly/Documents/GitHub/telemetry-archive-standard/explorer
+
+
+ Test Files  23 passed (23)
+      Tests  80 passed (80)
+   Start at  07:01:53
+   Duration  5.87s (environment 36%, tests 32%, transform 15%, import 9%, setup 8%)
+

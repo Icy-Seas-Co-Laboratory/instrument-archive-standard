@@ -4,6 +4,8 @@
   import { errorMessage } from '$lib/format';
   import { automaticSources } from '$lib/source-tree';
   import SourceBrowser from './SourceBrowser.svelte';
+  import LogTypeTabs from './LogTypeTabs.svelte';
+  import { logTypeLabel } from '$lib/log-types';
   import type {
     Candidate,
     ConfigurationProbe,
@@ -35,6 +37,30 @@
     saving = $state(false),
     error = $state(''),
     saved = $state('');
+  let activeType = $state('shared');
+  let typeTabs = $derived([
+    {
+      id: 'shared',
+      label: 'Deployment & shared settings',
+      detail: `${selected.length} source files`
+    },
+    ...(probe?.streams ?? []).map((stream) => ({
+      id: 'source:' + stream.source,
+      label:
+        (stream.group_label ?? logTypeLabel(stream.instrument_key)) +
+        ((probe?.streams.filter((other) => other.group_label === stream.group_label).length ?? 0) >
+        1
+          ? ` · ${stream.source.split('/').at(-1)}`
+          : ''),
+      detail:
+        stream.parser_type === 'unsupported'
+          ? 'Unsupported format'
+          : requiredChoices.includes(stream)
+            ? 'Clock choice needed'
+            : `${stream.sources?.length ?? 1} files · ${stream.fields.filter((field) => field.included).length} channels`,
+      attention: stream.parser_type === 'unsupported' || requiredChoices.includes(stream)
+    }))
+  ]);
   let deployment = $state(''),
     lastSuggestedDeployment = $state(''),
     platform = $state('Unknown platform'),
@@ -151,6 +177,11 @@
         if (controller.signal.aborted || generation !== probeGeneration) return;
         next.streams = mergeChoices(previous, next.streams);
         probe = next;
+        if (
+          activeType !== 'shared' &&
+          !next.streams.some((stream) => 'source:' + stream.source === activeType)
+        )
+          activeType = 'shared';
         probedSources = key;
         const suggestedName =
           next.suggested_deployment_name ??
@@ -344,244 +375,282 @@
           >
         </div>{/if}
       <fieldset disabled={saving || analyzing}>
-        <legend>Deployment and time interpretation</legend>
-        <div class="config-basics">
-          <label>Deployment name<input bind:value={deployment} required maxlength="200" /></label
-          ><label>Platform name<input bind:value={platform} required maxlength="200" /></label
-          ><label>Configuration filename<input bind:value={filename} required /></label>
-        </div>
-        {#if probe.streams.filter((s) => s.timestamp_field).length > 1}<div class="bulk-time">
-            <label
-              >Time interpretation for selected streams<select bind:value={bulkTime}
-                ><option value="">Choose an explicit clock interpretation</option><option
-                  value="iso8601">ISO 8601 with explicit timezone</option
-                ><option value="unix-s">Unix seconds since 1970 UTC</option><option value="unix-ms"
-                  >Unix milliseconds since 1970 UTC</option
-                ><option value="unix-us">Unix microseconds since 1970 UTC</option><option
-                  value="unix-ns">Unix nanoseconds since 1970 UTC</option
-                ><option value="labview-utc">LabVIEW seconds since 1904 UTC</option><option
-                  value="unknown">Keep event times unknown</option
-                ></select
-              ></label
-            ><button type="button" class="button" disabled={!bulkTime} onclick={applyTime}
-              >Apply to timestamp fields</button
-            >
-          </div>{/if}
-        <p class="config-help">
-          Numeric epochs and clock offsets require your choice. Units explicitly written in source
-          headers are retained as source evidence. Calibration, scientific QC thresholds, and
-          interpolation are left unconfigured.
-        </p>
-        {#each probe.streams as stream, index (stream.stream_key)}
-          <section class="config-stream">
-            <div class="section-heading">
-              <div>
-                <h4>{stream.group_label ?? stream.source}</h4>
-                <p class="config-help">
-                  {stream.sources?.length ?? 1} files · {stream.parser_type} · {stream.fields.filter(
-                    (f) => f.included
-                  ).length} channels
-                </p>
-              </div>
-              <span class="mono muted">{stream.stream_key}</span>
+        <legend>Log type configuration</legend>
+        <LogTypeTabs
+          id="configuration-log-types"
+          label="Source log types"
+          items={typeTabs}
+          bind:value={activeType}
+        >
+          {#if activeType === 'shared'}
+            <h4>Deployment and shared settings</h4>
+            <div class="config-basics">
+              <label
+                >Deployment name<input bind:value={deployment} required maxlength="200" /></label
+              ><label>Platform name<input bind:value={platform} required maxlength="200" /></label
+              ><label>Configuration filename<input bind:value={filename} required /></label>
             </div>
-            {#if stream.parser_type !== 'unsupported'}
-              <div class="config-basics">
+            {#if probe.streams.filter((s) => s.timestamp_field).length > 1}<div class="bulk-time">
                 <label
-                  >Timestamp field {index + 1}<select
-                    bind:value={stream.timestamp_field}
-                    onchange={() => {
-                      const field = stream.fields.find((f) => f.name === stream.timestamp_field);
-                      if (field) field.included = false;
-                      if (!stream.timestamp_field) setTime(stream, 'unknown');
-                    }}
-                    ><option value={null}>Unknown / no internal timestamp</option
-                    >{#each stream.fields as field (field.name)}<option value={field.name}
-                        >{field.path ?? field.name}</option
-                      >{/each}</select
+                  >Time interpretation for selected streams<select bind:value={bulkTime}
+                    ><option value="">Choose an explicit clock interpretation</option><option
+                      value="iso8601">ISO 8601 with explicit timezone</option
+                    ><option value="unix-s">Unix seconds since 1970 UTC</option><option
+                      value="unix-ms">Unix milliseconds since 1970 UTC</option
+                    ><option value="unix-us">Unix microseconds since 1970 UTC</option><option
+                      value="unix-ns">Unix nanoseconds since 1970 UTC</option
+                    ><option value="labview-utc">LabVIEW seconds since 1904 UTC</option><option
+                      value="unknown">Keep event times unknown</option
+                    ></select
                   ></label
-                ><label
-                  >Timestamp interpretation {index + 1}<select
-                    value={stream.timestamp_field ? stream.timestamp_format : 'unknown'}
-                    onchange={(event) => setTime(stream, event.currentTarget.value)}
-                    ><option value="none">Choose timestamp interpretation</option><option
-                      value="iso8601">ISO 8601 · explicit timezone</option
-                    ><option value="unix">Unix epoch · explicit unit</option><option value="labview"
-                      >LabVIEW epoch · explicit UTC offset</option
-                    ><option value="unknown">Keep event time unknown</option></select
-                  ></label
-                >{#if stream.timestamp_format === 'unix'}<label
-                    >Unix time unit {index + 1}<select bind:value={stream.timestamp_unit}
-                      ><option value={null}>Choose the source unit</option><option value="s"
-                        >Seconds</option
-                      ><option value="ms">Milliseconds</option><option value="us"
-                        >Microseconds</option
-                      ><option value="ns">Nanoseconds</option></select
-                    ></label
-                  >{/if}{#if stream.timestamp_format === 'labview'}<label
-                    >LabVIEW UTC offset seconds {index + 1}<input
-                      type="number"
-                      min="-86400"
-                      max="86400"
-                      bind:value={stream.timestamp_utc_offset_seconds}
-                      placeholder="Explicit offset required"
-                    /></label
-                  >{/if}
-              </div>
-              {#if !stream.timestamp_field}<p class="config-help">
-                  Event time remains unknown. Records are retained; ordinary time plots need an
-                  event-time interpretation.
-                </p>{/if}
-              <details class="config-advanced">
-                <summary>Review fields, units and framing · {stream.fields.length} fields</summary>
-                <div class="config-basics">
-                  <label
-                    >Instrument key {index + 1}<input bind:value={stream.instrument_key} /></label
-                  ><label>Stream key {index + 1}<input bind:value={stream.stream_key} /></label>
-                </div>
-                <div class="config-basics">
-                  {#if stream.parser_type === 'csv'}<label
-                      >CSV delimiter {index + 1}<select bind:value={stream.delimiter}
-                        ><option value=",">Comma</option><option value=";">Semicolon</option><option
-                          value="&#9;">Tab</option
-                        ><option value="|">Pipe</option></select
-                      ></label
-                    ><label class="check-label"
-                      ><input type="checkbox" bind:checked={stream.has_header} />Source has a header {index +
-                        1}</label
-                    >{/if}
-                </div>
-                <div class="notice">
-                  <strong>Missing-value interpretation</strong>
-                  <p>
-                    These tokens apply to every field, including text codes. Deselect “NA” when it
-                    is a real code, such as a region identifier.
-                  </p>
-                  <div class="missing-token-controls">
-                    {#each ['', 'NA', 'NaN'] as token (token)}<label class="check-label"
-                        ><input
-                          type="checkbox"
-                          checked={stream.missing_values?.includes(token) ?? true}
-                          onchange={(event) =>
-                            setMissingToken(stream, token, event.currentTarget.checked)}
-                        />Treat {token || 'empty strings'} as missing {index + 1}</label
-                      >{/each}
+                ><button type="button" class="button" disabled={!bulkTime} onclick={applyTime}
+                  >Apply to timestamp fields</button
+                >
+              </div>{/if}
+            <p class="config-help">
+              Numeric epochs and clock offsets require your choice. Units explicitly written in
+              source headers are retained as source evidence. Calibration, scientific QC thresholds,
+              and interpolation are left unconfigured.
+            </p>
+            <p class="config-help">
+              Shared values belong to the deployment. Open a log-type tab to review its fields,
+              units, framing, and clock. Clock copying is explicit and replaces the interpretation
+              on all timestamp-bearing streams; it does not copy sensor identity or units.
+            </p>
+            <div class="source-type-overview" aria-label="Log type readiness">
+              {#each typeTabs.slice(1) as tab (tab.id)}<button
+                  type="button"
+                  class="button"
+                  onclick={() => (activeType = tab.id)}>{tab.label} · {tab.detail}</button
+                >{/each}
+            </div>
+          {/if}
+          {#each probe.streams as stream, index (stream.source)}
+            {#if activeType === 'source:' + stream.source}
+              <section class="config-stream">
+                <div class="section-heading">
+                  <div>
+                    <h4>{stream.group_label ?? stream.source}</h4>
+                    <p class="config-help">
+                      {stream.sources?.length ?? 1} files · {stream.parser_type} · {stream.fields.filter(
+                        (f) => f.included
+                      ).length} channels
+                    </p>
                   </div>
+                  <span class="mono muted">{stream.stream_key}</span>
                 </div>
-                <details>
-                  <summary>Instrument identity and clock provenance</summary>
+                {#if stream.parser_type !== 'unsupported'}
                   <div class="config-basics">
                     <label
-                      >Role {index + 1}<input
-                        bind:value={stream.role}
-                        placeholder="unclassified"
-                      /></label
-                    ><label
-                      >Manufacturer {index + 1}<input
-                        bind:value={stream.manufacturer}
-                        placeholder="Unknown"
-                      /></label
-                    ><label
-                      >Model {index + 1}<input
-                        bind:value={stream.model}
-                        placeholder="Unknown"
-                      /></label
-                    ><label
-                      >Serial number {index + 1}<input
-                        bind:value={stream.serial_number}
-                        placeholder="Unknown"
-                      /></label
-                    ><label
-                      >Clock provenance {index + 1}<select bind:value={stream.timestamp_basis}
-                        ><option value="unknown">Unknown</option><option value="device"
-                          >Device clock</option
-                        ><option value="GPS">GPS</option><option value="acquisition"
-                          >Acquisition</option
-                        ><option value="reception">Reception</option><option value="reconstructed"
-                          >Reconstructed</option
-                        ></select
+                      >Timestamp field {index + 1}<select
+                        bind:value={stream.timestamp_field}
+                        onchange={() => {
+                          const field = stream.fields.find(
+                            (f) => f.name === stream.timestamp_field
+                          );
+                          if (field) field.included = false;
+                          if (!stream.timestamp_field) setTime(stream, 'unknown');
+                        }}
+                        ><option value={null}>Unknown / no internal timestamp</option
+                        >{#each stream.fields as field (field.name)}<option value={field.name}
+                            >{field.path ?? field.name}</option
+                          >{/each}</select
                       ></label
-                    >
+                    ><label
+                      >Timestamp interpretation {index + 1}<select
+                        value={stream.timestamp_field ? stream.timestamp_format : 'unknown'}
+                        onchange={(event) => setTime(stream, event.currentTarget.value)}
+                        ><option value="none">Choose timestamp interpretation</option><option
+                          value="iso8601">ISO 8601 · explicit timezone</option
+                        ><option value="unix">Unix epoch · explicit unit</option><option
+                          value="labview">LabVIEW epoch · explicit UTC offset</option
+                        ><option value="unknown">Keep event time unknown</option></select
+                      ></label
+                    >{#if stream.timestamp_format === 'unix'}<label
+                        >Unix time unit {index + 1}<select bind:value={stream.timestamp_unit}
+                          ><option value={null}>Choose the source unit</option><option value="s"
+                            >Seconds</option
+                          ><option value="ms">Milliseconds</option><option value="us"
+                            >Microseconds</option
+                          ><option value="ns">Nanoseconds</option></select
+                        ></label
+                      >{/if}{#if stream.timestamp_format === 'labview'}<label
+                        >LabVIEW UTC offset seconds {index + 1}<input
+                          type="number"
+                          min="-86400"
+                          max="86400"
+                          bind:value={stream.timestamp_utc_offset_seconds}
+                          placeholder="Explicit offset required"
+                        /></label
+                      >{/if}
                   </div>
-                </details>
-                <p class="config-help">
-                  The timestamp field supplies event time and is excluded as a separate channel by
-                  default. You can include it explicitly.
-                </p>
-                <div class="table-scroll config-field-table">
-                  <table>
-                    <thead
-                      ><tr
-                        ><th>Archive</th><th>Source field / sample evidence</th><th>Native type</th
-                        ><th>Units</th></tr
-                      ></thead
-                    ><tbody
-                      >{#each stream.fields as field, fieldIndex (fieldIndex)}<tr
-                          ><td
+                  {#if !stream.timestamp_field}<p class="config-help">
+                      Event time remains unknown. Records are retained; ordinary time plots need an
+                      event-time interpretation.
+                    </p>{/if}
+                  <details class="config-advanced" open>
+                    <summary
+                      >Review fields, units and framing · {stream.fields.length} fields</summary
+                    >
+                    <div class="config-basics">
+                      <label
+                        >Instrument key {index + 1}<input
+                          bind:value={stream.instrument_key}
+                        /></label
+                      ><label>Stream key {index + 1}<input bind:value={stream.stream_key} /></label>
+                    </div>
+                    <div class="config-basics">
+                      {#if stream.parser_type === 'csv'}<label
+                          >CSV delimiter {index + 1}<select bind:value={stream.delimiter}
+                            ><option value=",">Comma</option><option value=";">Semicolon</option
+                            ><option value="&#9;">Tab</option><option value="|">Pipe</option
+                            ></select
+                          ></label
+                        ><label class="check-label"
+                          ><input type="checkbox" bind:checked={stream.has_header} />Source has a
+                          header {index + 1}</label
+                        >{/if}
+                    </div>
+                    <div class="notice">
+                      <strong>Missing-value interpretation</strong>
+                      <p>
+                        These tokens apply to every field, including text codes. Deselect “NA” when
+                        it is a real code, such as a region identifier.
+                      </p>
+                      <div class="missing-token-controls">
+                        {#each ['', 'NA', 'NaN'] as token (token)}<label class="check-label"
                             ><input
                               type="checkbox"
-                              aria-label={`Include ${field.name} ${index + 1}`}
-                              bind:checked={field.included}
-                            /></td
-                          ><td
-                            >{#if stream.parser_type === 'csv'}<input
-                                aria-label={`Source field name ${field.name} ${index + 1}`}
-                                value={field.name}
-                                required
-                                maxlength="256"
-                                oninput={(event) => {
-                                  const previous = field.name;
-                                  field.name = event.currentTarget.value;
-                                  if (stream.timestamp_field === previous)
-                                    stream.timestamp_field = field.name;
-                                }}
-                              />{:else}<strong>{field.path ?? field.name}</strong>{/if}<small
-                              >{field.evidence}</small
-                            ><code title={field.examples.join(' · ')}
-                              >{field.examples.join(' · ')}</code
-                            ></td
-                          ><td
-                            ><select
-                              aria-label={`Native type ${field.name} ${index + 1}`}
-                              bind:value={field.value_type}
-                              ><option value="int64">int64</option><option value="uint64"
-                                >uint64</option
-                              ><option value="float64">float64</option><option value="text"
-                                >text</option
-                              >{#if !['int64', 'uint64', 'float64', 'text'].includes(field.value_type)}<option
-                                  value={field.value_type}>{field.value_type}</option
-                                >{/if}</select
-                            ></td
-                          ><td
-                            ><input
-                              aria-label={`Units ${field.name} ${index + 1}`}
-                              bind:value={field.units}
-                              placeholder="Unknown · leave empty"
-                            /></td
-                          ></tr
-                        >{/each}</tbody
-                    >
-                  </table>
-                </div>
-              </details>
+                              checked={stream.missing_values?.includes(token) ?? true}
+                              onchange={(event) =>
+                                setMissingToken(stream, token, event.currentTarget.checked)}
+                            />Treat {token || 'empty strings'} as missing {index + 1}</label
+                          >{/each}
+                      </div>
+                    </div>
+                    <details>
+                      <summary>Instrument identity and clock provenance</summary>
+                      <div class="config-basics">
+                        <label
+                          >Role {index + 1}<input
+                            bind:value={stream.role}
+                            placeholder="unclassified"
+                          /></label
+                        ><label
+                          >Manufacturer {index + 1}<input
+                            bind:value={stream.manufacturer}
+                            placeholder="Unknown"
+                          /></label
+                        ><label
+                          >Model {index + 1}<input
+                            bind:value={stream.model}
+                            placeholder="Unknown"
+                          /></label
+                        ><label
+                          >Serial number {index + 1}<input
+                            bind:value={stream.serial_number}
+                            placeholder="Unknown"
+                          /></label
+                        ><label
+                          >Clock provenance {index + 1}<select bind:value={stream.timestamp_basis}
+                            ><option value="unknown">Unknown</option><option value="device"
+                              >Device clock</option
+                            ><option value="GPS">GPS</option><option value="acquisition"
+                              >Acquisition</option
+                            ><option value="reception">Reception</option><option
+                              value="reconstructed">Reconstructed</option
+                            ></select
+                          ></label
+                        >
+                      </div>
+                    </details>
+                    <p class="config-help">
+                      The timestamp field supplies event time and is excluded as a separate channel
+                      by default. You can include it explicitly.
+                    </p>
+                    <div class="table-scroll config-field-table">
+                      <table>
+                        <thead
+                          ><tr
+                            ><th>Archive</th><th>Source field / sample evidence</th><th
+                              >Native type</th
+                            ><th>Units</th></tr
+                          ></thead
+                        ><tbody
+                          >{#each stream.fields as field, fieldIndex (fieldIndex)}<tr
+                              ><td
+                                ><input
+                                  type="checkbox"
+                                  aria-label={`Include ${field.name} ${index + 1}`}
+                                  bind:checked={field.included}
+                                /></td
+                              ><td
+                                >{#if stream.parser_type === 'csv'}<input
+                                    aria-label={`Source field name ${field.name} ${index + 1}`}
+                                    value={field.name}
+                                    required
+                                    maxlength="256"
+                                    oninput={(event) => {
+                                      const previous = field.name;
+                                      field.name = event.currentTarget.value;
+                                      if (stream.timestamp_field === previous)
+                                        stream.timestamp_field = field.name;
+                                    }}
+                                  />{:else}<strong>{field.path ?? field.name}</strong>{/if}<small
+                                  >{field.evidence}</small
+                                ><code title={field.examples.join(' · ')}
+                                  >{field.examples.join(' · ')}</code
+                                ></td
+                              ><td
+                                ><select
+                                  aria-label={`Native type ${field.name} ${index + 1}`}
+                                  bind:value={field.value_type}
+                                  ><option value="int64">int64</option><option value="uint64"
+                                    >uint64</option
+                                  ><option value="float64">float64</option><option value="text"
+                                    >text</option
+                                  >{#if !['int64', 'uint64', 'float64', 'text'].includes(field.value_type)}<option
+                                      value={field.value_type}>{field.value_type}</option
+                                    >{/if}</select
+                                ></td
+                              ><td
+                                ><input
+                                  aria-label={`Units ${field.name} ${index + 1}`}
+                                  bind:value={field.units}
+                                  placeholder="Unknown · leave empty"
+                                /></td
+                              ></tr
+                            >{/each}</tbody
+                        >
+                      </table>
+                    </div>
+                  </details>
+                {/if}
+                <details class="config-evidence">
+                  <summary>Source evidence, warnings and files</summary
+                  >{#each stream.warnings as warning, i (i)}<p class="notice warning">
+                      {warning}
+                    </p>{/each}
+                  <ul>
+                    {#each stream.sources ?? [stream.source] as path (path)}<li class="mono">
+                        {path}
+                      </li>{/each}
+                  </ul>
+                </details>
+              </section>
             {/if}
-            <details class="config-evidence">
-              <summary>Source evidence, warnings and files</summary
-              >{#each stream.warnings as warning, i (i)}<p class="notice warning">
-                  {warning}
-                </p>{/each}
-              <ul>
-                {#each stream.sources ?? [stream.source] as path (path)}<li class="mono">
-                    {path}
-                  </li>{/each}
-              </ul>
-            </details>
-          </section>
-        {/each}
+          {/each}
+        </LogTypeTabs>
       </fieldset>
-      {#if requiredChoices.length}<p class="notice warning">
+      {#if requiredChoices.length}<p class="notice warning" role="status">
           Choose the timestamp interpretation for {requiredChoices.length} streams, or explicitly keep
-          their event times unknown.
+          their event times unknown. All log types are checked, including tabs that are not open.
+          <button
+            type="button"
+            class="text-button"
+            onclick={() => (activeType = 'source:' + requiredChoices[0].source)}
+            >Review next clock choice</button
+          >
         </p>{/if}
       {#if validating}<p class="notice" role="status">
           Validating the generated configuration against the source files…

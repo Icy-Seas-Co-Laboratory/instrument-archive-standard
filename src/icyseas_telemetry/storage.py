@@ -386,7 +386,10 @@ def _compact_rows(root, path, db, *, samples, channel, start, end, time_basis, c
                 where.append(field + operator + '?')
                 args.append(value)
         direction = 'DESC' if reverse else 'ASC'
-        query = 'SELECT * FROM records' + (' WHERE ' + ' AND '.join(where) if where else '')
+        projection = ','.join(['record_id', 'event_time_ns', 'receive_time_ns',
+            'acquisition_number', 'acquisition_time_ns'] + [prefix + name for name in (
+                'sample_id', 'native', 'value', 'changed', 'profile', 'details')]) if prefix else '*'
+        query = 'SELECT ' + projection + ' FROM records' + (' WHERE ' + ' AND '.join(where) if where else '')
         query += f' ORDER BY {field} {direction},acquisition_number {direction} LIMIT ?'
         args.append(count)
         physical = db.execute(query, args)
@@ -404,18 +407,86 @@ def _compact_rows(root, path, db, *, samples, channel, start, end, time_basis, c
     return (heapq.nlargest if reverse else heapq.nsmallest)(count, decoded(), key=key)
 
 
-def _read(root: Path, *, samples: bool, stream: str | None = None, channel: str | None = None, start: int | None = None, end: int | None = None, time_basis: str = "event", limit: int = 1000, offset: int = 0, reverse: bool = False) -> list[dict]:
+class ObservationReader:
+    """Operation-local metadata and read connections; never shared across jobs.
+
+    A reader captures current policies and segment identities once. Explorer
+    checks the archive fingerprint before publishing results, so a concurrent
+    writer cannot silently produce a mixed analysis product.
+    """
+    def __init__(self, root, *, manual_flags=None):
+        from .config import load_config
+        from .manual_flags import load_manual_flags
+        self.root = Path(root).resolve()
+        # A retrieval operation has one reviewed annotation snapshot. Reusing
+        # it prevents edits in another window from mixing policies mid-query.
+        self.manual_flags = manual_flags if manual_flags is not None else load_manual_flags(self.root)
+        self.config = load_config(safe_path(self.root, "instruments.toml"))
+        self.configurations = [self.config] + [load_revision(self.root, path.stem)
+            for path in safe_path(self.root, "revisions").glob("*.toml")]
+        self.infos = segment_candidates(self.root, None, None, None, "event")
+        self.connections = OrderedDict()
+        self.channel_streams = {}
+
+    def candidates(self, stream, start, end, time_basis):
+        return [info for info in self.infos if (stream is None or info["stream_key"] == stream)
+                and (not info["sealed"] or (
+                    (start is None or info[f"max_{time_basis}_time_ns"] is not None and info[f"max_{time_basis}_time_ns"] >= start)
+                    and (end is None or info[f"min_{time_basis}_time_ns"] is not None and info[f"min_{time_basis}_time_ns"] < end)))]
+
+    @contextmanager
+    def connection(self, path):
+        # SQLite and Parquet metadata connections are both bounded and owned by
+        # segment_connection; its cleanup also releases compact layout caches.
+        if path not in self.connections:
+            manager = segment_connection(path)
+            self.connections[path] = (manager, manager.__enter__())
+            if len(self.connections) > 24:
+                _, (expired, _) = self.connections.popitem(last=False)
+                expired.__exit__(None, None, None)
+        else:
+            self.connections.move_to_end(path)
+        yield self.connections[path][1]
+
+    def read(self, channel, **options):
+        return _read(self.root, samples=True, channel=channel, reader=self, **options)
+
+    def neighbors(self, channel, timestamp):
+        return neighbors(self.root, channel, timestamp, reader=self)
+
+    def close(self):
+        while self.connections:
+            _, (manager, _) = self.connections.popitem()
+            manager.__exit__(None, None, None)
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        self.close()
+
+
+def _read(root: Path, *, samples: bool, stream: str | None = None, channel: str | None = None, start: int | None = None, end: int | None = None, time_basis: str = "event", limit: int = 1000, offset: int = 0, reverse: bool = False, reader: ObservationReader | None = None) -> list[dict]:
     if not 1 <= limit <= MAX_RESULTS or offset < 0:
         raise ValueError(f"limit must be 1..{MAX_RESULTS}; offset must be nonnegative")
     if start is not None and end is not None and end <= start:
         raise ValueError("end must be after start")
     root = Path(root).resolve()
+    annotations = None
+    if samples:
+        from .manual_flags import load_manual_flags
+        annotations = reader.manual_flags if reader is not None else load_manual_flags(root)
     from .config import load_config
-    config = load_config(safe_path(root, "instruments.toml"))
+    config = reader.config if reader else load_config(safe_path(root, "instruments.toml"))
     channel_streams = None
     if channel is not None:
-        configurations = [config] + [load_revision(root, p.stem) for p in safe_path(root, "revisions").glob("*.toml")]
-        channel_streams = {s.key for c in configurations for s in c.streams().values() if any(ch.key == channel for ch in s.channels)}
+        configurations = reader.configurations if reader else [config] + [load_revision(root, p.stem) for p in safe_path(root, "revisions").glob("*.toml")]
+        if reader and channel in reader.channel_streams:
+            channel_streams = reader.channel_streams[channel]
+        else:
+            channel_streams = {s.key for c in configurations for s in c.streams().values() if any(ch.key == channel for ch in s.channels)}
+            if reader:
+                reader.channel_streams[channel] = channel_streams
         if not channel_streams:
             raise KeyError(f"Unknown channel: {channel}")
         if len(channel_streams) == 1:
@@ -424,17 +495,17 @@ def _read(root: Path, *, samples: bool, stream: str | None = None, channel: str 
     # Event-time sample queries must constrain the indexed sample timestamp,
     # rather than join every channel row before filtering its source record.
     field = "s.event_time_ns" if samples and time_basis == "event" else f"r.{time_basis}_time_ns"
-    candidates = segment_candidates(root, stream, start, end, time_basis)
+    candidates = reader.candidates(stream, start, end, time_basis) if reader else segment_candidates(root, stream, start, end, time_basis)
     bound_field = ('max_' if reverse else 'min_') + time_basis + '_time_ns'
-    bounded_single = limit == 1 and offset == 0 and (start is not None or end is not None)
-    if bounded_single:
+    bounded = start is not None or end is not None
+    if bounded:
         candidates.sort(key=lambda info: (info[bound_field] is not None, info[bound_field] or -(2**63)), reverse=reverse)
     best_time = None
     for info in candidates:
         if channel_streams is not None and info["stream_key"] not in channel_streams:
             continue
         bound = info[bound_field]
-        if bounded_single and best_time is not None and bound is not None:
+        if bounded and best_time is not None and bound is not None:
             if (reverse and bound < best_time) or (not reverse and bound > best_time):
                 continue
         path = safe_path(root, info["path"])
@@ -454,7 +525,7 @@ def _read(root: Path, *, samples: bool, stream: str | None = None, channel: str 
         direction = "DESC" if reverse else "ASC"
         query += f" ORDER BY {field} {direction},r.acquisition_number {direction} LIMIT ?"
         args.append(limit + offset)
-        with segment_connection(path) as db:
+        with (reader.connection(path) if reader else segment_connection(path)) as db:
             from .compact import is_compact
             revision = load_revision(root, info["config_digest"])
             definition = revision.channels()[channel] if samples else None
@@ -474,35 +545,45 @@ def _read(root: Path, *, samples: bool, stream: str | None = None, channel: str 
                         row["qc_results"] = {q["test_identifier"]: {"flag": q["flag"], "reason": q["reason"]} for q in db.execute("SELECT * FROM qc_results WHERE sample_id=?", (row["sample_id"],))}
                     for column in ("value_integer", "value_real", "value_text", "value_blob", "native_integer", "native_real", "native_text", "native_blob"):
                         row.pop(column)
+                    row = annotations.apply(row, channel)
                 else:
                     for key in ("source_timestamp", "source_provenance", "diagnostics"):
                         row[key] = json.loads(row[key]) if row[key] is not None else None
                 rows.append(row)
                 timestamp = row[time_basis + '_time_ns']
-                if timestamp is not None:
-                    best_time = timestamp if best_time is None else (max if reverse else min)(timestamp, best_time)
+            if bounded and len(rows) >= limit + offset:
+                # Only prune a segment once the global result page is full;
+                # equal timestamp bounds still participate in duplicate ties.
+                times = sorted((row[time_basis + '_time_ns'] for row in rows
+                                if row[time_basis + '_time_ns'] is not None), reverse=reverse)
+                if len(times) >= limit + offset:
+                    best_time = times[limit + offset - 1]
     # Null times are returned only in unbounded raw/observation queries.
     key = f"{time_basis}_time_ns"
     rows.sort(key=lambda r: (r[key] is not None, r[key] if r[key] is not None else -(2**63), r["acquisition_time_ns"], r["acquisition_number"], r["segment_uuid"]), reverse=reverse)
     return rows[offset:offset + limit]
 
 
-def read_observations(root: Path, channel: str, start: int | None = None, end: int | None = None, time_basis: str = "event", limit: int = 1000, offset: int = 0, reverse: bool = False) -> list[dict]:
-    return _read(root, samples=True, channel=channel, start=start, end=end, time_basis=time_basis, limit=limit, offset=offset, reverse=reverse)
+def read_observations(root: Path, channel: str, start: int | None = None, end: int | None = None, time_basis: str = "event", limit: int = 1000, offset: int = 0, reverse: bool = False, *, _reader: ObservationReader | None = None) -> list[dict]:
+    return _read(root, samples=True, channel=channel, start=start, end=end, time_basis=time_basis, limit=limit, offset=offset, reverse=reverse, reader=_reader)
 
 
 def read_records(root: Path, stream: str | None = None, start: int | None = None, end: int | None = None, time_basis: str = "event", limit: int = 1000, offset: int = 0, reverse: bool = False) -> list[dict]:
     return _read(root, samples=False, stream=stream, start=start, end=end, time_basis=time_basis, limit=limit, offset=offset, reverse=reverse)
 
 
-def neighbors(root: Path, channel: str, timestamp_ns: int, time_basis: str = "event") -> tuple[dict | None, dict | None]:
+def neighbors(root: Path, channel: str, timestamp_ns: int, time_basis: str = "event", *, reader: ObservationReader | None = None) -> tuple[dict | None, dict | None]:
+    if reader is None:
+        with ObservationReader(root) as context:
+            return neighbors(root, channel, timestamp_ns, time_basis, reader=context)
+    read = reader.read
     upper = timestamp_ns + 1 if timestamp_ns < 2**63 - 1 else None
-    before = read_observations(root, channel, end=upper, time_basis=time_basis, limit=1, reverse=True)
-    after = read_observations(root, channel, start=upper, time_basis=time_basis, limit=1) if upper is not None else []
+    before = read(channel, end=upper, time_basis=time_basis, limit=1, reverse=True)
+    after = read(channel, start=upper, time_basis=time_basis, limit=1) if upper is not None else []
     key = f"{time_basis}_time_ns"
     if after:
         instant = after[0][key]
-        after = read_observations(root, channel, start=instant, end=instant + 1 if instant < 2**63 - 1 else None,
+        after = read(channel, start=instant, end=instant + 1 if instant < 2**63 - 1 else None,
                                   time_basis=time_basis, limit=1, reverse=True)
     return (before[0] if before and before[0][key] is not None else None,
             after[0] if after and after[0][key] is not None else None)

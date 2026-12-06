@@ -200,6 +200,19 @@ def optimize_archive(source: str | Path, destination: str | Path, *, segment_for
     for name in ('instruments.toml',):
         shutil.copyfile(source / name, pending / name)
     shutil.copytree(source / 'revisions', pending / 'revisions')
+    if (source / 'analysis').exists() or (source / 'analysis').is_symlink():
+        # Portable retrieval profiles are metadata beside immutable science.
+        # Copy their revisions too; never follow a profile's filesystem links.
+        from .ingestion import WriterLock
+        with closing(WriterLock(source)):
+            for path in [source / 'analysis', *sorted((source / 'analysis').rglob('*'))]:
+                if path.is_symlink() or not (path.is_dir() or path.is_file()):
+                    raise ValueError('Analysis metadata contains an unsupported file or symbolic link')
+                target = pending / path.relative_to(source)
+                if path.is_dir():
+                    target.mkdir(parents=True, exist_ok=True)
+                else:
+                    shutil.copyfile(path, target)
     (pending / 'sources').mkdir()
     manifest = []
     if retention == 'source-reference':

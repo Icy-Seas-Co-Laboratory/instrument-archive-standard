@@ -1,0 +1,13 @@
+
+> tas-explorer@0.1.0 test:e2e
+> playwright test tests/e2e/publishers.spec.ts
+
+
+Running 2 tests using 1 worker
+
+(node:46578) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/e2e/publishers.spec.ts:33:1 › preflights and builds real publisher logs with exact system time and complete reconciliation (1.8s)
+  ✓  2 tests/e2e/publishers.spec.ts:126:1 › shows unresolved publisher preflight blockers and prevents archive construction (486ms)
+
+  2 passed (5.6s)

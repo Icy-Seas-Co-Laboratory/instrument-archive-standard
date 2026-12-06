@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "protocol_version": 1,
+  "backend": "/Volumes/TAS Explorer/TAS Explorer.app/Contents/Resources/backend/tas-backend",
+  "path_contains_no_python_or_node": true,
+  "unauthenticated_requests_denied": true,
+  "cookie_bootstrap": true,
+  "frozen_parquet_read": true,
+  "exact_grid_points": 20001,
+  "bounded_overview_points": 20,
+  "full_resolution_pages": 2000,
+  "complete_csv_rows": 20001,
+  "graceful_shutdown": true
+}

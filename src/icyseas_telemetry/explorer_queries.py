@@ -10,14 +10,23 @@ import csv
 import io
 import json
 import math
+import os
+import sqlite3
+import hmac
+import secrets
 import re
-from collections import Counter, OrderedDict
+from collections import OrderedDict
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import asynccontextmanager
+from hashlib import sha256
+from pathlib import Path
+import tempfile
+from uuid import uuid4
 from collections.abc import Callable, Iterator
 from copy import deepcopy
 from dataclasses import dataclass, field
 from threading import Event, Lock
 from time import monotonic
-from numbers import Real
 from typing import Any, Literal
 
 import anyio
@@ -28,8 +37,10 @@ from pydantic import BaseModel, Field
 
 from . import storage
 from .archive import Archive
+from .analysis import AnalysisProfile, ENGINE_VERSION, iter_analysis, profile_digest, validate_profile
+from .manual_flags import EMPTY_REVISION, MANUAL_FLAGS_VERSION, load_manual_flags, latest_revision
 from .interpolation import seconds_ns
-from .query import MAX_RESULTS, UnknownChannelError
+from .query import UnknownChannelError, QueryCancelledError
 from .timeutil import MAX_NS, MIN_NS, now_ns, parse_ns
 
 PAGE_SIZE = 1000
@@ -133,7 +144,7 @@ async def _cancellable_query(request: Request, operation: Callable[[Callable[[],
     finally:
         # Also covers cancellation of the host ASGI task while a worker runs.
         stopped.set()
-    if isinstance(error, _QueryCancelled):
+    if isinstance(error, (_QueryCancelled, QueryCancelledError)):
         raise HTTPException(499, "Query cancelled because the client disconnected") from error
     if error is not None:
         raise error
@@ -185,15 +196,109 @@ class ExplorerQuery(BaseModel):
     timestamp: str | None = None
     step_seconds: float = Field(1.0, gt=0)
     max_points: int = Field(1200, ge=12, le=10_000)
+    analysis: AnalysisProfile | None = None
+    manual_flags_revision: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
+
+
+class ObservationPage(ExplorerQuery):
+    page_size: int = Field(100, ge=1, le=1000)
+    cursor: str | None = Field(None, max_length=4096)
+    qc_filter: Literal['all', 'accepted', '1', '2', '3', '4', '9', 'unavailable'] = 'all'
+
+
+_CURSOR_SECRET = secrets.token_bytes(32)
+
+
+def _cursor_encode(value):
+    payload = json.dumps(value, separators=(',', ':')).encode()
+    return base64.urlsafe_b64encode(hmac.digest(_CURSOR_SECRET, payload, 'sha256') + payload).decode()
+
+
+def _cursor_decode(value):
+    try:
+        encoded = base64.urlsafe_b64decode(value)
+        signature, payload = encoded[:32], encoded[32:]
+        if not hmac.compare_digest(signature, hmac.digest(_CURSOR_SECRET, payload, 'sha256')):
+            raise ValueError()
+        return json.loads(payload)
+    except (ValueError, TypeError, UnicodeError):
+        raise HTTPException(422, 'The observation cursor expired or is invalid. Return to the first page.')
+
+
+def _observation_page(archive, request, cancelled=None):
+    with storage.ObservationReader(archive.root) as reader:
+        return _observation_page_with_reader(archive, request, cancelled, reader)
+
+
+def _observation_page_with_reader(archive, request, cancelled=None, reader=None):
+    if len(request.channels) != 1:
+        raise ValueError('Choose one channel for the observation browser.')
+    keys, left, right, timestamp, step = _prepare(archive, request)
+    channel = keys[0]
+    identity = request.model_dump(exclude={'cursor', 'page_size', 'max_points', 'query_id'})
+    binding = sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
+    snapshot = reader.manual_flags
+    fingerprint = _fingerprint(archive, snapshot.revision)
+    _check_manual_revision(request, snapshot.revision)
+    cursor = _cursor_decode(request.cursor) if request.cursor else None
+    if cursor and (cursor.get('binding') != binding or cursor.get('fingerprint') != fingerprint):
+        raise HTTPException(409, 'The archive or query changed. Return to the first page to continue.')
+    start = left
+    if cursor and cursor.get('timestamp_ns') is not None and request.analysis is None:
+        start = cursor['timestamp_ns']
+        if request.mode == 'series':
+            start += step
+    rows = _iter_values(archive, channel, request, start, right, timestamp, step,
+                        include_untimed=True, cancelled=cancelled, reader=reader)
+    skipping = bool(cursor and request.mode == 'native')
+    selected = []
+    inspector = _PolicyInspector(archive)
+    for row in rows:
+        _check_cancelled(cancelled)
+        if request.analysis is not None and cursor and request.mode == 'series' and row['timestamp_ns'] <= cursor['timestamp_ns']:
+            continue
+        if skipping:
+            current = [row.get('segment_uuid'), row.get('sample_id'), row.get('record_id')]
+            if current == cursor['identity']:
+                skipping = False
+            continue
+        if cursor and request.mode in {'at', 'latest'}:
+            break
+        qc = row.get('qc')
+        if request.qc_filter == 'accepted' and qc not in {1, 2}:
+            continue
+        if request.qc_filter == 'unavailable' and qc is not None:
+            continue
+        if request.qc_filter not in {'all', 'accepted', 'unavailable'} and str(qc) != request.qc_filter:
+            continue
+        selected.append(row)
+        if len(selected) > request.page_size:
+            break
+    if skipping:
+        raise HTTPException(409, 'The source observation changed. Return to the first page.')
+    more = len(selected) > request.page_size
+    selected = selected[:request.page_size]
+    continuation = None
+    if more and selected:
+        last = selected[-1]
+        continuation = _cursor_encode({'binding': binding, 'fingerprint': fingerprint,
+            'timestamp_ns': last['timestamp_ns'],
+            'identity': [last.get('segment_uuid'), last.get('sample_id'), last.get('record_id')]})
+    if _fingerprint(archive) != fingerprint:
+        raise HTTPException(409, 'Archive changed while reading observations. Return to the first page.')
+    return wire({'channel': channel, 'rows': [inspector.enrich(channel, row) for row in selected],
+                 'next_cursor': continuation, 'has_more': more, 'page_size': request.page_size,
+                 **_analysis_metadata(request), **_manual_metadata(snapshot, channel, left, right, timestamp, request.mode)})
 
 
 def _dense_instant(archive: Archive, channel: str, timestamp: int,
-                   cancelled: Callable[[], bool] | None = None) -> Iterator[dict]:
+                   cancelled: Callable[[], bool] | None = None, *, reader=None) -> Iterator[dict]:
     """Constant-memory fallback for more than one page at the same nanosecond.
 
     Existing segment decoders recover logical observations; no calibration or QC
     is performed here. Ordinary reads use the public paged observation API.
     """
+    snapshot = reader.manual_flags if reader is not None else load_manual_flags(archive.root)
     for info in storage.segment_candidates(archive.root, None, timestamp,
                                            timestamp + 1 if timestamp < MAX_NS else None, "event"):
         _check_cancelled(cancelled)
@@ -206,7 +311,8 @@ def _dense_instant(archive: Archive, channel: str, timestamp: int,
             _check_cancelled(cancelled)
             if encoded["channel_key"] != channel or encoded["event_time_ns"] != timestamp:
                 continue
-            yield _logical_observation(encoded, info, definition)
+            row = _logical_observation(encoded, info, definition)
+            yield snapshot.apply(row, channel)
 
 
 def _logical_observation(encoded: dict, info: dict, definition: Any) -> dict:
@@ -225,12 +331,13 @@ def _logical_observation(encoded: dict, info: dict, definition: Any) -> dict:
 
 
 def iter_observations(archive: Archive, channel: str, start: int | None, end: int | None,
-                      cancelled: Callable[[], bool] | None = None) -> Iterator[dict]:
+                      cancelled: Callable[[], bool] | None = None, *, reader=None) -> Iterator[dict]:
     """Keyset pages avoid ever-growing offset reads, including duplicate times."""
     cursor = MIN_NS if start is None else start
     while end is None or cursor < end:
         _check_cancelled(cancelled)
-        page = archive.observations(channel, start=cursor, end=end, limit=PAGE_SIZE)
+        page = archive.observations(channel, start=cursor, end=end, limit=PAGE_SIZE,
+                                    **({'reader': reader} if reader is not None else {}))
         _check_cancelled(cancelled)
         if not page:
             break
@@ -241,7 +348,7 @@ def iter_observations(archive: Archive, channel: str, start: int | None, end: in
         # Defer the entire boundary timestamp, so duplicate observations are not
         # silently lost when advancing to the next page.
         if page[0]["event_time_ns"] == boundary:
-            yield from _dense_instant(archive, channel, boundary, cancelled)
+            yield from _dense_instant(archive, channel, boundary, cancelled, reader=reader)
             if boundary == MAX_NS:
                 break
             cursor = boundary + 1
@@ -269,7 +376,10 @@ def _untimed_observations(archive: Archive, channel: str,
 
 
 def _prepare(archive: Archive, request: ExplorerQuery, *, limit_evaluated: bool = False) -> tuple[list[str], int | None, int | None, int | None, int]:
+    _check_manual_revision(request, latest_revision(archive.root))
     keys = archive._channel_keys(request.channels)
+    if request.analysis is not None:
+        validate_profile(archive, request.analysis)
     left, right, timestamp = instant(request.start), instant(request.end), instant(request.timestamp)
     archive._bounds(left, right)
     if request.mode == "latest" and timestamp is None:
@@ -281,40 +391,60 @@ def _prepare(archive: Archive, request: ExplorerQuery, *, limit_evaluated: bool 
         raise ValueError("timestamp is required for at mode")
     if request.mode == "series" and (left is None or right is None):
         raise ValueError("start and end are required for series mode")
-    if limit_evaluated and request.mode == "series":
-        assert left is not None and right is not None
-        count = (right - left + step - 1) // step
-        if count * len(keys) > MAX_RESULTS:
-            raise ValueError(f"series exceeds {MAX_RESULTS} evaluated values; reduce the range or channels or increase spacing")
     return keys, left, right, timestamp, step
+
+
+def _analysis_metadata(request: ExplorerQuery) -> dict:
+    if request.analysis is None:
+        return {}
+    return {'analysis_profile_digest': profile_digest(request.analysis),
+            'analysis_profile': request.analysis.model_dump(mode='json'),
+            'analysis_engine_version': ENGINE_VERSION}
+
+
+def _source_reporter(callback, counts: dict, channel: str):
+    if callback is None:
+        return None
+    def report(detail):
+        counts[channel] = detail.get('source_points', 0)
+        callback({**detail, 'source_points': sum(counts.values()), 'channel': channel})
+    return report
 
 
 def _iter_values(archive: Archive, channel: str, request: ExplorerQuery,
                  left: int | None, right: int | None, timestamp: int | None, step: int,
                  *, include_untimed: bool = False,
-                 cancelled: Callable[[], bool] | None = None) -> Iterator[dict]:
+                 cancelled: Callable[[], bool] | None = None, source_progress=None, reader=None) -> Iterator[dict]:
     _check_cancelled(cancelled)
-    if request.mode == "native":
+    if request.analysis is not None:
+        yield from iter_analysis(archive, channel, profile=request.analysis, mode=request.mode,
+            start=left, end=right, timestamp=timestamp, step_seconds=request.step_seconds,
+            cancelled=cancelled, progress=source_progress, include_untimed=include_untimed, reader=reader)
+    elif request.mode == "native":
         if include_untimed and left is None and right is None:
             for row in _untimed_observations(archive, channel, cancelled):
                 _check_cancelled(cancelled)
                 yield {**row, "channel": channel, "timestamp_ns": None,
                        "method": "native", "status": "observed"}
-        for row in iter_observations(archive, channel, left, right, cancelled):
+        for row in iter_observations(archive, channel, left, right, cancelled, reader=reader):
             _check_cancelled(cancelled)
             yield {**row, "channel": channel, "timestamp_ns": row["event_time_ns"],
                    "method": "native", "status": "observed"}
     elif request.mode == "latest":
-        row = archive.latest(channel, as_of=timestamp)
+        row = archive.latest(channel, as_of=timestamp, reader=reader)
         row["event_time_ns"] = row["source_timestamps_ns"][0] if row["source_timestamps_ns"] else None
         yield row
     elif request.mode == "at":
-        yield archive.at(timestamp, channels=[channel])[0]
+        yield archive.at(timestamp, channels=[channel], reader=reader)[0]
     else:
         assert left is not None and right is not None
-        for value in range(left, right, step):
-            _check_cancelled(cancelled)
-            yield archive.at(value, channels=[channel])[0]
+        try:
+            for point in archive.iter_series(left, right, step_seconds=request.step_seconds,
+                                             channels=[channel], cancelled=cancelled, reader=reader):
+                _check_cancelled(cancelled)
+                yield point['values'][0]
+        except QueryCancelledError as exc:
+            raise _QueryCancelled() from exc
 
 
 class _PolicyInspector:
@@ -392,9 +522,9 @@ def _annotate(archive: Archive, channel: str, rows: Iterator[dict],
             # Evaluated values already contain the engine's authoritative gap
             # decision; never substitute the currently active channel policy.
             maximum = (inspector.definition(channel, row).interpolation.max_gap_seconds
-                       if row.get("config_digest") else None)
+                       if row.get("config_digest") and not row.get('analysis_profile_digest') else None)
             delta = row["timestamp_ns"] - previous["timestamp_ns"]
-            gap = maximum is not None and delta > seconds_ns(maximum)
+            gap = bool(row.get('break_before')) or (maximum is not None and delta > seconds_ns(maximum))
             discontinuity = (gap or row.get("qc") != previous.get("qc") or
                              _anomaly(row) or _anomaly(previous) or
                              row.get("config_digest") != previous.get("config_digest"))
@@ -409,59 +539,83 @@ def _annotate(archive: Archive, channel: str, rows: Iterator[dict],
 def _simplify(archive: Archive, channel: str, make_rows: Callable[[], Iterator[dict]], budget: int,
               inspector: _PolicyInspector | None = None,
               cancelled: Callable[[], bool] | None = None) -> dict:
-    _check_cancelled(cancelled)
+    from .explorer_summary import Reducer, node
     inspector = inspector or _PolicyInspector(archive)
-    total, anomalies, low, high = 0, Counter(), None, None
-    for row in make_rows():
+    reducer = Reducer(budget, _anomaly)
+    for row in _annotate(archive, channel, make_rows(), inspector):
         _check_cancelled(cancelled)
-        total += 1
-        timestamp = row["timestamp_ns"]
-        low = timestamp if low is None else min(low, timestamp)
-        high = timestamp if high is None else max(high, timestamp)
-        if _anomaly(row):
-            anomalies[str(row.get("qc"))] += 1
+        reducer.add(node([row], _anomaly))
     _check_cancelled(cancelled)
-    if total <= budget:
-        chosen = []
-        for row in _annotate(archive, channel, make_rows(), inspector):
-            _check_cancelled(cancelled)
-            chosen.append(row)
-    else:
-        bucket_count = max(1, budget // 6)
-        buckets: dict[int, dict[str, dict]] = {}
-        for row in _annotate(archive, channel, make_rows(), inspector):
-            _check_cancelled(cancelled)
-            # Rank buckets ensure bounded output even for repeated timestamps.
-            bucket = min(bucket_count - 1, row["_index"] * bucket_count // total)
-            candidates = buckets.setdefault(bucket, {})
-            candidates.setdefault("first", row)
-            candidates["last"] = row
-            value = row.get("value")
-            if isinstance(value, Real) and not isinstance(value, bool) and math.isfinite(value):
-                if "min" not in candidates or value < candidates["min"]["value"]:
-                    candidates["min"] = row
-                if "max" not in candidates or value > candidates["max"]["value"]:
-                    candidates["max"] = row
-            if _anomaly(row):
-                candidates.setdefault("anomaly", row)
-            if row.get("data_gap"):
-                candidates.setdefault("gap", row)
-        selected = {row["_index"]: row for bucket in buckets.values() for row in bucket.values()}
-        chosen = [selected[index] for index in sorted(selected)]
-    retained = Counter(str(row.get("qc")) for row in chosen if _anomaly(row))
-    previous = None
-    for row in chosen:
-        row["break_before"] = previous is None or row["_run"] != previous["_run"]
-        previous = row
-    for row in chosen:
-        row.pop("_index", None)
-        row.pop("_run", None)
-    return {"channel": channel, "units": archive._channel(channel).units,
-            "rows": chosen, "total_points": total, "returned_points": len(chosen),
-            "downsampled": total > len(chosen), "omitted_anomalies": sum((anomalies - retained).values()),
-            "omitted_anomaly_counts": dict(anomalies - retained),
-            "anomaly_counts": dict(anomalies), "start_ns": low,
-            "end_ns": high + 1 if high is not None else None}
+    return {'channel': channel, 'units': archive._channel(channel).units, **reducer.result()}
+
+
+def _check_manual_revision(request, revision):
+    if request.manual_flags_revision is not None and request.manual_flags_revision != revision:
+        raise HTTPException(409, 'Manual review changed. Refresh the review periods and run the query again.')
+
+
+def _manual_metadata(snapshot, channel=None, left=None, right=None, timestamp=None, mode=None):
+    flags = snapshot.flags
+    if channel is not None:
+        flags = [item for item in flags if item['active'] and channel in item['channels'] and
+                 ((int(item['start_ns']) <= timestamp < int(item['end_ns'])) if mode in {'at', 'latest'} and timestamp is not None
+                  else (right is None or int(item['start_ns']) < right) and (left is None or int(item['end_ns']) > left))]
+    return {'manual_flags_revision': snapshot.revision, 'manual_flags_version': MANUAL_FLAGS_VERSION,
+            'manual_flags': flags}
+
+
+def _fingerprint(archive: Archive, manual_revision=None) -> str:
+    revision = latest_revision(archive.root) if manual_revision is None else manual_revision
+    return sha256(repr((_metadata_fingerprint(archive), MANUAL_FLAGS_VERSION, revision)).encode()).hexdigest()
+
+
+def _plot_query(archive: Archive, request: ExplorerQuery, cache_root: Path,
+                cancelled: Callable[[], bool] | None = None, progress=None, source_progress=None) -> dict:
+    with storage.ObservationReader(archive.root) as reader:
+        return _plot_query_with_reader(archive, request, cache_root, cancelled, progress, source_progress, reader)
+
+
+def _plot_query_with_reader(archive: Archive, request: ExplorerQuery, cache_root: Path,
+                cancelled=None, progress=None, source_progress=None, reader=None) -> dict:
+    from .explorer_summary import summarize
+    keys, left, right, timestamp, step = _prepare(archive, request)
+    snapshot = reader.manual_flags
+    _check_manual_revision(request, snapshot.revision)
+    fingerprint = _fingerprint(archive, snapshot.revision)
+    inspector = _PolicyInspector(archive)
+    series = []
+    processed = 0
+    source_counts = {}
+    for channel in keys:
+        _check_cancelled(cancelled)
+        signature = {'archive': str(archive.root), 'channel': channel, 'mode': request.mode,
+                     'step': step if request.mode == 'series' else None,
+                     'left': left if request.mode != 'native' else None,
+                     'right': right if request.mode != 'native' else None,
+                     'timestamp': timestamp if request.mode in {'at', 'latest'} else None}
+        if request.analysis is not None:
+            signature.update(analysis=profile_digest(request.analysis), engine=ENGINE_VERSION,
+                             left=left, right=right)
+        result = summarize(cache_root=cache_root, cache_key=json.dumps(signature, sort_keys=True),
+            fingerprint=fingerprint, left=left, right=right, native=request.mode == 'native' and request.analysis is None,
+            make_rows=lambda lo, hi: _iter_values(archive, channel, request, lo, hi, timestamp, step,
+                                                 cancelled=cancelled, source_progress=_source_reporter(source_progress, source_counts, channel), reader=reader),
+            annotated=lambda rows: _annotate(archive, channel, rows, inspector), anomaly=_anomaly,
+            budget=min(request.max_points, max(12, 10000 // len(keys))), cancelled=lambda: _check_cancelled(cancelled),
+            progress=(lambda count: progress(processed + count)) if progress else None)
+        processed += result['total_points']
+        result.update(channel=channel, units=archive._channel(channel).units,
+                      **_manual_metadata(snapshot, channel, left, right, timestamp, request.mode))
+        if request.analysis is not None:
+            setting = request.analysis.channels.get(channel)
+            if setting is not None:
+                result.update(units=setting.output_units or result['units'], display_name=setting.display_name or channel)
+        result['rows'] = [inspector.enrich(channel, row) for row in result['rows']]
+        series.append(result)
+    if _fingerprint(archive) != fingerprint:
+        raise HTTPException(409, 'Archive changed during the query. Run it again when its writer is idle.')
+    return wire({'mode': request.mode, 'series': series, 'max_points': request.max_points,
+                 **_analysis_metadata(request), **_manual_metadata(snapshot)})
 
 
 def _guard(operation: Callable[[], Any]) -> Any:
@@ -641,7 +795,8 @@ def _aggregate_metadata(archive: Archive) -> dict:
                         "measured_hz": (item["timed"] - 1) * 1e9 / span if span > 0 else None,
                         "measured_hz_kind": "coverage_estimate"}
     return wire({**result, "coverage": coverage, "streams": streams, "coverage_end_semantics": "exclusive",
-                 "qc_source": "TAS read-side adapter: dynamic stateless QC for compact storage; archived QC results for legacy storage"})
+                 "qc_source": "TAS read-side adapter: dynamic stateless QC for compact storage; archived QC results for legacy storage",
+                 "metadata_detail": "full", "coverage_status": "exact"})
 
 
 @dataclass
@@ -669,14 +824,259 @@ def _metadata_fingerprint(archive: Archive) -> tuple:
             if path.name.endswith("-wal") and stat.st_size == 0:
                 result.append((str(path), None))
             else:
-                result.append((str(path), stat.st_ino, stat.st_size, stat.st_mtime_ns))
+                result.append((str(path), stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns))
         except FileNotFoundError:
             result.append((str(path), None))
     return tuple(result)
 
 
-def _metadata(archive: Archive) -> dict:
-    """Singleflight cache; active appends/config revisions invalidate by stat."""
+_METADATA_DISK_SCHEMA = 1
+_METADATA_DISK_FILES = 32
+_METADATA_DISK_BYTES = 32 * 1024 * 1024
+_METADATA_FILE_BYTES = 8 * 1024 * 1024
+_METADATA_OVERVIEW_SEGMENTS = 100_000
+_METADATA_DISK_LOCK = Lock()
+
+
+def _metadata_file(archive: Archive, cache_root: Path) -> Path:
+    return Path(cache_root) / 'metadata' / (sha256(str(archive.root).encode()).hexdigest() + '.json')
+
+
+def _metadata_stamp(fingerprint: tuple) -> str:
+    return sha256(repr(fingerprint).encode()).hexdigest()
+
+
+def _metadata_streams(archive: Archive) -> tuple[set[str], dict[str, set[str]]]:
+    # Instrument descriptions prefer the active installation and can omit its
+    # retired streams. Historical channel coverage must include every revision.
+    streams, channels = set(), {}
+    for config, _active in archive._configurations():
+        for instrument in config.instruments:
+            for stream in instrument.streams:
+                streams.add(stream.key)
+                for channel in stream.channels:
+                    channels.setdefault(channel.key, set()).add(stream.key)
+    return streams, channels
+
+
+def _valid_exact_metadata(value: Any, archive: Archive) -> bool:
+    """A disposable cache cannot substitute malformed or unrelated statistics."""
+    if not isinstance(value, dict):
+        return False
+    required = {'archive', 'instruments', 'channels', 'coverage', 'streams',
+                'coverage_end_semantics', 'qc_source', 'metadata_detail', 'coverage_status'}
+    if set(value) != required or value.get('metadata_detail') != 'full' or value.get('coverage_status') != 'exact':
+        return False
+    if value.get('coverage_end_semantics') != 'exclusive' or not isinstance(value.get('qc_source'), str):
+        return False
+    seed = wire(archive.archive_info())
+    if any(value.get(name) != seed[name] for name in ('archive', 'instruments', 'channels')):
+        return False
+    coverage, streams = value.get('coverage'), value.get('streams')
+    if not isinstance(coverage, dict) or not isinstance(streams, dict):
+        return False
+    if set(coverage) != {channel['key'] for channel in seed['channels']}:
+        return False
+    declared, _ = _metadata_streams(archive)
+    if not set(streams).issubset(declared):
+        return False
+
+    def count(value):
+        return isinstance(value, int) and not isinstance(value, bool) and value >= 0
+
+    def bounds(item, timed):
+        low, high = item.get('start_ns'), item.get('end_ns')
+        if not timed:
+            return low is None and high is None
+        if not isinstance(low, str) or not isinstance(high, str):
+            return False
+        if not re.fullmatch(r'-?\d+', low) or not re.fullmatch(r'-?\d+', high):
+            return False
+        return MIN_NS <= int(low) < int(high) <= MAX_NS + 1
+
+    for item in coverage.values():
+        if not isinstance(item, dict) or set(item) != {'start_ns', 'end_ns', 'count', 'untimed_count'}:
+            return False
+        if not count(item['count']) or not count(item['untimed_count']) or not bounds(item, item['count']):
+            return False
+    for item in streams.values():
+        if not isinstance(item, dict) or set(item) != {'start_ns', 'end_ns', 'count', 'timed_count', 'untimed_count', 'measured_hz', 'measured_hz_kind'}:
+            return False
+        if any(not count(item[name]) for name in ('count', 'timed_count', 'untimed_count')):
+            return False
+        if item['count'] != item['timed_count'] + item['untimed_count'] or not bounds(item, item['timed_count']):
+            return False
+        hz = item['measured_hz']
+        if hz is not None and (isinstance(hz, bool) or not isinstance(hz, (int, float)) or not math.isfinite(hz) or hz < 0):
+            return False
+        if item['measured_hz_kind'] != 'coverage_estimate':
+            return False
+    return True
+
+
+def _load_exact_metadata(archive: Archive, fingerprint: tuple, cache_root: Path | None) -> dict | None:
+    if cache_root is None:
+        return None
+    path = _metadata_file(archive, cache_root)
+    try:
+        if path.is_symlink() or path.parent.is_symlink() or path.stat().st_size > _METADATA_FILE_BYTES:
+            return None
+        with path.open('rb') as stream:
+            encoded = stream.read(_METADATA_FILE_BYTES + 1)
+        if len(encoded) > _METADATA_FILE_BYTES:
+            return None
+        saved = json.loads(encoded)
+        if not isinstance(saved, dict) or set(saved) != {'schema_version', 'archive_root', 'fingerprint', 'metadata_sha256', 'metadata'}:
+            return None
+        if type(saved['schema_version']) is not int or saved['schema_version'] != _METADATA_DISK_SCHEMA or saved['archive_root'] != str(archive.root) or saved['fingerprint'] != _metadata_stamp(fingerprint):
+            return None
+        payload = json.dumps(saved['metadata'], sort_keys=True, separators=(',', ':'), allow_nan=False).encode()
+        if sha256(payload).hexdigest() != saved['metadata_sha256'] or not _valid_exact_metadata(saved['metadata'], archive):
+            return None
+        return saved['metadata']
+    except (OSError, ValueError, TypeError, KeyError, OverflowError):
+        # These files are optional accelerators, never the archive of record.
+        return None
+
+
+def _save_exact_metadata(archive: Archive, fingerprint: tuple, result: dict, cache_root: Path | None) -> None:
+    if cache_root is None:
+        return
+    path = _metadata_file(archive, cache_root)
+    temporary = path.with_name('.' + uuid4().hex + '.tmp')
+    try:
+        payload = json.dumps(result, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()
+        saved = {'schema_version': _METADATA_DISK_SCHEMA, 'archive_root': str(archive.root),
+                 'fingerprint': _metadata_stamp(fingerprint), 'metadata_sha256': sha256(payload).hexdigest(),
+                 'metadata': result}
+        encoded = json.dumps(saved, separators=(',', ':'), allow_nan=False).encode()
+        if len(encoded) > _METADATA_FILE_BYTES:
+            return
+        with _METADATA_DISK_LOCK:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            if path.is_symlink() or path.parent.is_symlink():
+                return
+            with temporary.open('xb') as stream:
+                stream.write(encoded)
+                stream.flush()
+                os.fsync(stream.fileno())
+            temporary.replace(path)
+            files = sorted((item for item in path.parent.glob('*.json')
+                            if re.fullmatch(r'[a-f0-9]{64}\.json', item.name) and not item.is_symlink()),
+                           key=lambda item: item.stat().st_mtime_ns, reverse=True)
+            total = 0
+            for index, item in enumerate(files):
+                total += item.stat().st_size
+                if item != path and (index >= _METADATA_DISK_FILES or total > _METADATA_DISK_BYTES):
+                    item.unlink(missing_ok=True)
+    except (OSError, ValueError, TypeError):
+        pass
+    finally:
+        try:
+            temporary.unlink(missing_ok=True)
+        except OSError:
+            pass
+
+
+def _metadata_cached(archive: Archive, fingerprint: tuple, cache_root: Path | None) -> dict | None:
+    """Nonblocking peek: opening a page must never queue behind an exact scan."""
+    with _METADATA_CACHE_LOCK:
+        entry = _METADATA_CACHE.get(str(archive.root))
+    if entry is not None and entry.lock.acquire(blocking=False):
+        try:
+            if entry.fingerprint == fingerprint and entry.result is not None:
+                return deepcopy(entry.result)
+        finally:
+            entry.lock.release()
+    return _load_exact_metadata(archive, fingerprint, cache_root)
+
+
+def _overview_from_catalog(archive: Archive) -> dict:
+    """Use published record bounds; never open or aggregate a segment here."""
+    seed = archive.archive_info()
+    stream_keys, channel_streams = _metadata_streams(archive)
+    published = {}
+    valid = False
+    complete = True
+    message = 'Stream bounds shown; exact channel coverage has not been loaded.'
+    catalog = archive.root / 'catalog.sqlite'
+    try:
+        if catalog.is_symlink():
+            raise ValueError('The segment catalog is a symbolic link')
+        catalog = storage.safe_path(archive.root, 'catalog.sqlite')
+        with storage.connect_read(catalog) as db:
+            rows = list(db.execute('SELECT path,stream_key,record_count,sample_count,min_event_time_ns,max_event_time_ns,sealed FROM segments LIMIT ?',
+                                   (_METADATA_OVERVIEW_SEGMENTS + 1,)))
+        if len(rows) > _METADATA_OVERVIEW_SEGMENTS:
+            raise ValueError('Too many published segment entries')
+        known = set()
+        for row in rows:
+            path = row['path']
+            if not isinstance(path, str) or path in known or row['stream_key'] not in stream_keys:
+                raise ValueError('Invalid published segment identity')
+            candidate = storage.safe_path(archive.root, path)
+            if not path.startswith('streams/') or candidate.suffix not in {'.sqlite', '.parquet'} or not candidate.is_file():
+                raise ValueError('Unavailable published segment')
+            known.add(path)
+            if any(not isinstance(row[name], int) or row[name] < 0 for name in ('record_count', 'sample_count')) or row['sealed'] not in (0, 1):
+                raise ValueError('Invalid published segment counts')
+            low, high = row['min_event_time_ns'], row['max_event_time_ns']
+            if (low is None) != (high is None) or (low is not None and (not isinstance(low, int) or not isinstance(high, int) or not MIN_NS <= low <= high <= MAX_NS)):
+                raise ValueError('Invalid published segment bounds')
+            item = published.setdefault(row['stream_key'], {'low': None, 'high': None, 'records': 0, 'sealed': True})
+            item['records'] += row['record_count']
+            item['sealed'] = item['sealed'] and bool(row['sealed'])
+            if low is not None:
+                item['low'] = low if item['low'] is None else min(item['low'], low)
+                item['high'] = high if item['high'] is None else max(item['high'], high)
+        actual = {path.relative_to(archive.root).as_posix() for path in storage.segment_paths(archive.root)}
+        complete = known == actual
+        valid = True
+        if not complete or any(not item['sealed'] for item in published.values()):
+            message = 'Published stream bounds may be incomplete or changing. Load detailed coverage for exact channel statistics.'
+    except (OSError, ValueError, TypeError, KeyError, sqlite3.DatabaseError):
+        published = {}
+        message = 'Published stream bounds are unavailable. Load detailed coverage to inspect exact channel coverage.'
+    coverage = {}
+    for channel in seed['channels']:
+        candidates = [published[key] for key in channel_streams.get(channel['key'], ()) if key in published]
+        low = min((item['low'] for item in candidates if item['low'] is not None), default=None)
+        high = max((item['high'] for item in candidates if item['high'] is not None), default=None)
+        status = 'estimated' if valid else 'unknown'
+        coverage[channel['key']] = {'start_ns': low, 'end_ns': high + 1 if high is not None else None,
+            'count': None, 'untimed_count': None, 'status': status, 'coverage_basis': 'stream_record_bounds'}
+    streams = {}
+    for key in stream_keys:
+        item = published.get(key)
+        low, high = (item['low'], item['high']) if item else (None, None)
+        streams[key] = {'start_ns': low, 'end_ns': high + 1 if high is not None else None,
+            'count': item['records'] if item is not None and complete else None,
+            'published_record_count': item['records'] if item is not None else None,
+            'timed_count': None, 'untimed_count': None,
+            'measured_hz': None, 'measured_hz_kind': 'not_loaded',
+            'status': 'estimated' if valid else 'unknown'}
+    return wire({**seed, 'coverage': coverage, 'streams': streams, 'metadata_detail': 'overview',
+        'coverage_status': 'estimated' if valid else 'unknown', 'coverage_message': message,
+        'coverage_end_semantics': 'exclusive',
+        'qc_source': 'TAS read-side adapter: dynamic stateless QC for compact storage; archived QC results for legacy storage'})
+
+
+def _metadata_overview(archive: Archive, cache_root: Path | None = None) -> dict:
+    fingerprint = _metadata_fingerprint(archive)
+    cached = _metadata_cached(archive, fingerprint, cache_root)
+    if cached is not None and _metadata_fingerprint(archive) == fingerprint:
+        cached.update(metadata_detail='overview', coverage_status='exact',
+                      coverage_message='Exact coverage reused from previously computed statistics.')
+        return cached
+    result = _overview_from_catalog(archive)
+    if _metadata_fingerprint(archive) != fingerprint:
+        result.update(coverage_status='estimated',
+            coverage_message='The archive changed while loading published bounds. Refresh or load detailed coverage.')
+    return result
+
+
+def _metadata(archive: Archive, cache_root: Path | None = None) -> dict:
+    """Singleflight exact statistics, reused across backend restarts when valid."""
     key = str(archive.root)
     with _METADATA_CACHE_LOCK:
         entry = _METADATA_CACHE.setdefault(key, _MetadataEntry())
@@ -684,13 +1084,15 @@ def _metadata(archive: Archive) -> dict:
     with entry.lock:
         fingerprint = _metadata_fingerprint(archive)
         if entry.fingerprint != fingerprint or entry.result is None:
-            result = _aggregate_metadata(archive)
-            # A write during aggregation must never become a persistent cache.
+            result = _load_exact_metadata(archive, fingerprint, cache_root)
+            if result is None:
+                result = _aggregate_metadata(archive)
             if _metadata_fingerprint(archive) == fingerprint:
                 entry.fingerprint, entry.result = fingerprint, result
             else:
                 return result
         result = deepcopy(entry.result)
+        _save_exact_metadata(archive, fingerprint, result, cache_root)
     with _METADATA_CACHE_LOCK:
         while len(_METADATA_CACHE) > _METADATA_CACHE_SIZE:
             expired = next((name for name, item in _METADATA_CACHE.items() if not item.lock.locked()), None)
@@ -703,24 +1105,60 @@ def _metadata(archive: Archive) -> dict:
 CSV_FIELDS = ["channel", "timestamp_ns", "event_time_ns", "receive_time_ns", "value", "units",
               "qc", "native_value", "native_units", "method", "status", "usable", "reason",
               "segment_uuid", "record_id", "sample_id", "source_timestamps_ns", "source_records"]
+ANALYSIS_CSV_FIELDS = ['analysis_profile_digest', 'source_qc', 'source_qc_results',
+                       'output_qc', 'output_qc_results', 'analysis_context']
 
 
-def _csv_rows(archive: Archive, request: ExplorerQuery, prepared: tuple) -> Iterator[str]:
+MANUAL_CSV_FIELDS = ['manual_flags_revision', 'manual_qc', 'manual_flags', 'source_manual_flags',
+                     'original_qc', 'original_qc_results', 'original_source_qc', 'original_source_qc_results']
+
+
+def csv_fields(request, snapshot):
+    return CSV_FIELDS + (ANALYSIS_CSV_FIELDS if request.analysis is not None else []) + (
+        MANUAL_CSV_FIELDS if snapshot.revision != EMPTY_REVISION else [])
+
+
+def _csv_rows(archive: Archive, request: ExplorerQuery, prepared: tuple,
+              cancelled: Callable[[], bool] | None = None, progress=None, source_progress=None, manual_flags=None) -> Iterator[str]:
+    with storage.ObservationReader(archive.root, manual_flags=manual_flags) as reader:
+        yield from _csv_rows_with_reader(archive, request, prepared, cancelled, progress, reader, source_progress)
+
+
+def _csv_rows_with_reader(archive: Archive, request: ExplorerQuery, prepared: tuple,
+              cancelled=None, progress=None, reader=None, source_progress=None) -> Iterator[str]:
     keys, left, right, timestamp, step = prepared
     output = io.StringIO()
-    writer = csv.DictWriter(output, fieldnames=CSV_FIELDS, extrasaction="ignore")
+    _check_manual_revision(request, reader.manual_flags.revision)
+    writer = csv.DictWriter(output, fieldnames=csv_fields(request, reader.manual_flags), extrasaction='ignore')
     writer.writeheader()
     yield output.getvalue()
     output.seek(0)
     output.truncate(0)
+    count = 0
+    last_progress = monotonic()
+    source_counts = {}
     for channel in keys:
-        for row in _iter_values(archive, channel, request, left, right, timestamp, step, include_untimed=True):
+        for row in _iter_values(archive, channel, request, left, right, timestamp, step,
+                                include_untimed=True, cancelled=cancelled, reader=reader,
+                                source_progress=_source_reporter(source_progress, source_counts, channel)):
+            _check_cancelled(cancelled)
+            if reader.manual_flags.revision != EMPTY_REVISION:
+                row = {**row, "manual_flags_revision": reader.manual_flags.revision}
             row = wire(row)
             writer.writerow({key: json.dumps(value, ensure_ascii=False) if isinstance(value, (dict, list)) else value
                              for key, value in row.items()})
-            yield output.getvalue()
-            output.seek(0)
-            output.truncate(0)
+            count += 1
+            if progress and (count == 1 or monotonic() - last_progress >= .25):
+                progress(count)
+                last_progress = monotonic()
+            if output.tell() >= 65536:
+                yield output.getvalue()
+                output.seek(0)
+                output.truncate(0)
+    if output.tell():
+        yield output.getvalue()
+    if progress:
+        progress(count)
 
 
 def _record_preview(archive: Archive, path: Any, record_id: int) -> tuple[dict, bytes, int] | None:
@@ -797,40 +1235,130 @@ def _record(archive: Archive, stream: str, segment_uuid: str, record_id: int) ->
         return wire(row)
     raise HTTPException(404, "record identity was not found in this archive and stream")
 
-def create_science_router(resolve_archive: Callable[[str], Archive]) -> APIRouter:
+def create_science_router(resolve_archive: Callable[[str], Archive], *, cache_root: Path | None = None) -> APIRouter:
     router = APIRouter(prefix="/explorer/archives/{archive_id}", tags=["Explorer scientific queries"])
+    cache_root = Path(cache_root or Path(tempfile.gettempdir()) / 'tas-explorer-query-cache-v2')
+    executor = ThreadPoolExecutor(max_workers=2, thread_name_prefix='tas-query')
+    jobs = OrderedDict()
+    jobs_lock = Lock()
+
+    @asynccontextmanager
+    async def query_lifespan(_app):
+        try:
+            yield
+        finally:
+            with jobs_lock:
+                for job in jobs.values():
+                    job['stopped'].set()
+            await anyio.to_thread.run_sync(lambda: executor.shutdown(wait=True, cancel_futures=True))
+    router.lifespan_context = query_lifespan
+
+    def snapshot(job):
+        return {key: value for key, value in job.items() if key not in {'stopped', 'future', 'updated'}}
 
     @router.get("/metadata")
-    def metadata(archive_id: str) -> dict:
-        return _guard(lambda: _metadata(resolve_archive(archive_id)))
+    def metadata(archive_id: str, detail: Literal["full", "overview"] = "full") -> dict:
+        return _guard(lambda: (_metadata_overview if detail == "overview" else _metadata)(resolve_archive(archive_id), cache_root))
+
+    @router.post('/observations')
+    async def observations(archive_id: str, request: ObservationPage, http_request: Request):
+        stopped = _register_query_token(archive_id, request.query_id) if request.query_id else None
+        try:
+            return await _cancellable_query(http_request,
+                lambda cancelled: _guard(lambda: _observation_page(resolve_archive(archive_id), request, cancelled)), stopped)
+        finally:
+            if request.query_id and stopped is not None:
+                _finish_query_token(archive_id, request.query_id, stopped)
 
     @router.post("/query")
     async def query(archive_id: str, request: ExplorerQuery, http_request: Request) -> dict:
-        def run(cancelled):
-            _check_cancelled(cancelled)
-            archive = resolve_archive(archive_id)
-            keys, left, right, timestamp, step = _prepare(archive, request, limit_evaluated=True)
-            series = []
-            inspector = _PolicyInspector(archive)
-            for channel in keys:
-                _check_cancelled(cancelled)
-                make_rows = lambda: _iter_values(archive, channel, request, left, right, timestamp, step,
-                                                cancelled=cancelled)
-                result = _simplify(archive, channel, make_rows, request.max_points, inspector, cancelled)
-                enriched = []
-                for row in result["rows"]:
-                    _check_cancelled(cancelled)
-                    enriched.append(inspector.enrich(channel, row))
-                result["rows"] = enriched
-                series.append(result)
-            _check_cancelled(cancelled)
-            return wire({"mode": request.mode, "series": series, "max_points": request.max_points})
         stopped = _register_query_token(archive_id, request.query_id) if request.query_id is not None else None
         try:
-            return await _cancellable_query(http_request, lambda cancelled: _guard(lambda: run(cancelled)), stopped)
+            return await _cancellable_query(http_request,
+                lambda cancelled: _guard(lambda: _plot_query(resolve_archive(archive_id), request, cache_root, cancelled)), stopped)
         finally:
             if request.query_id is not None and stopped is not None:
                 _finish_query_token(archive_id, request.query_id, stopped)
+
+    @router.post('/query/start', status_code=202)
+    async def start_query(archive_id: str, request: ExplorerQuery):
+        # Resolve/validate before accepting a background operation. Queued work
+        # retains this archive object even if the GUI later changes its catalog.
+        def prepare_background():
+            selected_archive = resolve_archive(archive_id)
+            _guard(lambda: _prepare(selected_archive, request))
+            return selected_archive
+        archive = await anyio.to_thread.run_sync(prepare_background)
+        stopped = _register_query_token(archive_id, request.query_id) if request.query_id else Event()
+        with jobs_lock:
+            now = monotonic()
+            for key in list(jobs):
+                if jobs[key]['status'] in {'completed', 'failed', 'cancelled'} and (len(jobs) >= 8 or now - jobs[key]['updated'] > 300):
+                    del jobs[key]
+            if sum(job['status'] in {'queued', 'running'} for job in jobs.values()) >= 8:
+                if request.query_id:
+                    _finish_query_token(archive_id, request.query_id, stopped)
+                raise HTTPException(429, 'Explorer is busy with other queries. Cancel unused queries and retry.')
+            job = {'job_id': uuid4().hex, 'archive_id': archive_id, 'status': 'queued',
+                   'phase': 'queued', 'processed_points': 0, 'stopped': stopped, 'updated': now}
+            if request.mode == 'series':
+                _, lo, hi, _, step = _prepare(archive, request)
+                job['total_points'] = ((hi - lo + step - 1) // step) * len(request.channels)
+            jobs[job['job_id']] = job
+
+        def run():
+            def progress(count):
+                with jobs_lock:
+                    job.update(processed_points=count, updated=monotonic())
+            def source_progress(detail):
+                with jobs_lock:
+                    job.update(processed_source_points=detail.get('source_points', 0),
+                               phase=detail.get('phase', 'processing'), updated=monotonic())
+            try:
+                _check_cancelled(stopped.is_set)
+                with jobs_lock:
+                    job.update(status='running', phase='reading')
+                if request.analysis is None:
+                    result = _plot_query(archive, request, cache_root, stopped.is_set, progress)
+                else:
+                    result = _plot_query(archive, request, cache_root, stopped.is_set, progress, source_progress)
+                _check_cancelled(stopped.is_set)
+                with jobs_lock:
+                    job.update(status='completed', phase='complete', result=result,
+                               processed_points=sum(item['total_points'] for item in result['series']))
+            except (_QueryCancelled, QueryCancelledError):
+                with jobs_lock:
+                    job.update(status='cancelled', phase='cancelled')
+            except Exception as exc:
+                with jobs_lock:
+                    job.update(status='failed', phase='failed', error=str(exc.detail if isinstance(exc, HTTPException) else exc))
+            finally:
+                with jobs_lock:
+                    job['updated'] = monotonic()
+                if request.query_id:
+                    _finish_query_token(archive_id, request.query_id, stopped)
+        job['future'] = executor.submit(run)
+        return snapshot(job)
+
+    def find_job(archive_id, job_id):
+        job = jobs.get(job_id)
+        if job is None or job['archive_id'] != archive_id:
+            raise HTTPException(404, 'Query result expired. Run the query again.')
+        return job
+
+    @router.get('/query/jobs/{job_id}')
+    async def query_status(archive_id: str, job_id: str):
+        with jobs_lock:
+            return snapshot(find_job(archive_id, job_id))
+
+    @router.post('/query/jobs/{job_id}/cancel')
+    async def cancel_job(archive_id: str, job_id: str):
+        with jobs_lock:
+            job = find_job(archive_id, job_id)
+            job['stopped'].set()
+            if job['status'] == 'queued':
+                job.update(status='cancelled', phase='cancelled')
+            return snapshot(job)
 
     @router.post("/query/cancel")
     async def cancel_query(archive_id: str, request: CancelQuery) -> dict:

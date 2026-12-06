@@ -1,0 +1,31 @@
+{
+  "candidate": "working tree; large-query implementation layered on publisher ingestion and local launcher",
+  "files": {
+    "src/icyseas_telemetry/query.py": "b2da55c05357c7009c88a26e41be52260f8f4875dacfbe4ec3d4699b8eabd35a",
+    "src/icyseas_telemetry/explorer_queries.py": "7b0b8521c20036e03ea2fb7f1972242691b2ba904d08bf593626ed5a7e649c66",
+    "src/icyseas_telemetry/explorer_summary.py": "29616ce5ecd7d83a425bf08f01960c76144794b140c61e6b9b14332c1d4c3537",
+    "src/icyseas_telemetry/explorer_exports.py": "d1a87d917e1274417f1b75794b6d22b3c9092ebdcee84c3e2c62a4ae5d85c046",
+    "src/icyseas_telemetry/explorer_management.py": "b3cca1b0cdd9c9d27251a258be57e09b829a75225b75c0c2f477a212eb137b08",
+    "scripts/verify_explorer_scale.py": "63debbcccc5bdacd910c1300d1dfef7f0bc569cc85b6e6a76e25b7eac759617f",
+    "tests/test_streaming_series.py": "9080ba353f26fb412a497c8bd54454f64e87131ef74bd8a3d33a32cb502fcc2f",
+    "tests/test_explorer_large_queries.py": "a15d8a94af02fb19d1c7542eff12cf108ea82900fe3528d3eb029620c1216966",
+    "tests/test_explorer_large_parquet.py": "ef956935c6a8032fa8c708f09294aedc42d6520ebda74747e13c74bb92ca1e48",
+    "tests/test_explorer_exports.py": "fa1cb89759de122a7385eaaf76bb02d05b63eec0f16b1125a9812d45ac976179",
+    "tests/test_explorer_queries.py": "e8d2cbbc3cd58c675b4cc182c9335bb6f2dba8289355180e613559ef6f6a8144",
+    "tests/test_explorer_cancellation.py": "11a2cf8793031525563a0f733343d88e0600fd0bab772ec951c79b49f5b32a17",
+    "explorer/src/lib/api.ts": "5462462fe60ebd779b26d6fe981f4b11d4324d0cdb4472cc960c330fee35eb5c",
+    "explorer/src/lib/types.ts": "f10f07947a5a8ce58fe141db3169f583c6ecb80cf4ce42bd9e7cec4145cf1581",
+    "explorer/src/lib/progressive-query.ts": "5483946be0b44f61f3d835442c5aaddac7df714f9a51dea8d05251007758a1af",
+    "explorer/src/lib/limit-display.ts": "06eeddb8af401ab7c77da71fc7db873aded36afe7ac6317e06fe7d141fda21aa",
+    "explorer/src/lib/display-budget.ts": "5649dc2b8472af296fe73469d81d6d28f1e3f2e6b1daa11efda2f678bfb130b5",
+    "explorer/src/lib/components/TimeSeries.svelte": "f3cbcfd5f9381312e61cf828872e9bd80aff087649e34ac0c1d94a72f69f2a5b",
+    "explorer/src/lib/components/ObservationBrowser.svelte": "f41dc78765993f40139be0abc235b3212985c9068b9285e7702d5ebf318ae89e",
+    "explorer/src/lib/components/ExportControl.svelte": "54fbf71286156312724c4c18edbbca87f660a9ef2a2a8ebaf7322e3c77b9d00d",
+    "explorer/src/routes/archives/[id]/+page.svelte": "340156d33375227cd9771589beb52b7239c64f0c7d687545daf61efc2d9e69df",
+    "explorer/src/routes/api/tas/[...path]/+server.ts": "dedeaaaa38625c6df2524f96f9ee885541f85962469aba77651a65cdc38df7cb",
+    "explorer/src/routes/help/+page.svelte": "70395422bc2cbd9a394cc43421713071b94e4fd62a9bb1c64b508fff032c2767",
+    "explorer/tests/e2e/explorer.spec.ts": "e03987a06d172bf2d51160e95f7ce496e832eb27625b7ef20fd3064ce220b6ef",
+    "explorer/tests/e2e/progressive.spec.ts": "1a508cbc66162fd30dd030bf71a2d3ca9295336909cb6fea15be2e85d7c483e6",
+    "explorer/scripts/prepare-e2e.py": "aa511ce093f92eb4d7f8d5a7fce73a87ca5f12836487e8b8b4fd91a0072fd4ce"
+  }
+}

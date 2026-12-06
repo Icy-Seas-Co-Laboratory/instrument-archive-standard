@@ -1,0 +1,6 @@
+{
+  "bootstrap_startup": true,
+  "duplicate_launch_reused_instance": true,
+  "graceful_shutdown": true,
+  "wheel_assets_verified": 29
+}

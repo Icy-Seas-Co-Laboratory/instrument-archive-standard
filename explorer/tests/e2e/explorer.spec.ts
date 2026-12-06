@@ -1,6 +1,27 @@
 import { expect, test, type APIRequestContext, type Page } from '@playwright/test';
 import { mkdir, readFile, rename } from 'node:fs/promises';
 
+function completedPlot(page: Page, channel = 'ctd.01.temperature') {
+  return page
+    .waitForResponse(async (response) => {
+      if (
+        !/\/query\/jobs\/[^/]+$/.test(response.url()) ||
+        response.request().method() !== 'GET' ||
+        !response.ok()
+      )
+        return false;
+      const job = await response.json();
+      return (
+        job.status === 'completed' &&
+        job.result?.series?.some((series: { channel: string }) => series.channel === channel)
+      );
+    })
+    .then((response) => ({
+      json: async () => (await response.json()).result,
+      ok: () => response.ok()
+    }));
+}
+
 interface RegisteredArchive {
   id: string;
   path: string;
@@ -119,12 +140,7 @@ test('discovers channels, plots separate units, filters QC, inspects source reco
   ).toHaveCount(0);
   await page.getByLabel('Start (UTC)').fill('2026-01-02T00:00:00.000000000Z');
   await page.getByLabel('End (UTC)').fill('2026-01-02T00:00:12.000000000Z');
-  const response = page.waitForResponse(
-    (r) =>
-      r.url().endsWith('/query') &&
-      r.request().method() === 'POST' &&
-      r.request().postDataJSON().channels.includes('ctd.01.temperature')
-  );
+  const response = completedPlot(page);
   await page.getByRole('button', { name: 'Run query', exact: true }).click();
   const result = await (await response).json();
   expect(result.mode).toBe('native');
@@ -154,7 +170,7 @@ test('discovers channels, plots separate units, filters QC, inspects source reco
   await page.getByLabel('Native values', { exact: true }).check();
   await screenshot(page, 'signal-explorer');
   const downloadEvent = page.waitForEvent('download');
-  await page.getByRole('link', { name: 'Export CSV' }).click();
+  await page.getByRole('button', { name: 'Export CSV' }).click();
   const download = await downloadEvent;
   const path = await download.path();
   expect(path).not.toBeNull();
@@ -172,12 +188,7 @@ test('distinguishes interpolated evaluations, regular grids, and actual latest o
   await openDemo(page, request);
   await page.getByLabel('Query mode').selectOption('at');
   await page.getByLabel('Timestamp (UTC)').fill('2026-01-02T00:00:00.025000000Z');
-  let response = page.waitForResponse(
-    (r) =>
-      r.url().endsWith('/query') &&
-      r.request().method() === 'POST' &&
-      r.request().postDataJSON().channels.includes('ctd.01.temperature')
-  );
+  let response = completedPlot(page);
   await page.getByRole('button', { name: 'Run query', exact: true }).click();
   let result = await (await response).json();
   expect(result.series[0].rows[0].status).toBe('interpolated');
@@ -199,12 +210,7 @@ test('distinguishes interpolated evaluations, regular grids, and actual latest o
   await page.getByLabel('Start (UTC)').fill('2026-01-02T00:00:00Z');
   await page.getByLabel('End (UTC)').fill('2026-01-02T00:00:01Z');
   await page.getByLabel('Step (seconds)').fill('0.2');
-  response = page.waitForResponse(
-    (r) =>
-      r.url().endsWith('/query') &&
-      r.request().method() === 'POST' &&
-      r.request().postDataJSON().channels.includes('ctd.01.temperature')
-  );
+  response = completedPlot(page);
   await page.getByRole('button', { name: 'Run query', exact: true }).click();
   result = await (await response).json();
   expect(result.mode).toBe('series');
@@ -213,23 +219,18 @@ test('distinguishes interpolated evaluations, regular grids, and actual latest o
   await page.getByLabel('Timestamp (UTC)').fill('');
   const latestTimestamps: string[] = [];
   page.on('request', (request) => {
-    if (request.url().endsWith('/query') && request.method() === 'POST') {
+    if (request.url().endsWith('/query/start') && request.method() === 'POST') {
       const query = request.postDataJSON();
       if (query.mode === 'latest') latestTimestamps.push(query.timestamp);
     }
   });
-  response = page.waitForResponse(
-    (r) =>
-      r.url().endsWith('/query') &&
-      r.request().method() === 'POST' &&
-      r.request().postDataJSON().channels.includes('ctd.01.temperature')
-  );
+  response = completedPlot(page);
   await page.getByRole('button', { name: 'Run query', exact: true }).click();
   result = await (await response).json();
   expect(result.mode).toBe('latest');
   expect(result.series[0].rows).toHaveLength(1);
   expect(result.series[0].rows[0].status).not.toBe('interpolated');
-  await expect(page.locator('.observation-table tbody tr')).toHaveCount(2);
+  await expect(page.locator('.observation-table tbody tr')).toHaveCount(1);
   expect(latestTimestamps).toHaveLength(2);
   expect(latestTimestamps[0]).toBeTruthy();
   expect(new Set(latestTimestamps).size).toBe(1);
@@ -237,11 +238,90 @@ test('distinguishes interpolated evaluations, regular grids, and actual latest o
 
 test('shows no observations for an empty archive', async ({ page, request }) => {
   const archive = await registered(request, 'empty');
+  const started: string[] = [];
+  page.on('request', (request) => {
+    if (request.method() === 'POST' && request.url().endsWith('/query/start'))
+      started.push(request.url());
+  });
   await page.goto(`/archives/${archive.id}`);
+  await expect(page.getByText(/No bounded time range is available/)).toBeVisible();
+  expect(started).toHaveLength(0);
+  await page.getByLabel('Start (UTC)').fill('2026-01-02T00:00:00Z');
+  await page.getByLabel('End (UTC)').fill('2026-01-02T00:00:12Z');
+  await page.getByRole('button', { name: 'Run query', exact: true }).click();
   await expect(
     page.getByText('No observations for ctd.01.temperature in this interval.')
   ).toBeVisible();
   await expect(page.locator('.observation-table tbody tr')).toHaveCount(0);
+});
+
+test('plots and exports more than ten thousand exact regular-grid evaluations', async ({
+  page,
+  request
+}) => {
+  await openDemo(page, request);
+  await page
+    .locator('.channel-sidebar')
+    .getByRole('checkbox', { name: 'ctd.01.pressure', exact: true })
+    .uncheck();
+  await page.getByLabel('Query mode').selectOption('series');
+  await page.getByLabel('Start (UTC)').fill('2026-01-02T00:00:00.000000001Z');
+  await page.getByLabel('End (UTC)').fill('2026-01-02T00:00:02.000000001Z');
+  await page.getByLabel('Step (seconds)').fill('0.0001');
+  const prepared = completedPlot(page);
+  await page.getByRole('button', { name: 'Run query', exact: true }).click();
+  const result = await (await prepared).json();
+  expect(result.series[0].total_points).toBe(20000);
+  expect(result.series[0].rows.length).toBeLessThanOrEqual(3000);
+  await expect(
+    page.getByText('Exact requested grid: 0.0001 seconds.', { exact: false })
+  ).toBeVisible();
+  await expect(page.locator('.observation-table tbody tr')).toHaveCount(100);
+  await page.getByRole('button', { name: 'Next page', exact: true }).click();
+  await expect(page.locator('.observation-table tbody tr').first()).toContainText(
+    '2026-01-02T00:00:00.010000001Z'
+  );
+  const downloaded = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Export CSV', exact: false }).click();
+  const path = await (await downloaded).path();
+  const lines = (await readFile(path!, 'utf8')).trim().split(/\r?\n/);
+  expect(lines).toHaveLength(20001);
+  expect(lines[1]).toContain('1767312000000000001');
+  expect(lines.at(-1)).toContain('1767312001999900001');
+});
+
+test('cancels expensive work while retaining completed plots', async ({ page, request }) => {
+  await openDemo(page, request);
+  await page.getByLabel('Query mode').selectOption('series');
+  await page.getByLabel('Start (UTC)').fill('2026-01-02T00:00:00Z');
+  await page.getByLabel('End (UTC)').fill('2026-01-02T00:00:02Z');
+  await page.getByLabel('Step (seconds)').fill('0.000000001');
+  await page.getByRole('button', { name: 'Run query', exact: true }).click();
+  await expect(page.locator('.uplot')).toHaveCount(2);
+  await page.getByRole('button', { name: 'Cancel query', exact: true }).click();
+  await expect(
+    page.getByText('Query cancelled. Previous plots remain available', { exact: false })
+  ).toBeVisible();
+  await expect(page.locator('.uplot')).toHaveCount(2);
+  const started = page.waitForResponse(
+    (response) => /\/exports$/.test(response.url()) && response.request().method() === 'POST'
+  );
+  await page.getByRole('button', { name: 'Export CSV', exact: false }).click();
+  const job = await (await started).json();
+  await page.getByRole('button', { name: 'Cancel export', exact: true }).click();
+  await expect(page.getByText('Export cancelled.', { exact: true })).toBeVisible();
+  await expect
+    .poll(
+      async () =>
+        (
+          await (
+            await request.get(
+              `/api/tas/archives/${(await registered(request)).id}/exports/${job.job_id}`
+            )
+          ).json()
+        ).status
+    )
+    .toBe('cancelled');
 });
 
 test('bounds a large real series on the server while native CSV remains full resolution', async ({
@@ -249,22 +329,45 @@ test('bounds a large real series on the server while native CSV remains full res
   request
 }) => {
   const archive = await registered(request, 'large');
-  const queryResponse = page.waitForResponse(
-    (r) =>
-      r.url().endsWith('/query') &&
-      r.request().method() === 'POST' &&
-      r.request().postDataJSON().channels.includes('ctd.01.temperature')
-  );
   await page.goto(`/archives/${archive.id}`);
+  await expect(page.locator('.uplot')).toHaveCount(2);
+  await page.getByRole('button', { name: 'Full coverage', exact: true }).click();
+  const queryResponse = completedPlot(page);
+  await page.getByRole('button', { name: 'Run query', exact: true }).click();
   const query = await (await queryResponse).json();
   expect(query.series[0].downsampled).toBe(true);
-  expect(query.series[0].total_points).toBe(5000);
-  expect(query.series[0].rows.length).toBeLessThanOrEqual(1200);
-  await expect(page.getByText(/Resolution limited on server/).first()).toBeVisible();
+  expect(query.series[0].total_points).toBe(20000);
+  expect(query.series[0].rows.length).toBeLessThanOrEqual(3000);
+  await expect(page.getByText(/Overview of .* observations/).first()).toBeVisible();
+  await expect(page.locator('.observation-table tbody tr')).toHaveCount(100);
+  const nextPage = page.waitForResponse(
+    (response) =>
+      response.url().endsWith('/observations') && !!response.request().postDataJSON().cursor
+  );
+  await page.getByRole('button', { name: 'Next page', exact: true }).click();
+  const fullRows = (await (await nextPage).json()).rows;
+  expect(fullRows).toHaveLength(100);
+  const plottedTimes = new Set(
+    query.series[0].rows.map((row: { timestamp_ns: string }) => row.timestamp_ns)
+  );
+  const unplotted = fullRows.find(
+    (row: { timestamp_ns: string }) => !plottedTimes.has(row.timestamp_ns)
+  );
+  expect(unplotted).toBeTruthy();
+  await page
+    .getByRole('button', {
+      name: `Inspect observation ctd.01.temperature ${unplotted.timestamp_ns}`,
+      exact: true
+    })
+    .click();
+  await expect(page.getByRole('complementary', { name: 'Observation inspector' })).toContainText(
+    `"record_id": ${unplotted.record_id}`
+  );
+  await screenshot(page, 'large-data-overview');
   const downloadEvent = page.waitForEvent('download');
-  await page.getByRole('link', { name: 'Export CSV' }).click();
+  await page.getByRole('button', { name: 'Export CSV' }).click();
   const path = await (await downloadEvent).path();
-  expect((await readFile(path!, 'utf8')).split('\n').length).toBeGreaterThanOrEqual(10_001);
+  expect((await readFile(path!, 'utf8')).split('\n').length).toBeGreaterThanOrEqual(40_001);
 });
 
 test('imports server-side sources in a persisted real job and preserves nanosecond timestamps', async ({
@@ -282,7 +385,7 @@ test('imports server-side sources in a persisted real job and preserves nanoseco
     .locator('.job-card')
     .filter({ has: page.getByRole('heading', { name: 'browser-import', exact: true }) });
   await expect(job.getByText('completed', { exact: true })).toBeVisible();
-  await expect(job.getByText('2 records imported')).toBeVisible();
+  await expect(job.getByText('2 records committed')).toBeVisible();
   await expect(job.getByText('✓ Archive validation passed')).toBeVisible();
   await expect(job.getByRole('progressbar')).toHaveAttribute('value', '1');
   await screenshot(page, 'ingestion-completed');
@@ -339,12 +442,7 @@ test('queries a zoomed range from chart selection and pans through the archive',
   await canvas.scrollIntoViewIfNeeded();
   const area = await canvas.boundingBox();
   expect(area).not.toBeNull();
-  const zoomResponse = page.waitForResponse(
-    (r) =>
-      r.url().endsWith('/query') &&
-      r.request().method() === 'POST' &&
-      r.request().postDataJSON().channels.includes('ctd.01.temperature')
-  );
+  const zoomResponse = completedPlot(page);
   await page.mouse.move(area!.x + area!.width * 0.15, area!.y + area!.height / 2);
   await page.mouse.down();
   await page.mouse.move(area!.x + area!.width * 0.65, area!.y + area!.height / 2, { steps: 10 });
@@ -353,12 +451,7 @@ test('queries a zoomed range from chart selection and pans through the archive',
   expect(zoom.series[0].total_points).toBeGreaterThan(0);
   expect(zoom.series[0].total_points).toBeLessThan(210);
   const zoomStart = await page.getByLabel('Start (UTC)').inputValue();
-  const panResponse = page.waitForResponse(
-    (r) =>
-      r.url().endsWith('/query') &&
-      r.request().method() === 'POST' &&
-      r.request().postDataJSON().channels.includes('ctd.01.temperature')
-  );
+  const panResponse = completedPlot(page);
   await page.getByRole('button', { name: 'Pan later' }).click();
   expect((await panResponse).ok()).toBeTruthy();
   await expect(page.getByLabel('Start (UTC)')).not.toHaveValue(zoomStart);
@@ -427,7 +520,7 @@ test('creates a validated instrument configuration from unconfigured CSV and imp
       .locator('.job-card')
       .filter({ has: page.getByRole('heading', { name: 'guided-sensor-import', exact: true }) });
     await expect(job.getByText('completed', { exact: true })).toBeVisible();
-    await expect(job).toContainText('3 records imported');
+    await expect(job).toContainText('3 records committed');
     await job.getByRole('link', { name: 'Open explorer' }).click();
     await expect(page.locator('.observation-table tbody tr').first()).toContainText(
       '2026-01-02T00:00:00.000000001Z'
@@ -456,6 +549,7 @@ test('does not infer numeric timestamp units and preserves explicit nanoseconds'
   await page.getByRole('button', { name: 'Create configuration', exact: true }).click();
   await expandFolder(page, 'unconfigured');
   await page.getByRole('checkbox', { name: 'unconfigured/numeric.csv', exact: true }).check();
+  await page.getByRole('tablist', { name: 'Source log types' }).getByRole('tab').nth(1).click();
   await expect(page.getByLabel('Timestamp field 1')).toHaveValue('time');
   await expect(page.getByLabel('Timestamp interpretation 1')).toHaveValue('none');
   await page.getByLabel('Timestamp field 1').selectOption('time');
@@ -561,7 +655,7 @@ test('selects nested folders recursively, marks partial selections, guards mixed
     .filter({ has: page.getByRole('heading', { name: 'folder-chunk-import', exact: true }) });
   await expect(job.getByText('completed', { exact: true })).toBeVisible();
   await expect(job).toContainText('20 / 20 sources');
-  await expect(job).toContainText('20 records imported');
+  await expect(job).toContainText('20 records committed');
   await job.getByRole('link', { name: 'Open explorer' }).click();
   await expect(page.locator('.observation-table tbody tr')).toHaveCount(20);
   await expect(page.locator('.observation-table tbody tr').first()).toContainText(
@@ -618,7 +712,7 @@ test('bounds the automatic first query for a deployment with broad coverage', as
   request
 }) => {
   const archive = await registered(request);
-  await page.route(`**/api/tas/archives/${archive.id}/metadata`, async (route) => {
+  await page.route(`**/api/tas/archives/${archive.id}/metadata*`, async (route) => {
     const response = await route.fetch();
     const metadata = await response.json();
     for (const coverage of Object.values(metadata.coverage) as {
@@ -631,7 +725,7 @@ test('bounds the automatic first query for a deployment with broad coverage', as
     await route.fulfill({ response, json: metadata });
   });
   const initialQuery = page.waitForRequest(
-    (request) => request.url().endsWith('/query') && request.method() === 'POST'
+    (request) => request.url().endsWith('/query/start') && request.method() === 'POST'
   );
   await page.goto(`/archives/${archive.id}`);
   const query = (await initialQuery).postDataJSON();

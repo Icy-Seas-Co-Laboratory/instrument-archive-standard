@@ -293,33 +293,22 @@ revision = "new-revision"
     assert record['observations'][0]['processing_policy'] == policy
 
 
-def test_regular_plot_rejects_excessive_grid_before_evaluating_and_csv_can_stream(tmp_path, monkeypatch):
+def test_regular_plot_accepts_large_grid_and_exports_requested_resolution(tmp_path, monkeypatch):
     archive, client = build(tmp_path, count=1)
-    evaluated = []
-    original_at = archive.at
-
-    def evaluate_grid(*args, **kwargs):
-        evaluated.append(args[0])
-        return original_at(*args, **kwargs)
-
-    monkeypatch.setattr(archive, 'at', evaluate_grid)
+    monkeypatch.setattr(archive, 'at', lambda *a, **kw: pytest.fail('Scalar at() must not run once per grid point'))
     response = client.post('/explorer/archives/test/query', json={
         'channels': [CHANNEL, 'test.01.heading'], 'mode': 'series',
-        'start': str(BASE), 'end': str(BASE + 5001), 'step_seconds': 0.000000001,
+        'start': str(BASE), 'end': str(BASE + 12001), 'step_seconds': 0.000000001,
         'max_points': 12})
-    assert response.status_code == 422
-    assert '10000 evaluated values' in response.json()['detail']
-    assert evaluated == []
-    # Plot guards must not become a resolution limit on a streamed export.
-    from icyseas_telemetry.explorer_queries import ExplorerQuery, _prepare, _csv_rows
-    request = ExplorerQuery(channels=[CHANNEL], mode='series', start=str(BASE),
-                            end=str(BASE + 10001), step_seconds=0.000000001)
-    prepared = _prepare(archive, request)
-    stream = _csv_rows(archive, request, prepared)
-    assert 'channel,timestamp_ns' in next(stream)
-    assert str(BASE) in next(stream)
-    assert evaluated == [BASE]
-    stream.close()
+    assert response.status_code == 200, response.text
+    for series in response.json()['series']:
+        assert series['total_points'] == 12001 and series['returned_points'] <= 12
+    exported = client.get('/explorer/archives/test/export.csv', params={
+        'channels': CHANNEL, 'mode': 'series', 'start': str(BASE), 'end': str(BASE + 12001),
+        'step_seconds': 0.000000001})
+    rows = list(csv.DictReader(io.StringIO(exported.text)))
+    assert len(rows) == 12001
+    assert int(rows[-1]['timestamp_ns']) == BASE + 12000
 
 
 def test_calibration_applicability_timestamps_are_also_js_safe():

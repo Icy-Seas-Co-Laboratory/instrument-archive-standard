@@ -15,6 +15,7 @@ dependencies = ["pydantic>=2,<3", "fastapi>=0.115,<1", "anyio>=4,<5", "uvicorn>=
 test = ["pytest>=8,<10", "httpx>=0.27,<1"]
 parquet = ["pyarrow>=19,<24"]
 benchmark = ["pyarrow>=19,<24", "zstandard>=0.23,<1", "psutil>=7,<8"]
+desktop = ["pyarrow>=19,<24", "pyinstaller==6.22.3"]
 
 [project.scripts]
 tas = "icyseas_telemetry.cli:main"
@@ -23,7 +24,7 @@ tas = "icyseas_telemetry.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-icyseas_telemetry = ["data/*.toml"]
+icyseas_telemetry = ["data/*.toml", "explorer_static/*", "explorer_static/**/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

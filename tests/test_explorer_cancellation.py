@@ -147,7 +147,7 @@ def test_token_registry_is_bounded_expires_tombstones_and_keeps_active_tokens(mo
     assert capacity.value.status_code == 429
 
 
-def test_cancellation_between_reduction_passes_prevents_second_scan(tmp_path):
+def test_one_pass_reduction_checks_cancellation_at_end_of_scan(tmp_path):
     archive, _ = build(tmp_path, count=3)
     rows = [{**row, 'timestamp_ns': row['event_time_ns']} for row in archive.observations(CHANNEL)]
     stopped = Event()
@@ -180,14 +180,15 @@ def test_regular_grid_checks_cancellation_before_next_evaluation(tmp_path, monke
                                       end=str(BASE + 20_000_000_000))
     _, left, right, timestamp, step = explorer._prepare(archive, request)
     stopped = Event()
-    original = archive.at
+    original = archive.iter_series
     evaluations = []
 
-    def at(*args, **kwargs):
-        evaluations.append(args[0])
-        return original(*args, **kwargs)
+    def iterator(*args, **kwargs):
+        for point in original(*args, **kwargs):
+            evaluations.append(point['timestamp_ns'])
+            yield point
 
-    monkeypatch.setattr(archive, 'at', at)
+    monkeypatch.setattr(archive, 'iter_series', iterator)
     rows = explorer._iter_values(archive, CHANNEL, request, left, right, timestamp, step,
                                   cancelled=stopped.is_set)
     next(rows)

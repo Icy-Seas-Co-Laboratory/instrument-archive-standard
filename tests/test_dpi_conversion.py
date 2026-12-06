@@ -163,3 +163,15 @@ def test_new_source_files_are_not_silently_ignored_by_reconciliation(source, tmp
     result = reconcile(source, output)
     assert not result['passed']
     assert any('membership changed' in error for error in result['errors'])
+
+
+@pytest.mark.parametrize('segment_format', ['sqlite', 'parquet'])
+def test_dpi_reconciliation_reads_compact_and_parquet_snapshots(source, tmp_path, segment_format):
+    pytest.importorskip('pyarrow')
+    output = tmp_path / 'baseline'
+    convert(source, output, time_reference='labview-utc')
+    snapshot = tmp_path / ('snapshot-' + segment_format)
+    Archive.open(output / 'archive').compact(snapshot, segment_format=segment_format)
+    result = reconcile(source, output, archive_root=snapshot)
+    assert result['passed'], result['errors']
+    assert result['records'] == 3 and result['samples'] == 18

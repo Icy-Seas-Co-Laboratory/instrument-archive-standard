@@ -6,6 +6,16 @@ Quality control is a thin retrieval adapter: missing values and configured range
 
 The example describes ISIIS-DPI instruments. All generated measurements and calibrations are illustrative. TAS is independent of Pelagia.
 
+TAS Explorer has a Tauri desktop bundle with its own Python/Arrow runtime, native folder selection, and native CSV Save As. Users of the finished application need no separate Python, Node.js, or Rust installation. See [desktop builds and distribution](docs/desktop-builds.md) for native build commands, installer locations, signing, and current platform verification limits.
+
+Versioned [retrieval analysis profiles](docs/retrieval-pipeline.md) prepare reusable outputs with unit conversions, time-window smoothing or exponential low-pass filtering, explicit interpolation or aggregation, and output quality flags. The Python backend performs every processing stage; plots, observation pages, and CSV exports use the same profile and preserve source provenance. Sparse grids use indexed lookups while dense grids stream source observations.
+
+[Manual period flags](docs/manual-quality-review.md) let scientific reviewers mark a period on one plot and apply suspect/fail decisions to any archive channels, including hidden channels. Exact boundaries, reasons, revision history, original QC, and exported review manifests stay with the data.
+
+Archive and policy editing has its own **Archive settings** page. The signal explorer keeps a compact profile selector and opens from published stream bounds; exact per-channel coverage is loaded on request and cached across service restarts. Estimated bounds and unknown counts remain explicitly labeled.
+
+For a source checkout, double-click **Open TAS Explorer.command** on macOS or **Open TAS Explorer.bat** on Windows. This prepares the checkout and opens Explorer in your browser. An installed Python package with the interface included also supports `tas open`. See [opening and using Explorer](docs/explorer-launcher.md) for this browser-launch workflow.
+
 ## Install and run
 
 Python 3.11 or newer is required. From this repository:
@@ -104,6 +114,8 @@ The project is licensed under the MIT license.
 
 ## Real deployment assessment
 
+Use the [publisher ingestion workflow](docs/publisher-ingestion.md) for complete source preflight, versioned publisher profiles, bounded compact imports, interruption recovery, and full SQLite/Parquet reconciliation. The CLI and Explorer preserve system-clock timestamps without applying GPS correction.
+
 The [SKQ202210S-Transect8 assessment](reference_deployments/SKQ202210S-Transect8/SOURCE_INVENTORY.md) exercises nine real publisher CSV streams. Its [conversion protocol](reference_deployments/SKQ202210S-Transect8/CONVERSION_PROTOCOL.md) explains inherited publisher headers, exact LabVIEW timestamps, explicit unknown units/calibration, batch ingestion, full reconciliation, and the scientific acceptance boundary.
 
 The [storage evaluation](storage_evaluation/SKQ202210S-Transect8/STORAGE_ANALYSIS.md) measures the original 23.41× expansion and compares compact SQLite, sealed SQLite with Zstandard, and Parquet. [Storage architecture](storage_evaluation/SKQ202210S-Transect8/STORAGE_ARCHITECTURE.md) describes the v0.2 choices and preservation modes.
@@ -111,3 +123,5 @@ The [storage evaluation](storage_evaluation/SKQ202210S-Transect8/STORAGE_ANALYSI
 ## TAS Explorer web client
 
 [TAS Explorer](explorer/README.md) is a standalone SvelteKit client for archive registration, background historical imports, channel exploration, synchronized uPlot charts, QC/source inspection, guided creation of missing instrument configurations, and full-resolution streamed CSV. Its local operator API reuses the Python processing and query services without changing the archive format. See the [client README](explorer/README.md) for exact setup, demo, API/client startup, production and test commands.
+
+For [large selections](docs/explorer-large-datasets.md), Explorer prepares adaptive overviews with progress and cancellation, reuses multiresolution summaries, and provides full-resolution observation pages and CSV exports without a 10,000-selection cap.

@@ -1,0 +1,40 @@
+{
+  "kind": "unapproved_modulo_day_offset_candidates",
+  "sign": "GPS minus system; add only an accepted absolute offset to system time",
+  "phase_range": "[-12h, 12h); whole-day displacement is unresolved",
+  "source_time_interpretation": "LabVIEW 1904 epoch converted with zero representation offset; no clock correction",
+  "timestamp_storage": "CSV integer ns columns must be read as integers or strings, never binary64",
+  "gps_date": "absent in GGA; no absolute GPS date was invented",
+  "frozen_diagnostic_threshold_ns": 5000000000,
+  "reference_status": {
+    "frozen_reference": "Repeated GPS time-of-day for more than five seconds; unsuitable as a correction reference",
+    "unreviewed_pair": "Observed pair only; latency, shared clock, date and applicability are unvalidated"
+  },
+  "counts": {
+    "unreviewed_pair": 184543,
+    "frozen_reference": 13734
+  },
+  "frozen_files": [
+    {
+      "path": "SKQS22/publishers/GPS Publisher/GPS Publisher-2022-04-05 10-57-00.903.csv",
+      "frozen_reference_rows": 728
+    },
+    {
+      "path": "SKQS22/publishers/GPS Publisher/GPS Publisher-2022-04-05 10-58-30.559.csv",
+      "frozen_reference_rows": 6348
+    },
+    {
+      "path": "SKQS22/publishers/GPS Publisher/GPS Publisher-2022-04-12 10-33-01.375.csv",
+      "frozen_reference_rows": 1874
+    },
+    {
+      "path": "SKQS22/publishers/GPS Publisher/GPS Publisher-2022-04-12 17-27-31.915.csv",
+      "frozen_reference_rows": 95
+    },
+    {
+      "path": "SKQS22/publishers/GPS Publisher/GPS Publisher-2022-04-12 18-02-30.225.csv",
+      "frozen_reference_rows": 4689
+    }
+  ],
+  "automatic_correction_applied": false
+}

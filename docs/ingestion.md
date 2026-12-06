@@ -118,6 +118,8 @@ This script retains the normalized event-time interpretation for reproducibility
 
 ## Batching large local imports
 
+`writer.ingest()` now commits bounded groups of 1,000 acquisition records by default; pass `batch_size=` to change that limit. An explicit surrounding `writer.batch()` retains caller-controlled transaction scope. For a complete publisher folder with preflight and resumable source accounting, use the [publisher workflow](publisher-ingestion.md).
+
 Use an explicit batch to share a transaction across a bounded group of appends:
 
 ```python

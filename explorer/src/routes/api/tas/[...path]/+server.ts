@@ -4,13 +4,13 @@ import type { RequestHandler } from './$types';
 const proxy: RequestHandler = async ({ params, url, request, fetch }) => {
   const path = params.path ?? '';
   if (
-    !/^(archives|candidates|jobs|configurations)(\/[^?#]*)?$/.test(path) ||
+    !/^(archives|candidates|jobs|configurations|publishers|workspace)(\/[^?#]*)?$/.test(path) ||
     path.split('/').some((p) => p === '..' || p === '.' || p.includes('%'))
   )
     return json({ detail: 'Invalid TAS route' }, { status: 400 });
   const base = (env.TAS_API_URL || 'http://127.0.0.1:8008').replace(/\/$/, '');
   try {
-    const body = request.method === 'POST' ? await request.text() : undefined;
+    const body = ['POST', 'PATCH'].includes(request.method) ? await request.text() : undefined;
     const bodyLimit = path.startsWith('configurations') || path === 'jobs' ? 1048576 : 65536;
     if (body && new TextEncoder().encode(body).byteLength > bodyLimit)
       return json({ detail: `Request exceeds ${bodyLimit / 1024} KiB` }, { status: 413 });
@@ -21,17 +21,18 @@ const proxy: RequestHandler = async ({ params, url, request, fetch }) => {
       signal: request.signal
     });
     const headers = new Headers({ 'cache-control': 'no-store' });
-    for (const name of ['content-type', 'content-disposition']) {
+    for (const name of ['content-type', 'content-disposition', 'content-length']) {
       const value = upstream.headers.get(name);
       if (value) headers.set(name, value);
     }
     return new Response(upstream.body, { status: upstream.status, headers });
   } catch {
     return json(
-      { detail: 'The TAS service is unavailable. Start tas explorer and check TAS_API_URL.' },
+      { detail: 'TAS Explorer is unavailable. Reopen TAS Explorer with the launcher, then retry.' },
       { status: 503 }
     );
   }
 };
 export const GET = proxy;
 export const POST = proxy;
+export const PATCH = proxy;

@@ -167,7 +167,8 @@ def convert(source: str | Path, output: str | Path, *, time_reference: str = "un
     return accounting
 
 
-def reconcile(source: str | Path, output: str | Path, *, validate: bool = True) -> dict:
+def reconcile(source: str | Path, output: str | Path, *, validate: bool = True,
+              archive_root: str | Path | None = None) -> dict:
     """Independently compare source payloads, typed values and timestamps.
 
     Memory holds only one source record or SQLite row at a time. Comparisons
@@ -177,7 +178,7 @@ def reconcile(source: str | Path, output: str | Path, *, validate: bool = True) 
     source, output = Path(source).resolve(), Path(output).resolve()
     inventory = json.loads((output / "inventory.json").read_text())
     conversion = json.loads((output / "conversion.json").read_text())
-    archive = Archive.open(output / "archive")
+    archive = Archive.open(archive_root or output / "archive")
     offset = 0 if conversion["time_reference"] == "labview-utc" else None
     results = {"streams": {}, "errors": [], "source_files_verified": 0,
                "full_record_reconciliation": True, "clock_accuracy_verified": False}
@@ -239,28 +240,26 @@ def reconcile(source: str | Path, output: str | Path, *, validate: bool = True) 
             results["source_files_verified"] += 1
         paths = [p for p in storage.segment_paths(archive.root) if p.parent.name == publisher.stream_key]
         for path in paths:
-            with storage.connect_read(path) as db:
-                for row in db.execute("SELECT native_payload,event_time_ns,source_timestamp,source_provenance FROM records ORDER BY acquisition_number"):
-                    actual_count += 1
-                    payload = row["native_payload"]
-                    actual_payload.update(struct.pack("<I", len(payload)) + payload)
-                    _timestamp_hash(actual_time, json.loads(row["source_timestamp"]), row["event_time_ns"])
-                    provenance = json.loads(row["source_provenance"])
-                    _field_hash(actual_provenance, "source", f"{provenance.get('source_relative_path')}\0{provenance.get('ordinal')}\0{provenance.get('sha256')}", "text")
-                    if not provenance.get("source_relative_path", "").startswith(directory + "/") or provenance.get("ordinal", 0) < 1:
-                        results["errors"].append(f"Invalid source provenance in {path.name}")
-                    event = row["event_time_ns"]
-                    if event is not None:
-                        actual_min = event if actual_min is None else min(actual_min, event)
-                        actual_max = event if actual_max is None else max(actual_max, event)
-                for row in db.execute("SELECT s.*,r.acquisition_number FROM samples s JOIN records r USING(record_id) ORDER BY s.sample_id"):
-                    actual_sample_count += 1
-                    item = dict(row)
-                    value = storage.decode_value(item)
-                    native_value = storage.decode_value(item, "native")
-                    if value != native_value or row["calibration_revision"] is not None:
-                        results["errors"].append(f"Unexpected transform in {path.name}/{row['sample_id']}")
-                    _field_hash(actual_samples, f"{row['acquisition_number']}:{row['channel_key']}", value, row["value_type"], row["qc"])
+            for row in storage.iter_segment_records(archive.root, path):
+                actual_count += 1
+                payload = row["native_payload"]
+                actual_payload.update(struct.pack("<I", len(payload)) + payload)
+                _timestamp_hash(actual_time, json.loads(row["source_timestamp"]), row["event_time_ns"])
+                provenance = json.loads(row["source_provenance"])
+                _field_hash(actual_provenance, "source", f"{provenance.get('source_relative_path')}\0{provenance.get('ordinal')}\0{provenance.get('sha256')}", "text")
+                if not provenance.get("source_relative_path", "").startswith(directory + "/") or provenance.get("ordinal", 0) < 1:
+                    results["errors"].append(f"Invalid source provenance in {path.name}")
+                event = row["event_time_ns"]
+                if event is not None:
+                    actual_min = event if actual_min is None else min(actual_min, event)
+                    actual_max = event if actual_max is None else max(actual_max, event)
+            for row in storage.iter_segment_samples(archive.root, path):
+                actual_sample_count += 1
+                value = storage.decode_value(row)
+                native_value = storage.decode_value(row, "native")
+                if value != native_value or row["calibration_revision"] is not None:
+                    results["errors"].append(f"Unexpected transform in {path.name}/{row['sample_id']}")
+                _field_hash(actual_samples, f"{row['acquisition_number']}:{row['channel_key']}", value, row["value_type"], row["qc"])
         checks = {"record_count": source_count == actual_count,
                   "sample_count": sample_count == actual_sample_count,
                   "payload_bytes_and_order": expected_payload.digest() == actual_payload.digest(),

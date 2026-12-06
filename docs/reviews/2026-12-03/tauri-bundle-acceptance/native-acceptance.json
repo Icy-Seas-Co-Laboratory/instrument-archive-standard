@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "platform": "Apple Silicon, macOS 26.7.3",
+  "bundle_minimum_macos": "13.0",
+  "tested_on_macos_13": false,
+  "launch_environment_path": "/nonexistent",
+  "startup_authenticated": true,
+  "native_folder_picker": "Selected source folder with spaces, en dash, and Greek delta; refreshed source catalog",
+  "large_query": {
+    "observations_per_channel": 20000,
+    "channels": 2,
+    "displayed_points": [
+      500,
+      619
+    ]
+  },
+  "native_save_as": {
+    "cancel_retained_prepared_export": true,
+    "unicode_destination": true,
+    "csv_rows": 40000,
+    "csv_sha256": "313f2797d1792e32c8459b45f765af7c9ed25ae47937d56b073cedad312eb08b",
+    "first_timestamp_ns": "1767312000000000000",
+    "last_timestamp_ns": "1767312999950000000"
+  },
+  "publisher_import": {
+    "parsed_records": 3,
+    "ancillary_files": 1,
+    "reconciliation_passed": true,
+    "validation_passed": true,
+    "ctd_event_time_ns": [
+      1657602104664751050,
+      1657602105664751050
+    ],
+    "expected_calculation": "Decimal LabVIEW seconds minus 2082844800, multiplied by 1000000000",
+    "gps_correction_applied": false
+  },
+  "quit": {
+    "shell_stopped": true,
+    "workspace_lock_released": true
+  },
+  "mounted_readonly_dmg": {
+    "nested_signature_valid": true,
+    "applications_link": true,
+    "frozen_backend_smoke_passed": true,
+    "unmounted_after_test": true
+  }
+}

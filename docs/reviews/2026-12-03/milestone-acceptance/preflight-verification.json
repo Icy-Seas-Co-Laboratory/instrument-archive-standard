@@ -1,0 +1,16 @@
+{
+  "SKQJ22": {
+    "saved_report_verified_with_final_profile_rules": true,
+    "configuration_sha256": "d51c345063f3345d2b8fb22c5a468caad073225748db8e4aeed729dc62f4e328",
+    "files": 653,
+    "records": 4789223,
+    "verification_seconds": 0.495
+  },
+  "SKQS22": {
+    "saved_report_verified_with_final_profile_rules": true,
+    "configuration_sha256": "efadcd654e3610d82574c5bf72e74c6d38e4f55f505c01085850c9bd878f7f02",
+    "files": 1292,
+    "records": 4852142,
+    "verification_seconds": 0.555
+  }
+}

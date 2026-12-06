@@ -1,0 +1,124 @@
+name: Desktop bundles
+
+on:
+  workflow_dispatch:
+    inputs:
+      signed_macos:
+        description: Sign and notarize macOS installers using configured Apple secrets
+        type: boolean
+        default: false
+  push:
+    tags: ["desktop-v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  bundle:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15
+            target: aarch64-apple-darwin
+            bundles: app,dmg
+          - os: macos-15-intel
+            target: x86_64-apple-darwin
+            bundles: app,dmg
+          - os: windows-2025
+            target: x86_64-pc-windows-msvc
+            bundles: nsis
+          - os: ubuntu-24.04
+            target: x86_64-unknown-linux-gnu
+            bundles: deb
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: explorer/package-lock.json
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements/desktop-build.txt
+      - name: Linux webview build dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev fonts-dejavu-core
+      - name: Pinned native Rust toolchain
+        run: |
+          rustup toolchain install 1.94.1 --profile minimal --component rustfmt --component clippy
+          rustup default 1.94.1
+      - name: Build dependencies
+        run: |
+          python -m pip install -c requirements/desktop-build.txt -e '.[desktop,test]'
+          npm --prefix explorer ci
+      - name: Frontend and Rust checks
+        run: |
+          npm --prefix explorer run check
+          npm --prefix explorer run lint
+          npm --prefix explorer run test
+          cargo fmt --manifest-path desktop/Cargo.toml -- --check
+          cargo test --locked --manifest-path desktop/Cargo.toml
+          cargo clippy --locked --manifest-path desktop/Cargo.toml --all-targets -- -D warnings
+      - name: Import macOS release identity
+        if: runner.os == 'macOS' && inputs.signed_macos
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: python scripts/ci_macos_signing.py import
+      - name: Build native installer
+        env:
+          # setup-python's interpreter matches the native runner architecture.
+          APPLE_SIGNING_IDENTITY: ${{ runner.os == 'macOS' && inputs.signed_macos && secrets.APPLE_SIGNING_IDENTITY || '' }}
+          APPLE_ID: ${{ runner.os == 'macOS' && inputs.signed_macos && secrets.APPLE_ID || '' }}
+          APPLE_PASSWORD: ${{ runner.os == 'macOS' && inputs.signed_macos && secrets.APPLE_PASSWORD || '' }}
+          APPLE_TEAM_ID: ${{ runner.os == 'macOS' && inputs.signed_macos && secrets.APPLE_TEAM_ID || '' }}
+          RUSTUP_TOOLCHAIN: "1.94.1"
+        run: npm --prefix explorer run desktop:build -- --ci --target '${{ matrix.target }}' --bundles '${{ matrix.bundles }}'
+      - name: Exercise frozen runtime without system Python or Node
+        run: |
+          if [[ "$RUNNER_OS" == "Windows" ]]; then
+            BACKEND=desktop/runtime/backend/tas-backend.exe
+          else
+            BACKEND=desktop/runtime/backend/tas-backend
+          fi
+          python scripts/smoke_desktop_backend.py "$BACKEND" --output .desktop-build/frozen-smoke
+      - name: Python desktop and recovery checks
+        run: |
+          EXTRA=()
+          # Windows symlink creation depends on runner privileges; the same
+          # source-alias and lock-link checks run on the macOS/Linux jobs.
+          if [[ "$RUNNER_OS" == "Windows" ]]; then EXTRA+=(-k 'not symlink and not symbolic_link'); fi
+          python -m pytest -q tests/test_desktop_artifacts.py tests/test_desktop_backend.py tests/test_explorer_launcher.py tests/test_import_service.py tests/test_publisher_conversion.py tests/test_analysis_engine.py tests/test_analysis_profiles.py tests/test_analysis_integration.py tests/test_query_indexing.py tests/test_streaming_series.py tests/test_explorer_opening.py tests/test_explorer_metadata.py "${EXTRA[@]}"
+      - name: Collect installers and checksums
+        env:
+          SIGNED_MACOS: ${{ runner.os == 'macOS' && inputs.signed_macos }}
+          APPLE_ID: ${{ runner.os == 'macOS' && inputs.signed_macos && secrets.APPLE_ID || '' }}
+          APPLE_PASSWORD: ${{ runner.os == 'macOS' && inputs.signed_macos && secrets.APPLE_PASSWORD || '' }}
+          APPLE_TEAM_ID: ${{ runner.os == 'macOS' && inputs.signed_macos && secrets.APPLE_TEAM_ID || '' }}
+        run: |
+          EXTRA=()
+          if [[ "$SIGNED_MACOS" == "true" ]]; then EXTRA+=(--notarize); fi
+          python scripts/collect_desktop_artifacts.py --target '${{ matrix.target }}' --output '.desktop-build/artifacts/${{ matrix.target }}' "${EXTRA[@]}"
+      - name: Remove temporary signing identity
+        if: always() && runner.os == 'macOS' && inputs.signed_macos
+        run: python scripts/ci_macos_signing.py cleanup
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: tas-explorer-${{ matrix.target }}
+          path: .desktop-build/artifacts/${{ matrix.target }}/
+          if-no-files-found: error
+          retention-days: 14

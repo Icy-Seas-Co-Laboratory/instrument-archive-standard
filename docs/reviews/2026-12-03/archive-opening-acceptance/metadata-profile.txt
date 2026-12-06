@@ -1,0 +1,28 @@
+         287808 function calls (268422 primitive calls) in 12.018 seconds
+
+   Ordered by: cumulative time
+   List reduced from 385 to 20 due to restriction <20>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000   12.018   12.018 /Users/tbkelly/Documents/GitHub/telemetry-archive-standard/src/icyseas_telemetry/explorer_queries.py:1031(_metadata)
+        1    0.000    0.000   11.999   11.999 /Users/tbkelly/Documents/GitHub/telemetry-archive-standard/src/icyseas_telemetry/explorer_queries.py:745(_aggregate_metadata)
+       20    0.000    0.000   11.956    0.598 /Users/tbkelly/Documents/GitHub/telemetry-archive-standard/.desktop-build/opening-diagnosis/benchmark_metadata.py:7(measured)
+       20    0.001    0.000   11.953    0.598 /Users/tbkelly/Documents/GitHub/telemetry-archive-standard/src/icyseas_telemetry/explorer_queries.py:629(_sqlite_segment_counts)
+      140   11.937    0.085   11.937    0.085 {method 'execute' of 'sqlite3.Connection' objects}
+        1    0.000    0.000    0.035    0.035 /Users/tbkelly/Documents/GitHub/telemetry-archive-standard/src/icyseas_telemetry/query.py:51(archive_info)
+        4    0.003    0.001    0.029    0.007 /Users/tbkelly/.local/share/uv/python/cpython-3.12.10-macos-aarch64-none/lib/python3.12/tomllib/_parser.py:69(loads)
+        2    0.000    0.000    0.026    0.013 /Users/tbkelly/Documents/GitHub/telemetry-archive-standard/src/icyseas_telemetry/query.py:63(_configurations)
+        3    0.000    0.000    0.025    0.008 /Users/tbkelly/Documents/GitHub/telemetry-archive-standard/src/icyseas_telemetry/query.py:47(config)
+        3    0.000    0.000    0.025    0.008 /Users/tbkelly/Documents/GitHub/telemetry-archive-standard/src/icyseas_telemetry/config.py:352(load_config)
+        3    0.000    0.000    0.024    0.008 /Users/tbkelly/Documents/GitHub/telemetry-archive-standard/src/icyseas_telemetry/config.py:356(parse_config)
+     3108    0.003    0.000    0.018    0.000 /Users/tbkelly/.local/share/uv/python/cpython-3.12.10-macos-aarch64-none/lib/python3.12/tomllib/_parser.py:323(key_value_rule)
+        1    0.000    0.000    0.018    0.018 /Users/tbkelly/Documents/GitHub/telemetry-archive-standard/src/icyseas_telemetry/query.py:55(instruments)
+    80/40    0.000    0.000    0.013    0.000 {built-in method builtins.next}
+       40    0.000    0.000    0.013    0.000 /Users/tbkelly/Documents/GitHub/telemetry-archive-standard/src/icyseas_telemetry/storage.py:197(segment_connection)
+       40    0.000    0.000    0.013    0.000 /Users/tbkelly/Documents/GitHub/telemetry-archive-standard/src/icyseas_telemetry/storage.py:81(connect_read)
+        3    0.000    0.000    0.013    0.004 /Users/tbkelly/Documents/GitHub/telemetry-archive-standard/src/icyseas_telemetry/storage.py:192(segment_paths)
+    40/20    0.000    0.000    0.011    0.001 /Users/tbkelly/.local/share/uv/python/cpython-3.12.10-macos-aarch64-none/lib/python3.12/contextlib.py:132(__enter__)
+     3108    0.001    0.000    0.011    0.000 /Users/tbkelly/.local/share/uv/python/cpython-3.12.10-macos-aarch64-none/lib/python3.12/tomllib/_parser.py:357(parse_key_value_pair)
+        2    0.000    0.000    0.009    0.005 /Users/tbkelly/Documents/GitHub/telemetry-archive-standard/src/icyseas_telemetry/explorer_queries.py:782(_metadata_fingerprint)
+
+

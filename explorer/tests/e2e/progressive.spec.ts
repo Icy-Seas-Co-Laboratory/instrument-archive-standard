@@ -42,14 +42,14 @@ test('renders each completed channel and updates selection without refetching or
     const aborted: string[] = [];
     Object.assign(window, { queryAborts: aborted });
     window.fetch = (input, init) => {
-      if (String(input).endsWith('/query') && typeof init?.body === 'string') {
+      if (String(input).endsWith('/query/start') && typeof init?.body === 'string') {
         const channel = JSON.parse(init.body).channels[0];
         init.signal?.addEventListener('abort', () => aborted.push(channel));
       }
       return fetch(input, init);
     };
   });
-  await page.route('**/api/tas/archives/*/query', async (route) => {
+  await page.route('**/api/tas/archives/*/query/start', async (route) => {
     const query = route.request().postDataJSON();
     expect(query.channels).toHaveLength(1);
     const channel: string = query.channels[0];
@@ -111,7 +111,7 @@ test('ignores an old range result even when its transport ignores cancellation',
     window.fetch = (input, init) => {
       if (
         !ignoredOnce &&
-        String(input).endsWith('/query') &&
+        String(input).endsWith('/query/start') &&
         typeof init?.body === 'string' &&
         JSON.parse(init.body).channels[0] === 'ctd.01.temperature'
       ) {
@@ -122,7 +122,7 @@ test('ignores an old range result even when its transport ignores cancellation',
       return fetch(input, init);
     };
   });
-  await page.route('**/api/tas/archives/*/query', async (route) => {
+  await page.route('**/api/tas/archives/*/query/start', async (route) => {
     const query = route.request().postDataJSON();
     const response = await route.fetch();
     if (query.channels[0] === temperature && !delayedOnce) {
@@ -133,7 +133,7 @@ test('ignores an old range result even when its transport ignores cancellation',
   });
   const oldResponse = page.waitForResponse(
     (response) =>
-      response.url().endsWith('/query') &&
+      response.url().endsWith('/query/start') &&
       response.request().postDataJSON().channels[0] === temperature &&
       Date.parse(response.request().postDataJSON().start) === Date.UTC(2026, 0, 2)
   );
@@ -168,7 +168,7 @@ test('keeps successful plots available and retries only a failed channel', async
 }) => {
   const archive = await demo(request);
   const counts = new Map<string, number>();
-  await page.route('**/api/tas/archives/*/query', async (route) => {
+  await page.route('**/api/tas/archives/*/query/start', async (route) => {
     const channel: string = route.request().postDataJSON().channels[0];
     const count = (counts.get(channel) ?? 0) + 1;
     counts.set(channel, count);

@@ -34,6 +34,15 @@ export interface Candidates {
   sources: Candidate[];
   truncated: boolean;
 }
+export interface Workspace {
+  cancelled?: boolean;
+  archive_root: string;
+  import_root: string;
+  state_root: string;
+  local_launcher: boolean;
+  can_choose_folders: boolean;
+  can_change_roots: boolean;
+}
 export interface Channel {
   key: string;
   units: string | null;
@@ -65,10 +74,16 @@ export interface Instrument {
 export interface Coverage {
   start_ns: Nanoseconds | null;
   end_ns: Nanoseconds | null;
-  count: number;
+  count: number | null;
+  untimed_count?: number | null;
+  coverage_status?: 'estimated' | 'exact';
+  status?: 'estimated' | 'exact' | 'unknown';
   [key: string]: unknown;
 }
 export interface Metadata {
+  metadata_detail?: 'overview' | 'full';
+  coverage_status?: 'estimated' | 'exact' | 'unknown';
+  coverage_message?: string;
   qc_source?: string;
   archive: Record<string, unknown>;
   instruments: Instrument[];
@@ -90,7 +105,53 @@ export interface ProcessingPolicy {
   interpolation: Channel['interpolation'];
   qc_source: 'dynamic' | 'archived' | 'unknown';
 }
+export interface ManualFlagRecord {
+  id: string;
+  start_ns: Nanoseconds;
+  end_ns: Nanoseconds;
+  channels: string[];
+  flag: 3 | 4;
+  reason: string;
+  reviewer: string | null;
+  created_at: string;
+  updated_at: string;
+  active: boolean;
+}
+export interface ManualFlagSnapshot {
+  revision: string;
+  flags: ManualFlagRecord[];
+}
+export interface ManualFlagInput {
+  start: string;
+  end: string;
+  channels: string[];
+  flag: 3 | 4;
+  reason: string;
+  reviewer?: string | null;
+  expected_revision: string;
+}
+export interface ManualFlagHistory {
+  revision: string;
+  previous_revision: string;
+  operation: 'create' | 'revise' | 'retract';
+  at: string;
+  reviewer: string | null;
+  reason: string;
+  before: ManualFlagRecord | null;
+  after: ManualFlagRecord;
+}
 export interface Observation {
+  manual_qc?: 3 | 4 | null;
+  manual_flags?: ManualFlagRecord[];
+  source_manual_flags?: ManualFlagRecord[];
+  original_qc?: QCFlag | null;
+  original_qc_results?: unknown;
+  analysis_profile_digest?: string;
+  source_qc?: QCFlag | null;
+  source_qc_results?: unknown;
+  output_qc?: QCFlag | null;
+  output_qc_results?: Record<string, unknown>;
+  analysis_context?: Record<string, unknown>;
   value_encoding?: 'decimal_integer';
   native_value_encoding?: 'decimal_integer';
   processing_policy?: ProcessingPolicy;
@@ -107,7 +168,7 @@ export interface Observation {
   qc: QCFlag | null;
   qc_results?: Record<string, unknown>;
   qc_evaluation_state?: string;
-  status?: 'observed' | 'interpolated' | 'held' | 'stale' | 'unavailable';
+  status?: 'observed' | 'interpolated' | 'aggregated' | 'held' | 'stale' | 'unavailable';
   method?: string;
   reason?: string | null;
   age_seconds?: number | null;
@@ -123,7 +184,10 @@ export interface Observation {
   [key: string]: unknown;
 }
 export interface ChannelSeries {
+  manual_flags_revision?: string;
+  manual_flags?: ManualFlagRecord[];
   channel: string;
+  display_name?: string | null;
   units: string | null;
   rows: Observation[];
   total_points: number;
@@ -133,12 +197,18 @@ export interface ChannelSeries {
   gaps_omitted?: number;
 }
 export interface QueryResponse {
+  manual_flags_revision?: string;
+  manual_flags?: ManualFlagRecord[];
+  analysis_profile_digest?: string | null;
+  analysis_profile?: AnalysisProfile | null;
   mode: QueryMode;
   series: ChannelSeries[];
   max_points: number;
 }
 export type QueryMode = 'native' | 'at' | 'series' | 'latest';
 export interface QueryRequest {
+  manual_flags_revision?: string;
+  analysis?: AnalysisProfile | null;
   channels: string[];
   start?: string;
   end?: string;
@@ -146,6 +216,84 @@ export interface QueryRequest {
   timestamp?: string;
   step_seconds?: number;
   max_points?: number;
+}
+export interface AnalysisSmoothing {
+  method: 'none' | 'mean' | 'median' | 'lowpass';
+  window_seconds?: number | null;
+  alignment?: 'centered' | 'trailing';
+  min_samples?: number;
+  max_gap_seconds?: number | null;
+  time_constant_seconds?: number | null;
+  warmup_seconds?: number | null;
+}
+export interface AnalysisInterpolation {
+  method: 'none' | 'nearest' | 'previous' | 'linear' | 'circular_linear';
+  max_gap_seconds?: number | null;
+  max_distance_seconds?: number | null;
+  max_age_seconds?: number | null;
+  allowed_qc_flags?: QCFlag[];
+  period?: number;
+}
+export interface AnalysisFlags {
+  status?: 'configured' | 'not_evaluated';
+  gross_range?: { fail: [number, number]; suspect?: [number, number] | null } | null;
+  rate_of_change?: { fail: number; suspect?: number | null } | null;
+  flatline?: { window: number; tolerance: number; flag: 3 | 4 } | null;
+}
+export interface ChannelAnalysis {
+  aggregation?: {
+    method: 'mean' | 'median' | 'min' | 'max';
+    window_seconds: number;
+    alignment?: 'centered' | 'trailing';
+    min_samples?: number;
+  } | null;
+  display_name?: string | null;
+  output_units?: string | null;
+  scale?: number;
+  offset?: number;
+  input_qc_flags?: QCFlag[];
+  smoothing?: AnalysisSmoothing;
+  interpolation?: AnalysisInterpolation | null;
+  flags?: AnalysisFlags | null;
+}
+export interface AnalysisProfile {
+  schema_version: 1;
+  name: string;
+  description: string;
+  channels: Record<string, ChannelAnalysis>;
+}
+export interface AnalysisProfileRevision {
+  id: string;
+  revision: string;
+  created_at: string;
+  profile: AnalysisProfile;
+}
+export interface PlotJob {
+  processed_source_points?: number;
+  job_id: string;
+  status: 'queued' | 'running' | 'completed' | 'failed' | 'cancelled';
+  phase?: string;
+  processed_points: number;
+  total_points?: number;
+  result?: QueryResponse;
+  error?: string;
+}
+export interface ObservationPage {
+  channel: string;
+  rows: Observation[];
+  next_cursor: string | null;
+  has_more: boolean;
+  page_size: number;
+}
+export interface ExportJob {
+  manifest_url?: string;
+  processed_source_points?: number;
+  job_id: string;
+  status: 'queued' | 'running' | 'complete' | 'cancelled' | 'failed';
+  phase?: string;
+  processed_points: number;
+  error?: string;
+  download_url?: string;
 }
 export interface ImportJob {
   id: string;
@@ -161,6 +309,27 @@ export interface ImportJob {
   sources: { path: string; stream: string; status: string; record_count: number }[];
   created_at: string;
   updated_at: string;
+  phase?: string;
+  provisional_record_count?: number;
+  import_result?: {
+    parsed_records?: number;
+    rejected_records?: number;
+    invalid_fields?: number;
+    missing_fields?: number;
+  };
+  reconciliation?: { passed: boolean; records?: number; samples?: number } | null;
+  scientific_acceptance?: string;
+  gps_correction_applied?: boolean;
+}
+export interface PublisherPreflight {
+  id: string;
+  path: string;
+  ready: boolean;
+  errors: string[];
+  warnings: string[];
+  totals: Record<string, number>;
+  clock: Record<string, unknown>;
+  files: Record<string, unknown>[];
 }
 export interface RecordPreview {
   native_payload: string;

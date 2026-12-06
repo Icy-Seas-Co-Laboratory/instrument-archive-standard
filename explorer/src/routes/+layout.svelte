@@ -16,7 +16,7 @@
     ></a
   >
   <nav aria-label="Main navigation">
-    <a href="/">Archives</a><a href="/ingestion">Ingestion</a><span class="muted"
+    <a href="/">Archives</a><a href="/ingestion">Ingestion</a><a href="/help">Help</a><span class="muted"
       >STANDARD v0.2</span
     >
   </nav>

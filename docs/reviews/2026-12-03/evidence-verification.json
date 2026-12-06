@@ -1,0 +1,12 @@
+{
+  "offset_csv_rows_checked": 198277,
+  "counts": {
+    "unreviewed_pair": 184543,
+    "frozen_reference": 13734
+  },
+  "exact_sign_and_modulo_day_formula_all_rows": true,
+  "frozen_run_status_all_rows": true,
+  "helper_checks": "midnight wrap in both directions, nanosecond fractional precision, invalid time rejection",
+  "reproduction_scripts_smoke_test": "all four passed against isolated real-record fixtures",
+  "source_files_modified": false
+}

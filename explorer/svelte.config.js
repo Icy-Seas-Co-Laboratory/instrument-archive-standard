@@ -1,3 +1,16 @@
-import adapter from '@sveltejs/adapter-node';
+import nodeAdapter from '@sveltejs/adapter-node';
+import staticAdapter from '@sveltejs/adapter-static';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
-export default { preprocess: vitePreprocess(), kit: { adapter: adapter() } };
+
+// The local Python application serves the client and API from one origin.
+// The existing Node adapter remains available for development/deployments.
+const local = process.env.TAS_LOCAL_BUILD === '1';
+export default {
+  preprocess: vitePreprocess(),
+  kit: {
+    adapter: local
+      ? staticAdapter({ pages: 'site', assets: 'site', fallback: 'index.html' })
+      : nodeAdapter(),
+    ...(local ? { prerender: { entries: [] } } : {})
+  }
+};

@@ -1478,3 +1478,13 @@ td.mono {
     max-width: 100%;
   }
 }
+
+/* Shared setup overview stays compact even with many log types. */
+.source-type-overview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: .5rem;
+  max-height: 16rem;
+  overflow-y: auto;
+}
+.source-type-overview .button { text-align: left; white-space: normal; overflow-wrap: anywhere; min-width: 0; }

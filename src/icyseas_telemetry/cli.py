@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import sqlite3
 import sys
+import tempfile
 from typing import Any
 
 from .archive import Archive
@@ -47,6 +48,29 @@ def parser() -> argparse.ArgumentParser:
     ingest.add_argument("--stream", required=True)
     ingest.add_argument("--retain-original", action="store_true")
     ingest.add_argument("--sidecar", type=Path, help="CSV columns ordinal,event_time; ordinals are 1-based")
+    ingest.add_argument("--batch-size", type=int, default=1000, help="Maximum acquisition records per commit (default: 1000)")
+    publishers = commands.add_parser("publishers", help="Preflight, build, resume and reconcile publisher-log archives")
+    publisher_commands = publishers.add_subparsers(dest="publisher_command", required=True)
+    preflight = publisher_commands.add_parser("preflight", help="Scan every source file and telemetry row before import")
+    preflight.add_argument("source", type=Path)
+    preflight.add_argument("--output", type=Path, help="Save the complete JSON report outside the source tree")
+    build = publisher_commands.add_parser("build", help="Build a compact archive and verify it against the originals")
+    build.add_argument("source", type=Path)
+    build.add_argument("--output", required=True, type=Path, help="Assessment directory containing archive and verification evidence")
+    build.add_argument("--preflight", type=Path, help="Use a saved preflight report; source bindings are rechecked")
+    build.add_argument("--resume", action="store_true", help="Continue a matching interrupted import from durable records")
+    build.add_argument("--batch-size", type=int, default=1000)
+    for command in (preflight, build):
+        command.add_argument("--time-reference", choices=["unresolved", "labview-system", "labview-utc"], default=None,
+                             help="labview-system converts the 1904 epoch to system time without GPS correction; default unresolved")
+        command.add_argument("--retain-only", action="append", default=[], metavar="RELATIVE_PATH",
+                             help="Explicitly preserve an unresolved file without interpreting it as telemetry")
+    status = publisher_commands.add_parser("status", help="Read persisted import and verification state")
+    status.add_argument("output", type=Path)
+    reconcile = publisher_commands.add_parser("reconcile", help="Compare all records and observations with their sources")
+    reconcile.add_argument("source", type=Path)
+    reconcile.add_argument("output", type=Path)
+    reconcile.add_argument("--archive", type=Path, help="Compare a separate SQLite or Parquet snapshot using the same source evidence")
     append = commands.add_parser("append", help="Append JSONL record envelopes from stdin or a file")
     append.add_argument("archive", type=Path)
     append.add_argument("--input", type=Path)
@@ -77,14 +101,70 @@ def parser() -> argparse.ArgumentParser:
     explorer.add_argument("--state-root", type=Path, required=True)
     explorer.add_argument("--host", default="127.0.0.1")
     explorer.add_argument("--port", type=int, default=8008)
+    launch = commands.add_parser("open", help="Open TAS Explorer in your browser with one local service")
+    launch.add_argument("--workspace", type=Path, help="Workspace folder (default: ~/Documents/TAS Explorer)")
+    launch.add_argument("--archive-root", type=Path, help="Folder containing existing archives; remembered for next launch")
+    launch.add_argument("--import-root", type=Path, help="Folder containing source data; remembered for next launch")
+    launch.add_argument("--port", type=int, help="Local browser port (default: 5573, or a free port if occupied; 0 chooses a free port)")
+    launch.add_argument("--no-browser", action="store_true", help="Print the local address without opening a browser")
     demo = commands.add_parser("demo", help="Create and seal deterministic synthetic ISIIS-DPI data")
     demo.add_argument("--output", required=True, type=Path)
     return result
 
 
+def _publishers(args: argparse.Namespace) -> int:
+    from .publisher_preflight import preflight_publishers
+    from .publisher_conversion import build_publishers, publisher_status, reconcile_publishers
+
+    # Match the source reader's normalization before checking output containment,
+    # including quoted home paths that the shell has not expanded.
+    for name in ("source", "output", "preflight", "archive"):
+        value = getattr(args, name, None)
+        if value is not None:
+            setattr(args, name, value.expanduser())
+    if args.publisher_command == "preflight":
+        reference = args.time_reference or "unresolved"
+        value = preflight_publishers(args.source, time_reference=reference, retain_only=args.retain_only)
+        if args.output is not None:
+            source, output = args.source.resolve(), args.output.resolve()
+            if output == source or source in output.parents:
+                raise ValueError("Preflight report must be outside the read-only source tree")
+            output.parent.mkdir(parents=True, exist_ok=True)
+            with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=output.parent,
+                                             prefix=output.name + ".", suffix=".tmp", delete=False) as file:
+                temporary = Path(file.name)
+                file.write(_json(value) + "\n")
+            try:
+                temporary.replace(output)
+            finally:
+                temporary.unlink(missing_ok=True)
+        success = value["ready"]
+    elif args.publisher_command == "build":
+        reference = args.time_reference
+        report = json.loads(args.preflight.read_text()) if args.preflight is not None else None
+        value = build_publishers(args.source, args.output, time_reference=reference,
+                                 resume=args.resume, batch_size=args.batch_size,
+                                 retain_only=args.retain_only, preflight=report)
+        success = value.get("status") == "complete"
+    elif args.publisher_command == "status":
+        value = publisher_status(args.output)
+        success = value.get("status") not in {"failed", "blocked"}
+    else:
+        value = reconcile_publishers(args.source, args.output, archive_root=args.archive)
+        success = value["passed"]
+    print(_json(value))
+    return 0 if success else 1
+
+
 def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
     try:
+        if args.command == "publishers":
+            return _publishers(args)
+        if args.command == "open":
+            from .explorer_launcher import launch_explorer
+            return launch_explorer(workspace=args.workspace, archive_root=args.archive_root,
+                                   import_root=args.import_root, port=args.port, browser=not args.no_browser)
         if args.command == "explorer":
             import uvicorn
             from .explorer_management import create_explorer_app
@@ -108,7 +188,8 @@ def main(argv: list[str] | None = None) -> int:
                 compression_level=args.compression_level)
         elif args.command == "ingest":
             with archive.writer() as writer:
-                value = writer.ingest(args.stream, args.source, retain_original=args.retain_original, sidecar=args.sidecar)
+                value = writer.ingest(args.stream, args.source, retain_original=args.retain_original,
+                                      sidecar=args.sidecar, batch_size=args.batch_size)
         elif args.command == "append":
             file = args.input.open() if args.input else sys.stdin
             count = 0

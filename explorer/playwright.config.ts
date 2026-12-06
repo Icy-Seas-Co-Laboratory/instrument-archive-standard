@@ -1,6 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const production = process.env.TAS_E2E_PRODUCTION === '1';
+const local = process.env.TAS_E2E_LOCAL === '1';
 
 export default defineConfig({
   testDir: './tests/e2e',
@@ -15,7 +16,12 @@ export default defineConfig({
     screenshot: 'only-on-failure',
     ...devices['Desktop Chrome']
   },
-  webServer: [
+  webServer: local ? [{
+    command: '../.venv/bin/python scripts/prepare-e2e.py && ../.venv/bin/tas open --workspace .e2e/local-workspace --archive-root .e2e/archives --import-root .e2e/imports --port 5174 --no-browser',
+    url: 'http://127.0.0.1:5174/api/tas/workspace/health',
+    reuseExistingServer: false,
+    timeout: 120_000
+  }] : [
     {
       command:
         '../.venv/bin/python scripts/prepare-e2e.py && ../.venv/bin/tas explorer --archive-root .e2e/archives --import-root .e2e/imports --state-root .e2e/state --host 127.0.0.1 --port 8011',

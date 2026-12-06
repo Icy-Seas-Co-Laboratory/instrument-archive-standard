@@ -1,0 +1,4703 @@
+{
+  "SKQJ22": {
+    "residual_sign": "computer minus GPS time-of-day, wrapped into [-12h,12h); GPS supplies no date",
+    "bin_seconds": 600,
+    "residual_bucket_ms": 1,
+    "files": [
+      {
+        "file": "GPS Publisher-2022-07-11 18-44-50.483.csv",
+        "rows": 0,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": null,
+        "last": null,
+        "median_residual_ms_bucket": null
+      },
+      {
+        "file": "GPS Publisher-2022-07-11 18-45-21.480.csv",
+        "rows": 0,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": null,
+        "last": null,
+        "median_residual_ms_bucket": null
+      },
+      {
+        "file": "GPS Publisher-2022-07-11 18-50-06.207.csv",
+        "rows": 0,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": null,
+        "last": null,
+        "median_residual_ms_bucket": null
+      },
+      {
+        "file": "GPS Publisher-2022-07-11 21-01-43.904.csv",
+        "rows": 1394,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-07-12T05:01:44.664751050Z",
+          "source_timestamp": "3740446904.66475105",
+          "gps_time_of_day": "050143.47",
+          "residual_ns": 1194751050
+        },
+        "last": {
+          "line": 1395,
+          "computer_time": "2022-07-12T05:24:57.673161030Z",
+          "source_timestamp": "3740448297.67316103",
+          "gps_time_of_day": "052456.47",
+          "residual_ns": 1203161030
+        },
+        "median_residual_ms_bucket": 1199
+      },
+      {
+        "file": "GPS Publisher-2022-07-11 23-52-53.003.csv",
+        "rows": 6145,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-07-12T07:52:53.722699160Z",
+          "source_timestamp": "3740457173.72269916",
+          "gps_time_of_day": "075252.47",
+          "residual_ns": 1252699160
+        },
+        "last": {
+          "line": 6146,
+          "computer_time": "2022-07-12T09:35:17.755723000Z",
+          "source_timestamp": "3740463317.755723",
+          "gps_time_of_day": "093516.47",
+          "residual_ns": 1285723000
+        },
+        "median_residual_ms_bucket": 1269
+      },
+      {
+        "file": "GPS Publisher-2022-07-12 01-35-17.781.csv",
+        "rows": 6185,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-07-12T09:35:18.754837040Z",
+          "source_timestamp": "3740463318.75483704",
+          "gps_time_of_day": "093517.47",
+          "residual_ns": 1284837040
+        },
+        "last": {
+          "line": 6186,
+          "computer_time": "2022-07-12T11:18:22.787117960Z",
+          "source_timestamp": "3740469502.78711796",
+          "gps_time_of_day": "111821.47",
+          "residual_ns": 1317117960
+        },
+        "median_residual_ms_bucket": 1301
+      },
+      {
+        "file": "GPS Publisher-2022-07-12 03-18-22.823.csv",
+        "rows": 5239,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-07-12T11:18:23.787415030Z",
+          "source_timestamp": "3740469503.78741503",
+          "gps_time_of_day": "111822.47",
+          "residual_ns": 1317415030
+        },
+        "last": {
+          "line": 5240,
+          "computer_time": "2022-07-12T12:45:41.814920900Z",
+          "source_timestamp": "3740474741.8149209",
+          "gps_time_of_day": "124540.47",
+          "residual_ns": 1344920900
+        },
+        "median_residual_ms_bucket": 1331
+      },
+      {
+        "file": "GPS Publisher-2022-07-12 04-47-37.346.csv",
+        "rows": 3696,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-07-12T12:47:38.815670970Z",
+          "source_timestamp": "3740474858.81567097",
+          "gps_time_of_day": "124737.47",
+          "residual_ns": 1345670970
+        },
+        "last": {
+          "line": 3697,
+          "computer_time": "2022-07-12T13:49:13.835095880Z",
+          "source_timestamp": "3740478553.83509588",
+          "gps_time_of_day": "134912.47",
+          "residual_ns": 1365095880
+        },
+        "median_residual_ms_bucket": 1355
+      },
+      {
+        "file": "GPS Publisher-2022-07-12 18-23-49.882.csv",
+        "rows": 6030,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-07-13T02:23:51.136123180Z",
+          "source_timestamp": "3740523831.13612318",
+          "gps_time_of_day": "022349.47",
+          "residual_ns": 1666123180
+        },
+        "last": {
+          "line": 6031,
+          "computer_time": "2022-07-13T04:04:20.173972130Z",
+          "source_timestamp": "3740529860.17397213",
+          "gps_time_of_day": "040418.47",
+          "residual_ns": 1703972130
+        },
+        "median_residual_ms_bucket": 1685
+      },
+      {
+        "file": "GPS Publisher-2022-07-12 20-04-20.187.csv",
+        "rows": 6053,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-07-13T04:04:21.174065110Z",
+          "source_timestamp": "3740529861.17406511",
+          "gps_time_of_day": "040419.47",
+          "residual_ns": 1704065110
+        },
+        "last": {
+          "line": 6054,
+          "computer_time": "2022-07-13T05:45:13.211390020Z",
+          "source_timestamp": "3740535913.21139002",
+          "gps_time_of_day": "054511.47",
+          "residual_ns": 1741390020
+        },
+        "median_residual_ms_bucket": 1722
+      },
+      {
+        "file": "GPS Publisher-2022-07-12 21-45-13.243.csv",
+        "rows": 6162,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-07-13T05:45:14.211553100Z",
+          "source_timestamp": "3740535914.2115531",
+          "gps_time_of_day": "054512.47",
+          "residual_ns": 1741553100
+        },
+        "last": {
+          "line": 6163,
+          "computer_time": "2022-07-13T07:27:55.250459190Z",
+          "source_timestamp": "3740542075.25045919",
+          "gps_time_of_day": "072753.47",
+          "residual_ns": 1780459190
+        },
+        "median_residual_ms_bucket": 1760
+      },
+      {
+        "file": "GPS Publisher-2022-07-12 23-27-55.278.csv",
+        "rows": 6218,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-07-13T07:27:56.249682900Z",
+          "source_timestamp": "3740542076.2496829",
+          "gps_time_of_day": "072754.47",
+          "residual_ns": 1779682900
+        },
+        "last": {
+          "line": 6219,
+          "computer_time": "2022-07-13T09:11:33.289697170Z",
+          "source_timestamp": "3740548293.28969717",
+          "gps_time_of_day": "091131.47",
+          "residual_ns": 1819697170
+        },
+        "median_residual_ms_bucket": 1799
+      },
+      {
+        "file": "GPS Publisher-2022-07-13 01-11-33.302.csv",
+        "rows": 6111,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-07-13T09:11:34.289824960Z",
+          "source_timestamp": "3740548294.28982496",
+          "gps_time_of_day": "091132.47",
+          "residual_ns": 1819824960
+        },
+        "last": {
+          "line": 6112,
+          "computer_time": "2022-07-13T10:53:24.328946110Z",
+          "source_timestamp": "3740554404.32894611",
+          "gps_time_of_day": "105322.47",
+          "residual_ns": 1858946110
+        },
+        "median_residual_ms_bucket": 1839
+      },
+      {
+        "file": "GPS Publisher-2022-07-13 02-53-24.356.csv",
+        "rows": 1426,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-07-13T10:53:25.328501220Z",
+          "source_timestamp": "3740554405.32850122",
+          "gps_time_of_day": "105323.47",
+          "residual_ns": 1858501220
+        },
+        "last": {
+          "line": 1427,
+          "computer_time": "2022-07-13T11:17:10.337172980Z",
+          "source_timestamp": "3740555830.33717298",
+          "gps_time_of_day": "111708.47",
+          "residual_ns": 1867172980
+        },
+        "median_residual_ms_bucket": 1863
+      },
+      {
+        "file": "GPS Publisher-2022-07-13 17-54-20.939.csv",
+        "rows": 61,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-07-14T01:54:21.741620060Z",
+          "source_timestamp": "3740608461.74162006",
+          "gps_time_of_day": "015421.47",
+          "residual_ns": 271620060
+        },
+        "last": {
+          "line": 62,
+          "computer_time": "2022-07-14T01:55:21.742150780Z",
+          "source_timestamp": "3740608521.74215078",
+          "gps_time_of_day": "015521.47",
+          "residual_ns": 272150780
+        },
+        "median_residual_ms_bucket": 271
+      },
+      {
+        "file": "GPS Publisher-2022-07-13 19-46-12.429.csv",
+        "rows": 6079,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-07-14T03:46:13.787488940Z",
+          "source_timestamp": "3740615173.78748894",
+          "gps_time_of_day": "034613.47",
+          "residual_ns": 317488940
+        },
+        "last": {
+          "line": 6080,
+          "computer_time": "2022-07-14T05:27:31.827052120Z",
+          "source_timestamp": "3740621251.82705212",
+          "gps_time_of_day": "052731.47",
+          "residual_ns": 357052120
+        },
+        "median_residual_ms_bucket": 337
+      },
+      {
+        "file": "GPS Publisher-2022-07-13 21-27-31.847.csv",
+        "rows": 6076,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-07-14T05:27:32.827332970Z",
+          "source_timestamp": "3740621252.82733297",
+          "gps_time_of_day": "052732.47",
+          "residual_ns": 357332970
+        },
+        "last": {
+          "line": 6077,
+          "computer_time": "2022-07-14T07:08:47.865755080Z",
+          "source_timestamp": "3740627327.86575508",
+          "gps_time_of_day": "070847.47",
+          "residual_ns": 395755080
+        },
+        "median_residual_ms_bucket": 376
+      },
+      {
+        "file": "GPS Publisher-2022-07-13 23-08-47.890.csv",
+        "rows": 6318,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-07-14T07:08:48.865573880Z",
+          "source_timestamp": "3740627328.86557388",
+          "gps_time_of_day": "070848.47",
+          "residual_ns": 395573880
+        },
+        "last": {
+          "line": 6319,
+          "computer_time": "2022-07-14T08:54:05.905742170Z",
+          "source_timestamp": "3740633645.90574217",
+          "gps_time_of_day": "085405.47",
+          "residual_ns": 435742170
+        },
+        "median_residual_ms_bucket": 415
+      },
+      {
+        "file": "GPS Publisher-2022-07-14 00-54-05.924.csv",
+        "rows": 6104,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-07-14T08:54:06.906138900Z",
+          "source_timestamp": "3740633646.9061389",
+          "gps_time_of_day": "085406.47",
+          "residual_ns": 436138900
+        },
+        "last": {
+          "line": 6105,
+          "computer_time": "2022-07-14T10:35:49.943867210Z",
+          "source_timestamp": "3740639749.94386721",
+          "gps_time_of_day": "103549.47",
+          "residual_ns": 473867210
+        },
+        "median_residual_ms_bucket": 454
+      },
+      {
+        "file": "GPS Publisher-2022-07-14 02-35-49.970.csv",
+        "rows": 6064,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-07-14T10:35:50.944262980Z",
+          "source_timestamp": "3740639750.94426298",
+          "gps_time_of_day": "103550.47",
+          "residual_ns": 474262980
+        },
+        "last": {
+          "line": 6065,
+          "computer_time": "2022-07-14T12:16:53.981733800Z",
+          "source_timestamp": "3740645813.9817338",
+          "gps_time_of_day": "121653.47",
+          "residual_ns": 511733800
+        },
+        "median_residual_ms_bucket": 493
+      },
+      {
+        "file": "GPS Publisher-2022-07-14 04-16-54.003.csv",
+        "rows": 6209,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-07-14T12:16:54.982130050Z",
+          "source_timestamp": "3740645814.98213005",
+          "gps_time_of_day": "121654.47",
+          "residual_ns": 512130050
+        },
+        "last": {
+          "line": 6210,
+          "computer_time": "2022-07-14T14:00:23.021543020Z",
+          "source_timestamp": "3740652023.02154302",
+          "gps_time_of_day": "140022.47",
+          "residual_ns": 551543020
+        },
+        "median_residual_ms_bucket": 531
+      },
+      {
+        "file": "GPS Publisher-2022-07-14 06-00-23.043.csv",
+        "rows": 5311,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-07-14T14:00:24.020940780Z",
+          "source_timestamp": "3740652024.02094078",
+          "gps_time_of_day": "140023.47",
+          "residual_ns": 550940780
+        },
+        "last": {
+          "line": 5312,
+          "computer_time": "2022-07-14T15:28:54.055391790Z",
+          "source_timestamp": "3740657334.05539179",
+          "gps_time_of_day": "152853.47",
+          "residual_ns": 585391790
+        },
+        "median_residual_ms_bucket": 568
+      }
+    ],
+    "ten_minute_bins": [
+      {
+        "computer_time_bin_start": "2022-07-12T05:00:00.000000000Z",
+        "rows": 496,
+        "median_residual_ms_bucket": 1196,
+        "min_residual_ms_bucket": 1194,
+        "max_residual_ms_bucket": 1198,
+        "fix_quality": {
+          "2": 496
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-12T05:10:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1199,
+        "min_residual_ms_bucket": 1197,
+        "max_residual_ms_bucket": 1201,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-12T05:20:00.000000000Z",
+        "rows": 298,
+        "median_residual_ms_bucket": 1202,
+        "min_residual_ms_bucket": 1200,
+        "max_residual_ms_bucket": 1204,
+        "fix_quality": {
+          "2": 298
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-12T07:50:00.000000000Z",
+        "rows": 427,
+        "median_residual_ms_bucket": 1253,
+        "min_residual_ms_bucket": 1252,
+        "max_residual_ms_bucket": 1255,
+        "fix_quality": {
+          "2": 427
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-12T08:00:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1256,
+        "min_residual_ms_bucket": 1254,
+        "max_residual_ms_bucket": 1258,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-12T08:10:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1260,
+        "min_residual_ms_bucket": 1257,
+        "max_residual_ms_bucket": 1262,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-12T08:20:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1263,
+        "min_residual_ms_bucket": 1261,
+        "max_residual_ms_bucket": 1267,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-12T08:30:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1266,
+        "min_residual_ms_bucket": 1264,
+        "max_residual_ms_bucket": 1268,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-12T08:40:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1269,
+        "min_residual_ms_bucket": 1267,
+        "max_residual_ms_bucket": 1272,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-12T08:50:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1272,
+        "min_residual_ms_bucket": 1270,
+        "max_residual_ms_bucket": 1274,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-12T09:00:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1275,
+        "min_residual_ms_bucket": 1273,
+        "max_residual_ms_bucket": 1278,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-12T09:10:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1278,
+        "min_residual_ms_bucket": 1277,
+        "max_residual_ms_bucket": 1280,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-12T09:20:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1282,
+        "min_residual_ms_bucket": 1280,
+        "max_residual_ms_bucket": 1284,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-12T09:30:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1285,
+        "min_residual_ms_bucket": 1283,
+        "max_residual_ms_bucket": 1287,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-12T09:40:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1288,
+        "min_residual_ms_bucket": 1286,
+        "max_residual_ms_bucket": 1291,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-12T09:50:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1291,
+        "min_residual_ms_bucket": 1289,
+        "max_residual_ms_bucket": 1293,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-12T10:00:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1294,
+        "min_residual_ms_bucket": 1292,
+        "max_residual_ms_bucket": 1296,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-12T10:10:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1297,
+        "min_residual_ms_bucket": 1295,
+        "max_residual_ms_bucket": 1303,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-12T10:20:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1300,
+        "min_residual_ms_bucket": 1298,
+        "max_residual_ms_bucket": 1302,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-12T10:30:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1303,
+        "min_residual_ms_bucket": 1302,
+        "max_residual_ms_bucket": 1306,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-12T10:40:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1307,
+        "min_residual_ms_bucket": 1305,
+        "max_residual_ms_bucket": 1309,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-12T10:50:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1310,
+        "min_residual_ms_bucket": 1308,
+        "max_residual_ms_bucket": 1312,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-12T11:00:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1313,
+        "min_residual_ms_bucket": 1311,
+        "max_residual_ms_bucket": 1315,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-12T11:10:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1316,
+        "min_residual_ms_bucket": 1314,
+        "max_residual_ms_bucket": 1319,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-12T11:20:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1319,
+        "min_residual_ms_bucket": 1317,
+        "max_residual_ms_bucket": 1323,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-12T11:30:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1322,
+        "min_residual_ms_bucket": 1320,
+        "max_residual_ms_bucket": 1327,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-12T11:40:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1325,
+        "min_residual_ms_bucket": 1323,
+        "max_residual_ms_bucket": 1328,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-12T11:50:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1328,
+        "min_residual_ms_bucket": 1326,
+        "max_residual_ms_bucket": 1330,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-12T12:00:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1332,
+        "min_residual_ms_bucket": 1330,
+        "max_residual_ms_bucket": 1336,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-12T12:10:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1335,
+        "min_residual_ms_bucket": 1333,
+        "max_residual_ms_bucket": 1338,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-12T12:20:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1338,
+        "min_residual_ms_bucket": 1336,
+        "max_residual_ms_bucket": 1342,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-12T12:30:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1341,
+        "min_residual_ms_bucket": 1339,
+        "max_residual_ms_bucket": 1343,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-12T12:40:00.000000000Z",
+        "rows": 484,
+        "median_residual_ms_bucket": 1344,
+        "min_residual_ms_bucket": 1342,
+        "max_residual_ms_bucket": 3050,
+        "fix_quality": {
+          "2": 484
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-12T12:50:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1347,
+        "min_residual_ms_bucket": 1345,
+        "max_residual_ms_bucket": 1414,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-12T13:00:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1351,
+        "min_residual_ms_bucket": 1348,
+        "max_residual_ms_bucket": 1354,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-12T13:10:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1354,
+        "min_residual_ms_bucket": 1352,
+        "max_residual_ms_bucket": 1356,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-12T13:20:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1357,
+        "min_residual_ms_bucket": 1355,
+        "max_residual_ms_bucket": 1360,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-12T13:30:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1360,
+        "min_residual_ms_bucket": 1358,
+        "max_residual_ms_bucket": 1363,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-12T13:40:00.000000000Z",
+        "rows": 554,
+        "median_residual_ms_bucket": 1363,
+        "min_residual_ms_bucket": 1361,
+        "max_residual_ms_bucket": 1365,
+        "fix_quality": {
+          "2": 554
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T02:20:00.000000000Z",
+        "rows": 369,
+        "median_residual_ms_bucket": 1667,
+        "min_residual_ms_bucket": 1665,
+        "max_residual_ms_bucket": 1669,
+        "fix_quality": {
+          "2": 369
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T02:30:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1670,
+        "min_residual_ms_bucket": 1668,
+        "max_residual_ms_bucket": 1673,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T02:40:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1674,
+        "min_residual_ms_bucket": 1672,
+        "max_residual_ms_bucket": 1680,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T02:50:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1678,
+        "min_residual_ms_bucket": 1675,
+        "max_residual_ms_bucket": 1680,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T03:00:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1682,
+        "min_residual_ms_bucket": 1679,
+        "max_residual_ms_bucket": 1684,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T03:10:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1685,
+        "min_residual_ms_bucket": 1683,
+        "max_residual_ms_bucket": 1688,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T03:20:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1689,
+        "min_residual_ms_bucket": 1687,
+        "max_residual_ms_bucket": 1692,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T03:30:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1693,
+        "min_residual_ms_bucket": 1690,
+        "max_residual_ms_bucket": 1696,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T03:40:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1696,
+        "min_residual_ms_bucket": 1694,
+        "max_residual_ms_bucket": 1699,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T03:50:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1700,
+        "min_residual_ms_bucket": 1698,
+        "max_residual_ms_bucket": 1703,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T04:00:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1704,
+        "min_residual_ms_bucket": 1702,
+        "max_residual_ms_bucket": 1706,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T04:10:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1708,
+        "min_residual_ms_bucket": 1705,
+        "max_residual_ms_bucket": 1710,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T04:20:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1711,
+        "min_residual_ms_bucket": 1709,
+        "max_residual_ms_bucket": 1714,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T04:30:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1715,
+        "min_residual_ms_bucket": 1713,
+        "max_residual_ms_bucket": 1721,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T04:40:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1719,
+        "min_residual_ms_bucket": 1716,
+        "max_residual_ms_bucket": 1724,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T04:50:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1722,
+        "min_residual_ms_bucket": 1720,
+        "max_residual_ms_bucket": 1727,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T05:00:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1726,
+        "min_residual_ms_bucket": 1724,
+        "max_residual_ms_bucket": 1728,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T05:10:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1730,
+        "min_residual_ms_bucket": 1728,
+        "max_residual_ms_bucket": 1733,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T05:20:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1734,
+        "min_residual_ms_bucket": 1731,
+        "max_residual_ms_bucket": 1736,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T05:30:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1737,
+        "min_residual_ms_bucket": 1735,
+        "max_residual_ms_bucket": 1739,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T05:40:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1741,
+        "min_residual_ms_bucket": 1739,
+        "max_residual_ms_bucket": 1744,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T05:50:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1745,
+        "min_residual_ms_bucket": 1742,
+        "max_residual_ms_bucket": 1750,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T06:00:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1748,
+        "min_residual_ms_bucket": 1746,
+        "max_residual_ms_bucket": 1751,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T06:10:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1752,
+        "min_residual_ms_bucket": 1750,
+        "max_residual_ms_bucket": 1754,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T06:20:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1756,
+        "min_residual_ms_bucket": 1753,
+        "max_residual_ms_bucket": 1758,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T06:30:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1760,
+        "min_residual_ms_bucket": 1757,
+        "max_residual_ms_bucket": 1762,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T06:40:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1763,
+        "min_residual_ms_bucket": 1761,
+        "max_residual_ms_bucket": 1766,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T06:50:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1767,
+        "min_residual_ms_bucket": 1765,
+        "max_residual_ms_bucket": 1770,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T07:00:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1771,
+        "min_residual_ms_bucket": 1769,
+        "max_residual_ms_bucket": 3477,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T07:10:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1775,
+        "min_residual_ms_bucket": 1772,
+        "max_residual_ms_bucket": 1784,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T07:20:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1779,
+        "min_residual_ms_bucket": 1776,
+        "max_residual_ms_bucket": 1781,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T07:30:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1782,
+        "min_residual_ms_bucket": 1780,
+        "max_residual_ms_bucket": 1785,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T07:40:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1786,
+        "min_residual_ms_bucket": 1784,
+        "max_residual_ms_bucket": 1790,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T07:50:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1790,
+        "min_residual_ms_bucket": 1788,
+        "max_residual_ms_bucket": 1795,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T08:00:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1794,
+        "min_residual_ms_bucket": 1791,
+        "max_residual_ms_bucket": 1802,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T08:10:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1798,
+        "min_residual_ms_bucket": 1795,
+        "max_residual_ms_bucket": 1802,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T08:20:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1801,
+        "min_residual_ms_bucket": 1799,
+        "max_residual_ms_bucket": 1804,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T08:30:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1805,
+        "min_residual_ms_bucket": 1803,
+        "max_residual_ms_bucket": 1808,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T08:40:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1809,
+        "min_residual_ms_bucket": 1807,
+        "max_residual_ms_bucket": 1811,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T08:50:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1813,
+        "min_residual_ms_bucket": 1810,
+        "max_residual_ms_bucket": 1815,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T09:00:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1817,
+        "min_residual_ms_bucket": 1814,
+        "max_residual_ms_bucket": 1820,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T09:10:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1821,
+        "min_residual_ms_bucket": 1818,
+        "max_residual_ms_bucket": 1823,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T09:20:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1824,
+        "min_residual_ms_bucket": 1822,
+        "max_residual_ms_bucket": 1827,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T09:30:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1828,
+        "min_residual_ms_bucket": 1826,
+        "max_residual_ms_bucket": 1831,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T09:40:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1832,
+        "min_residual_ms_bucket": 1830,
+        "max_residual_ms_bucket": 1834,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T09:50:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1836,
+        "min_residual_ms_bucket": 1834,
+        "max_residual_ms_bucket": 1839,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T10:00:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1840,
+        "min_residual_ms_bucket": 1837,
+        "max_residual_ms_bucket": 1842,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T10:10:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1844,
+        "min_residual_ms_bucket": 1841,
+        "max_residual_ms_bucket": 1847,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T10:20:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1847,
+        "min_residual_ms_bucket": 1845,
+        "max_residual_ms_bucket": 1850,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T10:30:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1851,
+        "min_residual_ms_bucket": 1849,
+        "max_residual_ms_bucket": 1856,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T10:40:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1855,
+        "min_residual_ms_bucket": 1853,
+        "max_residual_ms_bucket": 2595,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T10:50:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1859,
+        "min_residual_ms_bucket": 1856,
+        "max_residual_ms_bucket": 1865,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T11:00:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 1863,
+        "min_residual_ms_bucket": 1860,
+        "max_residual_ms_bucket": 1866,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-13T11:10:00.000000000Z",
+        "rows": 431,
+        "median_residual_ms_bucket": 1866,
+        "min_residual_ms_bucket": 1864,
+        "max_residual_ms_bucket": 1868,
+        "fix_quality": {
+          "2": 431
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T01:50:00.000000000Z",
+        "rows": 61,
+        "median_residual_ms_bucket": 271,
+        "min_residual_ms_bucket": 270,
+        "max_residual_ms_bucket": 274,
+        "fix_quality": {
+          "2": 61
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T03:40:00.000000000Z",
+        "rows": 227,
+        "median_residual_ms_bucket": 318,
+        "min_residual_ms_bucket": 317,
+        "max_residual_ms_bucket": 319,
+        "fix_quality": {
+          "2": 227
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T03:50:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 321,
+        "min_residual_ms_bucket": 318,
+        "max_residual_ms_bucket": 323,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T04:00:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 325,
+        "min_residual_ms_bucket": 322,
+        "max_residual_ms_bucket": 327,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T04:10:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 328,
+        "min_residual_ms_bucket": 326,
+        "max_residual_ms_bucket": 333,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T04:20:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 332,
+        "min_residual_ms_bucket": 330,
+        "max_residual_ms_bucket": 335,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T04:30:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 336,
+        "min_residual_ms_bucket": 334,
+        "max_residual_ms_bucket": 339,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T04:40:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 340,
+        "min_residual_ms_bucket": 338,
+        "max_residual_ms_bucket": 345,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T04:50:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 344,
+        "min_residual_ms_bucket": 342,
+        "max_residual_ms_bucket": 347,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T05:00:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 348,
+        "min_residual_ms_bucket": 346,
+        "max_residual_ms_bucket": 350,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T05:10:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 352,
+        "min_residual_ms_bucket": 350,
+        "max_residual_ms_bucket": 354,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T05:20:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 356,
+        "min_residual_ms_bucket": 353,
+        "max_residual_ms_bucket": 358,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T05:30:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 360,
+        "min_residual_ms_bucket": 357,
+        "max_residual_ms_bucket": 363,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T05:40:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 364,
+        "min_residual_ms_bucket": 361,
+        "max_residual_ms_bucket": 366,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T05:50:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 367,
+        "min_residual_ms_bucket": 365,
+        "max_residual_ms_bucket": 370,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T06:00:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 371,
+        "min_residual_ms_bucket": 369,
+        "max_residual_ms_bucket": 373,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T06:10:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 375,
+        "min_residual_ms_bucket": 373,
+        "max_residual_ms_bucket": 378,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T06:20:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 379,
+        "min_residual_ms_bucket": 376,
+        "max_residual_ms_bucket": 381,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T06:30:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 383,
+        "min_residual_ms_bucket": 380,
+        "max_residual_ms_bucket": 387,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T06:40:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 386,
+        "min_residual_ms_bucket": 384,
+        "max_residual_ms_bucket": 390,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T06:50:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 390,
+        "min_residual_ms_bucket": 388,
+        "max_residual_ms_bucket": 398,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T07:00:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 394,
+        "min_residual_ms_bucket": 392,
+        "max_residual_ms_bucket": 397,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T07:10:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 398,
+        "min_residual_ms_bucket": 396,
+        "max_residual_ms_bucket": 401,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T07:20:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 402,
+        "min_residual_ms_bucket": 399,
+        "max_residual_ms_bucket": 406,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T07:30:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 405,
+        "min_residual_ms_bucket": 403,
+        "max_residual_ms_bucket": 413,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T07:40:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 409,
+        "min_residual_ms_bucket": 407,
+        "max_residual_ms_bucket": 412,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T07:50:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 413,
+        "min_residual_ms_bucket": 411,
+        "max_residual_ms_bucket": 415,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T08:00:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 417,
+        "min_residual_ms_bucket": 414,
+        "max_residual_ms_bucket": 420,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T08:10:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 420,
+        "min_residual_ms_bucket": 418,
+        "max_residual_ms_bucket": 423,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T08:20:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 424,
+        "min_residual_ms_bucket": 422,
+        "max_residual_ms_bucket": 427,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T08:30:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 428,
+        "min_residual_ms_bucket": 426,
+        "max_residual_ms_bucket": 1941,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T08:40:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 432,
+        "min_residual_ms_bucket": 430,
+        "max_residual_ms_bucket": 438,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T08:50:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 436,
+        "min_residual_ms_bucket": 433,
+        "max_residual_ms_bucket": 438,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T09:00:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 439,
+        "min_residual_ms_bucket": 437,
+        "max_residual_ms_bucket": 442,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T09:10:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 443,
+        "min_residual_ms_bucket": 441,
+        "max_residual_ms_bucket": 445,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T09:20:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 447,
+        "min_residual_ms_bucket": 445,
+        "max_residual_ms_bucket": 450,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T09:30:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 451,
+        "min_residual_ms_bucket": 448,
+        "max_residual_ms_bucket": 453,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T09:40:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 454,
+        "min_residual_ms_bucket": 452,
+        "max_residual_ms_bucket": 458,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T09:50:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 458,
+        "min_residual_ms_bucket": 456,
+        "max_residual_ms_bucket": 464,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T10:00:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 462,
+        "min_residual_ms_bucket": 460,
+        "max_residual_ms_bucket": 467,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T10:10:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 466,
+        "min_residual_ms_bucket": 463,
+        "max_residual_ms_bucket": 473,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T10:20:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 470,
+        "min_residual_ms_bucket": 467,
+        "max_residual_ms_bucket": 472,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T10:30:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 473,
+        "min_residual_ms_bucket": 471,
+        "max_residual_ms_bucket": 476,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T10:40:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 477,
+        "min_residual_ms_bucket": 475,
+        "max_residual_ms_bucket": 479,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T10:50:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 481,
+        "min_residual_ms_bucket": 478,
+        "max_residual_ms_bucket": 483,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T11:00:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 485,
+        "min_residual_ms_bucket": 482,
+        "max_residual_ms_bucket": 487,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T11:10:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 488,
+        "min_residual_ms_bucket": 486,
+        "max_residual_ms_bucket": 492,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T11:20:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 492,
+        "min_residual_ms_bucket": 490,
+        "max_residual_ms_bucket": 495,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T11:30:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 496,
+        "min_residual_ms_bucket": 494,
+        "max_residual_ms_bucket": 498,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T11:40:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 500,
+        "min_residual_ms_bucket": 497,
+        "max_residual_ms_bucket": 503,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T11:50:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 503,
+        "min_residual_ms_bucket": 501,
+        "max_residual_ms_bucket": 507,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T12:00:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 507,
+        "min_residual_ms_bucket": 505,
+        "max_residual_ms_bucket": 510,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T12:10:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 511,
+        "min_residual_ms_bucket": 508,
+        "max_residual_ms_bucket": 516,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T12:20:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 515,
+        "min_residual_ms_bucket": 512,
+        "max_residual_ms_bucket": 517,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T12:30:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 518,
+        "min_residual_ms_bucket": 516,
+        "max_residual_ms_bucket": 521,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T12:40:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 522,
+        "min_residual_ms_bucket": 520,
+        "max_residual_ms_bucket": 525,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T12:50:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 526,
+        "min_residual_ms_bucket": 524,
+        "max_residual_ms_bucket": 528,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T13:00:00.000000000Z",
+        "rows": 599,
+        "median_residual_ms_bucket": 530,
+        "min_residual_ms_bucket": 527,
+        "max_residual_ms_bucket": 535,
+        "fix_quality": {
+          "2": 599
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T13:10:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 534,
+        "min_residual_ms_bucket": 531,
+        "max_residual_ms_bucket": 537,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T13:20:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 537,
+        "min_residual_ms_bucket": 535,
+        "max_residual_ms_bucket": 2248,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T13:30:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 541,
+        "min_residual_ms_bucket": 539,
+        "max_residual_ms_bucket": 546,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T13:40:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 545,
+        "min_residual_ms_bucket": 543,
+        "max_residual_ms_bucket": 548,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T13:50:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 549,
+        "min_residual_ms_bucket": 547,
+        "max_residual_ms_bucket": 555,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T14:00:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 553,
+        "min_residual_ms_bucket": 550,
+        "max_residual_ms_bucket": 556,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T14:10:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 556,
+        "min_residual_ms_bucket": 554,
+        "max_residual_ms_bucket": 560,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T14:20:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 560,
+        "min_residual_ms_bucket": 558,
+        "max_residual_ms_bucket": 563,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T14:30:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 564,
+        "min_residual_ms_bucket": 562,
+        "max_residual_ms_bucket": 567,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T14:40:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 568,
+        "min_residual_ms_bucket": 565,
+        "max_residual_ms_bucket": 575,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T14:50:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 572,
+        "min_residual_ms_bucket": 569,
+        "max_residual_ms_bucket": 574,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T15:00:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 575,
+        "min_residual_ms_bucket": 573,
+        "max_residual_ms_bucket": 580,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T15:10:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 579,
+        "min_residual_ms_bucket": 577,
+        "max_residual_ms_bucket": 584,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-07-14T15:20:00.000000000Z",
+        "rows": 535,
+        "median_residual_ms_bucket": 583,
+        "min_residual_ms_bucket": 581,
+        "max_residual_ms_bucket": 601,
+        "fix_quality": {
+          "2": 535
+        }
+      }
+    ],
+    "residual_jumps_over_5s": []
+  },
+  "SKQS22": {
+    "residual_sign": "computer minus GPS time-of-day, wrapped into [-12h,12h); GPS supplies no date",
+    "bin_seconds": 600,
+    "residual_bucket_ms": 1,
+    "files": [
+      {
+        "file": "GPS Publisher-2022-04-05 10-57-00.903.csv",
+        "rows": 728,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-04-05T18:57:00.996047970Z",
+          "source_timestamp": "3732029820.99604797",
+          "gps_time_of_day": "134658.00",
+          "residual_ns": 18602996047970
+        },
+        "last": {
+          "line": 729,
+          "computer_time": "2022-04-05T18:58:13.896924970Z",
+          "source_timestamp": "3732029893.89692497",
+          "gps_time_of_day": "134658.00",
+          "residual_ns": 18675896924970
+        },
+        "median_residual_ms_bucket": 18639395
+      },
+      {
+        "file": "GPS Publisher-2022-04-05 10-58-30.559.csv",
+        "rows": 6348,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-04-05T18:58:30.598014830Z",
+          "source_timestamp": "3732029910.59801483",
+          "gps_time_of_day": "134658.00",
+          "residual_ns": 18692598014830
+        },
+        "last": {
+          "line": 6349,
+          "computer_time": "2022-04-05T19:09:08.895608900Z",
+          "source_timestamp": "3732030548.8956089",
+          "gps_time_of_day": "134658.00",
+          "residual_ns": 19330895608900
+        },
+        "median_residual_ms_bucket": 19010297
+      },
+      {
+        "file": "GPS Publisher-2022-04-12 10-33-01.375.csv",
+        "rows": 1874,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-04-12T18:33:01.433338160Z",
+          "source_timestamp": "3732633181.43333816",
+          "gps_time_of_day": "134658.00",
+          "residual_ns": 17163433338160
+        },
+        "last": {
+          "line": 1875,
+          "computer_time": "2022-04-12T18:36:09.214222910Z",
+          "source_timestamp": "3732633369.21422291",
+          "gps_time_of_day": "134658.00",
+          "residual_ns": 17351214222910
+        },
+        "median_residual_ms_bucket": 17257415
+      },
+      {
+        "file": "GPS Publisher-2022-04-12 17-27-31.915.csv",
+        "rows": 95,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-04-13T01:27:31.941387180Z",
+          "source_timestamp": "3732658051.94138718",
+          "gps_time_of_day": "134658.00",
+          "residual_ns": 42033941387180
+        },
+        "last": {
+          "line": 96,
+          "computer_time": "2022-04-13T01:27:41.340425010Z",
+          "source_timestamp": "3732658061.34042501",
+          "gps_time_of_day": "134658.00",
+          "residual_ns": 42043340425010
+        },
+        "median_residual_ms_bucket": 42038641
+      },
+      {
+        "file": "GPS Publisher-2022-04-12 18-02-30.225.csv",
+        "rows": 4689,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-04-13T02:02:30.256845000Z",
+          "source_timestamp": "3732660150.256845",
+          "gps_time_of_day": "134658.00",
+          "residual_ns": -42267743155000
+        },
+        "last": {
+          "line": 4690,
+          "computer_time": "2022-04-13T02:10:19.958058830Z",
+          "source_timestamp": "3732660619.95805883",
+          "gps_time_of_day": "134658.00",
+          "residual_ns": -41798041941170
+        },
+        "median_residual_ms_bucket": -42032943
+      },
+      {
+        "file": "GPS Publisher-2022-04-13 09-00-26.807.csv",
+        "rows": 0,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": null,
+        "last": null,
+        "median_residual_ms_bucket": null
+      },
+      {
+        "file": "GPS Publisher-2022-04-13 09-00-49.856.csv",
+        "rows": 0,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": null,
+        "last": null,
+        "median_residual_ms_bucket": null
+      },
+      {
+        "file": "GPS Publisher-2022-04-13 09-03-51.584.csv",
+        "rows": 0,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": null,
+        "last": null,
+        "median_residual_ms_bucket": null
+      },
+      {
+        "file": "GPS Publisher-2022-04-13 19-57-53.846.csv",
+        "rows": 0,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": null,
+        "last": null,
+        "median_residual_ms_bucket": null
+      },
+      {
+        "file": "GPS Publisher-2022-04-13 20-00-18.143.csv",
+        "rows": 9,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-04-14T04:00:19.504167080Z",
+          "source_timestamp": "3732753619.50416708",
+          "gps_time_of_day": "040019.47",
+          "residual_ns": 34167080
+        },
+        "last": {
+          "line": 10,
+          "computer_time": "2022-04-14T04:00:27.503896240Z",
+          "source_timestamp": "3732753627.50389624",
+          "gps_time_of_day": "040027.47",
+          "residual_ns": 33896240
+        },
+        "median_residual_ms_bucket": 34
+      },
+      {
+        "file": "GPS Publisher-2022-04-14 11-13-43.421.csv",
+        "rows": 1926,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-04-14T19:13:44.772276880Z",
+          "source_timestamp": "3732808424.77227688",
+          "gps_time_of_day": "191344.47",
+          "residual_ns": 302276880
+        },
+        "last": {
+          "line": 1927,
+          "computer_time": "2022-04-14T19:45:49.783817770Z",
+          "source_timestamp": "3732810349.78381777",
+          "gps_time_of_day": "194549.47",
+          "residual_ns": 313817770
+        },
+        "median_residual_ms_bucket": 308
+      },
+      {
+        "file": "GPS Publisher-2022-04-14 12-08-32.050.csv",
+        "rows": 2270,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-04-14T20:08:32.792250160Z",
+          "source_timestamp": "3732811712.79225016",
+          "gps_time_of_day": "200832.47",
+          "residual_ns": 322250160
+        },
+        "last": {
+          "line": 2271,
+          "computer_time": "2022-04-14T20:46:21.806088920Z",
+          "source_timestamp": "3732813981.80608892",
+          "gps_time_of_day": "204621.47",
+          "residual_ns": 336088920
+        },
+        "median_residual_ms_bucket": 328
+      },
+      {
+        "file": "GPS Publisher-2022-04-14 12-51-11.126.csv",
+        "rows": 539,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-04-14T20:51:11.794571880Z",
+          "source_timestamp": "3732814271.79457188",
+          "gps_time_of_day": "205111.47",
+          "residual_ns": 324571880
+        },
+        "last": {
+          "line": 540,
+          "computer_time": "2022-04-14T21:00:09.770709990Z",
+          "source_timestamp": "3732814809.77070999",
+          "gps_time_of_day": "210009.47",
+          "residual_ns": 300709990
+        },
+        "median_residual_ms_bucket": 312
+      },
+      {
+        "file": "GPS Publisher-2022-04-14 13-17-01.826.csv",
+        "rows": 6,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-04-14T21:17:02.727334980Z",
+          "source_timestamp": "3732815822.72733498",
+          "gps_time_of_day": "211702.47",
+          "residual_ns": 257334980
+        },
+        "last": {
+          "line": 7,
+          "computer_time": "2022-04-14T21:17:07.727088930Z",
+          "source_timestamp": "3732815827.72708893",
+          "gps_time_of_day": "211707.47",
+          "residual_ns": 257088930
+        },
+        "median_residual_ms_bucket": 257
+      },
+      {
+        "file": "GPS Publisher-2022-04-14 13-17-14.630.csv",
+        "rows": 1512,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-04-14T21:17:15.726883890Z",
+          "source_timestamp": "3732815835.72688389",
+          "gps_time_of_day": "211715.47",
+          "residual_ns": 256883890
+        },
+        "last": {
+          "line": 1513,
+          "computer_time": "2022-04-14T21:42:26.661523820Z",
+          "source_timestamp": "3732817346.66152382",
+          "gps_time_of_day": "214226.47",
+          "residual_ns": 191523820
+        },
+        "median_residual_ms_bucket": 224
+      },
+      {
+        "file": "GPS Publisher-2022-04-15 15-38-51.591.csv",
+        "rows": 5,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-04-15T23:38:52.792331220Z",
+          "source_timestamp": "3732910732.79233122",
+          "gps_time_of_day": "233852.47",
+          "residual_ns": 322331220
+        },
+        "last": {
+          "line": 6,
+          "computer_time": "2022-04-15T23:38:56.792705060Z",
+          "source_timestamp": "3732910736.79270506",
+          "gps_time_of_day": "233856.47",
+          "residual_ns": 322705060
+        },
+        "median_residual_ms_bucket": 322
+      },
+      {
+        "file": "GPS Publisher-2022-04-15 21-14-30.278.csv",
+        "rows": 357,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-04-16T05:14:31.060946940Z",
+          "source_timestamp": "3732930871.06094694",
+          "gps_time_of_day": "051431.47",
+          "residual_ns": -409053060
+        },
+        "last": {
+          "line": 358,
+          "computer_time": "2022-04-16T05:20:27.063841820Z",
+          "source_timestamp": "3732931227.06384182",
+          "gps_time_of_day": "052027.47",
+          "residual_ns": -406158180
+        },
+        "median_residual_ms_bucket": -408
+      },
+      {
+        "file": "GPS Publisher-2022-04-15 21-21-39.779.csv",
+        "rows": 4,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-04-16T05:21:41.064056870Z",
+          "source_timestamp": "3732931301.06405687",
+          "gps_time_of_day": "052141.47",
+          "residual_ns": -405943130
+        },
+        "last": {
+          "line": 5,
+          "computer_time": "2022-04-16T05:21:44.064569000Z",
+          "source_timestamp": "3732931304.064569",
+          "gps_time_of_day": "052144.47",
+          "residual_ns": -405431000
+        },
+        "median_residual_ms_bucket": -406
+      },
+      {
+        "file": "GPS Publisher-2022-04-15 21-21-47.126.csv",
+        "rows": 34,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-04-16T05:21:48.064464090Z",
+          "source_timestamp": "3732931308.06446409",
+          "gps_time_of_day": "052148.47",
+          "residual_ns": -405535910
+        },
+        "last": {
+          "line": 35,
+          "computer_time": "2022-04-16T05:22:21.064776900Z",
+          "source_timestamp": "3732931341.0647769",
+          "gps_time_of_day": "052221.47",
+          "residual_ns": -405223100
+        },
+        "median_residual_ms_bucket": -406
+      },
+      {
+        "file": "GPS Publisher-2022-04-15 22-01-45.913.csv",
+        "rows": 1371,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-04-16T06:01:47.082774160Z",
+          "source_timestamp": "3732933707.08277416",
+          "gps_time_of_day": "060147.47",
+          "residual_ns": -387225840
+        },
+        "last": {
+          "line": 1372,
+          "computer_time": "2022-04-16T06:24:37.092995170Z",
+          "source_timestamp": "3732935077.09299517",
+          "gps_time_of_day": "062437.47",
+          "residual_ns": -377004830
+        },
+        "median_residual_ms_bucket": -383
+      },
+      {
+        "file": "GPS Publisher-2022-04-15 22-26-43.680.csv",
+        "rows": 251,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-04-16T06:26:45.093165870Z",
+          "source_timestamp": "3732935205.09316587",
+          "gps_time_of_day": "062645.47",
+          "residual_ns": -376834130
+        },
+        "last": {
+          "line": 252,
+          "computer_time": "2022-04-16T06:30:55.095554830Z",
+          "source_timestamp": "3732935455.09555483",
+          "gps_time_of_day": "063055.47",
+          "residual_ns": -374445170
+        },
+        "median_residual_ms_bucket": -376
+      },
+      {
+        "file": "GPS Publisher-2022-04-15 22-33-27.864.csv",
+        "rows": 2193,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-04-16T06:33:29.096811770Z",
+          "source_timestamp": "3732935609.09681177",
+          "gps_time_of_day": "063329.47",
+          "residual_ns": -373188230
+        },
+        "last": {
+          "line": 2194,
+          "computer_time": "2022-04-16T07:10:01.112751010Z",
+          "source_timestamp": "3732937801.11275101",
+          "gps_time_of_day": "071001.47",
+          "residual_ns": -357248990
+        },
+        "median_residual_ms_bucket": -366
+      },
+      {
+        "file": "GPS Publisher-2022-04-21 07-43-18.895.csv",
+        "rows": 539,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-04-21T15:43:19.693402770Z",
+          "source_timestamp": "3733400599.69340277",
+          "gps_time_of_day": "154319.47",
+          "residual_ns": 223402770
+        },
+        "last": {
+          "line": 540,
+          "computer_time": "2022-04-21T15:52:17.693025110Z",
+          "source_timestamp": "3733401137.69302511",
+          "gps_time_of_day": "155217.47",
+          "residual_ns": 223025110
+        },
+        "median_residual_ms_bucket": 223
+      },
+      {
+        "file": "GPS Publisher-2022-04-21 09-04-44.480.csv",
+        "rows": 5119,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-04-21T17:04:45.688692090Z",
+          "source_timestamp": "3733405485.68869209",
+          "gps_time_of_day": "170445.47",
+          "residual_ns": 218692090
+        },
+        "last": {
+          "line": 5120,
+          "computer_time": "2022-04-21T18:30:03.700174810Z",
+          "source_timestamp": "3733410603.70017481",
+          "gps_time_of_day": "183003.47",
+          "residual_ns": 230174810
+        },
+        "median_residual_ms_bucket": 222
+      },
+      {
+        "file": "GPS Publisher-2022-04-21 10-33-33.997.csv",
+        "rows": 1269,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-04-21T18:33:34.700467110Z",
+          "source_timestamp": "3733410814.70046711",
+          "gps_time_of_day": "183334.47",
+          "residual_ns": 230467110
+        },
+        "last": {
+          "line": 1270,
+          "computer_time": "2022-04-21T18:54:42.704624180Z",
+          "source_timestamp": "3733412082.70462418",
+          "gps_time_of_day": "185442.47",
+          "residual_ns": 234624180
+        },
+        "median_residual_ms_bucket": 232
+      },
+      {
+        "file": "GPS Publisher-2022-04-29 03-57-47.047.csv",
+        "rows": 22,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-04-29T11:57:47.765977860Z",
+          "source_timestamp": "3734078267.76597786",
+          "gps_time_of_day": "115747.47",
+          "residual_ns": 295977860
+        },
+        "last": {
+          "line": 23,
+          "computer_time": "2022-04-29T11:58:08.766161920Z",
+          "source_timestamp": "3734078288.76616192",
+          "gps_time_of_day": "115808.47",
+          "residual_ns": 296161920
+        },
+        "median_residual_ms_bucket": 295
+      },
+      {
+        "file": "GPS Publisher-2022-04-29 20-39-10.193.csv",
+        "rows": 1252,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-04-30T04:39:11.731583120Z",
+          "source_timestamp": "3734138351.73158312",
+          "gps_time_of_day": "043911.47",
+          "residual_ns": 261583120
+        },
+        "last": {
+          "line": 1253,
+          "computer_time": "2022-04-30T05:00:02.737412930Z",
+          "source_timestamp": "3734139602.73741293",
+          "gps_time_of_day": "050002.47",
+          "residual_ns": 267412930
+        },
+        "median_residual_ms_bucket": 264
+      },
+      {
+        "file": "GPS Publisher-2022-04-29 21-00-25.822.csv",
+        "rows": 6175,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-04-30T05:00:26.737808230Z",
+          "source_timestamp": "3734139626.73780823",
+          "gps_time_of_day": "050026.47",
+          "residual_ns": 267808230
+        },
+        "last": {
+          "line": 6176,
+          "computer_time": "2022-04-30T06:43:20.765749930Z",
+          "source_timestamp": "3734145800.76574993",
+          "gps_time_of_day": "064320.47",
+          "residual_ns": 295749930
+        },
+        "median_residual_ms_bucket": 281
+      },
+      {
+        "file": "GPS Publisher-2022-04-29 22-43-20.798.csv",
+        "rows": 740,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-04-30T06:43:21.765145780Z",
+          "source_timestamp": "3734145801.76514578",
+          "gps_time_of_day": "064321.47",
+          "residual_ns": 295145780
+        },
+        "last": {
+          "line": 741,
+          "computer_time": "2022-04-30T06:55:40.768564220Z",
+          "source_timestamp": "3734146540.76856422",
+          "gps_time_of_day": "065540.47",
+          "residual_ns": 298564220
+        },
+        "median_residual_ms_bucket": 297
+      },
+      {
+        "file": "GPS Publisher-2022-04-29 23-31-55.885.csv",
+        "rows": 145,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-04-30T07:31:56.758656020Z",
+          "source_timestamp": "3734148716.75865602",
+          "gps_time_of_day": "073156.47",
+          "residual_ns": 288656020
+        },
+        "last": {
+          "line": 146,
+          "computer_time": "2022-04-30T07:34:20.756546020Z",
+          "source_timestamp": "3734148860.75654602",
+          "gps_time_of_day": "073420.47",
+          "residual_ns": 286546020
+        },
+        "median_residual_ms_bucket": 287
+      },
+      {
+        "file": "GPS Publisher-2022-04-29 23-43-07.550.csv",
+        "rows": 6021,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-04-30T07:43:08.747932910Z",
+          "source_timestamp": "3734149388.74793291",
+          "gps_time_of_day": "074308.47",
+          "residual_ns": 277932910
+        },
+        "last": {
+          "line": 6022,
+          "computer_time": "2022-04-30T09:23:28.692185880Z",
+          "source_timestamp": "3734155408.69218588",
+          "gps_time_of_day": "092328.47",
+          "residual_ns": 222185880
+        },
+        "median_residual_ms_bucket": 240
+      },
+      {
+        "file": "GPS Publisher-2022-04-30 01-23-28.726.csv",
+        "rows": 6204,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-04-30T09:23:29.691856860Z",
+          "source_timestamp": "3734155409.69185686",
+          "gps_time_of_day": "092329.47",
+          "residual_ns": 221856860
+        },
+        "last": {
+          "line": 6205,
+          "computer_time": "2022-04-30T11:06:52.691182140Z",
+          "source_timestamp": "3734161612.69118214",
+          "gps_time_of_day": "110652.47",
+          "residual_ns": 221182140
+        },
+        "median_residual_ms_bucket": 218
+      },
+      {
+        "file": "GPS Publisher-2022-04-30 03-06-52.708.csv",
+        "rows": 6129,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-04-30T11:06:53.690974230Z",
+          "source_timestamp": "3734161613.69097423",
+          "gps_time_of_day": "110653.47",
+          "residual_ns": 220974230
+        },
+        "last": {
+          "line": 6130,
+          "computer_time": "2022-04-30T12:49:01.707799910Z",
+          "source_timestamp": "3734167741.70779991",
+          "gps_time_of_day": "124901.47",
+          "residual_ns": 237799910
+        },
+        "median_residual_ms_bucket": 227
+      },
+      {
+        "file": "GPS Publisher-2022-04-30 04-49-01.734.csv",
+        "rows": 6042,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-04-30T12:49:02.707522870Z",
+          "source_timestamp": "3734167742.70752287",
+          "gps_time_of_day": "124902.47",
+          "residual_ns": 237522870
+        },
+        "last": {
+          "line": 6043,
+          "computer_time": "2022-04-30T14:29:43.732091900Z",
+          "source_timestamp": "3734173783.7320919",
+          "gps_time_of_day": "142943.47",
+          "residual_ns": 262091900
+        },
+        "median_residual_ms_bucket": 249
+      },
+      {
+        "file": "GPS Publisher-2022-04-30 06-29-43.775.csv",
+        "rows": 6237,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-04-30T14:29:44.732553960Z",
+          "source_timestamp": "3734173784.73255396",
+          "gps_time_of_day": "142944.47",
+          "residual_ns": 262553960
+        },
+        "last": {
+          "line": 6238,
+          "computer_time": "2022-04-30T16:13:40.759956840Z",
+          "source_timestamp": "3734180020.75995684",
+          "gps_time_of_day": "161340.47",
+          "residual_ns": 289956840
+        },
+        "median_residual_ms_bucket": 276
+      },
+      {
+        "file": "GPS Publisher-2022-04-30 08-13-40.784.csv",
+        "rows": 5928,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-04-30T16:13:41.759857180Z",
+          "source_timestamp": "3734180021.75985718",
+          "gps_time_of_day": "161341.47",
+          "residual_ns": 289857180
+        },
+        "last": {
+          "line": 5929,
+          "computer_time": "2022-04-30T17:52:28.698544020Z",
+          "source_timestamp": "3734185948.69854402",
+          "gps_time_of_day": "175228.47",
+          "residual_ns": 228544020
+        },
+        "median_residual_ms_bucket": 256
+      },
+      {
+        "file": "GPS Publisher-2022-04-30 21-46-46.950.csv",
+        "rows": 5,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-05-01T05:46:48.232721800Z",
+          "source_timestamp": "3734228808.2327218",
+          "gps_time_of_day": "054647.47",
+          "residual_ns": 762721800
+        },
+        "last": {
+          "line": 6,
+          "computer_time": "2022-05-01T05:46:52.232225890Z",
+          "source_timestamp": "3734228812.23222589",
+          "gps_time_of_day": "054651.47",
+          "residual_ns": 762225890
+        },
+        "median_residual_ms_bucket": 762
+      },
+      {
+        "file": "GPS Publisher-2022-05-02 20-45-05.762.csv",
+        "rows": 6219,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-05-03T04:45:06.760647770Z",
+          "source_timestamp": "3734397906.76064777",
+          "gps_time_of_day": "044506.47",
+          "residual_ns": 290647770
+        },
+        "last": {
+          "line": 6220,
+          "computer_time": "2022-05-03T06:28:44.796889780Z",
+          "source_timestamp": "3734404124.79688978",
+          "gps_time_of_day": "062844.47",
+          "residual_ns": 326889780
+        },
+        "median_residual_ms_bucket": 308
+      },
+      {
+        "file": "GPS Publisher-2022-05-02 22-28-44.810.csv",
+        "rows": 6003,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-05-03T06:28:45.797285080Z",
+          "source_timestamp": "3734404125.79728508",
+          "gps_time_of_day": "062845.47",
+          "residual_ns": 327285080
+        },
+        "last": {
+          "line": 6004,
+          "computer_time": "2022-05-03T08:08:47.826838020Z",
+          "source_timestamp": "3734410127.82683802",
+          "gps_time_of_day": "080847.47",
+          "residual_ns": 356838020
+        },
+        "median_residual_ms_bucket": 346
+      },
+      {
+        "file": "GPS Publisher-2022-05-03 00-08-47.848.csv",
+        "rows": 6026,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-05-03T08:08:48.826634880Z",
+          "source_timestamp": "3734410128.82663488",
+          "gps_time_of_day": "080848.47",
+          "residual_ns": 356634880
+        },
+        "last": {
+          "line": 6027,
+          "computer_time": "2022-05-03T09:49:13.732487200Z",
+          "source_timestamp": "3734416153.7324872",
+          "gps_time_of_day": "094913.47",
+          "residual_ns": 262487200
+        },
+        "median_residual_ms_bucket": 292
+      },
+      {
+        "file": "GPS Publisher-2022-05-03 01-49-13.747.csv",
+        "rows": 6093,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-05-03T09:49:14.732866760Z",
+          "source_timestamp": "3734416154.73286676",
+          "gps_time_of_day": "094914.47",
+          "residual_ns": 262866760
+        },
+        "last": {
+          "line": 6094,
+          "computer_time": "2022-05-03T11:30:46.721313000Z",
+          "source_timestamp": "3734422246.721313",
+          "gps_time_of_day": "113046.47",
+          "residual_ns": 251313000
+        },
+        "median_residual_ms_bucket": 251
+      },
+      {
+        "file": "GPS Publisher-2022-05-03 03-30-46.736.csv",
+        "rows": 1017,
+        "invalid_gps_times": 0,
+        "backwards_computer_time": 0,
+        "first": {
+          "line": 2,
+          "computer_time": "2022-05-03T11:30:47.721704000Z",
+          "source_timestamp": "3734422247.721704",
+          "gps_time_of_day": "113047.47",
+          "residual_ns": 251704000
+        },
+        "last": {
+          "line": 1018,
+          "computer_time": "2022-05-03T11:47:43.723516940Z",
+          "source_timestamp": "3734423263.72351694",
+          "gps_time_of_day": "114743.47",
+          "residual_ns": 253516940
+        },
+        "median_residual_ms_bucket": 252
+      }
+    ],
+    "ten_minute_bins": [
+      {
+        "computer_time_bin_start": "2022-04-05T18:50:00.000000000Z",
+        "rows": 1622,
+        "median_residual_ms_bucket": 18700895,
+        "min_residual_ms_bucket": 18602996,
+        "max_residual_ms_bucket": 18781995,
+        "fix_quality": {
+          "2": 1622
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-05T19:00:00.000000000Z",
+        "rows": 5454,
+        "median_residual_ms_bucket": 19056396,
+        "min_residual_ms_bucket": 18782096,
+        "max_residual_ms_bucket": 19330895,
+        "fix_quality": {
+          "2": 5454
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-12T18:30:00.000000000Z",
+        "rows": 1874,
+        "median_residual_ms_bucket": 17257415,
+        "min_residual_ms_bucket": 17163433,
+        "max_residual_ms_bucket": 17351214,
+        "fix_quality": {
+          "2": 1874
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-13T01:20:00.000000000Z",
+        "rows": 95,
+        "median_residual_ms_bucket": 42038641,
+        "min_residual_ms_bucket": 42033941,
+        "max_residual_ms_bucket": 42043340,
+        "fix_quality": {
+          "2": 95
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-13T02:00:00.000000000Z",
+        "rows": 4489,
+        "median_residual_ms_bucket": -42042943,
+        "min_residual_ms_bucket": -42267744,
+        "max_residual_ms_bucket": -41818043,
+        "fix_quality": {
+          "2": 4489
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-13T02:10:00.000000000Z",
+        "rows": 200,
+        "median_residual_ms_bucket": -41808043,
+        "min_residual_ms_bucket": -41817942,
+        "max_residual_ms_bucket": -41798042,
+        "fix_quality": {
+          "2": 200
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-14T04:00:00.000000000Z",
+        "rows": 9,
+        "median_residual_ms_bucket": 34,
+        "min_residual_ms_bucket": 33,
+        "max_residual_ms_bucket": 34,
+        "fix_quality": {
+          "2": 9
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-14T19:10:00.000000000Z",
+        "rows": 376,
+        "median_residual_ms_bucket": 303,
+        "min_residual_ms_bucket": 301,
+        "max_residual_ms_bucket": 305,
+        "fix_quality": {
+          "2": 376
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-14T19:20:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 306,
+        "min_residual_ms_bucket": 304,
+        "max_residual_ms_bucket": 311,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-14T19:30:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 309,
+        "min_residual_ms_bucket": 307,
+        "max_residual_ms_bucket": 316,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-14T19:40:00.000000000Z",
+        "rows": 350,
+        "median_residual_ms_bucket": 312,
+        "min_residual_ms_bucket": 311,
+        "max_residual_ms_bucket": 314,
+        "fix_quality": {
+          "2": 350
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-14T20:00:00.000000000Z",
+        "rows": 88,
+        "median_residual_ms_bucket": 322,
+        "min_residual_ms_bucket": 321,
+        "max_residual_ms_bucket": 324,
+        "fix_quality": {
+          "2": 88
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-14T20:10:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 324,
+        "min_residual_ms_bucket": 322,
+        "max_residual_ms_bucket": 405,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-14T20:20:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 328,
+        "min_residual_ms_bucket": 325,
+        "max_residual_ms_bucket": 330,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-14T20:30:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 331,
+        "min_residual_ms_bucket": 329,
+        "max_residual_ms_bucket": 334,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-14T20:40:00.000000000Z",
+        "rows": 382,
+        "median_residual_ms_bucket": 334,
+        "min_residual_ms_bucket": 333,
+        "max_residual_ms_bucket": 337,
+        "fix_quality": {
+          "2": 382
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-14T20:50:00.000000000Z",
+        "rows": 529,
+        "median_residual_ms_bucket": 312,
+        "min_residual_ms_bucket": 301,
+        "max_residual_ms_bucket": 324,
+        "fix_quality": {
+          "2": 529
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-14T21:00:00.000000000Z",
+        "rows": 10,
+        "median_residual_ms_bucket": 301,
+        "min_residual_ms_bucket": 300,
+        "max_residual_ms_bucket": 301,
+        "fix_quality": {
+          "2": 10
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-14T21:10:00.000000000Z",
+        "rows": 171,
+        "median_residual_ms_bucket": 253,
+        "min_residual_ms_bucket": 249,
+        "max_residual_ms_bucket": 263,
+        "fix_quality": {
+          "2": 171
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-14T21:20:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 236,
+        "min_residual_ms_bucket": 223,
+        "max_residual_ms_bucket": 249,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-14T21:30:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 210,
+        "min_residual_ms_bucket": 197,
+        "max_residual_ms_bucket": 224,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-14T21:40:00.000000000Z",
+        "rows": 147,
+        "median_residual_ms_bucket": 194,
+        "min_residual_ms_bucket": 191,
+        "max_residual_ms_bucket": 198,
+        "fix_quality": {
+          "2": 147
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-15T23:30:00.000000000Z",
+        "rows": 5,
+        "median_residual_ms_bucket": 322,
+        "min_residual_ms_bucket": 321,
+        "max_residual_ms_bucket": 322,
+        "fix_quality": {
+          "2": 5
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-16T05:10:00.000000000Z",
+        "rows": 329,
+        "median_residual_ms_bucket": -408,
+        "min_residual_ms_bucket": -410,
+        "max_residual_ms_bucket": -407,
+        "fix_quality": {
+          "2": 329
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-16T05:20:00.000000000Z",
+        "rows": 66,
+        "median_residual_ms_bucket": -406,
+        "min_residual_ms_bucket": -408,
+        "max_residual_ms_bucket": -405,
+        "fix_quality": {
+          "2": 66
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-16T06:00:00.000000000Z",
+        "rows": 493,
+        "median_residual_ms_bucket": -386,
+        "min_residual_ms_bucket": -388,
+        "max_residual_ms_bucket": -264,
+        "fix_quality": {
+          "2": 493
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-16T06:10:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": -382,
+        "min_residual_ms_bucket": -385,
+        "max_residual_ms_bucket": -379,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-16T06:20:00.000000000Z",
+        "rows": 473,
+        "median_residual_ms_bucket": -378,
+        "min_residual_ms_bucket": -380,
+        "max_residual_ms_bucket": -375,
+        "fix_quality": {
+          "2": 473
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-16T06:30:00.000000000Z",
+        "rows": 447,
+        "median_residual_ms_bucket": -373,
+        "min_residual_ms_bucket": -376,
+        "max_residual_ms_bucket": -367,
+        "fix_quality": {
+          "2": 447
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-16T06:40:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": -369,
+        "min_residual_ms_bucket": -371,
+        "max_residual_ms_bucket": -366,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-16T06:50:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": -364,
+        "min_residual_ms_bucket": -367,
+        "max_residual_ms_bucket": -361,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-16T07:00:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": -360,
+        "min_residual_ms_bucket": -363,
+        "max_residual_ms_bucket": -357,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-16T07:10:00.000000000Z",
+        "rows": 2,
+        "median_residual_ms_bucket": -358,
+        "min_residual_ms_bucket": -358,
+        "max_residual_ms_bucket": -358,
+        "fix_quality": {
+          "2": 2
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-21T15:40:00.000000000Z",
+        "rows": 401,
+        "median_residual_ms_bucket": 223,
+        "min_residual_ms_bucket": 222,
+        "max_residual_ms_bucket": 225,
+        "fix_quality": {
+          "2": 401
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-21T15:50:00.000000000Z",
+        "rows": 138,
+        "median_residual_ms_bucket": 222,
+        "min_residual_ms_bucket": 222,
+        "max_residual_ms_bucket": 223,
+        "fix_quality": {
+          "2": 138
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-21T17:00:00.000000000Z",
+        "rows": 315,
+        "median_residual_ms_bucket": 219,
+        "min_residual_ms_bucket": 218,
+        "max_residual_ms_bucket": 221,
+        "fix_quality": {
+          "2": 315
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-21T17:10:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 219,
+        "min_residual_ms_bucket": 219,
+        "max_residual_ms_bucket": 222,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-21T17:20:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 220,
+        "min_residual_ms_bucket": 219,
+        "max_residual_ms_bucket": 223,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-21T17:30:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 221,
+        "min_residual_ms_bucket": 220,
+        "max_residual_ms_bucket": 839,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-21T17:40:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 222,
+        "min_residual_ms_bucket": 221,
+        "max_residual_ms_bucket": 228,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-21T17:50:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 223,
+        "min_residual_ms_bucket": 222,
+        "max_residual_ms_bucket": 225,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-21T18:00:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 225,
+        "min_residual_ms_bucket": 224,
+        "max_residual_ms_bucket": 227,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-21T18:10:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 227,
+        "min_residual_ms_bucket": 225,
+        "max_residual_ms_bucket": 231,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-21T18:20:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 229,
+        "min_residual_ms_bucket": 227,
+        "max_residual_ms_bucket": 230,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-21T18:30:00.000000000Z",
+        "rows": 390,
+        "median_residual_ms_bucket": 231,
+        "min_residual_ms_bucket": 229,
+        "max_residual_ms_bucket": 232,
+        "fix_quality": {
+          "2": 390
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-21T18:40:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 232,
+        "min_residual_ms_bucket": 231,
+        "max_residual_ms_bucket": 235,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-21T18:50:00.000000000Z",
+        "rows": 283,
+        "median_residual_ms_bucket": 234,
+        "min_residual_ms_bucket": 233,
+        "max_residual_ms_bucket": 260,
+        "fix_quality": {
+          "2": 283
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-29T11:50:00.000000000Z",
+        "rows": 22,
+        "median_residual_ms_bucket": 295,
+        "min_residual_ms_bucket": 295,
+        "max_residual_ms_bucket": 296,
+        "fix_quality": {
+          "2": 22
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T04:30:00.000000000Z",
+        "rows": 49,
+        "median_residual_ms_bucket": 262,
+        "min_residual_ms_bucket": 261,
+        "max_residual_ms_bucket": 269,
+        "fix_quality": {
+          "2": 49
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T04:40:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 263,
+        "min_residual_ms_bucket": 261,
+        "max_residual_ms_bucket": 265,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T04:50:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 266,
+        "min_residual_ms_bucket": 264,
+        "max_residual_ms_bucket": 268,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T05:00:00.000000000Z",
+        "rows": 577,
+        "median_residual_ms_bucket": 268,
+        "min_residual_ms_bucket": 267,
+        "max_residual_ms_bucket": 273,
+        "fix_quality": {
+          "2": 577
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T05:10:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 271,
+        "min_residual_ms_bucket": 269,
+        "max_residual_ms_bucket": 276,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T05:20:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 274,
+        "min_residual_ms_bucket": 272,
+        "max_residual_ms_bucket": 281,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T05:30:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 277,
+        "min_residual_ms_bucket": 275,
+        "max_residual_ms_bucket": 281,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T05:40:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 279,
+        "min_residual_ms_bucket": 277,
+        "max_residual_ms_bucket": 281,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T05:50:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 282,
+        "min_residual_ms_bucket": 280,
+        "max_residual_ms_bucket": 286,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T06:00:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 284,
+        "min_residual_ms_bucket": 283,
+        "max_residual_ms_bucket": 286,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T06:10:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 287,
+        "min_residual_ms_bucket": 285,
+        "max_residual_ms_bucket": 291,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T06:20:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 290,
+        "min_residual_ms_bucket": 288,
+        "max_residual_ms_bucket": 292,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T06:30:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 293,
+        "min_residual_ms_bucket": 291,
+        "max_residual_ms_bucket": 298,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T06:40:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 295,
+        "min_residual_ms_bucket": 293,
+        "max_residual_ms_bucket": 304,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T06:50:00.000000000Z",
+        "rows": 341,
+        "median_residual_ms_bucket": 297,
+        "min_residual_ms_bucket": 296,
+        "max_residual_ms_bucket": 300,
+        "fix_quality": {
+          "2": 341
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T07:30:00.000000000Z",
+        "rows": 145,
+        "median_residual_ms_bucket": 287,
+        "min_residual_ms_bucket": 286,
+        "max_residual_ms_bucket": 289,
+        "fix_quality": {
+          "2": 145
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T07:40:00.000000000Z",
+        "rows": 412,
+        "median_residual_ms_bucket": 274,
+        "min_residual_ms_bucket": 271,
+        "max_residual_ms_bucket": 280,
+        "fix_quality": {
+          "2": 412
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T07:50:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 266,
+        "min_residual_ms_bucket": 261,
+        "max_residual_ms_bucket": 272,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T08:00:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 257,
+        "min_residual_ms_bucket": 252,
+        "max_residual_ms_bucket": 263,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T08:10:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 248,
+        "min_residual_ms_bucket": 245,
+        "max_residual_ms_bucket": 253,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T08:20:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 243,
+        "min_residual_ms_bucket": 241,
+        "max_residual_ms_bucket": 247,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T08:30:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 239,
+        "min_residual_ms_bucket": 236,
+        "max_residual_ms_bucket": 243,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T08:40:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 235,
+        "min_residual_ms_bucket": 232,
+        "max_residual_ms_bucket": 259,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T08:50:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 231,
+        "min_residual_ms_bucket": 228,
+        "max_residual_ms_bucket": 236,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T09:00:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 227,
+        "min_residual_ms_bucket": 224,
+        "max_residual_ms_bucket": 233,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T09:10:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 223,
+        "min_residual_ms_bucket": 221,
+        "max_residual_ms_bucket": 229,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T09:20:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 221,
+        "min_residual_ms_bucket": 221,
+        "max_residual_ms_bucket": 224,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T09:30:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 220,
+        "min_residual_ms_bucket": 219,
+        "max_residual_ms_bucket": 746,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T09:40:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 219,
+        "min_residual_ms_bucket": 218,
+        "max_residual_ms_bucket": 222,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T09:50:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 218,
+        "min_residual_ms_bucket": 217,
+        "max_residual_ms_bucket": 221,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T10:00:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 217,
+        "min_residual_ms_bucket": 216,
+        "max_residual_ms_bucket": 220,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T10:10:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 216,
+        "min_residual_ms_bucket": 216,
+        "max_residual_ms_bucket": 217,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T10:20:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 217,
+        "min_residual_ms_bucket": 216,
+        "max_residual_ms_bucket": 218,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T10:30:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 218,
+        "min_residual_ms_bucket": 217,
+        "max_residual_ms_bucket": 221,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T10:40:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 218,
+        "min_residual_ms_bucket": 217,
+        "max_residual_ms_bucket": 220,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T10:50:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 219,
+        "min_residual_ms_bucket": 218,
+        "max_residual_ms_bucket": 223,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T11:00:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 220,
+        "min_residual_ms_bucket": 219,
+        "max_residual_ms_bucket": 225,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T11:10:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 221,
+        "min_residual_ms_bucket": 220,
+        "max_residual_ms_bucket": 226,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T11:20:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 222,
+        "min_residual_ms_bucket": 221,
+        "max_residual_ms_bucket": 227,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T11:30:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 223,
+        "min_residual_ms_bucket": 222,
+        "max_residual_ms_bucket": 227,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T11:40:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 225,
+        "min_residual_ms_bucket": 224,
+        "max_residual_ms_bucket": 233,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T11:50:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 227,
+        "min_residual_ms_bucket": 225,
+        "max_residual_ms_bucket": 232,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T12:00:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 229,
+        "min_residual_ms_bucket": 227,
+        "max_residual_ms_bucket": 232,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T12:10:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 231,
+        "min_residual_ms_bucket": 229,
+        "max_residual_ms_bucket": 238,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T12:20:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 232,
+        "min_residual_ms_bucket": 231,
+        "max_residual_ms_bucket": 238,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T12:30:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 234,
+        "min_residual_ms_bucket": 233,
+        "max_residual_ms_bucket": 1577,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T12:40:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 237,
+        "min_residual_ms_bucket": 235,
+        "max_residual_ms_bucket": 243,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T12:50:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 239,
+        "min_residual_ms_bucket": 237,
+        "max_residual_ms_bucket": 244,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T13:00:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 241,
+        "min_residual_ms_bucket": 239,
+        "max_residual_ms_bucket": 246,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T13:10:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 244,
+        "min_residual_ms_bucket": 242,
+        "max_residual_ms_bucket": 247,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T13:20:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 246,
+        "min_residual_ms_bucket": 244,
+        "max_residual_ms_bucket": 249,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T13:30:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 248,
+        "min_residual_ms_bucket": 247,
+        "max_residual_ms_bucket": 256,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T13:40:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 251,
+        "min_residual_ms_bucket": 249,
+        "max_residual_ms_bucket": 255,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T13:50:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 253,
+        "min_residual_ms_bucket": 252,
+        "max_residual_ms_bucket": 255,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T14:00:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 256,
+        "min_residual_ms_bucket": 254,
+        "max_residual_ms_bucket": 260,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T14:10:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 258,
+        "min_residual_ms_bucket": 256,
+        "max_residual_ms_bucket": 261,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T14:20:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 261,
+        "min_residual_ms_bucket": 259,
+        "max_residual_ms_bucket": 266,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T14:30:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 263,
+        "min_residual_ms_bucket": 261,
+        "max_residual_ms_bucket": 268,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T14:40:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 266,
+        "min_residual_ms_bucket": 264,
+        "max_residual_ms_bucket": 270,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T14:50:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 268,
+        "min_residual_ms_bucket": 267,
+        "max_residual_ms_bucket": 273,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T15:00:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 271,
+        "min_residual_ms_bucket": 269,
+        "max_residual_ms_bucket": 277,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T15:10:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 274,
+        "min_residual_ms_bucket": 272,
+        "max_residual_ms_bucket": 279,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T15:20:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 277,
+        "min_residual_ms_bucket": 275,
+        "max_residual_ms_bucket": 281,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T15:30:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 279,
+        "min_residual_ms_bucket": 277,
+        "max_residual_ms_bucket": 286,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T15:40:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 282,
+        "min_residual_ms_bucket": 280,
+        "max_residual_ms_bucket": 286,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T15:50:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 285,
+        "min_residual_ms_bucket": 283,
+        "max_residual_ms_bucket": 291,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T16:00:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 288,
+        "min_residual_ms_bucket": 286,
+        "max_residual_ms_bucket": 291,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T16:10:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 290,
+        "min_residual_ms_bucket": 288,
+        "max_residual_ms_bucket": 294,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T16:20:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 289,
+        "min_residual_ms_bucket": 284,
+        "max_residual_ms_bucket": 296,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T16:30:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 280,
+        "min_residual_ms_bucket": 275,
+        "max_residual_ms_bucket": 288,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T16:40:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 272,
+        "min_residual_ms_bucket": 267,
+        "max_residual_ms_bucket": 281,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T16:50:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 263,
+        "min_residual_ms_bucket": 258,
+        "max_residual_ms_bucket": 271,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T17:00:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 254,
+        "min_residual_ms_bucket": 249,
+        "max_residual_ms_bucket": 260,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T17:10:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 245,
+        "min_residual_ms_bucket": 240,
+        "max_residual_ms_bucket": 1750,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T17:20:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 238,
+        "min_residual_ms_bucket": 236,
+        "max_residual_ms_bucket": 243,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T17:30:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 234,
+        "min_residual_ms_bucket": 232,
+        "max_residual_ms_bucket": 240,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T17:40:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 231,
+        "min_residual_ms_bucket": 228,
+        "max_residual_ms_bucket": 236,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-04-30T17:50:00.000000000Z",
+        "rows": 149,
+        "median_residual_ms_bucket": 228,
+        "min_residual_ms_bucket": 227,
+        "max_residual_ms_bucket": 235,
+        "fix_quality": {
+          "2": 149
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-05-01T05:40:00.000000000Z",
+        "rows": 5,
+        "median_residual_ms_bucket": 762,
+        "min_residual_ms_bucket": 762,
+        "max_residual_ms_bucket": 763,
+        "fix_quality": {
+          "2": 5
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-05-03T04:40:00.000000000Z",
+        "rows": 294,
+        "median_residual_ms_bucket": 291,
+        "min_residual_ms_bucket": 289,
+        "max_residual_ms_bucket": 294,
+        "fix_quality": {
+          "2": 294
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-05-03T04:50:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 293,
+        "min_residual_ms_bucket": 291,
+        "max_residual_ms_bucket": 298,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-05-03T05:00:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 296,
+        "min_residual_ms_bucket": 294,
+        "max_residual_ms_bucket": 299,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-05-03T05:10:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 300,
+        "min_residual_ms_bucket": 298,
+        "max_residual_ms_bucket": 302,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-05-03T05:20:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 304,
+        "min_residual_ms_bucket": 301,
+        "max_residual_ms_bucket": 306,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-05-03T05:30:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 307,
+        "min_residual_ms_bucket": 305,
+        "max_residual_ms_bucket": 310,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-05-03T05:40:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 311,
+        "min_residual_ms_bucket": 309,
+        "max_residual_ms_bucket": 314,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-05-03T05:50:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 314,
+        "min_residual_ms_bucket": 312,
+        "max_residual_ms_bucket": 318,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-05-03T06:00:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 318,
+        "min_residual_ms_bucket": 316,
+        "max_residual_ms_bucket": 321,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-05-03T06:10:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 322,
+        "min_residual_ms_bucket": 320,
+        "max_residual_ms_bucket": 325,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-05-03T06:20:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 325,
+        "min_residual_ms_bucket": 323,
+        "max_residual_ms_bucket": 328,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-05-03T06:30:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 329,
+        "min_residual_ms_bucket": 327,
+        "max_residual_ms_bucket": 334,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-05-03T06:40:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 333,
+        "min_residual_ms_bucket": 331,
+        "max_residual_ms_bucket": 336,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-05-03T06:50:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 337,
+        "min_residual_ms_bucket": 334,
+        "max_residual_ms_bucket": 340,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-05-03T07:00:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 340,
+        "min_residual_ms_bucket": 338,
+        "max_residual_ms_bucket": 343,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-05-03T07:10:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 344,
+        "min_residual_ms_bucket": 342,
+        "max_residual_ms_bucket": 348,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-05-03T07:20:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 348,
+        "min_residual_ms_bucket": 346,
+        "max_residual_ms_bucket": 351,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-05-03T07:30:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 352,
+        "min_residual_ms_bucket": 350,
+        "max_residual_ms_bucket": 356,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-05-03T07:40:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 356,
+        "min_residual_ms_bucket": 353,
+        "max_residual_ms_bucket": 359,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-05-03T07:50:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 360,
+        "min_residual_ms_bucket": 357,
+        "max_residual_ms_bucket": 363,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-05-03T08:00:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 361,
+        "min_residual_ms_bucket": 355,
+        "max_residual_ms_bucket": 364,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-05-03T08:10:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 349,
+        "min_residual_ms_bucket": 342,
+        "max_residual_ms_bucket": 355,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-05-03T08:20:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 336,
+        "min_residual_ms_bucket": 329,
+        "max_residual_ms_bucket": 344,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-05-03T08:30:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 323,
+        "min_residual_ms_bucket": 316,
+        "max_residual_ms_bucket": 330,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-05-03T08:40:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 310,
+        "min_residual_ms_bucket": 304,
+        "max_residual_ms_bucket": 318,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-05-03T08:50:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 298,
+        "min_residual_ms_bucket": 291,
+        "max_residual_ms_bucket": 304,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-05-03T09:00:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 286,
+        "min_residual_ms_bucket": 283,
+        "max_residual_ms_bucket": 291,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-05-03T09:10:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 281,
+        "min_residual_ms_bucket": 277,
+        "max_residual_ms_bucket": 284,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-05-03T09:20:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 275,
+        "min_residual_ms_bucket": 272,
+        "max_residual_ms_bucket": 2014,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-05-03T09:30:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 270,
+        "min_residual_ms_bucket": 267,
+        "max_residual_ms_bucket": 273,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-05-03T09:40:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 265,
+        "min_residual_ms_bucket": 262,
+        "max_residual_ms_bucket": 268,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-05-03T09:50:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 259,
+        "min_residual_ms_bucket": 256,
+        "max_residual_ms_bucket": 262,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-05-03T10:00:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 255,
+        "min_residual_ms_bucket": 254,
+        "max_residual_ms_bucket": 257,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-05-03T10:10:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 254,
+        "min_residual_ms_bucket": 253,
+        "max_residual_ms_bucket": 255,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-05-03T10:20:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 252,
+        "min_residual_ms_bucket": 251,
+        "max_residual_ms_bucket": 257,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-05-03T10:30:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 251,
+        "min_residual_ms_bucket": 250,
+        "max_residual_ms_bucket": 253,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-05-03T10:40:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 250,
+        "min_residual_ms_bucket": 249,
+        "max_residual_ms_bucket": 254,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-05-03T10:50:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 249,
+        "min_residual_ms_bucket": 248,
+        "max_residual_ms_bucket": 251,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-05-03T11:00:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 248,
+        "min_residual_ms_bucket": 247,
+        "max_residual_ms_bucket": 249,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-05-03T11:10:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 249,
+        "min_residual_ms_bucket": 248,
+        "max_residual_ms_bucket": 252,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-05-03T11:20:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 250,
+        "min_residual_ms_bucket": 249,
+        "max_residual_ms_bucket": 253,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-05-03T11:30:00.000000000Z",
+        "rows": 600,
+        "median_residual_ms_bucket": 252,
+        "min_residual_ms_bucket": 251,
+        "max_residual_ms_bucket": 254,
+        "fix_quality": {
+          "2": 600
+        }
+      },
+      {
+        "computer_time_bin_start": "2022-05-03T11:40:00.000000000Z",
+        "rows": 464,
+        "median_residual_ms_bucket": 253,
+        "min_residual_ms_bucket": 252,
+        "max_residual_ms_bucket": 316,
+        "fix_quality": {
+          "2": 464
+        }
+      }
+    ],
+    "residual_jumps_over_5s": [
+      {
+        "before": {
+          "file": "GPS Publisher-2022-04-05 10-57-00.903.csv",
+          "line": 729,
+          "computer_ns": 1649185093896924970,
+          "residual_ns": 18675896924970
+        },
+        "after": {
+          "file": "GPS Publisher-2022-04-05 10-58-30.559.csv",
+          "line": 2,
+          "computer_ns": 1649185110598014830,
+          "residual_ns": 18692598014830
+        }
+      },
+      {
+        "before": {
+          "file": "GPS Publisher-2022-04-05 10-58-30.559.csv",
+          "line": 6349,
+          "computer_ns": 1649185748895608900,
+          "residual_ns": 19330895608900
+        },
+        "after": {
+          "file": "GPS Publisher-2022-04-12 10-33-01.375.csv",
+          "line": 2,
+          "computer_ns": 1649788381433338160,
+          "residual_ns": 17163433338160
+        }
+      },
+      {
+        "before": {
+          "file": "GPS Publisher-2022-04-12 10-33-01.375.csv",
+          "line": 1875,
+          "computer_ns": 1649788569214222910,
+          "residual_ns": 17351214222910
+        },
+        "after": {
+          "file": "GPS Publisher-2022-04-12 17-27-31.915.csv",
+          "line": 2,
+          "computer_ns": 1649813251941387180,
+          "residual_ns": 42033941387180
+        }
+      },
+      {
+        "before": {
+          "file": "GPS Publisher-2022-04-12 17-27-31.915.csv",
+          "line": 96,
+          "computer_ns": 1649813261340425010,
+          "residual_ns": 42043340425010
+        },
+        "after": {
+          "file": "GPS Publisher-2022-04-12 18-02-30.225.csv",
+          "line": 2,
+          "computer_ns": 1649815350256845000,
+          "residual_ns": -42267743155000
+        }
+      },
+      {
+        "before": {
+          "file": "GPS Publisher-2022-04-12 18-02-30.225.csv",
+          "line": 4690,
+          "computer_ns": 1649815819958058830,
+          "residual_ns": -41798041941170
+        },
+        "after": {
+          "file": "GPS Publisher-2022-04-13 20-00-18.143.csv",
+          "line": 2,
+          "computer_ns": 1649908819504167080,
+          "residual_ns": 34167080
+        }
+      }
+    ]
+  }
+}

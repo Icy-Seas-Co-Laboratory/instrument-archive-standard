@@ -2,12 +2,33 @@
   import { onMount } from 'svelte';
   import { page } from '$app/state';
   import { api } from '$lib/api';
+  import { timestampNs } from '$lib/manual-flags';
   import { initialRange } from '$lib/query-range';
   import { ProgressiveQuery, type QueryProgress } from '$lib/progressive-query';
-  import { errorMessage, quality, shown, utc } from '$lib/format';
-  import type { Channel, Metadata, Observation, QueryMode, QueryRequest } from '$lib/types';
+  import { errorMessage, utc } from '$lib/format';
+  import type {
+    AnalysisProfile,
+    Channel,
+    Metadata,
+    ManualFlagSnapshot,
+    Observation,
+    QueryMode,
+    QueryRequest
+  } from '$lib/types';
+  import AnalysisProfilePicker from '$lib/components/AnalysisProfilePicker.svelte';
+  import {
+    readAppliedAnalysis,
+    readExplorerPreferences,
+    writeAppliedAnalysis,
+    writeExplorerPreferences,
+    type AppliedAnalysis
+  } from '$lib/archive-preferences';
+  import ManualFlagEditor from '$lib/components/ManualFlagEditor.svelte';
   import TimeSeries from '$lib/components/TimeSeries.svelte';
   import ObservationInspector from '$lib/components/ObservationInspector.svelte';
+  import ObservationBrowser from '$lib/components/ObservationBrowser.svelte';
+  import ExportControl from '$lib/components/ExportControl.svelte';
+  import { displayBudget } from '$lib/display-budget';
   let metadata = $state<Metadata | null>(null),
     selected = $state<string[]>([]),
     loading = $state(true),
@@ -24,7 +45,48 @@
     inspected = $state<{ row: Observation; channel: Channel } | null>(null),
     search = $state(''),
     rangeNotice = $state('');
+  let flagMode = $state(false),
+    manualOpen = $state(false);
+  let flagSelection = $state<{ start: string; end: string; channel?: string } | undefined>();
+  let flagDraft = $state<{ start: string; end: string; channels: string[] } | undefined>();
+  let manualSnapshot = $state<ManualFlagSnapshot | null>(null),
+    manualNotice = $state('');
+  function flagsChanged(snapshot: ManualFlagSnapshot) {
+    manualSnapshot = snapshot;
+    const previous = progress.query ? structuredClone($state.snapshot(progress.query)) : null;
+    queries.clear();
+    inspected = null;
+    if (previous) {
+      manualNotice = 'Refreshing the last executed query with the saved manual flag revision…';
+      void queries.run({
+        ...previous,
+        channels: [...selected],
+        manual_flags_revision: snapshot.revision
+      });
+    } else {
+      manualNotice = 'Manual flags saved. Select Run query to retrieve observations.';
+    }
+  }
+  function selectRange(left: string, right: string, channel: string) {
+    if (flagMode) {
+      flagSelection = { start: left, end: right, channel };
+      manualOpen = true;
+    } else {
+      start = left;
+      end = right;
+      run();
+    }
+  }
   let controller = new AbortController();
+  let analysis = $state<AnalysisProfile | null>(null);
+  let appliedState = $state<AppliedAnalysis | null>(null);
+  let requiresRun = $state(false);
+  let profileNotice = $state('');
+  let detailedLoading = $state(false);
+  let rangeLoading = $state(false);
+  let detailedController: AbortController | undefined;
+  let plotArea: HTMLElement;
+  let plotWidth = $state(800);
   let progress = $state<QueryProgress>({
     query: null,
     channels: [],
@@ -33,7 +95,7 @@
     errors: {}
   });
   const queries = new ProgressiveQuery(
-    (query, signal) => api.query(id, query, signal),
+    (query, signal, onprogress) => api.query(id, query, signal, onprogress),
     (next) => {
       progress = next;
     }
@@ -49,21 +111,28 @@
       : null
   );
   let request = $derived<QueryRequest>({
+    ...(manualSnapshot ? { manual_flags_revision: manualSnapshot.revision } : {}),
+    ...(analysis ? { analysis } : {}),
     channels: selected,
     mode,
     start: start || undefined,
     end: end || undefined,
     timestamp: timestamp || undefined,
     step_seconds: step,
-    max_points: 1200
+    max_points: displayBudget(plotWidth, selected.length)
   });
-  let originNs = $derived(
-    result?.series
-      .flatMap((s) => s.rows)
-      .filter((row) => row.timestamp_ns != null)
-      .map((row) => row.timestamp_ns!)
-      .reduce((a, b) => (BigInt(a) < BigInt(b) ? a : b), '9223372036854775807') ?? '0'
-  );
+  let originNs = $derived.by(() => {
+    const times =
+      result?.series
+        .flatMap((series) => series.rows)
+        .flatMap((row) => (row.timestamp_ns == null ? [] : [row.timestamp_ns])) ?? [];
+    if (times.length) return times.reduce((a, b) => (BigInt(a) < BigInt(b) ? a : b));
+    try {
+      return progress.query?.start ? timestampNs(progress.query.start).toString() : '0';
+    } catch {
+      return '0';
+    }
+  });
   let id = $derived(page.params.id ?? '');
   const selectedCoverage = () =>
     selected.map((key) => metadata?.coverage?.[key]).filter((c) => c?.start_ns && c?.end_ns);
@@ -71,7 +140,7 @@
     const coverage = selectedCoverage();
     if (!coverage.length) {
       error = 'No known time coverage for these channels.';
-      return;
+      return false;
     }
     const starts = coverage.map((c) => BigInt(c!.start_ns!)),
       ends = coverage.map((c) => BigInt(c!.end_ns!));
@@ -80,24 +149,80 @@
     start = utc(starts.reduce(common ? max : min).toString());
     end = utc(ends.reduce(common ? min : max).toString());
     timestamp = start;
+    return true;
   }
-  function saveSelection() {
-    if (!progress.query) return;
+  function saveSelection(current = false) {
+    const query = current ? request : progress.query;
+    if (!query) return;
     try {
-      localStorage.setItem(
-        `tas:${id}`,
-        JSON.stringify({
-          selected,
-          start: progress.query.start,
-          end: progress.query.end
-        })
-      );
+      writeExplorerPreferences(id, {
+        selected,
+        start: query.start,
+        end: query.end,
+        mode: query.mode,
+        step_seconds: query.step_seconds,
+        timestamp: query.timestamp
+      });
     } catch {
-      /* Storage restrictions do not prevent scientific queries. */
+      /* Queries remain available when browser storage is restricted. */
     }
   }
+  function changeAnalysis(value: AppliedAnalysis) {
+    appliedState = value;
+    analysis = value.profile;
+    requiresRun = true;
+    inspected = null;
+    queries.clear();
+    profileNotice = `${value.profile?.name ?? 'Original archive policies'} selected. Run query to load observations.`;
+    try {
+      writeAppliedAnalysis(id, value);
+    } catch {
+      profileNotice += ' This browser could not retain the selection after navigation.';
+    }
+  }
+  async function loadDetailedCoverage() {
+    detailedController?.abort();
+    const active = new AbortController();
+    detailedController = active;
+    detailedLoading = true;
+    try {
+      const detail = await api.metadata(id, active.signal);
+      if (!active.signal.aborted) {
+        metadata = detail;
+        return detail;
+      }
+    } catch (e) {
+      if (!active.signal.aborted) error = errorMessage(e);
+    } finally {
+      if (detailedController === active) detailedLoading = false;
+    }
+  }
+
+  async function fullCoverage(common = false) {
+    if (rangeLoading) return;
+    rangeLoading = true;
+    rangeNotice = 'Loading exact time bounds…';
+    try {
+      if (
+        metadata?.metadata_detail === 'overview' &&
+        metadata.coverage_status !== 'exact' &&
+        !(await loadDetailedCoverage())
+      ) {
+        rangeNotice = 'Exact time bounds could not be loaded. The existing range was kept.';
+        return;
+      }
+      if (!preset(common)) {
+        rangeNotice = 'No exact time bounds are available. Choose a range manually.';
+        return;
+      }
+      rangeNotice = 'Exact channel time bounds selected. Run query to apply the range.';
+    } finally {
+      rangeLoading = false;
+    }
+  }
+
   function run() {
-    if (controller.signal.aborted || loading) return;
+    if (controller.signal.aborted || loading || rangeLoading) return;
     if (!selected.length) {
       error = 'Select at least one channel.';
       return;
@@ -105,6 +230,16 @@
     error = '';
     inspected = null;
     rangeNotice = '';
+    profileNotice = '';
+    requiresRun = false;
+    if (appliedState) {
+      appliedState = { ...appliedState, requires_run: false };
+      try {
+        writeAppliedAnalysis(id, appliedState);
+      } catch {
+        /* storage is optional */
+      }
+    }
     const query = { ...request, channels: [...selected] };
     // All panels share one evaluation instant even when latest requests are staggered.
     if (query.mode === 'latest' && !query.timestamp) query.timestamp = new Date().toISOString();
@@ -115,21 +250,44 @@
     selected = checked ? [...selected, key] : selected.filter((channel) => channel !== key);
     if (inspected?.channel.key === key && !checked) inspected = null;
     if (!progress.query) {
-      if (selected.length) run();
+      if (selected.length && !requiresRun) run();
       return;
     }
-    queries.select(selected);
+    queries.select(selected, displayBudget(plotWidth, selected.length));
     saveSelection();
   }
   async function load() {
     controller.abort();
+    detailedController?.abort();
+    queries.clear();
     controller = new AbortController();
     const signal = controller.signal;
     loading = true;
+    manualSnapshot = null;
     error = '';
     try {
-      metadata = await api.metadata(id, signal);
+      const [overview, flags] = await Promise.all([
+        api.metadata(id, signal, 'overview'),
+        api.manualFlags(id, signal)
+      ]);
       if (signal.aborted) return;
+      metadata = overview;
+      manualSnapshot = flags;
+      appliedState = readAppliedAnalysis(id);
+      analysis = appliedState?.profile ?? null;
+      profileNotice = '';
+      if (
+        analysis &&
+        Object.keys(analysis.channels).some(
+          (key) => !metadata!.channels.some((channel) => channel.key === key)
+        )
+      ) {
+        analysis = null;
+        appliedState = null;
+        profileNotice =
+          'The stored profile references channels outside this archive. Original archive policies are active.';
+      }
+      requiresRun = !!analysis || !!appliedState?.requires_run;
       selected = metadata.channels
         .filter((c) => ['ctd.01.temperature', 'ctd.01.pressure'].includes(c.key))
         .map((c) => c.key);
@@ -141,36 +299,53 @@
       activeChannel = metadata.channels.find((c) => c.key === selected[0]) ?? metadata.channels[0];
       preset();
       const preview = initialRange(selectedCoverage());
-      rangeNotice = '';
+      rangeNotice =
+        metadata.metadata_detail === 'overview' && metadata.coverage_status !== 'exact'
+          ? 'Initial preview uses estimated catalog time bounds. Full coverage loads exact channel bounds.'
+          : '';
       if (preview) {
         start = utc(preview.start);
         end = utc(preview.end);
         timestamp = start;
         rangeNotice =
-          'Showing the first minute for a quick preview. Choose Full coverage and Run query to explore the entire deployment.';
+          'Showing the first minute for a quick preview using catalog time bounds. Choose Full coverage and Run query to explore the entire deployment.';
       }
       let restored = false;
-      try {
-        const saved = JSON.parse(localStorage.getItem(`tas:${id}`) ?? 'null');
-        if (
-          Array.isArray(saved?.selected) &&
-          typeof saved.start === 'string' &&
-          typeof saved.end === 'string'
-        ) {
-          selected = saved.selected.filter((key: string) =>
-            metadata!.channels.some((c) => c.key === key)
-          );
+      const saved = readExplorerPreferences(id);
+      if (saved) {
+        selected = saved.selected.filter((key) =>
+          metadata!.channels.some((channel) => channel.key === key)
+        );
+        if (saved.start && saved.end) {
           start = saved.start;
           end = saved.end;
-          timestamp = start;
+          timestamp = saved.timestamp ?? saved.start;
           restored = true;
-          rangeNotice = 'Saved range restored. Run query to load observations.';
         }
-      } catch {
-        /* stale preferences may be ignored */
+        if (saved.mode) mode = saved.mode;
+        if (saved.step_seconds) step = saved.step_seconds;
+        activeChannel =
+          metadata.channels.find((channel) => channel.key === selected[0]) ?? metadata.channels[0];
+        if (restored) rangeNotice = 'Saved range restored. Run query to load observations.';
       }
+      requiresRun = requiresRun || restored;
+      if (
+        !selectedCoverage().some(
+          (coverage) =>
+            coverage?.start_ns != null &&
+            coverage.end_ns != null &&
+            BigInt(coverage.start_ns) < BigInt(coverage.end_ns)
+        )
+      ) {
+        requiresRun = true;
+        error = '';
+        rangeNotice =
+          'No bounded time range is available from the catalog. Choose a range or Load detailed coverage before running a query.';
+      }
+      if (analysis || appliedState?.requires_run)
+        profileNotice = `${analysis?.name ?? 'Original archive policies'} restored. Run query to load observations.`;
       loading = false;
-      if (selected.length && !restored) {
+      if (selected.length && !requiresRun) {
         const notice = rangeNotice;
         run();
         rangeNotice = notice;
@@ -204,8 +379,14 @@
   }
   onMount(() => {
     void load();
+    const observer = new ResizeObserver(() => {
+      if (plotArea) plotWidth = plotArea.clientWidth;
+    });
+    if (plotArea) observer.observe(plotArea);
     return () => {
+      observer.disconnect();
       controller.abort();
+      detailedController?.abort();
       queries.dispose();
     };
   });
@@ -258,11 +439,14 @@
                     }}
                     title={channel.key}
                     ><span
-                      >{channel.key.startsWith(channel.instrument_key + '.')
-                        ? channel.key.slice(channel.instrument_key.length + 1)
-                        : channel.key}</span
+                      >{analysis?.channels[channel.key]?.display_name ??
+                        (channel.key.startsWith(channel.instrument_key + '.')
+                          ? channel.key.slice(channel.instrument_key.length + 1)
+                          : channel.key)}</span
                     ><small
-                      >{channel.units ?? 'units unknown'}
+                      >{analysis?.channels[channel.key]?.output_units ??
+                        channel.units ??
+                        'units unknown'}
                       {channel.value_type.includes('array')
                         ? '· array'
                         : channel.value_type === 'text'
@@ -279,7 +463,7 @@
       >
     </div>
   </aside>
-  <main class="exploration-main">
+  <main class="exploration-main" bind:this={plotArea}>
     <div class="eyebrow">ARCHIVE / SCIENTIFIC OBSERVATIONS</div>
     <div class="page-title compact">
       <div>
@@ -294,6 +478,23 @@
         Opening archive and reading metadata…
       </div>{/if}
     {#if rangeNotice}<p class="notice" role="status">{rangeNotice}</p>{/if}
+    {#if metadata}<AnalysisProfilePicker
+        archiveId={id}
+        value={appliedState}
+        onchange={changeAnalysis}
+        onmanage={() => saveSelection(true)}
+      />{/if}
+    {#if profileNotice}<p class="notice" role="status">{profileNotice}</p>{/if}
+    {#if analysis}<p class="muted">
+        Active analysis: <strong>{analysis.name}</strong>. Configure its processing on the archive
+        settings page. Queries and exports use the complete applied snapshot.
+      </p>{/if}
+    {#if analysis && mode !== 'series' && selected.some((key) => analysis?.channels[key]?.aggregation)}<p
+        class="notice warning"
+      >
+        This selection uses time-window aggregation. Choose Regular series in Query mode before
+        running it.
+      </p>{/if}
     <form
       class="query-panel"
       onsubmit={(e) => {
@@ -304,20 +505,29 @@
       <div class="range-controls">
         <label
           >Start (UTC)<input
+            disabled={rangeLoading}
             bind:value={start}
             placeholder="2026-01-02T00:00:00Z"
             required={mode === 'native' || mode === 'series'}
           /></label
         ><span class="range-arrow">→</span><label
           >End (UTC)<input
+            disabled={rangeLoading}
             bind:value={end}
             placeholder="2026-01-02T00:00:12Z"
             required={mode === 'native' || mode === 'series'}
           /></label
-        ><button type="button" class="preset" onclick={() => preset()}>Full coverage</button><button
+        ><button
           type="button"
           class="preset"
-          onclick={() => preset(true)}>Common range</button
+          disabled={detailedLoading}
+          onclick={() => fullCoverage()}
+          >{rangeLoading ? 'Loading exact bounds…' : 'Full coverage'}</button
+        ><button
+          type="button"
+          class="preset"
+          disabled={detailedLoading}
+          onclick={() => fullCoverage(true)}>Common range</button
         >
       </div>
       <div class="query-options">
@@ -337,20 +547,62 @@
               step="any"
               bind:value={step}
             /></label
-          >{/if}<button class="button primary" disabled={loading || !selected.length}
+          >{/if}<button
+          class="button primary"
+          disabled={loading || rangeLoading || !manualSnapshot || !selected.length}
           >Run query</button
-        ><a
-          class="button export"
-          aria-disabled={!selected.length}
-          href={api.exportUrl(id, request)}
-          download>↓ Export CSV</a
-        >
+        ><ExportControl
+          archiveId={id}
+          query={request}
+          disabled={loading || rangeLoading || !manualSnapshot || !selected.length}
+        />
       </div>
     </form>
     <p class="muted">
       Sensor selections update plots automatically for the current query. Apply changed time ranges
       or modes with Run query.
     </p>
+    {#if selected.length > 4}<p class="notice">
+        Plot detail is shared across {selected.length} channels to keep Explorer responsive. Select fewer
+        channels or zoom in for more detail; observation pages and CSV keep full resolution.
+      </p>{/if}
+    <div class="plot-toolbar" aria-label="Plot interaction tools">
+      <div class="quality-controls">
+        <button class="button" aria-pressed={!flagMode} onclick={() => (flagMode = false)}
+          >Drag to zoom</button
+        >
+        <button class="button" aria-pressed={flagMode} onclick={() => (flagMode = true)}
+          >Flag period</button
+        >
+        <button
+          class="button"
+          onclick={() => {
+            flagSelection = undefined;
+            manualOpen = true;
+          }}>Manage period flags</button
+        >
+        {#if flagMode}<span class="muted"
+            >Drag across a source plot, then choose target channels.</span
+          >{/if}
+      </div>
+    </div>
+    {#if manualOpen && metadata}<ManualFlagEditor
+        archiveId={id}
+        channels={metadata.channels}
+        coverage={metadata.coverage}
+        displayed={selected}
+        selection={flagSelection}
+        queryStart={progress.query?.start}
+        queryEnd={progress.query?.end}
+        onchange={flagsChanged}
+        onloaded={(snapshot) => (manualSnapshot = snapshot)}
+        ondraft={(range) => (flagDraft = range)}
+        onclose={() => {
+          manualOpen = false;
+          flagSelection = undefined;
+        }}
+      />{/if}
+    {#if manualNotice}<p class="notice" role="status">{manualNotice}</p>{/if}
     <div class="plot-toolbar">
       <div class="quality-controls">
         <label
@@ -377,14 +629,22 @@
     </div>
     {#if querying}<p class="notice" role="status" aria-live="polite">
         Loading {progress.pending.length} of {selected.length} selected channels… {progress.series
-          .length} ready. Completed plots appear as each channel arrives.
+          .length} plots available. Completed plots appear as each channel arrives.
+        <button type="button" class="button" onclick={() => queries.cancel()}>Cancel query</button>
+      </p>{/if}
+    {#if progress.cancelled}<p class="notice" role="status">
+        Query cancelled. Previous plots remain available; choose Run query to prepare the current
+        range.
       </p>{/if}
     {#each progress.pending as key (key)}<div
         class="notice"
         role="status"
         aria-label={`Loading ${key}`}
       >
-        Loading {key}…
+        Preparing {key}… {(progress.work?.[key]?.processed_points ?? 0).toLocaleString()} output values
+        prepared.{#if progress.work?.[key]?.processed_source_points != null}
+          {progress.work[key].processed_source_points?.toLocaleString()} source observations read.{/if}{#if progress.work?.[key]?.phase}
+          {progress.work[key].phase}.{/if}
       </div>{/each}
     {#each Object.entries(progress.errors) as [key, message] (key)}<div
         class="notice error"
@@ -405,18 +665,22 @@
     {#if !selected.length}<div class="empty">
         <h3>Select a channel to begin</h3>
         <p>Use the instrument tree to add measurements to your query.</p>
-      </div>{:else if result}{#each result.series as series (series.channel)}<TimeSeries
+      </div>{:else if result}{#each result.series as series (series.channel)}
+        {#if progress.stale?.includes(series.channel)}<p class="notice" role="status">
+            Previous plot for {series.channel}. The current range has not finished loading.
+          </p>{/if}<TimeSeries
           {series}
           {originNs}
           {native}
           {filter}
           {highlight}
+          {flagMode}
+          queryRange={progress.query ?? undefined}
+          draftRange={manualOpen && flagDraft?.channels.includes(series.channel)
+            ? flagDraft
+            : undefined}
           oninspect={(row) => inspect(row, series.channel)}
-          onrange={(left, right) => {
-            start = left;
-            end = right;
-            run();
-          }}
+          onrange={(left, right) => selectRange(left, right, series.channel)}
         />{#if series.rows.length === 0}<div class="notice">
             No observations for {series.channel} in this interval.
           </div>{/if}{#if metadata?.channels
@@ -434,41 +698,13 @@
           >Rejected observations leave gaps</span
         >
       </div>
-      <details class="observation-table" open>
-        <summary
-          >Observation browser <span class="muted"
-            >First 100 displayed points per channel · full data in CSV</span
-          ></summary
-        >
-        <div class="table-scroll">
-          <table>
-            <thead
-              ><tr
-                ><th>Channel</th><th>Event / evaluation time · UTC</th><th>Value</th><th>Quality</th
-                ><th>Method / status</th><th></th></tr
-              ></thead
-            ><tbody
-              >{#each result.series as series (series.channel)}{#each series.rows
-                  .filter((row) => filter === 'all' || (filter === 'accepted' && (row.qc === 1 || row.qc === 2)) || String(row.qc) === filter)
-                  .slice(0, 100) as row, i (i)}<tr
-                    ><td>{series.channel}</td><td class="mono"
-                      >{utc(row.event_time_ns ?? row.timestamp_ns)}</td
-                    ><td
-                      >{shown(native ? row.native_value : row.value)}
-                      {(native ? row.native_units : row.units) ?? ''}</td
-                    ><td>{row.qc == null ? '∅ Unavailable' : `${row.qc} · ${quality[row.qc]}`}</td
-                    ><td>{row.method ?? 'native'} / {row.status ?? 'observed'}</td><td
-                      ><button
-                        class="text-button"
-                        aria-label={`Inspect observation ${series.channel} ${row.timestamp_ns}`}
-                        onclick={() => inspect(row, series.channel)}>Inspect ↗</button
-                      ></td
-                    ></tr
-                  >{/each}{/each}</tbody
-            >
-          </table>
-        </div>
-      </details>{/if}
+      {#if progress.query}<ObservationBrowser
+          archiveId={id}
+          query={progress.query}
+          {filter}
+          {native}
+          oninspect={inspect}
+        />{/if}{/if}
   </main>
   {#if inspected}<ObservationInspector
       row={inspected.row}
@@ -479,6 +715,11 @@
     />{:else if activeChannel}<aside class="inspector" aria-label="Channel details">
       <div class="eyebrow">CHANNEL DETAILS</div>
       <h3>{activeChannel.key}</h3>
+      <a
+        class="button"
+        href={`/archives/${encodeURIComponent(id)}/settings?channel=${encodeURIComponent(activeChannel.key)}`}
+        onclick={() => saveSelection(true)}>Edit channel settings</a
+      >
       <p class="muted">{activeChannel.standard_name ?? 'Scientific standard name unconfigured'}</p>
       <div class="detail-value">{activeChannel.units ?? 'Units unknown'}</div>
       <dl class="detail-list">
@@ -503,13 +744,25 @@
         <div>
           <dt>Availability</dt>
           <dd>
-            {metadata?.coverage?.[activeChannel.key]?.count ?? 0} timed observations<br />{metadata
-              ?.coverage?.[activeChannel.key]?.untimed_count ?? 0} with unknown event time<br
-            /><span class="mono"
+            {#if metadata?.coverage?.[activeChannel.key]?.count == null}
+              Exact channel counts not loaded.<br />
+              <button class="button" disabled={detailedLoading} onclick={loadDetailedCoverage}
+                >{detailedLoading ? 'Loading detailed coverage…' : 'Load detailed coverage'}</button
+              ><br />
+            {:else}
+              {metadata.coverage[activeChannel.key].count} timed observations<br />{metadata
+                .coverage[activeChannel.key].untimed_count ?? 'Unknown'} with unknown event time<br
+              />
+            {/if}<span class="mono"
               >{utc(metadata?.coverage?.[activeChannel.key]?.start_ns)}<br />{utc(
                 metadata?.coverage?.[activeChannel.key]?.end_ns
               )}</span
-            ><small>End exclusive · UTC</small>
+            ><small
+              >{metadata?.coverage?.[activeChannel.key]?.status === 'estimated' ||
+              metadata?.coverage_status === 'estimated'
+                ? 'Estimated channel bounds from catalog · '
+                : ''}End exclusive · UTC</small
+            >
           </dd>
         </div>
         <div>
