@@ -51,7 +51,7 @@
     } else {
       const link = document.createElement('a');
       link.href = api.exportDownloadUrl(id, jobId);
-      link.download = 'tas-export.csv';
+      link.download = 'ias-export.csv';
       link.click();
     }
   }
@@ -161,7 +161,7 @@
       {#if saveCancelled}<span role="status"
           >Save cancelled. The prepared export is still available.</span
         >{/if}
-    {:else}<a href={api.exportDownloadUrl(exportArchiveId, job.job_id)} download="tas-export.csv"
+    {:else}<a href={api.exportDownloadUrl(exportArchiveId, job.job_id)} download="ias-export.csv"
         >Download CSV again</a
       >{/if}
     {#if job.manifest_url}
@@ -177,7 +177,7 @@
         {#if manifestCancelled}<span role="status"
             >Manifest save cancelled. The prepared manifest is still available.</span
           >{/if}
-      {:else}<a href={job.manifest_url} download="tas-processing-manifest.json"
+      {:else}<a href={job.manifest_url} download="ias-processing-manifest.json"
           >Download processing manifest</a
         >{/if}
     {/if}

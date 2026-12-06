@@ -4,7 +4,7 @@ import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 
 // The local Python application serves the client and API from one origin.
 // The existing Node adapter remains available for development/deployments.
-const local = process.env.TAS_LOCAL_BUILD === '1';
+const local = process.env.IAS_LOCAL_BUILD === '1';
 export default {
   preprocess: vitePreprocess(),
   kit: {

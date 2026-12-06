@@ -1,6 +1,6 @@
 # Reference implementation limits
 
-TAS v0.2 adds compact live SQLite and standard Parquet sealed segments, with a shared read interface and v0.1 compatibility. It does not certify scientific accuracy or external QARTOD/CF compliance. Units, calibration certificates, thresholds, and clock interpretation require evidence; demonstration coefficients and binary layouts are synthetic.
+IAS v0.2 adds compact live SQLite and standard Parquet sealed segments, with a shared read interface and v0.1 compatibility. It does not certify scientific accuracy or external QARTOD/CF compliance. Units, calibration certificates, thresholds, and clock interpretation require evidence; demonstration coefficients and binary layouts are synthetic.
 
 - One local writer manages an archive under an advisory lock. Distributed writes and live SQLite WAL access over network filesystems are unsupported. Seal before copying or exporting. Live commits, sidecar publication, and catalog refresh are not one filesystem-wide transaction; recovery and validation remain necessary.
 - `Archive.compact` creates a separate output and preserves the input. Parquet sealing uses verified temporary files and atomic publication. Pending artifacts are unfinished. The selected output must be new; this is not in-place compaction of the original deployment.

@@ -1,6 +1,6 @@
 import type { ManualFlagInput, ManualFlagRecord } from './types';
 
-/** Exact form validation only. Scientific processing remains in TAS. */
+/** Exact form validation only. Scientific processing remains in IAS. */
 export function timestampNs(value: string): bigint {
   const text = value.trim();
   let ns: bigint;

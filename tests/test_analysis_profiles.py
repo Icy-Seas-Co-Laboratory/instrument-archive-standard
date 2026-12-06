@@ -12,12 +12,12 @@ from fastapi.responses import JSONResponse
 from fastapi.testclient import TestClient
 import pytest
 
-from icyseas_telemetry import Archive
-from icyseas_telemetry.analysis import AnalysisProfile, ENGINE_VERSION, iter_analysis, profile_digest
-from icyseas_telemetry.analysis_profiles import (
+from icyseas_ias import Archive
+from icyseas_ias.analysis import AnalysisProfile, ENGINE_VERSION, iter_analysis, profile_digest
+from icyseas_ias.analysis_profiles import (
     AnalysisProfileStore, SaveProfileRequest, create_analysis_profile_router,
 )
-from icyseas_telemetry.explorer_management import ExplorerManager
+from icyseas_ias.explorer_management import ExplorerManager
 
 EXAMPLE = Path(__file__).resolve().parents[1] / "examples/isiis_dpi/instruments.toml"
 CHANNEL = "ctd.01.temperature"

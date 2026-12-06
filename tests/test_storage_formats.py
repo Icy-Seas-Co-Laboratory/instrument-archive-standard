@@ -6,10 +6,10 @@ import shutil
 
 import pytest
 
-from icyseas_telemetry import Archive, storage
-from icyseas_telemetry.dpi_profile import iter_source_records
-from icyseas_telemetry.dpi_registry import PUBLISHERS, build_configuration
-from icyseas_telemetry.timeutil import format_ns, parse_ns
+from icyseas_ias import Archive, storage
+from icyseas_ias.dpi_profile import iter_source_records
+from icyseas_ias.dpi_registry import PUBLISHERS, build_configuration
+from icyseas_ias.timeutil import format_ns, parse_ns
 
 EXAMPLE = Path(__file__).resolve().parents[1]/'examples/isiis_dpi/instruments.toml'
 BASE = parse_ns('2026-01-02T00:00:00Z')
@@ -63,7 +63,7 @@ def test_generic_file_ingest_references_original_once_without_dpi_mapping(tmp_pa
         writer.seal()
     source.compact(tmp_path / 'sealed')
     archive = Archive.open(tmp_path / 'sealed')
-    from icyseas_telemetry.columnar import iter_physical_rows
+    from icyseas_ias.columnar import iter_physical_rows
     rows = list(iter_physical_rows(storage.segment_paths(archive.root)[0]))
     assert all(row['native_payload'] is None for row in rows)
     assert [row['native_payload'] for row in archive.records('ctd.01.csv')] == [ctd(), ctd(BASE+1_000_000_000)]
@@ -121,7 +121,7 @@ def test_reference_payload_slices_handle_headers_blanks_and_multiline_csv(tmp_pa
     source.compact(tmp_path/'referenced',segment_format='parquet',retention='source-reference',physical_line_ordinals=True)
     archive = Archive.open(tmp_path/'referenced')
     parquet = storage.segment_paths(archive.root)[0]
-    from icyseas_telemetry.columnar import iter_physical_rows
+    from icyseas_ias.columnar import iter_physical_rows
     physical = list(iter_physical_rows(parquet))
     assert all(row['native_payload'] is None for row in physical)
     assert [row['source_byte_length'] for row in physical] == [len(value) for value in expected]
@@ -209,7 +209,7 @@ def test_parquet_missing_sidecar_and_catalog_are_recovered_without_changing_data
 
 def test_failed_parquet_verification_does_not_publish_or_change_source(tmp_path,monkeypatch):
     pytest.importorskip('pyarrow')
-    from icyseas_telemetry import columnar
+    from icyseas_ias import columnar
     source = make_archive(tmp_path)
     with source.writer() as writer:
         writer.append('ctd.01.csv',ctd())

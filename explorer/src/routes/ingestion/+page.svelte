@@ -155,7 +155,7 @@
   <div class="page-title">
     <div>
       <h1>From source to science.</h1>
-      <p>Build an archive using TAS parsers, calibration, and immutable provenance.</p>
+      <p>Build an archive using IAS parsers, calibration, and immutable provenance.</p>
     </div>
     <a class="button" href="/">← Archive catalog</a>
   </div>
@@ -305,7 +305,7 @@
           <div class="notice">
             <strong>One scientific pipeline</strong>
             <p>
-              TAS processes the original files in a background job, seals the archive, and validates
+              IAS processes the original files in a background job, seals the archive, and validates
               it before registration. You can leave this page while the job runs.
             </p>
           </div>

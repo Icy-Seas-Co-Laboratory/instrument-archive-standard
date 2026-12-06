@@ -56,7 +56,7 @@
   <div class="eyebrow">WORKSPACE / ARCHIVE CATALOG</div>
   <div class="page-title">
     <div>
-      <h1>Your telemetry, in context.</h1>
+      <h1>Your observations, in context.</h1>
       <p>Discover deployments. Inspect observations. Keep the science traceable.</p>
     </div>
     <a class="button primary" href="/ingestion">＋ Build an archive</a>
@@ -92,7 +92,7 @@
       <span class="muted">Local, registered deployments</span>
     </div>
     {#if loading}<div class="empty" role="status">
-        Connecting to TAS…
+        Connecting to IAS…
       </div>{:else if !archives.length}<div class="empty">
         <span class="empty-icon">▤</span>
         <h3>No archives registered</h3>
@@ -109,7 +109,7 @@
                   : archive.validation.valid
                     ? '✓ Validated'
                     : '! Invalid'}</span
-              ><span class="version">TAS {archive.format_version}</span>
+              ><span class="version">IAS {archive.format_version}</span>
             </div>
             <h3>{archive.name}</h3>
             <p class="mono path">{archive.path}</p>
@@ -159,7 +159,7 @@
       <div class="eyebrow">BRING YOUR OWN ARCHIVE</div>
       <h2>Register existing archive</h2>
       <p>
-        Select an archive from your archives folder. TAS checks its integrity before adding it to
+        Select an archive from your archives folder. IAS checks its integrity before adding it to
         your catalog. Large archives can take several minutes.
       </p>
     </div>

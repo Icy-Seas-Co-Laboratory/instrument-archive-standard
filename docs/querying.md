@@ -3,8 +3,8 @@
 Python, the CLI, and HTTP share one bounded read service. No external database is required. Observation queries return actual recorded samples, reconstructing inexpensive calibrated values when the frozen revision permits; `at` and `series` evaluate channel interpolation policies. Returned dictionaries carry source segment, record, configuration, and calibration references. Legacy SQLite, compact live SQLite, and sealed Parquet share this interface. Parquet access requires the optional `parquet` dependency; it does not require an external database.
 
 ```python
-from icyseas_telemetry import Archive
-archive = Archive.open('/tmp/tas-demo')
+from icyseas_ias import Archive
+archive = Archive.open('/tmp/ias-demo')
 
 records = archive.records(stream='acs.01.binary', limit=10)
 assert isinstance(records[0]['native_payload'], bytes)
@@ -47,20 +47,20 @@ Python `records` returns exact native bytes whether physically inline or resolve
 ## CLI
 
 ```sh
-tas inspect /tmp/tas-demo
-tas channels /tmp/tas-demo
-tas query /tmp/tas-demo --channel ctd.01.temperature \
+ias inspect /tmp/ias-demo
+ias channels /tmp/ias-demo
+ias query /tmp/ias-demo --channel ctd.01.temperature \
   --start 2026-01-02T00:00:00Z --end 2026-01-02T00:01:00Z
-tas validate /tmp/tas-demo
-tas rebuild-index /tmp/tas-demo
+ias validate /tmp/ias-demo
+ias rebuild-index /tmp/ias-demo
 ```
 
-Use `tas query --help` for instant, latest, series, record, and pagination options. Validation checks source configuration snapshots, identities, SQLite/Parquet structures, frozen compact definitions, provenance references, source manifests/byte ranges, typed channel semantics, and checksums. Compact flags are derived consistently from that frozen definition. Rebuilding the catalog does not reprocess observations or change sealed segments.
+Use `ias query --help` for instant, latest, series, record, and pagination options. Validation checks source configuration snapshots, identities, SQLite/Parquet structures, frozen compact definitions, provenance references, source manifests/byte ranges, typed channel semantics, and checksums. Compact flags are derived consistently from that frozen definition. Rebuilding the catalog does not reprocess observations or change sealed segments.
 
 ## HTTP
 
 ```sh
-tas serve /tmp/tas-demo --host 127.0.0.1 --port 8000
+ias serve /tmp/ias-demo --host 127.0.0.1 --port 8000
 curl 'http://127.0.0.1:8000/v1/archive'
 curl 'http://127.0.0.1:8000/v1/channels'
 curl 'http://127.0.0.1:8000/v1/channels/ctd.01.temperature/latest?as_of=2026-01-02T00:00:04Z'

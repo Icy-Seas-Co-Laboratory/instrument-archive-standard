@@ -77,7 +77,7 @@ test('preflights and builds real publisher logs with exact system time and compl
   await expect(job).toContainText('3 records committed');
   await expect(job).toContainText('✓ Full source reconciliation passed');
   await expect(job).toContainText('✓ Archive validation passed');
-  const jobsResponse = await request.get('/api/tas/jobs');
+  const jobsResponse = await request.get('/api/ias/jobs');
   expect(jobsResponse.ok(), await jobsResponse.text()).toBeTruthy();
   const persisted = (await jobsResponse.json()).find(
     (item: { name: string }) => item.name === 'browser-publisher-import'

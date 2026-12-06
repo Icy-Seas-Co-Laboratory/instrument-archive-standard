@@ -1,4 +1,4 @@
-// Produce a client that runs inside TAS's Python server, with no Node runtime.
+// Produce a client that runs inside IAS's Python server, with no Node runtime.
 import { createHash } from 'node:crypto';
 import { cp, mkdir, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -8,7 +8,7 @@ import { spawnSync } from 'node:child_process';
 const explorer = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const repository = path.dirname(explorer);
 const output = path.join(explorer, 'site');
-const packaged = path.join(repository, 'src', 'icyseas_telemetry', 'explorer_static');
+const packaged = path.join(repository, 'src', 'icyseas_ias', 'explorer_static');
 const staged = `${packaged}.pending`;
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 
@@ -49,7 +49,7 @@ await rm(output, { recursive: true, force: true });
 const built = spawnSync(process.execPath, [path.join(explorer, 'node_modules', 'vite', 'bin', 'vite.js'), 'build'], {
   cwd: explorer,
   stdio: 'inherit',
-  env: { ...process.env, TAS_LOCAL_BUILD: '1', VITE_TAS_LOCAL_BUILD: '1' }
+  env: { ...process.env, IAS_LOCAL_BUILD: '1', VITE_IAS_LOCAL_BUILD: '1' }
 });
 if (built.error) throw built.error;
 if (built.status !== 0) process.exit(built.status ?? 1);
@@ -68,7 +68,7 @@ const assets = Object.fromEntries(
 const frontend = JSON.parse(await readFile(path.join(explorer, 'package.json'), 'utf8'));
 const manifest = {
   schema_version: 1,
-  application: 'tas-explorer',
+  application: 'ias-explorer',
   frontend_version: frontend.version,
   built_at: new Date().toISOString(),
   source_files: after,

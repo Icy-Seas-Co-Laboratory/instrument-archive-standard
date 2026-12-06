@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Prepare this checkout once, then open the local TAS Explorer application.
+"""Prepare this checkout once, then open the local IAS Explorer application.
 
-Only the standard library is needed to run this bootstrap. Installed TAS wheels
-already contain the interface and can use ``tas open`` directly.
+Only the standard library is needed to run this bootstrap. Installed IAS wheels
+already contain the interface and can use ``ias open`` directly.
 """
 from __future__ import annotations
 
@@ -55,20 +55,20 @@ def ensure_supported_python():
         candidate = shutil.which(name)
         if candidate and version_of(candidate) >= MINIMUM_PYTHON:
             os.execv(candidate, [candidate, str(Path(__file__).resolve()), *sys.argv[1:]])
-    raise SetupError("Python 3.11 or newer is needed. Install it from https://www.python.org/downloads/, then open TAS Explorer again.")
+    raise SetupError("Python 3.11 or newer is needed. Install it from https://www.python.org/downloads/, then open IAS Explorer again.")
 
 
 def environment_python(root):
     environment = root / ".venv"
     python = environment / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
     if not environment.exists():
-        print("Setting up TAS Explorer's Python environment (first launch)…", flush=True)
+        print("Setting up IAS Explorer's Python environment (first launch)…", flush=True)
         run([sys.executable, "-m", "venv", environment], root=root)
     if (not (environment / "pyvenv.cfg").is_file()
             or not python.is_file() or version_of(python) < MINIMUM_PYTHON):
         raise SetupError(
             "The existing .venv is not a usable Python 3.11+ environment. "
-            "Move or rename it, then launch again. TAS has left it unchanged."
+            "Move or rename it, then launch again. IAS has left it unchanged."
         )
     return python
 
@@ -76,13 +76,13 @@ def environment_python(root):
 def ensure_dependencies(root, python):
     probe = (
         "import sys; from pathlib import Path; "
-        "import icyseas_telemetry, fastapi, uvicorn, pyarrow; "
-        "assert Path(icyseas_telemetry.__file__).resolve().is_relative_to(Path(sys.argv[1]).resolve())"
+        "import icyseas_ias, fastapi, uvicorn, pyarrow; "
+        "assert Path(icyseas_ias.__file__).resolve().is_relative_to(Path(sys.argv[1]).resolve())"
     )
     try:
         run([python, "-c", probe, root / "src"], root=root, capture=True)
     except SetupError:
-        print("Installing TAS and Parquet support (first launch or missing dependencies)…", flush=True)
+        print("Installing IAS and Parquet support (first launch or missing dependencies)…", flush=True)
         run([python, "-m", "pip", "install", "-e", str(root) + "[parquet]"], root=root)
 
 
@@ -101,10 +101,10 @@ def source_files(root):
 
 
 def local_build_current(root):
-    output = root / "src/icyseas_telemetry/explorer_static"
+    output = root / "src/icyseas_ias/explorer_static"
     try:
         manifest = json.loads((output / "build-manifest.json").read_text(encoding="utf-8"))
-        if (manifest.get("schema_version") != 1 or manifest.get("application") != "tas-explorer"
+        if (manifest.get("schema_version") != 1 or manifest.get("application") != "ias-explorer"
                 or not (output / "index.html").is_file()
                 or manifest.get("source_files") != source_files(root)):
             return False
@@ -129,7 +129,7 @@ def build_interface(root):
     if not node or not npm:
         raise SetupError(
             "This checkout needs its interface built once. Install Node.js 22.12+ (or a newer LTS) "
-            "with npm from https://nodejs.org/, then launch again. A packaged TAS installation "
+            "with npm from https://nodejs.org/, then launch again. A packaged IAS installation "
             "with the interface included does not need Node.js."
         )
     version = run([node, "--version"], root=root, capture=True).stdout.strip().lstrip("v")
@@ -142,7 +142,7 @@ def build_interface(root):
     print("Preparing the Explorer interface. This may take a minute…", flush=True)
     frontend = root / "explorer"
     lock_hash = hashlib.sha256((frontend / "package-lock.json").read_bytes()).hexdigest()
-    installed = frontend / "node_modules/.tas-launcher-package-lock"
+    installed = frontend / "node_modules/.ias-launcher-package-lock"
     if not installed.is_file() or installed.read_text(encoding="utf-8") != lock_hash:
         run([npm, "ci", "--include=dev"], root=frontend)
         installed.write_text(lock_hash, encoding="utf-8")
@@ -152,23 +152,23 @@ def build_interface(root):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Set up and open TAS Explorer from this checkout.")
+    parser = argparse.ArgumentParser(description="Set up and open IAS Explorer from this checkout.")
     parser.add_argument("--pause-on-error", action="store_true", help="Keep a double-click launch window open when setup fails")
     arguments, explorer_arguments = parser.parse_known_args(argv)
     try:
         ensure_supported_python()
-        print("TAS Explorer", flush=True)
+        print("IAS Explorer", flush=True)
         python = environment_python(ROOT)
         ensure_dependencies(ROOT, python)
         build_interface(ROOT)
         print("Opening Explorer. Keep this window open while you work; press Ctrl+C here to stop.\n", flush=True)
-        run([python, "-c", "from icyseas_telemetry.cli import main; raise SystemExit(main())", "open", *explorer_arguments])
+        run([python, "-c", "from icyseas_ias.cli import main; raise SystemExit(main())", "open", *explorer_arguments])
         return 0
     except KeyboardInterrupt:
-        print("\nTAS Explorer stopped.", flush=True)
+        print("\nIAS Explorer stopped.", flush=True)
         return 0
     except (SetupError, OSError) as error:
-        print("\nTAS Explorer could not start.\n{}\n".format(error), file=sys.stderr, flush=True)
+        print("\nIAS Explorer could not start.\n{}\n".format(error), file=sys.stderr, flush=True)
         if arguments.pause_on_error and sys.stdin.isatty():
             try:
                 input("Press Return to close this window…")

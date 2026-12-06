@@ -65,7 +65,7 @@
         const b = Number(timestampNs(queryRange.end) - origin) / 1e9;
         if (b > a) emptyRange = [a, b];
       } catch {
-        /* timestamps are authoritatively validated by TAS */
+        /* timestamps are authoritatively validated by IAS */
       }
     }
     const opts: uPlot.Options = {
@@ -73,7 +73,7 @@
       height: 230,
       padding: [18, 18, 0, 0],
       cursor: {
-        sync: { key: flagMode ? `tas-flag-${series.channel}` : 'tas-time', scales: ['x', null] },
+        sync: { key: flagMode ? `ias-flag-${series.channel}` : 'ias-time', scales: ['x', null] },
         drag: { x: true, y: false, setScale: false }
       },
       scales: {

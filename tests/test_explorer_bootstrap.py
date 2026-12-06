@@ -20,11 +20,11 @@ def prepared_build(tmp_path):
     (frontend / "src/example.svelte").write_text("example")
     (frontend / "package.json").write_text("{}")
     (frontend / "package-lock.json").write_text("{}")
-    output = tmp_path / "src/icyseas_telemetry/explorer_static"
+    output = tmp_path / "src/icyseas_ias/explorer_static"
     output.mkdir(parents=True)
     (output / "index.html").write_text("<html>Example</html>")
     manifest = {
-        "schema_version": 1, "application": "tas-explorer",
+        "schema_version": 1, "application": "ias-explorer",
         "source_files": bootstrap.source_files(tmp_path),
         "assets": {"index.html": hashlib.sha256((output / "index.html").read_bytes()).hexdigest()},
     }
@@ -82,5 +82,5 @@ def test_bootstrap_runtime_arguments_preserve_spaces(tmp_path, monkeypatch):
     monkeypatch.setattr(bootstrap, "build_interface", lambda *args: None)
     monkeypatch.setattr(bootstrap, "run", lambda args, **kwargs: calls.append(args))
     assert bootstrap.main(["--workspace", str(tmp_path / "Cruise Data"), "--no-browser"]) == 0
-    assert calls == [[python, "-c", "from icyseas_telemetry.cli import main; raise SystemExit(main())", "open",
+    assert calls == [[python, "-c", "from icyseas_ias.cli import main; raise SystemExit(main())", "open",
                       "--workspace", str(tmp_path / "Cruise Data"), "--no-browser"]]

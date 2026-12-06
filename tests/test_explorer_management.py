@@ -1,4 +1,4 @@
-"""Explorer management exercises the real TAS writer and filesystem boundaries."""
+"""Explorer management exercises the real IAS writer and filesystem boundaries."""
 from __future__ import annotations
 
 import json
@@ -11,13 +11,13 @@ from fastapi import HTTPException
 from fastapi.testclient import TestClient
 import pytest
 
-from icyseas_telemetry import Archive
-from icyseas_telemetry.cli import main, parser
-from icyseas_telemetry.explorer_management import (
+from icyseas_ias import Archive
+from icyseas_ias.cli import main, parser
+from icyseas_ias.explorer_management import (
     BuildRequest, ExplorerManager, PublisherBuildRequest, PublisherPreflightRequest,
     contained_path, create_explorer_app,
 )
-from icyseas_telemetry.ingestion import ArchiveWriter
+from icyseas_ias.ingestion import ArchiveWriter
 
 EXAMPLE = Path(__file__).resolve().parents[1] / "examples/isiis_dpi/instruments.toml"
 
@@ -282,14 +282,14 @@ def test_unchanged_archive_listing_does_not_rewrite_registry(manager, monkeypatc
     Archive.create(manager.archive_root / "stable", EXAMPLE)
     registered = manager.register("stable")
     writes = []
-    monkeypatch.setattr("icyseas_telemetry.explorer_management._save", lambda *args: writes.append(args))
+    monkeypatch.setattr("icyseas_ias.explorer_management._save", lambda *args: writes.append(args))
     assert manager.archives() == [registered]
     assert manager.archives() == [registered]
     assert writes == []
 
 
 def test_grouped_configuration_job_imports_all_sources_with_per_file_framing(manager):
-    from icyseas_telemetry.explorer_config import PreviewRequest, SaveRequest, probe_sources, preview_configuration, save_configuration
+    from icyseas_ias.explorer_config import PreviewRequest, SaveRequest, probe_sources, preview_configuration, save_configuration
     folder = manager.import_root / "grouped"
     folder.mkdir()
     for chunk in range(20):
@@ -326,7 +326,7 @@ def test_unchanged_list_detail_and_restart_do_not_validate_or_scan_segments(mana
         raise AssertionError("Ordinary navigation must not scan archived records")
 
     monkeypatch.setattr(Archive, "validate", forbidden_validation)
-    monkeypatch.setattr("icyseas_telemetry.storage.segment_info", forbidden_stats)
+    monkeypatch.setattr("icyseas_ias.storage.segment_info", forbidden_stats)
     for _ in range(10):
         assert manager.archives() == [registered]
         assert manager.metadata(registered["id"])["record_count"] == 1
@@ -345,7 +345,7 @@ def test_changed_files_refresh_catalog_counts_without_automatic_validation_or_ro
     with archive.writer() as writer:
         writer.ingest("ctd.01.csv", manager.import_root / "ctd.csv")
     monkeypatch.setattr(Archive, "validate", lambda *args: pytest.fail("Validation is explicit"))
-    monkeypatch.setattr("icyseas_telemetry.storage.segment_info", lambda *args, **kwargs: pytest.fail("Use writer-published catalog counts"))
+    monkeypatch.setattr("icyseas_ias.storage.segment_info", lambda *args, **kwargs: pytest.fail("Use writer-published catalog counts"))
     summary = manager.archives()[0]
     assert summary["record_count"] == 1 and summary["sample_count"] == 3
     assert summary["validation"]["status"] == "not_checked"
@@ -470,7 +470,7 @@ def test_successful_import_does_not_validate_the_same_archive_twice(manager, mon
 
 
 def publisher_fixture(root):
-    from icyseas_telemetry.dpi_registry import PUBLISHERS
+    from icyseas_ias.dpi_registry import PUBLISHERS
     source = root / "cruise" / "publishers"
     publisher = source / "CTD 1 Publisher"
     publisher.mkdir(parents=True)

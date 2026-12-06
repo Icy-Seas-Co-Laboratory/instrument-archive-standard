@@ -6,10 +6,10 @@ import sqlite3
 
 import pytest
 
-from icyseas_telemetry import Archive, storage
-from icyseas_telemetry.dpi_convert import convert
-from icyseas_telemetry.dpi_registry import PUBLISHERS
-from icyseas_telemetry.optimization import optimize_archive
+from icyseas_ias import Archive, storage
+from icyseas_ias.dpi_convert import convert
+from icyseas_ias.dpi_registry import PUBLISHERS
+from icyseas_ias.optimization import optimize_archive
 
 
 @pytest.fixture
@@ -150,7 +150,7 @@ def test_parquet_declared_statistics_must_match_all_physical_rows(baseline, tmp_
     (float("nan"), "float64"), (256, "uint8"), (-129, "int8"),
 ])
 def test_invalid_numeric_and_binary_representations(value, kind):
-    from icyseas_telemetry.compact_validation import _value
+    from icyseas_ias.compact_validation import _value
     with pytest.raises(ValueError):
         _value(value, kind)
 

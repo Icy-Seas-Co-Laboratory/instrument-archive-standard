@@ -102,7 +102,7 @@ describe('analysis profile editing', () => {
 });
 
 it('restores a local editing draft without applying it or overwriting its saved revision basis', async () => {
-  const draftStorageKey = 'tas:test-editor-draft';
+  const draftStorageKey = 'ias:test-editor-draft';
   localStorage.setItem(
     draftStorageKey,
     JSON.stringify({

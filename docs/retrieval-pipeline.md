@@ -1,6 +1,6 @@
 # Reusable retrieval processing
 
-TAS Explorer prepares reusable analysis outputs through the Python retrieval backend. The frontend edits and submits settings, then displays backend results. It does not smooth, interpolate, aggregate, convert scientific values, or calculate scientific quality flags.
+IAS Explorer prepares reusable analysis outputs through the Python retrieval backend. The frontend edits and submits settings, then displays backend results. It does not smooth, interpolate, aggregate, convert scientific values, or calculate scientific quality flags.
 
 An analysis profile describes this pipeline:
 
@@ -49,7 +49,7 @@ Source eligibility precedes smoothing so rejected measurements do not silently c
 
 Returned rows distinguish `source_qc` and `source_qc_results` from `output_qc` and `output_qc_results`. The aggregate `qc` conservatively retains relevant source and output quality. Processing context identifies source counts/spans, exclusions, window or run information, and warm-up/reset decisions. Window/IIR provenance uses compact bounds and diagnostics; endpoint references are explicitly identified as endpoints rather than an exhaustive contributor list.
 
-Observation pages and CSV preserve native acquisition identity, including duplicate-time and untimed records. Point evaluation resolves duplicate timestamps using TAS's authoritative acquisition ordering. Untimed observations cannot undergo temporal evaluation; exports retain their original native value and identify the processed value as unavailable.
+Observation pages and CSV preserve native acquisition identity, including duplicate-time and untimed records. Point evaluation resolves duplicate timestamps using IAS's authoritative acquisition ordering. Untimed observations cannot undergo temporal evaluation; exports retain their original native value and identify the processed value as unavailable.
 
 The processing manifest accompanies a prepared CSV export. It contains the complete profile and digest, engine version, resolved query, source configuration revisions, archive fingerprint, row count, columns, and CSV SHA-256. Keep the JSON manifest with the CSV. The CSV itself carries the profile digest and per-row processing/quality diagnostics without repeating the entire profile on every row.
 
@@ -76,13 +76,13 @@ Explorer query, observation-page, and export POST bodies accept an optional `ana
 }
 ```
 
-Direct routes begin with `/explorer/archives/{archive_id}`; the local desktop/browser server exposes them under `/api/tas/archives/{archive_id}`. Query results include the canonical profile digest and engine version. Profile list/save endpoints are `/analysis-profiles`; an immutable revision is readable at `/analysis-profiles/{profile_id}/revisions/{digest}`. Updating a profile requires its identifier and `expected_revision` to avoid overwriting a concurrent edit.
+Direct routes begin with `/explorer/archives/{archive_id}`; the local desktop/browser server exposes them under `/api/ias/archives/{archive_id}`. Query results include the canonical profile digest and engine version. Profile list/save endpoints are `/analysis-profiles`; an immutable revision is readable at `/analysis-profiles/{profile_id}/revisions/{digest}`. Updating a profile requires its identifier and `expected_revision` to avoid overwriting a concurrent edit.
 
 Python callers can use the same backend engine:
 
 ```python
-from icyseas_telemetry import Archive
-from icyseas_telemetry.analysis import AnalysisProfile, iter_analysis
+from icyseas_ias import Archive
+from icyseas_ias.analysis import AnalysisProfile, iter_analysis
 
 archive = Archive.open("/path/to/archive")
 profile = AnalysisProfile.model_validate(profile_definition)

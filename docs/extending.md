@@ -1,4 +1,4 @@
-# Extending TAS
+# Extending IAS
 
 Keep raw preservation, deterministic interpretation, and simple interfaces ahead of new processing features. A format or processing change must not reinterpret existing archived rows silently.
 

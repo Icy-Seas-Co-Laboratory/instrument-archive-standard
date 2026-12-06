@@ -2,8 +2,8 @@
 from contextlib import contextmanager
 from pathlib import Path
 
-from icyseas_telemetry import Archive, storage
-from icyseas_telemetry.timeutil import parse_ns, format_ns
+from icyseas_ias import Archive, storage
+from icyseas_ias.timeutil import parse_ns, format_ns
 
 
 def test_narrow_sample_query_has_bounded_sql_work(tmp_path, monkeypatch):

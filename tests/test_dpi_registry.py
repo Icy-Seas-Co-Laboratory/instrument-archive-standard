@@ -2,9 +2,9 @@
 from decimal import Decimal
 from pathlib import Path
 
-from icyseas_telemetry.config import parse_config
-from icyseas_telemetry.dpi_registry import PUBLISHERS, build_configuration
-from icyseas_telemetry.parsers import make_parser
+from icyseas_ias.config import parse_config
+from icyseas_ias.dpi_registry import PUBLISHERS, build_configuration
+from icyseas_ias.parsers import make_parser
 
 
 def test_registry_expresses_unknowns_without_fabricating_metadata():

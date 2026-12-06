@@ -36,19 +36,19 @@ export class ApiError extends Error {
 export async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   let response: Response;
   try {
-    response = await fetch(`/api/tas/${path}`, {
+    response = await fetch(`/api/ias/${path}`, {
       ...init,
       headers: { 'Content-Type': 'application/json', ...init.headers }
     });
   } catch (error) {
     if (init.signal?.aborted) throw error;
     throw new ApiError(
-      'TAS Explorer is unavailable. Reopen TAS Explorer with the launcher, then retry.',
+      'IAS Explorer is unavailable. Reopen IAS Explorer with the launcher, then retry.',
       503
     );
   }
   if (!response.ok) {
-    let message = `TAS request failed (${response.status})`;
+    let message = `IAS request failed (${response.status})`;
     try {
       const body = await response.json();
       message = typeof body.detail === 'string' ? body.detail : JSON.stringify(body.detail ?? body);
@@ -175,7 +175,7 @@ export const api = {
     // Explicit cancellation also stops the API worker in that case.
     const cancel = () => {
       void fetch(
-        `/api/tas/${job_id ? `${path}/jobs/${encodeURIComponent(job_id)}/cancel` : `${path}/cancel`}`,
+        `/api/ias/${job_id ? `${path}/jobs/${encodeURIComponent(job_id)}/cancel` : `${path}/cancel`}`,
         {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -226,7 +226,7 @@ export const api = {
     if (signal?.aborted) throw signal.reason;
     const query_id = crypto.randomUUID();
     const cancel = () => {
-      void fetch(`/api/tas/archives/${encodeURIComponent(id)}/query/cancel`, {
+      void fetch(`/api/ias/archives/${encodeURIComponent(id)}/query/cancel`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ query_id }),
@@ -260,7 +260,7 @@ export const api = {
       { method: 'POST', body: '{}' }
     ),
   exportDownloadUrl: (id: string, job: string) =>
-    `/api/tas/archives/${encodeURIComponent(id)}/exports/${encodeURIComponent(job)}/download`,
+    `/api/ias/archives/${encodeURIComponent(id)}/exports/${encodeURIComponent(job)}/download`,
   jobs: () => request<ImportJob[]>('jobs'),
   import: (body: { name: string; config: string; sources: SourceMapping[] }) =>
     request<ImportJob>('jobs', { method: 'POST', body: JSON.stringify(body) }),
@@ -274,6 +274,6 @@ export const api = {
     for (const [key, value] of Object.entries(query))
       if (key !== 'channels' && key !== 'max_points' && value !== undefined)
         params.set(key, key === 'analysis' ? JSON.stringify(value) : String(value));
-    return `/api/tas/archives/${encodeURIComponent(id)}/export.csv?${params}`;
+    return `/api/ias/archives/${encodeURIComponent(id)}/export.csv?${params}`;
   }
 };

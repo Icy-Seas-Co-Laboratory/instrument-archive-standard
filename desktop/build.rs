@@ -1,9 +1,9 @@
 fn main() {
     let runtime = std::path::Path::new("runtime/backend");
     let executable = if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows") {
-        "tas-backend.exe"
+        "ias-backend.exe"
     } else {
-        "tas-backend"
+        "ias-backend"
     };
     if std::env::var("PROFILE").as_deref() == Ok("release") {
         assert!(

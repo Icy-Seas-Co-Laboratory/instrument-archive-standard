@@ -8,7 +8,7 @@ Python 3.11 or newer is required. Install Parquet support when creating sealed P
 
 ```sh
 python -m pip install -e '.[parquet]'
-tas publishers --help
+ias publishers --help
 ```
 
 ## In Explorer
@@ -24,7 +24,7 @@ The folder chooser is available in the desktop app and local launcher. A browser
 Point to a folder containing the publisher subdirectories. Keep all output outside that source folder:
 
 ```sh
-tas publishers preflight /data/SKQJ22/publishers \
+ias publishers preflight /data/SKQJ22/publishers \
   --time-reference labview-system \
   --output /work/SKQJ22-preflight.json
 ```
@@ -44,7 +44,7 @@ Native timestamp text and original record bytes remain available in either mode.
 Known camera, application, and chart logs are retained as whole files. Unknown publisher CSVs remain blocked until their layout is reviewed. To intentionally preserve a particular unresolved file without interpreting it as telemetry:
 
 ```sh
-tas publishers preflight /data/SKQJ22/publishers \
+ias publishers preflight /data/SKQJ22/publishers \
   --retain-only 'Other Logger/events.csv' \
   --output /work/SKQJ22-preflight.json
 ```
@@ -56,25 +56,25 @@ The path is relative to the selected source root. This explicit disposition does
 Use a new output directory:
 
 ```sh
-tas publishers build /data/SKQJ22/publishers \
+ias publishers build /data/SKQJ22/publishers \
   --preflight /work/SKQJ22-preflight.json \
   --output /work/SKQJ22-assessment \
   --batch-size 1000
-tas publishers status /work/SKQJ22-assessment
+ias publishers status /work/SKQJ22-assessment
 ```
 
 The build rechecks the saved source/profile/configuration binding. If `--preflight` is omitted, it performs preflight itself; specify `--time-reference labview-system` on that build when system-time normalization is intended.
 
-The output contains an ordinary TAS archive under `archive/`, the preflight report and frozen configuration, an import journal and its immutable input binding, build state, and reconciliation evidence. New publisher archives use v0.2 compact SQLite. Existing v0.1 archives and fixtures remain readable.
+The output contains an ordinary IAS archive under `archive/`, the preflight report and frozen configuration, an import journal and its immutable input binding, build state, and reconciliation evidence. New publisher archives use v0.2 compact SQLite. Existing v0.1 archives and fixtures remain readable.
 
 The lifecycle is preflight → importing → sealing → validating → reconciling → complete. A build becomes complete only after structural validation and full source reconciliation pass. Structural validity, preservation completeness, and scientific readiness are separate results. Rejected checksum records remain preserved with diagnostics; undocumented units and calibration remain unknown.
 
 Open the resulting archive normally:
 
 ```sh
-tas inspect /work/SKQJ22-assessment/archive
-tas channels /work/SKQJ22-assessment/archive
-tas serve /work/SKQJ22-assessment/archive
+ias inspect /work/SKQJ22-assessment/archive
+ias channels /work/SKQJ22-assessment/archive
+ias serve /work/SKQJ22-assessment/archive
 ```
 
 ## Resume an interrupted build
@@ -82,7 +82,7 @@ tas serve /work/SKQJ22-assessment/archive
 Keep the original output and input files, then use the same source and output roots:
 
 ```sh
-tas publishers build /data/SKQJ22/publishers \
+ias publishers build /data/SKQJ22/publishers \
   --output /work/SKQJ22-assessment --resume
 ```
 
@@ -97,7 +97,7 @@ Imports use bounded batches, normally 1,000 acquisitions per commit. Progress di
 Repeat the full source comparison when required:
 
 ```sh
-tas publishers reconcile /data/SKQJ22/publishers /work/SKQJ22-assessment
+ias publishers reconcile /data/SKQJ22/publishers /work/SKQJ22-assessment
 ```
 
 Reconciliation compares original payload bytes and order, native and normalized timestamps, typed channel values, QC, source identity/hash/ordinal, configuration/profile bindings, and coverage. It also verifies whole-file originals, including ancillary logs. Its comparisons bind observations to their acquisitions, so equal timestamps cannot conceal swapped values.
@@ -105,9 +105,9 @@ Reconciliation compares original payload bytes and order, native and normalized 
 For a separate Parquet snapshot:
 
 ```sh
-tas compact /work/SKQJ22-assessment/archive \
+ias compact /work/SKQJ22-assessment/archive \
   --output /work/SKQJ22-parquet --physical-line-ordinals
-tas publishers reconcile /data/SKQJ22/publishers /work/SKQJ22-assessment \
+ias publishers reconcile /data/SKQJ22/publishers /work/SKQJ22-assessment \
   --archive /work/SKQJ22-parquet
 ```
 
@@ -125,8 +125,8 @@ Early Fluorometer 2 files reuse a different fluorometer's heading, even when the
 
 ## Explorer
 
-Start [TAS Explorer](../explorer/README.md), using an import root containing your cruise folders. At **Ingestion**, open **Import publisher logs**, select a publisher directory and clock interpretation, and run **Preflight publisher directory**. Review the complete counts and blockers before choosing a new archive name and building.
+Start [IAS Explorer](../explorer/README.md), using an import root containing your cruise folders. At **Ingestion**, open **Import publisher logs**, select a publisher directory and clock interpretation, and run **Preflight publisher directory**. Review the complete counts and blockers before choosing a new archive name and building.
 
 The background job uses the same import and reconciliation services as the CLI. It registers the archive only after preservation checks succeed and shows source reconciliation separately from archive integrity. Ordinary configured-file imports also use bounded batches and report parsed/rejected/invalid-field counts.
 
-Publisher GUI builds do not yet offer an in-page resume button. Their assessment output is under the configured archive root and selected name; use `tas publishers build SOURCE --output ASSESSMENT --resume` to recover it. You can then register its `archive/` subdirectory in Explorer. Full GPS correction and AVI frame-time matching remain separate analysis steps.
+Publisher GUI builds do not yet offer an in-page resume button. Their assessment output is under the configured archive root and selected name; use `ias publishers build SOURCE --output ASSESSMENT --resume` to recover it. You can then register its `archive/` subdirectory in Explorer. Full GPS correction and AVI frame-time matching remain separate analysis steps.

@@ -8,9 +8,9 @@ import sys
 
 import pytest
 
-from icyseas_telemetry import Archive, storage
-from icyseas_telemetry.import_service import ImportSource, import_files
-from icyseas_telemetry.ingestion import ArchiveWriter
+from icyseas_ias import Archive, storage
+from icyseas_ias.import_service import ImportSource, import_files
+from icyseas_ias.ingestion import ArchiveWriter
 
 EXAMPLE = Path(__file__).resolve().parents[1] / "examples/isiis_dpi/instruments.toml"
 HEADER = b"timestamp,temperature_count,salinity,pressure\r\n"
@@ -103,9 +103,9 @@ def test_abrupt_process_exit_recovers_wal_and_progress(tmp_path, stop_at):
     archive, source, journal = setup(tmp_path)
     code = '''
 import os, sys
-from icyseas_telemetry import Archive
-from icyseas_telemetry.import_service import ImportSource, import_files
-from icyseas_telemetry.ingestion import ArchiveWriter
+from icyseas_ias import Archive
+from icyseas_ias.import_service import ImportSource, import_files
+from icyseas_ias.ingestion import ArchiveWriter
 archive = Archive.open(sys.argv[1])
 source = ImportSource(sys.argv[2], "ctd.01.csv", "publisher/input.csv")
 stage = sys.argv[4]
@@ -277,7 +277,7 @@ def test_journal_destinations_cannot_hardlink_selected_source(tmp_path, monkeypa
 
 
 def test_same_source_can_map_to_distinct_streams_and_resume_without_duplication(tmp_path):
-    from icyseas_telemetry.dpi_registry import build_configuration
+    from icyseas_ias.dpi_registry import build_configuration
 
     configuration = tmp_path / "publishers.toml"
     configuration.write_text(build_configuration(

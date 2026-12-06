@@ -1,14 +1,14 @@
-"""Bounded acceptance checks use source-derived CSV fixtures and real TAS APIs."""
+"""Bounded acceptance checks use source-derived CSV fixtures and real IAS APIs."""
 import json
 from pathlib import Path
 
 import pytest
 
-from icyseas_telemetry.archive import Archive
-from icyseas_telemetry.dpi_checks import run_checks, verify_copy
-from icyseas_telemetry.dpi_convert import convert
-from icyseas_telemetry.dpi_registry import PUBLISHERS
-from icyseas_telemetry.timeutil import labview_ns
+from icyseas_ias.archive import Archive
+from icyseas_ias.dpi_checks import run_checks, verify_copy
+from icyseas_ias.dpi_convert import convert
+from icyseas_ias.dpi_registry import PUBLISHERS
+from icyseas_ias.timeutil import labview_ns
 
 
 @pytest.fixture

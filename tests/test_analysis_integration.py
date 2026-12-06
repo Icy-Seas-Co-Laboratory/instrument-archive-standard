@@ -11,11 +11,11 @@ import time
 from fastapi.testclient import TestClient
 import pytest
 
-from icyseas_telemetry import Archive
-from icyseas_telemetry.analysis import AnalysisProfile, profile_digest
-from icyseas_telemetry.analysis_profiles import AnalysisProfileStore, SaveProfileRequest
-from icyseas_telemetry.explorer_management import _archive_snapshot, create_explorer_app
-from icyseas_telemetry.explorer_queries import CSV_FIELDS, _metadata_fingerprint
+from icyseas_ias import Archive
+from icyseas_ias.analysis import AnalysisProfile, profile_digest
+from icyseas_ias.analysis_profiles import AnalysisProfileStore, SaveProfileRequest
+from icyseas_ias.explorer_management import _archive_snapshot, create_explorer_app
+from icyseas_ias.explorer_queries import CSV_FIELDS, _metadata_fingerprint
 from test_query_api import CONFIG
 
 BASE = 1767312000000000001

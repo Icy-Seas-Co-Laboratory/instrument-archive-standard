@@ -24,7 +24,11 @@ export function readAppliedAnalysis(
   store: Store = localStorage
 ): AppliedAnalysis | null {
   try {
-    const value = JSON.parse(store.getItem(`tas:analysis:${archiveId}`) ?? 'null');
+    const value = JSON.parse(
+      store.getItem(`ias:analysis:${archiveId}`) ??
+        store.getItem(`tas:analysis:${archiveId}`) ??
+        'null'
+    );
     if (
       value?.schema_version !== 1 ||
       (value.profile !== null &&
@@ -53,14 +57,16 @@ export function writeAppliedAnalysis(
   value: AppliedAnalysis,
   store: Store = localStorage
 ): void {
-  store.setItem(`tas:analysis:${archiveId}`, JSON.stringify(copy(value)));
+  store.setItem(`ias:analysis:${archiveId}`, JSON.stringify(copy(value)));
 }
 export function readExplorerPreferences(
   archiveId: string,
   store: Store = localStorage
 ): ExplorerPreferences | null {
   try {
-    const value = JSON.parse(store.getItem(`tas:${archiveId}`) ?? 'null');
+    const value = JSON.parse(
+      store.getItem(`ias:${archiveId}`) ?? store.getItem(`tas:${archiveId}`) ?? 'null'
+    );
     if (
       !Array.isArray(value?.selected) ||
       value.selected.some((key: unknown) => typeof key !== 'string')
@@ -85,5 +91,5 @@ export function writeExplorerPreferences(
   value: ExplorerPreferences,
   store: Store = localStorage
 ): void {
-  store.setItem(`tas:${archiveId}`, JSON.stringify(copy(value)));
+  store.setItem(`ias:${archiveId}`, JSON.stringify(copy(value)));
 }

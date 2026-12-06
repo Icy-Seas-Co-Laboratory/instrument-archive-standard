@@ -1,0 +1,16 @@
+
+> ias-explorer@0.1.0 test
+> vitest run
+
+
+ RUN  v5.0.5 /Users/tbkelly/Documents/GitHub/instrument-archive-standard/explorer
+
+
+ Test Files  24 passed (24)
+      Tests  89 passed (89)
+   Start at  08:03:12
+   Duration  7.98s (environment 35%, transform 34%, tests 16%, import 8%, setup 6%)
+
+Environment  jsdom was created 24 times · 16.81s total, 35% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments

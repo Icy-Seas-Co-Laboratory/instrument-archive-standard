@@ -5,8 +5,8 @@ import sqlite3
 
 import pytest
 
-from icyseas_telemetry import Archive, storage
-from icyseas_telemetry.timeutil import parse_ns, format_ns
+from icyseas_ias import Archive, storage
+from icyseas_ias.timeutil import parse_ns, format_ns
 
 EXAMPLE = Path(__file__).resolve().parents[1] / "examples/isiis_dpi/instruments.toml"
 BASE = parse_ns("2026-01-02T00:00:00Z")
@@ -113,7 +113,7 @@ def test_cached_revision_cannot_silently_reinterpret_newly_changed_metadata(arch
 
 
 def test_missing_array_is_unusable_even_if_flag9_allowed():
-    from icyseas_telemetry.interpolation import evaluate
+    from icyseas_ias.interpolation import evaluate
     sample = {"event_time_ns": BASE, "value": [], "qc": 9}
     result = evaluate("array", BASE, {"method": "nearest", "allowed_qc_flags": [1, 2, 9]}, sample, None, units="count")
     assert result["value"] == []

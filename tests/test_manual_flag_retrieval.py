@@ -3,8 +3,8 @@ import hashlib
 
 import pytest
 
-from icyseas_telemetry import storage
-from icyseas_telemetry.manual_flags import (
+from icyseas_ias import storage
+from icyseas_ias.manual_flags import (
     EMPTY_REVISION, FlagRequest, ManualFlagStore, RetractRequest, load_manual_flags,
 )
 from test_analysis_engine import BASE, KEY, NS, fixture_archive, profile, run
@@ -155,7 +155,7 @@ def test_empty_archive_snapshot_leaves_legacy_rows_unchanged(tmp_path):
 
 def test_scalar_multichannel_operation_loads_one_snapshot(tmp_path, monkeypatch):
     archive = fixture_archive(tmp_path, [(0, 0)])
-    import icyseas_telemetry.manual_flags as annotations
+    import icyseas_ias.manual_flags as annotations
     original = annotations.load_manual_flags
     calls = []
 

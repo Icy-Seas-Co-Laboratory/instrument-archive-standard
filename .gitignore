@@ -15,14 +15,19 @@ explorer/node_modules/
 explorer/.svelte-kit/
 explorer/build/
 explorer/site/
-src/icyseas_telemetry/explorer_static/
-src/icyseas_telemetry/explorer_static.pending/
+src/icyseas_ias/explorer_static/
+src/icyseas_ias/explorer_static.pending/
 explorer/.env
 explorer/test-results/
 explorer/playwright-report/
-.tas-explorer/
+.ias-explorer/
 explorer/.e2e/
 desktop/target/
 desktop/runtime/
 desktop/gen/
 .desktop-build/
+
+# Legacy generated state stays private after the IAS rename.
+.tas-explorer/
+src/icyseas_telemetry/explorer_static/
+src/icyseas_telemetry/explorer_static.pending/

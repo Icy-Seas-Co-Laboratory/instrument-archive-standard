@@ -8,8 +8,8 @@ import time
 
 import pytest
 
-from icyseas_telemetry import Archive, storage
-from icyseas_telemetry import explorer_queries as explorer
+from icyseas_ias import Archive, storage
+from icyseas_ias import explorer_queries as explorer
 from test_explorer_queries import build, BASE, CHANNEL, STREAM
 
 
@@ -59,7 +59,7 @@ def test_sparse_missing_untimed_and_sample_timestamp_overrides_match_actual_obse
         raise AssertionError('Metadata must not read values, evaluate QC, or page observations')
 
     monkeypatch.setattr(archive, 'observations', forbidden)
-    from icyseas_telemetry import compact
+    from icyseas_ias import compact
     monkeypatch.setattr(compact, 'decode_samples', forbidden)
     result = explorer._metadata(archive)
     assert result['coverage'] == expected
@@ -160,8 +160,8 @@ def test_parquet_footer_fast_path_has_no_value_or_batch_reads(tmp_path, monkeypa
 
 def test_parquet_sparse_metadata_fallback_matches_sqlite_without_decoding_values(tmp_path, monkeypatch):
     pytest.importorskip('pyarrow')
-    from icyseas_telemetry.columnar import seal_parquet
-    from icyseas_telemetry import compact
+    from icyseas_ias.columnar import seal_parquet
+    from icyseas_ias import compact
     archive, _ = build(tmp_path, count=6)
     source = make_sparse(archive, 'compact')
     expected = explorer._sqlite_segment_counts(source)

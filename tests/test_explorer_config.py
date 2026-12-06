@@ -1,4 +1,4 @@
-"""Configuration wizard defaults stay conservative and reuse actual TAS parsing."""
+"""Configuration wizard defaults stay conservative and reuse actual IAS parsing."""
 from copy import deepcopy
 from hashlib import sha256
 import json
@@ -8,14 +8,14 @@ from fastapi import HTTPException
 from fastapi.testclient import TestClient
 import pytest
 
-from icyseas_telemetry import Archive
-from icyseas_telemetry.config import parse_config
-from icyseas_telemetry.explorer_config import (
+from icyseas_ias import Archive
+from icyseas_ias.config import parse_config
+from icyseas_ias.explorer_config import (
     MAX_SAMPLE_BYTES, PreviewRequest, SaveRequest, preview_configuration,
     probe_sources, save_configuration,
 )
-from icyseas_telemetry.explorer_management import create_explorer_app
-from icyseas_telemetry.timeutil import parse_ns
+from icyseas_ias.explorer_management import create_explorer_app
+from icyseas_ias.timeutil import parse_ns
 
 
 @pytest.fixture
@@ -329,7 +329,7 @@ def test_decimal_json_evidence_is_exact_and_rounded_parser_values_block_save(sou
     with pytest.raises(HTTPException) as unsafe:
         save_configuration(sources, save_request(invalid))
     assert unsafe.value.status_code == 422
-    # Timestamp tokens have an existing exact-decimal TAS parser path.
+    # Timestamp tokens have an existing exact-decimal IAS parser path.
     request.streams[0].timestamp_field = "time"
     request.streams[0].timestamp_format = "unix"
     request.streams[0].timestamp_unit = "ns"
@@ -477,7 +477,7 @@ def test_headerless_folder_groups_merge_numeric_evidence_without_losing_large_in
 
 
 def test_grouped_input_bounds_and_duplicate_source_options_are_rejected(sources):
-    from icyseas_telemetry.explorer_config import ProbeRequest
+    from icyseas_ias.explorer_config import ProbeRequest
     assert len(ProbeRequest(sources=[f"chunk-{index}.csv" for index in range(1000)]).sources) == 1000
     with pytest.raises(ValueError):
         ProbeRequest(sources=[f"chunk-{index}.csv" for index in range(1001)])
@@ -487,7 +487,7 @@ def test_grouped_input_bounds_and_duplicate_source_options_are_rejected(sources)
 
 
 def test_available_operator_576_file_deployment_can_be_probed_and_previewed_read_only():
-    root = Path(__file__).resolve().parents[1] / ".tas-explorer/imports"
+    root = Path(__file__).resolve().parents[1] / ".ias-explorer/imports"
     deployment = root / "SKQ202210S-Transect8"
     if not deployment.exists():
         pytest.skip("Optional local operator source deployment is unavailable")

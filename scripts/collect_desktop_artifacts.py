@@ -123,8 +123,8 @@ def validate_output(output, target):
             try:
                 previous = json.loads((output / "bundle-manifest.json").read_text())
             except (ValueError, OSError):
-                raise ValueError("Refusing to replace a nonempty directory without a TAS bundle manifest.") from None
-            if not isinstance(previous, dict) or previous.get("application") != "TAS Explorer" or previous.get("target") != target:
+                raise ValueError("Refusing to replace a nonempty directory without an IAS bundle manifest.") from None
+            if not isinstance(previous, dict) or previous.get("application") != "IAS Explorer" or previous.get("target") != target:
                 raise ValueError("The output directory belongs to another product or target.")
 
 
@@ -170,7 +170,7 @@ def collect(target, output, notarized=False, notarize=False):
                     submissions.append(notarize_installer(path))
                 apple_command(["xcrun", "stapler", "validate", str(path)], operation="DMG notarization validation")
     output.parent.mkdir(parents=True, exist_ok=True)
-    staged = Path(tempfile.mkdtemp(prefix=".tas-artifacts-", dir=output.parent))
+    staged = Path(tempfile.mkdtemp(prefix=".ias-artifacts-", dir=output.parent))
     files = []
     try:
         for path in installers:
@@ -179,7 +179,7 @@ def collect(target, output, notarized=False, notarize=False):
             files.append({"name": path.name, "bytes": destination.stat().st_size, "sha256": digest(destination)})
         commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
         changed = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
-        report = {"application": "TAS Explorer", "version": backend["version"], "target": target,
+        report = {"application": "IAS Explorer", "version": backend["version"], "target": target,
                   "source_commit": commit, "working_tree_modified": bool(changed),
                   "notarized": bool(notarized or notarize), "notarization_submissions": submissions,
                   "backend": backend, "installers": files}

@@ -27,7 +27,7 @@ describe('workspace folder transport', () => {
     const fetcher = vi.fn().mockResolvedValue(new Response(JSON.stringify({ import_root: '/new' })));
     vi.stubGlobal('fetch', fetcher);
     expect(await api.chooseWorkspaceFolder('archives')).toEqual({ import_root: '/new' });
-    expect(fetcher).toHaveBeenCalledWith('/api/tas/workspace/choose-folder', expect.objectContaining({
+    expect(fetcher).toHaveBeenCalledWith('/api/ias/workspace/choose-folder', expect.objectContaining({
       method: 'POST', body: JSON.stringify({ kind: 'archives' })
     }));
     expect(chooseDesktopFolder).not.toHaveBeenCalled();

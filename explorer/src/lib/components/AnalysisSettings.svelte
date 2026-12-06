@@ -126,7 +126,13 @@
   onMount(() => {
     if (draftStorageKey) {
       try {
-        const restored = JSON.parse(localStorage.getItem(draftStorageKey) ?? 'null');
+        const restored = JSON.parse(
+          localStorage.getItem(draftStorageKey) ??
+            (draftStorageKey.startsWith('ias:')
+              ? localStorage.getItem(`tas:${draftStorageKey.slice(4)}`)
+              : null) ??
+            'null'
+        );
         if (
           restored?.profile?.schema_version === 1 &&
           restored.profile.channels &&
@@ -270,7 +276,7 @@
       const url = URL.createObjectURL(blob),
         link = document.createElement('a');
       link.href = url;
-      link.download = 'tas-analysis-profile.json';
+      link.download = 'ias-analysis-profile.json';
       link.click();
       URL.revokeObjectURL(url);
       error = '';
@@ -334,7 +340,7 @@
         Array.isArray(profile.channels)
       )
         throw new Error(
-          'Paste a TAS analysis profile with schema_version 1, a name, and channel settings.'
+          'Paste an IAS analysis profile with schema_version 1, a name, and channel settings.'
         );
       for (const key of Object.keys(profile.channels)) {
         if (!channels.some((item) => item.key === key))

@@ -27,7 +27,7 @@ beforeEach(() => {
   vi.resetAllMocks();
   vi.mocked(api.startExport).mockResolvedValue(ready);
   vi.mocked(api.exportDownloadUrl).mockReturnValue(
-    '/api/tas/archives/archive/exports/job/download'
+    '/api/ias/archives/archive/exports/job/download'
   );
   vi.mocked(isDesktop).mockReturnValue(true);
 });
@@ -83,7 +83,7 @@ describe('CSV delivery', () => {
     expect(saveDesktopExport).not.toHaveBeenCalled();
     expect(screen.getByRole('link', { name: 'Download CSV again' })).toHaveAttribute(
       'href',
-      '/api/tas/archives/archive/exports/job/download'
+      '/api/ias/archives/archive/exports/job/download'
     );
   });
 });
@@ -91,7 +91,7 @@ describe('CSV delivery', () => {
 it('saves the companion processing manifest through native Save As', async () => {
   vi.mocked(api.startExport).mockResolvedValue({
     ...ready,
-    manifest_url: '/api/tas/archives/archive/exports/job/manifest'
+    manifest_url: '/api/ias/archives/archive/exports/job/manifest'
   });
   vi.mocked(saveDesktopExport)
     .mockResolvedValueOnce('/tmp/results.csv')

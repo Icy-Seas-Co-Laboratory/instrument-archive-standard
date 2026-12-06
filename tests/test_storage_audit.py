@@ -6,10 +6,10 @@ import sqlite3
 
 import pytest
 
-from icyseas_telemetry import storage
-from icyseas_telemetry.dpi_convert import convert
-from icyseas_telemetry.dpi_registry import PUBLISHERS
-from icyseas_telemetry.storage_audit import diagnose_storage, validate_equivalence, verify_baseline_unchanged
+from icyseas_ias import storage
+from icyseas_ias.dpi_convert import convert
+from icyseas_ias.dpi_registry import PUBLISHERS
+from icyseas_ias.storage_audit import diagnose_storage, validate_equivalence, verify_baseline_unchanged
 
 
 @pytest.fixture
@@ -83,7 +83,7 @@ def test_reconstruction_and_snapshot_check_detect_missing_or_changed_files(audit
 
 
 def test_segment_proof_cache_requires_both_hashes_and_algorithm(audited, monkeypatch):
-    from icyseas_telemetry import storage_audit
+    from icyseas_ias import storage_audit
     _, baseline, candidate, output, _ = audited
     cache = output / "segment_evidence"
     first = validate_equivalence(baseline, candidate, output, segment_cache=cache)
@@ -112,7 +112,7 @@ def test_segment_proof_cache_requires_both_hashes_and_algorithm(audited, monkeyp
 
 
 def test_segment_proof_covers_all_rows_metadata_and_field_definitions(audited):
-    from icyseas_telemetry.storage_audit import compare_segment_equivalence
+    from icyseas_ias.storage_audit import compare_segment_equivalence
     _, baseline, candidate, _, _ = audited
     before, after = storage.segment_paths(baseline)[0], storage.segment_paths(candidate)[0]
     proof = compare_segment_equivalence(before, candidate, after)
@@ -128,7 +128,7 @@ def test_segment_proof_covers_all_rows_metadata_and_field_definitions(audited):
 
 def test_logical_digest_ignores_string_aliases_but_preserves_float_bits():
     import math
-    from icyseas_telemetry.storage_audit import _digest_rows
+    from icyseas_ias.storage_audit import _digest_rows
     text = "long-repeated-checksum-value"
     distinct = text.encode().decode()
     assert text == distinct and text is not distinct
@@ -143,8 +143,8 @@ def test_logical_digest_ignores_string_aliases_but_preserves_float_bits():
 
 def test_parallel_watcher_checks_only_finalized_segments_and_published_root(audited, tmp_path):
     pytest.importorskip("pyarrow")
-    from icyseas_telemetry import Archive
-    from icyseas_telemetry.storage_audit import watch_segment_equivalence
+    from icyseas_ias import Archive
+    from icyseas_ias.storage_audit import watch_segment_equivalence
     source, baseline, _, _, _ = audited
     published = tmp_path / "watch-optimized"
     Archive.open(baseline).compact(published, segment_format="parquet", source_root=source,

@@ -3,7 +3,7 @@
 Create a deployment from a validated configuration, then use one local writer. Every append parses the record, checks calibration applicability, and transactionally stores the original payload and typed native/scientific values. Compact storage uses one event row with channel columns; sample-local QC is evaluated at retrieval from the immutable configuration. File ingestion calls this same append method.
 
 ```python
-from icyseas_telemetry import Archive
+from icyseas_ias import Archive
 
 archive = Archive.create('/tmp/new-deployment', 'examples/isiis_dpi/instruments.toml',
                          storage_layout='compact')
@@ -25,9 +25,9 @@ Malformed records and invalid NMEA fixes/checksums remain in `records`, with dia
 ## Source retention and external times
 
 ```sh
-tas init /tmp/new-deployment --config examples/isiis_dpi/instruments.toml --storage-layout compact
-tas ingest /tmp/new-deployment measurements.csv --stream ctd.01.csv --retain-original
-tas seal /tmp/new-deployment
+ias init /tmp/new-deployment --config examples/isiis_dpi/instruments.toml --storage-layout compact
+ias ingest /tmp/new-deployment measurements.csv --stream ctd.01.csv --retain-original
+ias seal /tmp/new-deployment
 ```
 
 Source provenance includes the source name, SHA-256 digest, record ordinal, and relative retained path when retention is enabled. Originals are copied under `sources/<digest>-<basename>` to avoid name collisions. Payloads in records are retained regardless of source-file retention. CSV headers live in the original retained file and configuration rather than becoming observations.
@@ -52,7 +52,7 @@ Event time and reception time are independent. Reception time stays null unless 
 
 ## Live envelopes
 
-`tas append /tmp/new-deployment` reads JSON envelopes, one per line, from stdin. Text payloads use `payload`; arbitrary bytes use standard Base64 in `payload_base64`.
+`ias append /tmp/new-deployment` reads JSON envelopes, one per line, from stdin. Text payloads use `payload`; arbitrary bytes use standard Base64 in `payload_base64`.
 
 ```json
 {"stream":"ctd.01.csv","payload":"2026-01-02T00:00:00Z,1000,32.0,10.0\n","receive_time_ns":"2026-01-02T00:00:00.010000000Z","provenance":{"source_name":"acquisition"}}
@@ -68,7 +68,7 @@ A writer context closes connections and releases the local process lock; it leav
 
 Sealing commits, checkpoints WAL, switches to a standalone database, checks integrity, closes the writer, writes a SHA-256 sidecar, and updates the catalog. Seal before copying or transporting a deployment. Live WAL readers must use a local filesystem; live network-filesystem access and distributed writing are outside scope.
 
-After an interrupted finalization, `tas seal` completes missing checksum publication. A previously published catalog checksum must match before restoring a missing sidecar. Run `tas validate` afterward.
+After an interrupted finalization, `ias seal` completes missing checksum publication. A previously published catalog checksum must match before restoring a missing sidecar. Run `ias validate` afterward.
 
 Configuration edits are detected before new appends. Invalid changes are rejected. A valid revision seals active segments and starts new ones under immutable configuration bytes; old products remain unchanged. For a new calibration applied to old native records, build a fresh archive. Storage compaction preserves the applicable immutable calibration and does not reinterpret it.
 
@@ -77,7 +77,7 @@ Configuration edits are detected before new appends. Invalid changes are rejecte
 If originals were not retained, query preserved payloads and feed them through a new configuration. Replay acquisition order, not event-time order. This small example handles one stream; repeat it for each source stream and use bounded windows for very large deployments. Keep source and destination archives separate.
 
 ```python
-from icyseas_telemetry import Archive
+from icyseas_ias import Archive
 
 source = Archive.open('/tmp/original-deployment')
 derived = Archive.create('/tmp/reprocessed-deployment', 'revised-instruments.toml')
@@ -145,11 +145,11 @@ source.compact('/tmp/sealed-deployment', segment_format='parquet',
 ```
 
 ```sh
-tas compact /tmp/new-deployment --output /tmp/sealed-deployment \
+ias compact /tmp/new-deployment --output /tmp/sealed-deployment \
   --format parquet --retention source-reference --source-root /path/to/originals \
   --row-group-seconds 300 --compression-level 3
-tas validate /tmp/sealed-deployment
-tas rebuild-index /tmp/sealed-deployment
+ias validate /tmp/sealed-deployment
+ias rebuild-index /tmp/sealed-deployment
 ```
 
 The output must be a new path separate from the input. The source archive remains intact. Export writes a `.pending` output, verifies every Parquet physical cell against its compact SQLite staging file, writes checksums, rebuilds the catalog, and publishes the new directory by atomic rename. Failed exports leave an explicitly unfinished output for inspection. Do not treat pending files as finalized archives.

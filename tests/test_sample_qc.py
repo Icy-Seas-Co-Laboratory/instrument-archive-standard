@@ -1,9 +1,9 @@
 """Retrieval QC is stateless; data absence is distinct from failed range QC."""
 from pathlib import Path
 
-from icyseas_telemetry.config import load_config
-from icyseas_telemetry.interpolation import evaluate
-from icyseas_telemetry.qc import evaluate_sample
+from icyseas_ias.config import load_config
+from icyseas_ias.interpolation import evaluate
+from icyseas_ias.qc import evaluate_sample
 import pytest
 
 
@@ -47,7 +47,7 @@ def test_absent_channel_coverage_is_missing_and_range_failure_is_present():
 
 
 def test_new_registry_does_not_silently_accept_legacy_temporal_qc():
-    from icyseas_telemetry.config import parse_config
+    from icyseas_ias.config import parse_config
     path = Path(__file__).resolve().parents[1] / 'examples/isiis_dpi/instruments.toml'
     data = path.read_bytes().replace(b'version = "0.1.0"', b'version = "0.2.0"')
     with pytest.raises(ValueError, match='sample-local'):
@@ -55,7 +55,7 @@ def test_new_registry_does_not_silently_accept_legacy_temporal_qc():
 
 
 def test_legacy_registry_without_version_keeps_its_original_interpretation():
-    from icyseas_telemetry.config import parse_config
+    from icyseas_ias.config import parse_config
     path = Path(__file__).resolve().parents[1] / 'examples/isiis_dpi/instruments.toml'
     data = path.read_bytes().replace(b'version = "0.1.0"', b'')
     config = parse_config(data)

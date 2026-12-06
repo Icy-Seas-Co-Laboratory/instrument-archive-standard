@@ -9,10 +9,10 @@ import json
 from fastapi import HTTPException
 import pytest
 
-from icyseas_telemetry.explorer_queries import (
+from icyseas_ias.explorer_queries import (
     ExplorerQuery, _csv_rows, _fingerprint, _metadata_fingerprint, _plot_query, _prepare,
 )
-from icyseas_telemetry.manual_flags import EMPTY_REVISION, load_manual_flags
+from icyseas_ias.manual_flags import EMPTY_REVISION, load_manual_flags
 from test_analysis_integration import (
     BASE, CHANNEL, finish_export, pages, post_query, profile, request, workspace,
 )
@@ -151,7 +151,7 @@ def test_duplicate_timestamp_fallback_honors_review(workspace):
 
 def test_export_does_not_publish_after_concurrent_review(workspace, monkeypatch):
     from threading import Event
-    from icyseas_telemetry import explorer_queries
+    from icyseas_ias import explorer_queries
     _, client, base, _ = workspace
     started, release = Event(), Event()
     original = explorer_queries._csv_rows

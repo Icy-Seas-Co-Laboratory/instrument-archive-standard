@@ -1,6 +1,6 @@
-# TAS Explorer
+# IAS Explorer
 
-A standalone SvelteKit / Svelte 5 / TypeScript client for local TAS archives. uPlot renders interactive, synchronized channel panels. Python remains authoritative for archive storage, parsing, calibration, QC and temporal interpretation.
+A standalone SvelteKit / Svelte 5 / TypeScript client for local IAS archives. uPlot renders interactive, synchronized channel panels. Python remains authoritative for archive storage, parsing, calibration, QC and temporal interpretation.
 
 ## Quick start
 
@@ -8,11 +8,11 @@ The Tauri desktop application includes the Python/Arrow service and starts its o
 
 Developers can build the complete native app/installer from the repository root with `npm --prefix explorer run desktop:build -- --ci` after installing the documented build prerequisites. Builds must run on the target OS and CPU architecture.
 
-For browser use from a source checkout, double-click **Open TAS Explorer.command** (macOS) or **Open TAS Explorer.bat** (Windows) in the repository root. On Linux, run `python3 scripts/launch_explorer.py`. This launcher prepares the checkout, starts the app, and opens your browser. First setup needs Python 3.11+, Node 22.12+ with npm, and an internet connection. Subsequent launches reuse the installed dependencies and built interface.
+For browser use from a source checkout, double-click **Open IAS Explorer.command** (macOS) or **Open IAS Explorer.bat** (Windows) in the repository root. On Linux, run `python3 scripts/launch_explorer.py`. This launcher prepares the checkout, starts the app, and opens your browser. First setup needs Python 3.11+, Node 22.12+ with npm, and an internet connection. Subsequent launches reuse the installed dependencies and built interface.
 
-An installed package containing the built interface starts with **`tas open`** and needs no Node runtime. The app creates a persistent workspace under `~/Documents/TAS Explorer`; its **Archives** screen shows data locations, folder selection, and sample data. Keep the launch window open while working and press Ctrl+C there to stop. See the [operator guide](../docs/explorer-launcher.md) for the complete first-use workflow.
+An installed package containing the built interface starts with **`ias open`** and needs no Node runtime. The app creates a persistent workspace under `~/Documents/IAS Explorer`; its **Archives** screen shows data locations, folder selection, and sample data. Keep the launch window open while working and press Ctrl+C there to stop. See the [operator guide](../docs/explorer-launcher.md) for the complete first-use workflow.
 
-Developers can build the bundled interface with `npm --prefix explorer run build:local` and then run `.venv/bin/tas open`. The original API and live frontend workflow below remains available for frontend development.
+Developers can build the bundled interface with `npm --prefix explorer run build:local` and then run `.venv/bin/ias open`. The original API and live frontend workflow below remains available for frontend development.
 
 ## Archive settings and quick opening
 
@@ -30,25 +30,25 @@ Requirements: Python 3.11+, Node 22.12+ (or Node 24), npm. Commands below start 
 python3 -m venv .venv
 .venv/bin/python -m pip install -e '.[test,parquet]'
 npm --prefix explorer ci
-mkdir -p .tas-explorer/archives .tas-explorer/imports .tas-explorer/state
-.venv/bin/tas demo --output .tas-explorer/archives/demo
+mkdir -p .ias-explorer/archives .ias-explorer/imports .ias-explorer/state
+.venv/bin/ias demo --output .ias-explorer/archives/demo
 ```
 
-`tas demo` requires a new output directory. It creates the existing reproducible 12-second, seven-instrument compatibility archive: CTD channels, spectra, flight measurements, navigation and logs, including missing samples and failed QC. The bundled demo intentionally declares TAS 0.1.0; the client also reads compact TAS 0.2 SQLite and sealed Parquet archives. Parquet needs the optional `parquet` dependency.
+`ias demo` requires a new output directory. It creates the existing reproducible 12-second, seven-instrument compatibility archive: CTD channels, spectra, flight measurements, navigation and logs, including missing samples and failed QC. The bundled demo intentionally declares IAS 0.1.0; the client also reads compact IAS 0.2 SQLite and sealed Parquet archives. Parquet needs the optional `parquet` dependency.
 
-### 2. Start the TAS API
+### 2. Start the IAS API
 
 ```sh
-.venv/bin/tas explorer \
-  --archive-root .tas-explorer/archives \
-  --import-root .tas-explorer/imports \
-  --state-root .tas-explorer/state \
+.venv/bin/ias explorer \
+  --archive-root .ias-explorer/archives \
+  --import-root .ias-explorer/imports \
+  --state-root .ias-explorer/state \
   --host 127.0.0.1 --port 8008
 ```
 
-API schema and interactive documentation: <http://127.0.0.1:8008/docs>. This management API supplements the existing single-archive, read-only `tas serve` command. **Use `tas explorer` for this client**. Run one API process: its single background worker owns the import queue. Registry and job status survive restart on disk. A queued/running job interrupted by restart becomes explicitly `interrupted`; it is never silently resumed or registered.
+API schema and interactive documentation: <http://127.0.0.1:8008/docs>. This management API supplements the existing single-archive, read-only `ias serve` command. **Use `ias explorer` for this client**. Run one API process: its single background worker owns the import queue. Registry and job status survive restart on disk. A queued/running job interrupted by restart becomes explicitly `interrupted`; it is never silently resumed or registered.
 
-### 3. Start TAS Explorer
+### 3. Start IAS Explorer
 
 ```sh
 cd explorer
@@ -58,7 +58,7 @@ npm run dev -- --host 127.0.0.1 --port 5573
 
 The API defaults to port **8008**. Development, preview, and `npm start` default to client port **5573**; explicit CLI flags or `PORT` can override them.
 
-Open <http://127.0.0.1:5573>. `TAS_API_URL=http://127.0.0.1:8008` is private, server-side configuration. The browser uses `/api/tas/*`; SvelteKit forwards requests and streams CSV responses without loading exports into browser memory. Configuration and import-job request bodies are bounded to 1 MiB to accommodate grouped selections; other requests retain the 64 KiB limit. No CORS configuration is required.
+Open <http://127.0.0.1:5573>. `IAS_API_URL=http://127.0.0.1:8008` is private, server-side configuration. The browser uses `/api/ias/*`; SvelteKit forwards requests and streams CSV responses without loading exports into browser memory. Configuration and import-job request bodies are bounded to 1 MiB to accommodate grouped selections; other requests retain the 64 KiB limit. No CORS configuration is required.
 
 ### 4. Register and explore
 
@@ -89,10 +89,10 @@ curl --fail-with-body -X POST http://127.0.0.1:8008/explorer/archives \
 From the repository root, prepare a configured source file:
 
 ```sh
-cp examples/isiis_dpi/instruments.toml .tas-explorer/imports/instruments.toml
+cp examples/isiis_dpi/instruments.toml .ias-explorer/imports/instruments.toml
 .venv/bin/python - <<'PY'
 from pathlib import Path
-Path('.tas-explorer/imports/ctd.csv').write_text(
+Path('.ias-explorer/imports/ctd.csv').write_text(
     'timestamp,temperature_count,salinity,pressure\n'
     '2026-01-02T00:00:00.000000001Z,1000,34,10\n'
     '2026-01-02T00:00:00.050000001Z,1001,34.1,10.1\n'
@@ -106,12 +106,12 @@ Names start with a letter or digit and contain only letters, digits, underscores
 
 ## Create a missing instrument configuration
 
-TAS uses the canonical filename **`instruments.toml`** (plural). At **Ingestion**, the configuration setup opens automatically if no valid configuration was found. You can also choose **Create configuration** when another configuration already exists.
+IAS uses the canonical filename **`instruments.toml`** (plural). At **Ingestion**, the configuration setup opens automatically if no valid configuration was found. You can also choose **Create configuration** when another configuration already exists.
 
 1. Use the folder browser to select source files. **Select all files** selects every discovered file; each **folder checkbox** selects all descendants recursively. Partially selected folders have an indeterminate checkbox. Folders can be expanded/collapsed, and search filters the visible tree. Selection applies to all descendants even when collapsed or filtered. **Clear selection** clears the entire selection. When no configuration exists and the sources have one clear top-level deployment folder, supported files in that folder are selected automatically.
 2. Inspection starts automatically after selection settles. Python examines at most 256 KiB and 100 data records per file, for up to **1,000 files and 128 stream groups**. Compatible files in the same parent folder share a stream, so rolling chunks do not become separate instruments. Different folders retain distinct instrument identities even when their schemas match. Incompatible schemas remain separate; headerless chunks inherit a verified folder schema only when compatible. Unrecognized files are shown explicitly and must be excluded or supplied with a documented parser.
 3. Explorer fills deployment labels from the folder context and generates a draft. Review the platform and the prominently displayed time choices. A unique ISO field with explicit timezone offsets can be configured automatically. Unambiguous numeric `Time`/`Timestamp` fields are suggested without guessing the epoch: explicitly choose Unix units, LabVIEW with an independently justified UTC offset, or keep event time unknown. **Time interpretation for selected streams** applies a declared clock interpretation to compatible timestamp fields in one action. A known clock convention is a user choice, not evidence of synchronization.
-4. Validation and TOML generation run automatically as choices change, using the actual TAS configuration model and parsers. Expand **Review fields, units and framing** to edit included channels, field types, missing-value tokens and known instrument metadata. Missing tokens apply to text fields too; disable `NA` when it is a real region/code. Units written literally in header brackets are copied with source evidence; other units stay unknown. Generated UUIDs are provisional. Mismatched headers/types/timestamps, missing selected JSON paths and demonstrable JSON decimal precision loss block creation. Stale probe responses and previews cannot replace the current selection.
+4. Validation and TOML generation run automatically as choices change, using the actual IAS configuration model and parsers. Expand **Review fields, units and framing** to edit included channels, field types, missing-value tokens and known instrument metadata. Missing tokens apply to text fields too; disable `NA` when it is a real region/code. Units written literally in header brackets are copied with source evidence; other units stay unknown. Generated UUIDs are provisional. Mismatched headers/types/timestamps, missing selected JSON paths and demonstrable JSON decimal precision loss block creation. Stale probe responses and previews cannot replace the current selection.
 5. Choose **Create & use configuration**. This saves the actual validated TOML file inside the import root, preserving its reviewed bytes and identities. `instruments.toml` is suggested when free; existing configurations are never overwritten. Every selected file is mapped to its generated stream, with per-file CSV framing options for repeated headers, headerless chunks and leading blank lines. The import form shows stream/file counts; choose an archive name and **Start import job**. No manual Inspect or Preview steps are needed. Generated TOML and detailed validation evidence remain available in a disclosure.
 
 For an existing configuration, the import form also provides the folder browser. Select a folder or all files, choose **Map selected files to stream**, then **Apply stream**. Existing generated mappings retain their per-file framing. Individual mappings remain editable in a secondary disclosure (the first 20 are rendered to keep large selections responsive).
@@ -127,7 +127,7 @@ From the repository root:
 ```sh
 npm --prefix explorer run build
 cd explorer
-TAS_API_URL=http://127.0.0.1:8008 \
+IAS_API_URL=http://127.0.0.1:8008 \
   HOST=127.0.0.1 PORT=5573 ORIGIN=http://127.0.0.1:5573 npm start
 ```
 
@@ -145,10 +145,10 @@ npm --prefix explorer run test
 npm --prefix explorer exec -- playwright install chromium
 npm --prefix explorer run test:e2e
 npm --prefix explorer run build
-TAS_E2E_PRODUCTION=1 npm --prefix explorer run test:e2e
+IAS_E2E_PRODUCTION=1 npm --prefix explorer run test:e2e
 ```
 
-If `npm exec --prefix` is unavailable, run `cd explorer && npx playwright install chromium`. The browser suite expects the repository `.venv`; it starts isolated Python and Vite servers on ports **8011** and **5174**, recreates `explorer/.e2e`, and stops its servers when finished. These explicit test ports override the application defaults; they must be free. Do not put personal data in `.e2e`. Python integration tests use actual TAS archives, including compact/legacy, Parquet where installed, duplicate nanoseconds, large payloads, late/missing data, QC, imports, interrupted jobs and path-security cases. Vitest covers timestamp precision, the API boundary, display gaps/QC and the inspector component. Playwright exercises actual UI-to-Python flows, with transport fixtures only for disconnected/failed-job states. Screenshots are saved under [`docs/screenshots`](docs/screenshots).
+If `npm exec --prefix` is unavailable, run `cd explorer && npx playwright install chromium`. The browser suite expects the repository `.venv`; it starts isolated Python and Vite servers on ports **8011** and **5174**, recreates `explorer/.e2e`, and stops its servers when finished. These explicit test ports override the application defaults; they must be free. Do not put personal data in `.e2e`. Python integration tests use actual IAS archives, including compact/legacy, Parquet where installed, duplicate nanoseconds, large payloads, late/missing data, QC, imports, interrupted jobs and path-security cases. Vitest covers timestamp precision, the API boundary, display gaps/QC and the inspector component. Playwright exercises actual UI-to-Python flows, with transport fixtures only for disconnected/failed-job states. Screenshots are saved under [`docs/screenshots`](docs/screenshots).
 
 ## Architecture and verified backend inventory
 
@@ -164,11 +164,11 @@ New code is isolated:
 
 | Location                                           | Responsibility                                                                                                                               |
 | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/icyseas_telemetry/explorer_management.py`     | Root-limited discovery, validated registry, single-worker persistent import jobs                                                             |
-| `src/icyseas_telemetry/explorer_config.py`         | Folder/schema grouping, bounded source inspection, conservative automatic drafts, actual-parser validation, exclusive configuration creation |
-| `src/icyseas_telemetry/explorer_queries.py`        | Scientific query projection, bounded display resolution, metadata, exact source lookup, streamed CSV                                         |
+| `src/icyseas_ias/explorer_management.py`     | Root-limited discovery, validated registry, single-worker persistent import jobs                                                             |
+| `src/icyseas_ias/explorer_config.py`         | Folder/schema grouping, bounded source inspection, conservative automatic drafts, actual-parser validation, exclusive configuration creation |
+| `src/icyseas_ias/explorer_queries.py`        | Scientific query projection, bounded display resolution, metadata, exact source lookup, streamed CSV                                         |
 | `explorer/src/lib/api.ts` and `types.ts`           | Typed frontend adapter and centralized errors; types follow exercised Python responses                                                       |
-| `explorer/src/routes/api/tas/[...path]/+server.ts` | Private-backend proxy and streamed response forwarding                                                                                       |
+| `explorer/src/routes/api/ias/[...path]/+server.ts` | Private-backend proxy and streamed response forwarding                                                                                       |
 | `explorer/src/lib/components`                      | Reusable uPlot panel and observation inspector                                                                                               |
 | `explorer/src/lib/plot-data.ts`                    | Display-only coordinate conversion and gap/visibility handling                                                                               |
 
@@ -180,7 +180,7 @@ Large selections run as background queries with progress and cancellation. A one
 
 The **Import publisher logs** panel runs full preflight and starts a verified compact publisher build. It requires a directory beneath the configured import root and an explicit clock interpretation; it never applies GPS correction. Publisher jobs expose source reconciliation separately from structural validation. For CLI recovery and schema details, see [publisher ingestion](../docs/publisher-ingestion.md). Existing configured-file jobs share the bounded import service and show committed progress and parser acceptance counts.
 
-- No telemetry processing runs in JavaScript. Available calibration, QC and interpolation policies are exactly those the existing TAS implementation supports. The primary flags use QARTOD-compatible meanings, without claiming complete QARTOD compliance.
+- No telemetry processing runs in JavaScript. Available calibration, QC and interpolation policies are exactly those the existing IAS implementation supports. The primary flags use QARTOD-compatible meanings, without claiming complete QARTOD compliance.
 - Native plotting is event-time based. There is no live push/WebSocket view; rerun queries to see appended observations. Catalog listing refreshes validation, coverage and counts. Unreadable/deleted registrations remain visible with diagnostics and explicitly last-known metadata.
 - Unit panels currently contain one channel each. If archived revisions change a channel’s units within the selected range, its line plot is explicitly suppressed; inspect per-observation units or narrow the range. Array/spectral and text channels are available in the observation browser and raw/decoded inspector; scalar line plotting is explicitly unavailable for them.
 - The observation browser pages actual full-resolution observations or grid evaluations, with 100, 250, or 1,000 rows per page and source-bound continuation cursors. Point budgets apply to plot responses, not CSV. Hover displays millisecond labels for readability; exact nanoseconds remain in tables, inspector, API models and exports.

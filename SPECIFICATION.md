@@ -1,6 +1,8 @@
-# Icy Seas Telemetry Archive Standard: v0.2 reference implementation
+# Icy Seas Instrument Archive Standard: v0.2 reference implementation
 
-This document describes implemented v0.2 behavior and v0.1 read compatibility. It is a candidate specification for review; storage measurements and complete preservation validation determine whether the changes should become normative. TAS does not certify compliance with external CF or QARTOD standards.
+This document describes implemented v0.2 behavior and v0.1 read compatibility. It is a candidate specification for review; storage measurements and complete preservation validation determine whether the changes should become normative. IAS does not certify compliance with external CF or QARTOD standards.
+
+The project is now IAS. Existing archive format and processing identifiers retain their TAS values for byte and hash compatibility; the rename requires no archive migration.
 
 ## 1. Archive, configuration, and identity
 

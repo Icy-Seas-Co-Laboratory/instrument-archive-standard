@@ -8,9 +8,9 @@ from itertools import islice
 import pytest
 from pydantic import ValidationError
 
-from icyseas_telemetry import Archive, storage
-from icyseas_telemetry.analysis import AnalysisProfile, iter_analysis, profile_digest
-from icyseas_telemetry.query import QueryCancelledError
+from icyseas_ias import Archive, storage
+from icyseas_ias.analysis import AnalysisProfile, iter_analysis, profile_digest
+from icyseas_ias.query import QueryCancelledError
 from test_query_api import CONFIG
 
 KEY = 'test.01.temperature'

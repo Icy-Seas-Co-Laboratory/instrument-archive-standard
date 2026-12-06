@@ -1,29 +1,32 @@
-<svelte:head><title>Help · TAS Explorer</title></svelte:head>
+<svelte:head><title>Help · IAS Explorer</title></svelte:head>
 
 <main class="page help-page">
-  <div class="eyebrow">USING TAS EXPLORER</div>
+  <div class="eyebrow">USING IAS EXPLORER</div>
   <div class="page-title">
     <div>
       <h1>From logs to observations.</h1>
-      <p>A local workspace for browsing telemetry, checking source records, and exporting data.</p>
+      <p>
+        A local workspace for browsing instrument observations, checking source records, and
+        exporting data.
+      </p>
     </div>
     <a class="button" href="/">Back to archives</a>
   </div>
   <section>
     <h2>Launch and keep Explorer running</h2>
     <p>
-      If you installed the desktop application, open <strong>TAS Explorer</strong> from Applications or
+      If you installed the desktop application, open <strong>IAS Explorer</strong> from Applications or
       your Start menu. It starts its own data service and opens this window. Use the application's Quit
       action when finished; it explains when an import needs to finish before closing. Your archives and
       workspace remain outside the application.
     </p>
     <p>
       For a source checkout or browser installation, double-click <strong
-        >Open TAS Explorer.command</strong
+        >Open IAS Explorer.command</strong
       >
       on macOS, or
-      <strong>Open TAS Explorer.bat</strong> on Windows, to start the app in your browser. If TAS is
-      already installed, you can also run <code>tas open</code>. Keep the launcher window open while
+      <strong>Open IAS Explorer.bat</strong> on Windows, to start the app in your browser. If IAS is
+      already installed, you can also run <code>ias open</code>. Keep the launcher window open while
       you work. Closing the browser tab does not stop the app; you can reopen the address shown by
       the launcher.
     </p>
@@ -90,7 +93,7 @@
       <li>
         On <a href="/">Archives</a>, find <strong>Archives location</strong>. With the local
         launcher, <strong>Choose archives folder</strong> opens a folder window on your computer. Select
-        the folder containing your TAS archives.
+        the folder containing your IAS archives.
       </li>
       <li>
         Under <strong>Register existing archive</strong>, select the archive and choose
@@ -273,7 +276,7 @@
     <p>
       Failed or interrupted imports remain visible with their diagnostics. They are not shown as
       completed archives. Publisher recovery currently uses the command line; keep the source files
-      and partial output, and give the job details to the person maintaining your TAS installation.
+      and partial output, and give the job details to the person maintaining your IAS installation.
       Do not delete or rename files to force an import to resume.
     </p>
   </section>

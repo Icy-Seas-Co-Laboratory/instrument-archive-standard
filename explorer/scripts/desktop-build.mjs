@@ -43,9 +43,9 @@ function verifyPreparedRuntime(host, executable) {
     if (digest(path.join(repository, name)) !== hash) throw new Error(`The prepared runtime is stale (${name}). Run desktop:prepare.`);
   }
   if (digest(executable) !== manifest.executable_sha256) throw new Error('The staged runtime executable has changed. Run desktop:prepare.');
-  const assets = path.join(repository, 'src/icyseas_telemetry/explorer_static');
+  const assets = path.join(repository, 'src/icyseas_ias/explorer_static');
   const frontendManifest = path.join(assets, 'build-manifest.json');
-  const frozenManifest = path.join(staged, '_internal/icyseas_telemetry/explorer_static/build-manifest.json');
+  const frozenManifest = path.join(staged, '_internal/icyseas_ias/explorer_static/build-manifest.json');
   if (digest(frontendManifest) !== manifest.frontend_manifest_sha256 || digest(frozenManifest) !== manifest.frontend_manifest_sha256) {
     throw new Error('The prepared Explorer interface is stale. Run desktop:prepare.');
   }
@@ -80,7 +80,7 @@ function main() {
   if (arguments_.includes('--help') || arguments_.includes('-h')) {
     console.log('Usage: npm --prefix explorer run desktop:build -- [--prepare-only] [--skip-prepare] [--dev] [Tauri build options]');
     console.log('Builds the static Explorer UI, a native frozen Python runtime, then a Tauri bundle.');
-    console.log('Use TAS_DESKTOP_PYTHON to select the packaging environment. Cross-platform Python freezing is not supported.');
+    console.log('Use IAS_DESKTOP_PYTHON to select the packaging environment. Cross-platform Python freezing is not supported.');
     return;
   }
   const prepareOnly = arguments_.includes('--prepare-only');
@@ -108,7 +108,7 @@ function main() {
     throw new Error(`Build ${target} on a native ${target} runner. This ${host} machine cannot freeze Python for another CPU or OS.`);
   }
   if (process.platform === 'darwin' && !process.env.APPLE_SIGNING_IDENTITY) process.env.APPLE_SIGNING_IDENTITY = '-';
-  const configuredPython = process.env.TAS_DESKTOP_PYTHON;
+  const configuredPython = process.env.IAS_DESKTOP_PYTHON || process.env.TAS_DESKTOP_PYTHON;
   const desktopPython = path.join(repository, '.desktop-build/venv', process.platform === 'win32' ? 'Scripts/python.exe' : 'bin/python');
   const venv = path.join(repository, '.venv', process.platform === 'win32' ? 'Scripts/python.exe' : 'bin/python');
   const python = configuredPython || (existsSync(desktopPython) ? desktopPython : existsSync(venv) ? venv : process.platform === 'win32' ? 'python' : 'python3');
@@ -121,7 +121,7 @@ function main() {
     run(process.execPath, [path.join(frontend, 'scripts/build-local.mjs')]);
     run(python, [path.join(repository, 'scripts/build_desktop_backend.py'), '--target', host]);
   }
-  const backend = path.join(desktop, 'runtime/backend', process.platform === 'win32' ? 'tas-backend.exe' : 'tas-backend');
+  const backend = path.join(desktop, 'runtime/backend', process.platform === 'win32' ? 'ias-backend.exe' : 'ias-backend');
   if (!existsSync(backend)) throw new Error('The bundled Python runtime is missing. Run desktop:prepare first.');
   verifyPreparedRuntime(host, backend);
   if (prepareOnly) return;
@@ -133,6 +133,6 @@ function main() {
 try {
   main();
 } catch (error) {
-  console.error(`TAS desktop build: ${error.message}`);
+  console.error(`IAS desktop build: ${error.message}`);
   process.exitCode = 1;
 }

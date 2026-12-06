@@ -6,9 +6,9 @@ import sqlite3
 
 import pytest
 
-from icyseas_telemetry import compact, storage
-from icyseas_telemetry.config import Config, parse_config
-from icyseas_telemetry.dpi_registry import build_configuration
+from icyseas_ias import compact, storage
+from icyseas_ias.config import Config, parse_config
+from icyseas_ias.dpi_registry import build_configuration
 
 
 @pytest.fixture
@@ -282,7 +282,7 @@ def test_lazy_array_calibration_keeps_original_float32_and_derives_float64():
 
 def test_parquet_footer_roundtrip_uses_same_sample_decoder(config, tmp_path):
     pytest.importorskip('pyarrow')
-    from icyseas_telemetry.columnar import seal_parquet, open_parquet_metadata, iter_physical_rows
+    from icyseas_ias.columnar import seal_parquet, open_parquet_metadata, iter_physical_rows
     source, sealed = tmp_path/'live.sqlite', tmp_path/'sealed.parquet'
     with closing(sqlite3.connect(source)) as db:
         db.row_factory = sqlite3.Row

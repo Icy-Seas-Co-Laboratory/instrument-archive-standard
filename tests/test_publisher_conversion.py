@@ -9,12 +9,12 @@ import sys
 
 import pytest
 
-from icyseas_telemetry import Archive, storage
-from icyseas_telemetry.dpi_registry import PUBLISHERS
-from icyseas_telemetry.publisher_conversion import (
+from icyseas_ias import Archive, storage
+from icyseas_ias.dpi_registry import PUBLISHERS
+from icyseas_ias.publisher_conversion import (
     _source_ns, build_publishers, publisher_status, reconcile_publishers,
 )
-from icyseas_telemetry.publisher_preflight import preflight_publishers
+from icyseas_ias.publisher_preflight import preflight_publishers
 
 
 @pytest.fixture
@@ -223,7 +223,7 @@ def test_status_reports_dead_process_without_mutating_receipt(publisher_source, 
     before = state_file.read_bytes()
     def missing_process(pid, signal):
         raise ProcessLookupError()
-    monkeypatch.setattr("icyseas_telemetry.publisher_conversion.os.kill", missing_process)
+    monkeypatch.setattr("icyseas_ias.publisher_conversion.os.kill", missing_process)
     result = publisher_status(output)
     assert result["status"] == "interrupted" and result["owner_process_present"] is False
     assert state_file.read_bytes() == before
@@ -272,7 +272,7 @@ def test_overlapping_operation_cannot_change_running_assessment(publisher_source
         before = {file: file.read_bytes() if file.exists() else None for file in files}
         code = '''
 import sys
-from icyseas_telemetry.publisher_conversion import build_publishers, reconcile_publishers
+from icyseas_ias.publisher_conversion import build_publishers, reconcile_publishers
 try:
     if sys.argv[3] == "resume":
         build_publishers(sys.argv[1], sys.argv[2], resume=True)
@@ -307,7 +307,7 @@ def test_build_lock_rejects_symlinks_and_releases_after_process_death(publisher_
     code = '''
 import os,sys
 from pathlib import Path
-from icyseas_telemetry.publisher_conversion import _PublisherBuildLock
+from icyseas_ias.publisher_conversion import _PublisherBuildLock
 lock = _PublisherBuildLock(Path(sys.argv[1]))
 os._exit(0)
 '''

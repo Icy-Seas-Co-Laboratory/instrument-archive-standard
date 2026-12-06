@@ -67,7 +67,7 @@
   <div class="workspace-intro">
     <div>
       <h2 id="workspace-title">Start here</h2>
-      <p>Open an existing TAS archive, build one from your logs, or try the sample data.</p>
+      <p>Open an existing IAS archive, build one from your logs, or try the sample data.</p>
     </div>
     <a class="text-button" href="/help">How to use Explorer →</a>
   </div>

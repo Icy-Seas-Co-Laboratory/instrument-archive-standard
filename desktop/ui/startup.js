@@ -12,13 +12,13 @@ async function refresh() {
     heading.textContent = state.phase === 'closing' ? 'Closing Explorer safely…' : failed ? 'Explorer could not start' : 'Opening your workspace…';
     message.textContent = state.phase === 'closing'
       ? 'Finishing active imports and stopping background work. Keep the app open until this completes.'
-      : failed ? (state.error || 'The telemetry service stopped. Try again to reopen your workspace.')
-      : 'Starting the bundled telemetry service. No terminal or separate installation is needed.';
+      : failed ? (state.error || 'The archive service stopped. Try again to reopen your workspace.')
+      : 'Starting the bundled archive service. No terminal or separate installation is needed.';
     detail.textContent = failed && state.log_path ? `Diagnostic log: ${state.log_path}` : '';
     retry.hidden = !failed;
     activity.hidden = failed;
   } catch {
-    heading.textContent = 'Opening TAS Explorer…';
+    heading.textContent = 'Opening IAS Explorer…';
     message.textContent = 'The desktop application is starting.';
   }
 }

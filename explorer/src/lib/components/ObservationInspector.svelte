@@ -119,7 +119,7 @@
     <div>
       <dt>QC evaluation</dt>
       <dd>
-        {row.qc_evaluation_state ?? 'Evaluated by TAS temporal policy; inspect source observations'}
+        {row.qc_evaluation_state ?? 'Evaluated by IAS temporal policy; inspect source observations'}
       </dd>
     </div>
     {#if row.reason}<div>

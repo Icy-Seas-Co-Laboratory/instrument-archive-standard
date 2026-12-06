@@ -8,7 +8,7 @@ import anyio
 from fastapi import HTTPException
 import pytest
 
-from icyseas_telemetry import explorer_queries as explorer
+from icyseas_ias import explorer_queries as explorer
 from test_explorer_queries import build, BASE, CHANNEL
 
 

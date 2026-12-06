@@ -7,10 +7,10 @@ from pathlib import Path
 import json
 import shutil
 
-from icyseas_telemetry import Archive
-from icyseas_telemetry.demo import create_demo
-from icyseas_telemetry.dpi_registry import PUBLISHERS
-from icyseas_telemetry.timeutil import format_ns, parse_ns
+from icyseas_ias import Archive
+from icyseas_ias.demo import create_demo
+from icyseas_ias.dpi_registry import PUBLISHERS
+from icyseas_ias.timeutil import format_ns, parse_ns
 
 workspace = Path(__file__).resolve().parents[1] / '.e2e'
 if workspace.exists():
@@ -21,7 +21,7 @@ state = workspace / 'state'
 for directory in (archives, imports, state):
     directory.mkdir(parents=True)
 configuration = imports / 'instruments.toml'
-configuration.write_bytes(files('icyseas_telemetry').joinpath('data/instruments.toml').read_bytes())
+configuration.write_bytes(files('icyseas_ias').joinpath('data/instruments.toml').read_bytes())
 create_demo(archives / 'demo')
 Archive.create(archives / 'empty', configuration)
 large = Archive.create(archives / 'large', configuration)
@@ -36,7 +36,7 @@ with large.writer() as writer:
 large.seal()
 invalid = archives / 'invalid'
 invalid.mkdir()
-(invalid / 'instruments.toml').write_text('[not_valid_tas]\n')
+(invalid / 'instruments.toml').write_text('[not_valid_ias]\n')
 (imports / 'ctd.csv').write_text(
     'timestamp,temperature_count,salinity,pressure\n'
     '2026-01-02T00:00:00.000000001Z,1000,34.2,10.0\n'
@@ -101,4 +101,4 @@ unknown.mkdir(parents=True)
 )
 (unknown / 'unreviewed.csv').write_bytes(b'3740446904.66475105,1,2,3\r\n')
 (workspace / 'fixture.json').write_text(json.dumps({'archive_root': str(archives), 'import_root': str(imports)}))
-print(f'Prepared real TAS browser fixtures in {workspace}')
+print(f'Prepared real IAS browser fixtures in {workspace}')

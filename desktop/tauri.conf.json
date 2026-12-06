@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "TAS Explorer",
+  "productName": "IAS Explorer",
   "version": "0.2.0",
-  "identifier": "org.icyseas.tasexplorer",
+  "identifier": "org.icyseas.iasexplorer",
   "build": {
     "frontendDist": "ui"
   },
@@ -16,8 +16,8 @@
     "active": true,
     "targets": "all",
     "category": "Productivity",
-    "shortDescription": "Browse and preserve scientific telemetry",
-    "longDescription": "A local workspace for publisher logs, exact timestamps, traceable observations, and portable TAS archives.",
+    "shortDescription": "Browse and preserve scientific instrument data",
+    "longDescription": "A local workspace for publisher logs, exact timestamps, traceable observations, and portable IAS archives.",
     "resources": {
       "runtime/backend/": "backend/"
     },

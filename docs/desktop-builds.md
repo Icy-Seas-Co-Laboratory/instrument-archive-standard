@@ -1,12 +1,12 @@
-# Build and distribute TAS Explorer
+# Build and distribute IAS Explorer
 
-TAS Explorer can be packaged as a Tauri desktop application containing the existing Python data service and its dependencies. Users of the finished application do not need Python, Node.js, Rust, a repository checkout, or a terminal. The Python package, CLI, and browser launcher remain available for scripting and development.
+IAS Explorer can be packaged as a Tauri desktop application containing the existing Python data service and its dependencies. Users of the finished application do not need Python, Node.js, Rust, a repository checkout, or a terminal. The Python package, CLI, and browser launcher remain available for scripting and development.
 
 ## Install and use a desktop build
 
-On macOS, open the DMG and copy **TAS Explorer.app** to Applications. Open the application, choose your archive/source folders, and use the existing Explorer screens. The desktop application provides native folder selection and Save As for completed CSV exports. Its startup screen reports service startup or failure without opening a terminal.
+On macOS, open the DMG and copy **IAS Explorer.app** to Applications. Open the application, choose your archive/source folders, and use the existing Explorer screens. The desktop application provides native folder selection and Save As for completed CSV exports. Its startup screen reports service startup or failure without opening a terminal.
 
-The default data workspace remains `~/Documents/TAS Explorer`. Archives, acquisition files, registrations, job status, and caches stay outside the application bundle. Replacing the application does not replace your data. Closing the application during an active import offers the choice to keep working or wait for the import to finish before quitting. Other pending read/export work stops during shutdown.
+The default data workspace is `~/Documents/IAS Explorer`. Archives, acquisition files, registrations, job status, and caches stay outside the application bundle. Replacing the application does not replace your data. Closing the application during an active import offers the choice to keep working or wait for the import to finish before quitting. Other pending read/export work stops during shutdown.
 
 The locally exercised target is **Apple Silicon macOS 13 or newer**. Local builds use an ad hoc signature and are **not notarized**; they are development/test artifacts and may be blocked by Gatekeeper when downloaded or transferred. A normal public macOS distribution needs an Apple Developer ID signature and notarization. Intel macOS, Windows, and Linux native builds are configured in CI, but were not executed on those platforms during local implementation. Windows also depends on the system WebView2 runtime; validate installation on the intended Windows machines before distributing it.
 
@@ -16,7 +16,7 @@ Tauri owns the application window, native dialogs, service lifecycle, and close 
 
 Python continues to own timestamp parsing, preservation, archive reads/writes, scientific policies, large-query summaries, and CSV preparation. Native Save As copies the prepared CSV directly to the chosen file through a bounded stream; the file does not pass through a JavaScript blob or large IPC message.
 
-The frozen runtime uses PyInstaller's **one-folder** layout. `tas-backend` (`tas-backend.exe` on Windows) and its `_internal` directory must remain together under the app's `backend/` resources. Do not distribute or move the executable by itself.
+The frozen runtime uses PyInstaller's **one-folder** layout. `ias-backend` (`ias-backend.exe` on Windows) and its `_internal` directory must remain together under the app's `backend/` resources. Do not distribute or move the executable by itself.
 
 ## Build prerequisites
 
@@ -38,7 +38,7 @@ npm --prefix explorer ci
 rustup toolchain install 1.94.1 --profile minimal --component rustfmt --component clippy
 ```
 
-On Windows, use `py -3.12 -m venv .desktop-build/venv` and `.desktop-build/venv/Scripts/python.exe` for the Python commands. The build wrapper automatically prefers this packaging environment. Set `TAS_DESKTOP_PYTHON` to an explicit interpreter path when using another environment.
+On Windows, use `py -3.12 -m venv .desktop-build/venv` and `.desktop-build/venv/Scripts/python.exe` for the Python commands. The build wrapper automatically prefers this packaging environment. Set `IAS_DESKTOP_PYTHON` to an explicit interpreter path when using another environment.
 
 The Linux CI image installs the following build libraries:
 
@@ -73,18 +73,18 @@ npm --prefix explorer run desktop:prepare
 
 After a verified preparation, `desktop:build -- --skip-prepare --ci` reuses the staged runtime. Rebuild preparation whenever Python or Explorer source changes. `npm --prefix explorer run desktop:dev` prepares the service and starts the native development shell.
 
-Tauri output is normally under `desktop/target/release/bundle/` or `desktop/target/<target>/release/bundle/` when an explicit target is supplied. `CARGO_TARGET_DIR` can change that location. Look for `macos/TAS Explorer.app` and a `dmg/` installer on macOS, `nsis/` on Windows, or `deb/` on Linux. Generated runtime/build/output directories are ignored by Git.
+Tauri output is normally under `desktop/target/release/bundle/` or `desktop/target/<target>/release/bundle/` when an explicit target is supplied. `CARGO_TARGET_DIR` can change that location. Look for `macos/IAS Explorer.app` and a `dmg/` installer on macOS, `nsis/` on Windows, or `deb/` on Linux. Generated runtime/build/output directories are ignored by Git.
 
 ## Verify and collect artifacts
 
 The frozen-service smoke check removes system Python and Node from the child process's PATH, exercises real archive/query/export behavior, and checks shutdown:
 
 ```sh
-python scripts/smoke_desktop_backend.py desktop/runtime/backend/tas-backend \
+python scripts/smoke_desktop_backend.py desktop/runtime/backend/ias-backend \
   --output .desktop-build/frozen-smoke
 ```
 
-Use `desktop/runtime/backend/tas-backend.exe` on Windows. The smoke-check driver itself still runs with the developer's Python; the application process uses its bundled interpreter.
+Use `desktop/runtime/backend/ias-backend.exe` on Windows. The smoke-check driver itself still runs with the developer's Python; the application process uses its bundled interpreter.
 
 Collect an installer and checksums with:
 
@@ -127,3 +127,5 @@ Manual runs default to unsigned/ad hoc builds. To request macOS signing and nota
 The [signing helper](../scripts/ci_macos_signing.py) imports the certificate into an ephemeral CI keychain and restores/removes it in the workflow's cleanup step. Tauri receives the signing/notarization configuration only for the selected macOS jobs and signs/notarizes the application. The collector then uses `--notarize` to submit, staple, and validate the finished DMG before artifact upload. Supplying no release identity produces an ad hoc local macOS signature; it does not create a notarized release. Tag-triggered builds do not enable the manual signing option automatically.
 
 There is no automatic updater or release publication in this implementation. Future application updates should replace the app while preserving the separate data workspace and archive format.
+
+Existing `~/Documents/TAS Explorer` workspaces are reused in place when no `~/Documents/IAS Explorer` workspace exists. This preserves remembered archive and source locations without moving user data. An explicit workspace selection takes precedence.

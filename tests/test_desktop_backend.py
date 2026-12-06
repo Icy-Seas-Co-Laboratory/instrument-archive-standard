@@ -1,4 +1,4 @@
-"""Private desktop authentication and lifecycle retain the normal TAS engine."""
+"""Private desktop authentication and lifecycle retain the normal IAS engine."""
 from __future__ import annotations
 
 import json
@@ -13,15 +13,15 @@ from urllib.request import Request, urlopen
 from fastapi.testclient import TestClient
 import pytest
 
-from icyseas_telemetry.desktop_backend import DesktopExplorer, _initialization
-from icyseas_telemetry.explorer_workspace import LocalWorkspace
+from icyseas_ias.desktop_backend import DesktopExplorer, _initialization
+from icyseas_ias.explorer_workspace import LocalWorkspace
 
 
 @pytest.fixture
 def desktop(tmp_path):
     assets = tmp_path / "assets"
     assets.mkdir()
-    (assets / "index.html").write_text("<!doctype html><title>TAS Desktop</title>")
+    (assets / "index.html").write_text("<!doctype html><title>IAS Desktop</title>")
     (assets / "app.js").write_text("console.log('app')")
     workspace = LocalWorkspace(tmp_path / "workspace")
     token = secrets.token_hex(32)
@@ -32,14 +32,14 @@ def desktop(tmp_path):
 
 def test_assets_health_and_api_require_authentication(desktop):
     _, client, token = desktop
-    for path in ("/", "/app.js", "/api/tas/workspace/health", "/openapi.json", "/__desktop__/status"):
+    for path in ("/", "/app.js", "/api/ias/workspace/health", "/openapi.json", "/__desktop__/status"):
         assert client.get(path).status_code == 401
         assert client.get(path, headers={"authorization": "Bearer " + token}).status_code == 200
     protected = client.get("/", headers={"authorization": "Bearer " + token})
     assert "frame-src 'none'" in protected.headers["content-security-policy"]
     assert "unsafe-eval" not in protected.headers["content-security-policy"]
     assert client.get("/docs", headers={"authorization": "Bearer " + token}).status_code == 404
-    assert client.get("/api/tas/workspace", headers={"authorization": "Bearer " + token}).json()["can_choose_folders"]
+    assert client.get("/api/ias/workspace", headers={"authorization": "Bearer " + token}).json()["can_choose_folders"]
 
 
 def test_one_use_bootstrap_commits_origin_and_sets_strict_cookie(desktop):
@@ -95,7 +95,7 @@ def test_initialization_errors_never_echo_credentials():
 @pytest.mark.parametrize("how", ["command", "eof"])
 def test_service_readiness_shutdown_and_parent_eof(tmp_path, how):
     token = secrets.token_hex(32)
-    process = subprocess.Popen([sys.executable, "-m", "icyseas_telemetry.desktop_backend"],
+    process = subprocess.Popen([sys.executable, "-m", "icyseas_ias.desktop_backend"],
                                stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8")
     try:
         process.stdin.write(json.dumps({"protocol_version": 1, "token": token, "workspace": str(tmp_path / "workspace — 氷")}, ensure_ascii=False) + "\n")
@@ -111,7 +111,7 @@ def test_service_readiness_shutdown_and_parent_eof(tmp_path, how):
         assert token not in line and ready["url"].startswith("http://127.0.0.1:")
         url = ready["url"]
         with pytest.raises(HTTPError) as unauthenticated:
-            urlopen(url + "/api/tas/workspace", timeout=5)
+            urlopen(url + "/api/ias/workspace", timeout=5)
         assert unauthenticated.value.code == 401
         with urlopen(Request(url + "/__desktop__/status", headers={"authorization": "Bearer " + token}), timeout=5) as result:
             assert json.load(result)["active_imports"] == 0

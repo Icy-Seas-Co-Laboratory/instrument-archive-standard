@@ -4,7 +4,7 @@ Status: implemented; source-preservation acceptance passed 2026-12-03. See the [
 
 ## Outcome
 
-A user can select a publisher directory, inspect a complete preflight report, build a compact TAS archive, recover an interrupted import, and obtain separate integrity and source-reconciliation results. Every source file and telemetry row is accounted for. Original bytes and exact native timestamps remain traceable.
+A user can select a publisher directory, inspect a complete preflight report, build a compact IAS archive, recover an interrupted import, and obtain separate integrity and source-reconciliation results. Every source file and telemetry row is accounted for. Original bytes and exact native timestamps remain traceable.
 
 The acceptance datasets are the supplied SKQJ22 and SKQS22 publisher collections. The current baseline is 1,441 recognized telemetry files containing 9,641,365 numeric rows, plus 504 other publisher-area CSV files inventoried separately. The early SKQS22 inclinometer variant accounts for 37,198 ten-field rows in 22 files. These counts are comparison points for the current source snapshot, not hard-coded library assumptions.
 
@@ -77,7 +77,7 @@ Use explicit states such as preflight, importing, interrupted, sealing, validati
 
 ### 5. Expose the workflow and results clearly
 
-Provide discoverable CLI entry points for preflight, build/resume, status, and reconciliation, with JSON output and meaningful failure exit codes. Final command names should follow the existing `tas` CLI conventions rather than introduce another standalone interface.
+Provide discoverable CLI entry points for preflight, build/resume, status, and reconciliation, with JSON output and meaningful failure exit codes. Final command names should follow the existing `ias` CLI conventions rather than introduce another standalone interface.
 
 Update the ingestion documentation and examples to use the supported compact publisher workflow. Include a small runnable example and a documented recovery procedure. Distinguish archive integrity, source completeness, parser acceptance, and scientific readiness in all summaries. A retained invalid record must not disappear from accounting or be presented as a scientifically validated observation.
 

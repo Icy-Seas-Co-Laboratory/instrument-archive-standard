@@ -47,7 +47,7 @@ describe('typed API adapter', () => {
     expect(fetcher).toHaveBeenCalledTimes(2);
     const queryBody = JSON.parse(fetcher.mock.calls[0][1].body);
     const [cancelUrl, cancelInit] = fetcher.mock.calls[1];
-    expect(cancelUrl).toBe('/api/tas/archives/archive/query/cancel');
+    expect(cancelUrl).toBe('/api/ias/archives/archive/query/cancel');
     expect(JSON.parse(cancelInit.body)).toEqual({ query_id: queryBody.query_id });
     expect(cancelInit.signal).toBeUndefined();
     expect(cancelInit.keepalive).toBe(true);
@@ -99,8 +99,8 @@ describe('typed API adapter', () => {
       undefined,
       progress
     );
-    expect(fetcher.mock.calls[0][0]).toBe('/api/tas/archives/archive/query/start');
-    expect(fetcher.mock.calls[1][0]).toBe('/api/tas/archives/archive/query/jobs/one');
+    expect(fetcher.mock.calls[0][0]).toBe('/api/ias/archives/archive/query/start');
+    expect(fetcher.mock.calls[1][0]).toBe('/api/ias/archives/archive/query/jobs/one');
     expect(progress.mock.calls[0][0].processed_points).toBe(10001);
     expect(result.series[0].rows[0].timestamp_ns).toBe('1767312000000000001');
   });
@@ -125,7 +125,7 @@ describe('typed API adapter', () => {
     await new Promise((resolve) => setTimeout(resolve, 0));
     controller.abort();
     await rejected;
-    expect(fetcher.mock.calls[1][0]).toBe('/api/tas/archives/archive/query/jobs/known/cancel');
+    expect(fetcher.mock.calls[1][0]).toBe('/api/ias/archives/archive/query/jobs/known/cancel');
   });
   it('builds a full-resolution streamed export URL independent of plot limits', () => {
     const url = api.exportUrl('a', {

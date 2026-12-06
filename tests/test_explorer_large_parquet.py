@@ -6,8 +6,8 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 import pytest
 
-from icyseas_telemetry import Archive
-from icyseas_telemetry.explorer_queries import create_science_router
+from icyseas_ias import Archive
+from icyseas_ias.explorer_queries import create_science_router
 from test_explorer_queries import CHANNEL, build
 
 

@@ -39,7 +39,7 @@ test.beforeEach(async () => {
 });
 
 async function registered(request: APIRequestContext, path = 'demo'): Promise<RegisteredArchive> {
-  const registration = await request.post('/api/tas/archives', { data: { path } });
+  const registration = await request.post('/api/ias/archives', { data: { path } });
   expect(registration.ok(), await registration.text()).toBeTruthy();
   return registration.json() as Promise<RegisteredArchive>;
 }
@@ -100,12 +100,12 @@ test('registers a validated real archive and surfaces an invalid archive diagnos
 });
 
 test('handles a disconnected service and offers a retry', async ({ page }) => {
-  await page.route('**/api/tas/**', (route) =>
+  await page.route('**/api/ias/**', (route) =>
     route.fulfill({
       status: 503,
       contentType: 'application/json',
       body: JSON.stringify({
-        detail: 'The TAS service is unavailable. Start tas explorer and check TAS_API_URL.'
+        detail: 'The IAS service is unavailable. Start ias explorer and check IAS_API_URL.'
       })
     })
   );
@@ -316,7 +316,7 @@ test('cancels expensive work while retaining completed plots', async ({ page, re
         (
           await (
             await request.get(
-              `/api/tas/archives/${(await registered(request)).id}/exports/${job.job_id}`
+              `/api/ias/archives/${(await registered(request)).id}/exports/${job.job_id}`
             )
           ).json()
         ).status
@@ -402,7 +402,7 @@ test('shows persisted job errors and warnings without requiring an open import r
 }) => {
   // This controlled transport fixture exercises a persisted failure in the UI;
   // successful import, progress, persistence and querying use the actual backend.
-  await page.route('**/api/tas/jobs', (route) =>
+  await page.route('**/api/ias/jobs', (route) =>
     route.fulfill({
       contentType: 'application/json',
       body: JSON.stringify([
@@ -463,7 +463,7 @@ test('keeps the catalog and scientific explorer usable at a mobile viewport', as
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'Your telemetry, in context.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Your observations, in context.' })).toBeVisible();
   await expect(page.getByLabel('Existing archive')).toBeEnabled();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   await openDemo(page, request);
@@ -488,7 +488,7 @@ test('creates a validated instrument configuration from unconfigured CSV and imp
   const hidden = '.e2e/instruments.toml.hidden';
   await rename(original, hidden);
   try {
-    const candidates = await (await request.get('/api/tas/candidates')).json();
+    const candidates = await (await request.get('/api/ias/candidates')).json();
     expect(candidates.configs).toHaveLength(0);
     await page.goto('/ingestion');
     await expect(page.getByText(/No instrument configuration.*found/i)).toBeVisible();
@@ -712,7 +712,7 @@ test('bounds the automatic first query for a deployment with broad coverage', as
   request
 }) => {
   const archive = await registered(request);
-  await page.route(`**/api/tas/archives/${archive.id}/metadata*`, async (route) => {
+  await page.route(`**/api/ias/archives/${archive.id}/metadata*`, async (route) => {
     const response = await route.fetch();
     const metadata = await response.json();
     for (const coverage of Object.values(metadata.coverage) as {

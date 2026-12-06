@@ -6,7 +6,7 @@ export function isDesktop(): boolean {
 }
 
 async function nativeCommand<T>(command: string, args: Record<string, unknown>): Promise<T> {
-  if (!isDesktop()) throw new Error('This action is available in the TAS Explorer desktop app.');
+  if (!isDesktop()) throw new Error('This action is available in the IAS Explorer desktop app.');
   const { invoke } = await import('@tauri-apps/api/core');
   return invoke<T>(command, args);
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Freeze the TAS service and its Python/Arrow runtime for the native host.
+"""Freeze the IAS service and its Python/Arrow runtime for the native host.
 
 The complete output directory is a Tauri resource. Its executable and _internal
 folder must remain siblings; users never need a system Python installation.
@@ -62,7 +62,7 @@ def build(*, output: Path, target: str | None = None, codesign_identity: str | N
             metadata.version(dependency)
         except metadata.PackageNotFoundError:
             raise ValueError("Install Python/Parquet dependencies first: python -m pip install '.[desktop,parquet]'.")
-    assets = ROOT / "src/icyseas_telemetry/explorer_static"
+    assets = ROOT / "src/icyseas_ias/explorer_static"
     if not (assets / "index.html").is_file() or not (assets / "build-manifest.json").is_file():
         raise ValueError("Build Explorer first: npm --prefix explorer run build:local")
     frontend = json.loads((assets / "build-manifest.json").read_text())
@@ -75,9 +75,9 @@ def build(*, output: Path, target: str | None = None, codesign_identity: str | N
     work = ROOT / "build/desktop-backend" / native
     work.mkdir(parents=True, exist_ok=True)
     command = [sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean", "--onedir", "--console",
-               "--name", "tas-backend", "--distpath", str(work / "dist"),
+               "--name", "ias-backend", "--distpath", str(work / "dist"),
                "--workpath", str(work / "work"), "--specpath", str(work),
-               "--paths", str(ROOT / "src"), "--collect-data", "icyseas_telemetry",
+               "--paths", str(ROOT / "src"), "--collect-data", "icyseas_ias",
                "--collect-data", "pyarrow", "--collect-binaries", "pyarrow",
                "--collect-submodules", "uvicorn", "--hidden-import", "pyarrow.parquet",
                "--hidden-import", "pyarrow._parquet", "--hidden-import", "pyarrow._compute",
@@ -91,14 +91,14 @@ def build(*, output: Path, target: str | None = None, codesign_identity: str | N
         command += ["--codesign-identity", codesign_identity]
     command.append(str(ROOT / "scripts/desktop_backend_entry.py"))
     subprocess.run(command, cwd=ROOT, check=True)
-    frozen = work / "dist/tas-backend"
-    executable = frozen / ("tas-backend.exe" if sys.platform == "win32" else "tas-backend")
+    frozen = work / "dist/ias-backend"
+    executable = frozen / ("ias-backend.exe" if sys.platform == "win32" else "ias-backend")
     if not executable.is_file() or not (frozen / "_internal").is_dir():
         raise ValueError("PyInstaller did not produce the expected executable and _internal directory.")
     project = tomllib.loads((ROOT / "pyproject.toml").read_text())
-    source_paths = [*sorted((ROOT / "src/icyseas_telemetry").glob("*.py")), ROOT / "scripts/desktop_backend_entry.py",
+    source_paths = [*sorted((ROOT / "src/icyseas_ias").glob("*.py")), ROOT / "scripts/desktop_backend_entry.py",
                     ROOT / "scripts/build_desktop_backend.py", ROOT / "pyproject.toml"]
-    manifest = {"protocol_version": 1, "application": "tas-explorer-backend", "version": project["project"]["version"],
+    manifest = {"protocol_version": 1, "application": "ias-explorer-backend", "version": project["project"]["version"],
                 "target": native, "python": platform.python_version(), "pyinstaller": actual,
                 "frontend_source_fingerprint": frontend["source_fingerprint"],
                 "frontend_manifest_sha256": _digest(assets / "build-manifest.json"),

@@ -8,12 +8,12 @@ import sqlite3
 from fastapi.testclient import TestClient
 import pytest
 
-from icyseas_telemetry import Archive, storage
-from icyseas_telemetry.api import create_app
-from icyseas_telemetry.config import Channel, Config
-from icyseas_telemetry.dpi_convert import convert, reconcile
-from icyseas_telemetry.dpi_registry import PUBLISHERS, build_configuration
-from icyseas_telemetry.timeutil import labview_ns
+from icyseas_ias import Archive, storage
+from icyseas_ias.api import create_app
+from icyseas_ias.config import Channel, Config
+from icyseas_ias.dpi_convert import convert, reconcile
+from icyseas_ias.dpi_registry import PUBLISHERS, build_configuration
+from icyseas_ias.timeutil import labview_ns
 
 FIRST = b'3741293410.40489101,12.4745000000000008,0.24257999999999999,-0.214,-0.212527038,1.67700000000000005,1458.85699999999997\r\n'
 
@@ -133,7 +133,7 @@ def test_labview_decimal_precision_and_explicit_unknown_states():
     config = Config.model_validate(__import__('tomllib').loads(build_configuration()))
     assert config.instruments[0].manufacturer is None
     channel = Channel(key='test.value', input_field='value', value_type='float64', qc={'status': 'not_evaluated'})
-    from icyseas_telemetry.qc import QCProcessor
+    from icyseas_ias.qc import QCProcessor
     processor = QCProcessor()
     assert processor.evaluate(channel, 12, 0)[0] == 2
     assert processor.evaluate(channel, None, 1)[0] == 9

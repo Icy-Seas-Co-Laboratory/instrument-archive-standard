@@ -1,10 +1,10 @@
-"""Reviewed rolling-file framing shares TAS parsing without losing first samples."""
+"""Reviewed rolling-file framing shares IAS parsing without losing first samples."""
 from pathlib import Path
 
 import pytest
 
-from icyseas_telemetry import Archive
-from icyseas_telemetry.timeutil import format_ns, parse_ns
+from icyseas_ias import Archive
+from icyseas_ias.timeutil import format_ns, parse_ns
 
 EXAMPLE = Path(__file__).resolve().parents[1] / 'examples/isiis_dpi/instruments.toml'
 BASE = parse_ns('2026-01-02T00:00:00Z')

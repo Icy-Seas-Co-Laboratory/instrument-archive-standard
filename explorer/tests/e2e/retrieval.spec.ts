@@ -53,7 +53,7 @@ test('configures reusable retrieval on a dedicated page and requires explicit qu
     if (item.method() === 'POST' && /\/(?:query\/start|observations)$/.test(item.url()))
       science.push(item.url());
   });
-  const registration = await request.post('/api/tas/archives', { data: { path: 'demo' } });
+  const registration = await request.post('/api/ias/archives', { data: { path: 'demo' } });
   expect(registration.ok(), await registration.text()).toBeTruthy();
   const archive = await registration.json();
   const openingOverview = page.waitForResponse(
@@ -186,7 +186,7 @@ test('configures reusable retrieval on a dedicated page and requires explicit qu
     step_seconds: 1,
     analysis: filteredRevision.profile
   };
-  const observations = await request.post(`/api/tas/archives/${archive.id}/observations`, {
+  const observations = await request.post(`/api/ias/archives/${archive.id}/observations`, {
     data: { ...query, page_size: 100, qc_filter: 'all' }
   });
   expect(observations.ok(), await observations.text()).toBeTruthy();
@@ -251,13 +251,13 @@ test('configures reusable retrieval on a dedicated page and requires explicit qu
   await page.getByRole('button', { name: 'Run query', exact: true }).click();
   expect((await original).analysis_profile_digest).toBeUndefined();
   await expect(page.locator('.plot-panel').getByText(channel, { exact: true })).toBeVisible();
-  const metadata = await (await request.get(`/api/tas/archives/${archive.id}/metadata`)).json();
+  const metadata = await (await request.get(`/api/ias/archives/${archive.id}/metadata`)).json();
   expect(metadata.channels.find((item: { key: string }) => item.key === channel).units).toBe(
     'degree_Celsius'
   );
   const revision = await (
     await request.get(
-      `/api/tas/archives/${archive.id}/analysis-profiles/${nearestRevision.id}/revisions/${nearestRevision.revision}`
+      `/api/ias/archives/${archive.id}/analysis-profiles/${nearestRevision.id}/revisions/${nearestRevision.revision}`
     )
   ).json();
   expect(revision.profile.name).toBe('Reusable cruise review');
@@ -278,9 +278,9 @@ test('does not start unbounded queries when overview catalog bounds are unavaila
   page,
   request
 }) => {
-  const registration = await request.post('/api/tas/archives', { data: { path: 'demo' } });
+  const registration = await request.post('/api/ias/archives', { data: { path: 'demo' } });
   const archive = await registration.json();
-  await page.route(`**/api/tas/archives/${archive.id}/metadata?detail=overview`, async (route) => {
+  await page.route(`**/api/ias/archives/${archive.id}/metadata?detail=overview`, async (route) => {
     const response = await route.fetch();
     const metadata = await response.json();
     for (const coverage of Object.values(metadata.coverage) as {
@@ -325,9 +325,9 @@ test('waits for exact coverage bounds before enabling queries or CSV export', as
   page,
   request
 }) => {
-  const registration = await request.post('/api/tas/archives', { data: { path: 'demo' } });
+  const registration = await request.post('/api/ias/archives', { data: { path: 'demo' } });
   const archive = await registration.json();
-  await page.route(`**/api/tas/archives/${archive.id}/metadata?detail=overview`, async (route) => {
+  await page.route(`**/api/ias/archives/${archive.id}/metadata?detail=overview`, async (route) => {
     const response = await route.fetch();
     const metadata = await response.json();
     metadata.metadata_detail = 'overview';
@@ -342,7 +342,7 @@ test('waits for exact coverage bounds before enabling queries or CSV export', as
   const requested = new Promise<void>((resolve) => {
     entered = resolve;
   });
-  await page.route(`**/api/tas/archives/${archive.id}/metadata`, async (route) => {
+  await page.route(`**/api/ias/archives/${archive.id}/metadata`, async (route) => {
     const response = await route.fetch();
     const metadata = await response.json();
     for (const coverage of Object.values(metadata.coverage) as {

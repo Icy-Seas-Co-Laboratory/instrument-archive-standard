@@ -225,9 +225,9 @@ fn start_backend(app: &AppHandle) -> Result<(), String> {
         inner.close_requested = false;
     }
     let executable = if cfg!(windows) {
-        "tas-backend.exe"
+        "ias-backend.exe"
     } else {
-        "tas-backend"
+        "ias-backend"
     };
     let mut backend = app
         .path()
@@ -241,7 +241,7 @@ fn start_backend(app: &AppHandle) -> Result<(), String> {
             .join(executable);
     }
     if !backend.is_file() {
-        let message = "The bundled telemetry service is missing. Reinstall TAS Explorer from a complete application bundle.".to_string();
+        let message = "The bundled archive service is missing. Reinstall IAS Explorer from a complete application bundle.".to_string();
         fail(app, generation, message.clone());
         return Err(message);
     }
@@ -278,7 +278,9 @@ fn start_backend(app: &AppHandle) -> Result<(), String> {
         .take()
         .ok_or("The bundled service diagnostics are unavailable.")?;
     let mut init = json!({"protocol_version":1,"token":token});
-    if let Some(workspace) = std::env::var_os("TAS_DESKTOP_WORKSPACE") {
+    if let Some(workspace) = std::env::var_os("IAS_DESKTOP_WORKSPACE")
+        .or_else(|| std::env::var_os("TAS_DESKTOP_WORKSPACE"))
+    {
         init["workspace"] = json!(workspace.to_string_lossy());
     }
     writeln!(input, "{init}")
@@ -322,7 +324,7 @@ fn start_backend(app: &AppHandle) -> Result<(), String> {
                 fail(
                     &reader_app,
                     generation,
-                    "The desktop app and telemetry service versions do not match.".into(),
+                    "The desktop app and archive service versions do not match.".into(),
                 );
                 request_shutdown(&reader_state);
                 continue;
@@ -413,13 +415,13 @@ fn start_backend(app: &AppHandle) -> Result<(), String> {
                 if closing {
                     monitor_app.exit(0);
                 } else if !already_failed {
-                    fail(&monitor_app, generation, format!("The telemetry service stopped ({}). Your archives remain on disk. Try again to reopen the workspace.", status));
+                    fail(&monitor_app, generation, format!("The archive service stopped ({}). Your archives remain on disk. Try again to reopen the workspace.", status));
                 }
                 break;
             }
             if inner.phase == "starting" && began.elapsed() > Duration::from_secs(60) {
                 drop(inner);
-                fail(&monitor_app, generation, "The telemetry service took too long to start. Check the diagnostic log, then try again.".into());
+                fail(&monitor_app, generation, "The archive service took too long to start. Check the diagnostic log, then try again.".into());
                 request_shutdown(&state);
             }
         }
@@ -466,7 +468,7 @@ async fn desktop_choose_folder(
     let (url, token) = state.connection()?;
     tauri::async_runtime::spawn_blocking(move || {
         let title = if kind == "archives" {
-            "Choose TAS archives folder"
+            "Choose IAS archives folder"
         } else {
             "Choose source logs folder"
         };
@@ -491,7 +493,7 @@ async fn desktop_choose_folder(
             None => {
                 let response = http
                     .get(
-                        url.join("/api/tas/workspace")
+                        url.join("/api/ias/workspace")
                             .map_err(|_| "Invalid service address")?,
                     )
                     .bearer_auth(&token)
@@ -535,12 +537,12 @@ async fn desktop_save_export(
         let dialog = if manifest {
             dialog
                 .set_title("Save processing manifest")
-                .set_file_name("tas-export.analysis.json")
+                .set_file_name("ias-export.analysis.json")
                 .add_filter("JSON", &["json"])
         } else {
             dialog
                 .set_title("Save full-resolution CSV")
-                .set_file_name("tas-export.csv")
+                .set_file_name("ias-export.csv")
                 .add_filter("CSV", &["csv"])
         };
         let Some(selected) = dialog.blocking_save_file() else {
@@ -553,7 +555,7 @@ async fn desktop_save_export(
             .parent()
             .ok_or("Choose a folder for the export file.")?;
         let resource = if manifest { "manifest" } else { "download" };
-        let path = format!("/api/tas/archives/{archive_id}/exports/{job_id}/{resource}");
+        let path = format!("/api/ias/archives/{archive_id}/exports/{job_id}/{resource}");
         let mut response = client(Duration::from_secs(3600))?
             .get(url.join(&path).map_err(|_| "Invalid export address")?)
             .bearer_auth(token)
@@ -676,7 +678,7 @@ fn main() {
             app.manage(state.clone());
             let navigation_state = state.clone();
             WebviewWindowBuilder::new(app, "main", WebviewUrl::App("index.html".into()))
-                .title("TAS Explorer")
+                .title("IAS Explorer")
                 .inner_size(1280.0, 900.0)
                 .min_inner_size(900.0, 650.0)
                 .on_navigation(move |url| {
@@ -698,7 +700,7 @@ fn main() {
             Ok(())
         })
         .build(desktop_context())
-        .expect("Could not initialize TAS Explorer desktop")
+        .expect("Could not initialize IAS Explorer desktop")
         .run(|app, event| match event {
             tauri::RunEvent::WindowEvent {
                 label,

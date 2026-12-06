@@ -393,7 +393,7 @@
 </script>
 
 <svelte:head
-  ><title>{String(metadata?.archive.deployment_name ?? 'Archive')} · TAS Explorer</title
+  ><title>{String(metadata?.archive.deployment_name ?? 'Archive')} · IAS Explorer</title
   ></svelte:head
 >
 <div class="explorer-shell">

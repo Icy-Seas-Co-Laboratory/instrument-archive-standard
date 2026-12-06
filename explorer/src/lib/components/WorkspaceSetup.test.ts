@@ -13,9 +13,9 @@ vi.mock('$lib/api', () => ({
 }));
 
 const workspace: Workspace = {
-  archive_root: '/Users/operator/TAS/archives',
+  archive_root: '/Users/operator/IAS/archives',
   import_root: '/Users/operator/Desktop/Data Logs',
-  state_root: '/Users/operator/TAS/state',
+  state_root: '/Users/operator/IAS/state',
   local_launcher: true,
   can_choose_folders: true,
   can_change_roots: true
@@ -32,7 +32,7 @@ describe('local workspace setup', () => {
     const onrefresh = vi.fn();
     vi.mocked(api.chooseWorkspaceFolder).mockResolvedValue({
       ...workspace,
-      archive_root: '/Volumes/TAS Archives'
+      archive_root: '/Volumes/IAS Archives'
     });
     render(WorkspaceSetup, { onrefresh, oncreated: vi.fn() });
     expect(await screen.findByText(workspace.archive_root)).toBeVisible();
@@ -43,7 +43,7 @@ describe('local workspace setup', () => {
     await fireEvent.click(screen.getByRole('button', { name: 'Choose archives folder' }));
     expect(api.chooseWorkspaceFolder).toHaveBeenCalledWith('archives');
     await waitFor(() => expect(onrefresh).toHaveBeenCalledOnce());
-    expect(screen.getByText('/Volumes/TAS Archives')).toBeVisible();
+    expect(screen.getByText('/Volumes/IAS Archives')).toBeVisible();
   });
 
   it('opens the sample returned by the backend and surfaces a failed sample build', async () => {

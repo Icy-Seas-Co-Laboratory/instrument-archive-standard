@@ -11,14 +11,14 @@ import sys
 from fastapi.testclient import TestClient
 import pytest
 
-from icyseas_telemetry import Archive
-from icyseas_telemetry.api import create_app
-from icyseas_telemetry.cli import main, parser
-from icyseas_telemetry.timeutil import parse_ns
+from icyseas_ias import Archive
+from icyseas_ias.api import create_app
+from icyseas_ias.cli import main, parser
+from icyseas_ias.timeutil import parse_ns
 
 
 def run_cli(directory: Path, *arguments: str) -> object:
-    result = subprocess.run([sys.executable, "-m", "icyseas_telemetry", *map(str, arguments)],
+    result = subprocess.run([sys.executable, "-m", "icyseas_ias", *map(str, arguments)],
                             cwd=directory, capture_output=True, text=True, timeout=60)
     assert result.returncode == 0, result.stderr
     return json.loads(result.stdout)

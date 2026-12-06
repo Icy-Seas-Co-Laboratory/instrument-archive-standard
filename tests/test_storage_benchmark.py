@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from icyseas_telemetry.storage_benchmark import _fingerprint, _pages, _slice_segment, benchmark_storage
+from icyseas_ias.storage_benchmark import _fingerprint, _pages, _slice_segment, benchmark_storage
 
 
 def test_slice_preserves_duplicate_boundaries_payloads_and_source(tmp_path):
@@ -67,10 +67,10 @@ def test_all_variants_preserve_calibrated_missing_qc_and_query_results(tmp_path)
     pytest.importorskip('psutil')
     import json
     from uuid import uuid4
-    from icyseas_telemetry import Archive, storage
-    from icyseas_telemetry.calibration import apply
-    from icyseas_telemetry.qc import evaluate_sample
-    from icyseas_telemetry.timeutil import format_ns, parse_ns
+    from icyseas_ias import Archive, storage
+    from icyseas_ias.calibration import apply
+    from icyseas_ias.qc import evaluate_sample
+    from icyseas_ias.timeutil import format_ns, parse_ns
 
     example = Path(__file__).resolve().parents[1] / 'examples/isiis_dpi/instruments.toml'
     archive = Archive.create(tmp_path / 'legacy', example)
@@ -114,7 +114,7 @@ def test_all_variants_preserve_calibrated_missing_qc_and_query_results(tmp_path)
     assert result['selected_records'] == 5
     assert result['all_equivalent']
     assert len(result['variants']) == 4
-    from icyseas_telemetry.query import QueryService
+    from icyseas_ias.query import QueryService
     assert archive.at(base + 500_000_000, [channel.key])[0]['value'] == 16.5
     for name, variant in result['variants'].items():
         assert variant['equivalent_to_A']
@@ -130,9 +130,9 @@ def test_all_variants_preserve_calibrated_missing_qc_and_query_results(tmp_path)
 
 def test_streaming_benchmark_replays_raw_payloads_through_both_writers(tmp_path):
     pytest.importorskip('psutil')
-    from icyseas_telemetry import Archive
-    from icyseas_telemetry.dpi_registry import build_configuration
-    from icyseas_telemetry.storage_benchmark import benchmark_streaming_ingestion
+    from icyseas_ias import Archive
+    from icyseas_ias.dpi_registry import build_configuration
+    from icyseas_ias.storage_benchmark import benchmark_streaming_ingestion
 
     configuration = tmp_path / 'instruments.toml'
     configuration.write_text(build_configuration(labview_utc_offset_seconds=0,

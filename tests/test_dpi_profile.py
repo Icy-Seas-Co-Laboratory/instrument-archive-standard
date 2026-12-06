@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from icyseas_telemetry.dpi_profile import iter_source_records, native_date, native_timestamp_to_ticks, profile_source
+from icyseas_ias.dpi_profile import iter_source_records, native_date, native_timestamp_to_ticks, profile_source
 
 
 def test_exact_timestamp():

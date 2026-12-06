@@ -1,6 +1,6 @@
 # Synthetic ISIIS-DPI deployment
 
-Run `tas demo --output /tmp/tas-demo` after installation. The resulting deployment is sealed and self-contained; `tas validate /tmp/tas-demo` checks it. The generator uses deterministic formulas and no random inputs. Event coverage is approximately 12 seconds beginning 2026-01-02T00:00:00Z, with an earlier GPS sentence to demonstrate midnight context.
+Run `ias demo --output /tmp/ias-demo` after installation. The resulting deployment is sealed and self-contained; `ias validate /tmp/ias-demo` checks it. The generator uses deterministic formulas and no random inputs. Event coverage is approximately 12 seconds beginning 2026-01-02T00:00:00Z, with an earlier GPS sentence to demonstrate midnight context.
 
 | Instrument / stream | Rate | Native content |
 | --- | --- | --- |
@@ -22,7 +22,7 @@ GPS begins with an undated GGA that must remain without absolute event time, the
 
 ## Synthetic binary layout
 
-This is a TAS test layout, **not an authentic commercial ACS specification**:
+This is an IAS test layout, **not an authentic commercial ACS specification**:
 
 | Byte interval | Type | Meaning |
 | --- | --- | --- |

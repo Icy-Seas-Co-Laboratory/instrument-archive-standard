@@ -1,6 +1,6 @@
 """Read-only scale checks against an existing archive; output stays external.
 
-Example: .venv/bin/python scripts/verify_explorer_scale.py ARCHIVE --output .tas-explorer/scale
+Example: .venv/bin/python scripts/verify_explorer_scale.py ARCHIVE --output .ias-explorer/scale
 """
 from __future__ import annotations
 
@@ -16,9 +16,9 @@ import time
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from icyseas_telemetry import Archive
-from icyseas_telemetry.explorer_exports import create_export_router
-from icyseas_telemetry.explorer_queries import create_science_router, _metadata_fingerprint
+from icyseas_ias import Archive
+from icyseas_ias.explorer_exports import create_export_router
+from icyseas_ias.explorer_queries import create_science_router, _metadata_fingerprint
 
 
 def await_job(client, url, *, terminal="completed", timeout=1800):

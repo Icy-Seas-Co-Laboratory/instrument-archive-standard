@@ -1,4 +1,4 @@
-# Synthetic TAS example. Calibrations illustrate processing, not sensor metrology.
+# Synthetic IAS example. Calibrations illustrate processing, not sensor metrology.
 # Coefficients for affine are [a,b]; polynomial coefficients are constant term first.
 [archive]
 format = "icyseas-tas"

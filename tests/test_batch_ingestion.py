@@ -3,8 +3,8 @@ from pathlib import Path
 
 import pytest
 
-from icyseas_telemetry import Archive, storage
-from icyseas_telemetry.timeutil import format_ns, parse_ns
+from icyseas_ias import Archive, storage
+from icyseas_ias.timeutil import format_ns, parse_ns
 
 EXAMPLE = Path(__file__).resolve().parents[1] / "examples/isiis_dpi/instruments.toml"
 BASE = parse_ns("2026-01-02T00:00:00Z")

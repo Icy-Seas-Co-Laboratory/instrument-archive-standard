@@ -4,15 +4,15 @@ test('chooses a source folder from ingestion, preserves cancellation, and resets
   page,
   request
 }) => {
-  const workspace = await (await request.get('/api/tas/workspace')).json();
-  const original = await (await request.get('/api/tas/candidates')).json();
+  const workspace = await (await request.get('/api/ias/workspace')).json();
+  const original = await (await request.get('/api/ias/candidates')).json();
   const nextRoot = '/Volumes/Science Data/Cruise archive/Publisher logs';
   let choices = 0,
     changed = false;
-  await page.route('**/api/tas/workspace', (route) =>
+  await page.route('**/api/ias/workspace', (route) =>
     route.fulfill({ json: { ...workspace, can_choose_folders: true, can_change_roots: true } })
   );
-  await page.route('**/api/tas/workspace/choose-folder', async (route) => {
+  await page.route('**/api/ias/workspace/choose-folder', async (route) => {
     expect(route.request().postDataJSON()).toEqual({ kind: 'imports' });
     choices += 1;
     changed = choices >= 3;
@@ -26,7 +26,7 @@ test('chooses a source folder from ingestion, preserves cancellation, and resets
       }
     });
   });
-  await page.route('**/api/tas/candidates', (route) =>
+  await page.route('**/api/ias/candidates', (route) =>
     route.fulfill({
       json: changed
         ? {

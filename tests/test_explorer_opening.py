@@ -10,8 +10,8 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 import pytest
 
-from icyseas_telemetry import Archive, storage
-from icyseas_telemetry import explorer_queries as explorer
+from icyseas_ias import Archive, storage
+from icyseas_ias import explorer_queries as explorer
 from test_explorer_queries import build, BASE, CHANNEL, STREAM
 from test_query_api import CONFIG
 

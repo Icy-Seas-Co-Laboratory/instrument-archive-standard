@@ -26,11 +26,11 @@ def initialize():
     if missing:
         raise ValueError("Signed builds need the following CI secrets: " + ", ".join(missing))
     directory = Path(os.environ["RUNNER_TEMP"])
-    state = directory / "tas-signing-state.json"
+    state = directory / "ias-signing-state.json"
     if state.exists():
         raise ValueError("An earlier signing keychain has not been cleaned up.")
-    certificate = directory / "tas-signing.p12"
-    keychain = directory / "tas-signing.keychain-db"
+    certificate = directory / "ias-signing.p12"
+    keychain = directory / "ias-signing.keychain-db"
     original = shlex.split(security("list-keychains", "-d", "user"))
     value = {"original": original, "keychain": str(keychain), "certificate": str(certificate)}
     descriptor = os.open(state, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
@@ -57,7 +57,7 @@ def initialize():
 
 
 def cleanup():
-    state = Path(os.environ["RUNNER_TEMP"]) / "tas-signing-state.json"
+    state = Path(os.environ["RUNNER_TEMP"]) / "ias-signing-state.json"
     if not state.exists():
         return
     value = json.loads(state.read_text())

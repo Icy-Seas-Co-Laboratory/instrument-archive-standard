@@ -5,7 +5,7 @@ test('reviews a selected plot period across displayed and hidden channels with b
   request
 }, testInfo) => {
   test.setTimeout(90_000);
-  const registration = await request.post('/api/tas/archives', { data: { path: 'demo' } });
+  const registration = await request.post('/api/ias/archives', { data: { path: 'demo' } });
   expect(registration.ok()).toBeTruthy();
   const archive = await registration.json();
   const channel = 'ctd.01.temperature',
@@ -70,7 +70,7 @@ test('reviews a selected plot period across displayed and hidden channels with b
     page.locator('.channel-sidebar').getByRole('checkbox', { name: hidden, exact: true })
   ).not.toBeChecked();
   // Backend is authoritative even for a channel that was not displayed when flagged.
-  const queried = await request.post(`/api/tas/archives/${archive.id}/query`, {
+  const queried = await request.post(`/api/ias/archives/${archive.id}/query`, {
     data: {
       mode: 'native',
       channels: [hidden],

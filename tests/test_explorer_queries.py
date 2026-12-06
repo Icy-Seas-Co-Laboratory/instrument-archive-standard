@@ -1,4 +1,4 @@
-"""Explorer adapter integration uses real legacy and compact TAS archives."""
+"""Explorer adapter integration uses real legacy and compact IAS archives."""
 import base64
 import csv
 import io
@@ -8,9 +8,9 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 import pytest
 
-from icyseas_telemetry import Archive
-from icyseas_telemetry.explorer_queries import create_science_router, iter_observations, wire
-from icyseas_telemetry.timeutil import parse_ns
+from icyseas_ias import Archive
+from icyseas_ias.explorer_queries import create_science_router, iter_observations, wire
+from icyseas_ias.timeutil import parse_ns
 from test_query_api import CONFIG
 
 BASE = parse_ns('2026-01-02T00:00:00.000000001Z')

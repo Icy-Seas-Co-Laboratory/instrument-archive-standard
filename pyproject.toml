@@ -3,9 +3,9 @@ requires = ["setuptools>=69"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "icyseas-telemetry"
+name = "icyseas-ias"
 version = "0.2.0"
-description = "Portable scientific telemetry archives with explicit time, calibration and QC"
+description = "Portable scientific instrument archives with explicit time, calibration and QC"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
@@ -18,13 +18,15 @@ benchmark = ["pyarrow>=19,<24", "zstandard>=0.23,<1", "psutil>=7,<8"]
 desktop = ["pyarrow>=19,<24", "pyinstaller==6.22.3"]
 
 [project.scripts]
-tas = "icyseas_telemetry.cli:main"
+ias = "icyseas_ias.cli:main"
+# Compatibility for existing automation; new commands use ias.
+tas = "icyseas_ias.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-icyseas_telemetry = ["data/*.toml", "explorer_static/*", "explorer_static/**/*"]
+icyseas_ias = ["data/*.toml", "explorer_static/*", "explorer_static/**/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

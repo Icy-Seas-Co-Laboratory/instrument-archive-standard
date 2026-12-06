@@ -10,17 +10,17 @@ import shutil
 
 import pytest
 
-from icyseas_telemetry.config import parse_config
-from icyseas_telemetry.dpi_registry import PUBLISHERS, build_configuration as legacy_configuration
-from icyseas_telemetry.parsers import make_parser
-from icyseas_telemetry.publisher_preflight import (
+from icyseas_ias.config import parse_config
+from icyseas_ias.dpi_registry import PUBLISHERS, build_configuration as legacy_configuration
+from icyseas_ias.parsers import make_parser
+from icyseas_ias.publisher_preflight import (
     preflight_publishers, report_binding, summarize_preflight, verify_preflight,
 )
-from icyseas_telemetry.publisher_profiles import (
+from icyseas_ias.publisher_profiles import (
     DECIMAL_FLOWMETER, POSITIONAL_FLUOROMETER_HEADER, POSITIONAL_INCLINOMETER,
     build_configuration, get_profile,
 )
-from icyseas_telemetry.timeutil import labview_ns
+from icyseas_ias.timeutil import labview_ns
 
 TOKEN = "3740446904.66475105"
 CTD = "CTD 1 Publisher"

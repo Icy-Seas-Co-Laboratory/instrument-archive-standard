@@ -4,10 +4,10 @@ from pathlib import Path
 
 import pytest
 
-from icyseas_telemetry import Archive, defaults, storage
-from icyseas_telemetry.cli import main, parser
-from icyseas_telemetry.columnar import _event_groups, parquet_metadata, row_group_policy
-from icyseas_telemetry.timeutil import format_ns, parse_ns
+from icyseas_ias import Archive, defaults, storage
+from icyseas_ias.cli import main, parser
+from icyseas_ias.columnar import _event_groups, parquet_metadata, row_group_policy
+from icyseas_ias.timeutil import format_ns, parse_ns
 
 EXAMPLE = Path(__file__).resolve().parents[1] / 'examples/isiis_dpi/instruments.toml'
 BASE = parse_ns('2026-01-02T00:00:00Z')

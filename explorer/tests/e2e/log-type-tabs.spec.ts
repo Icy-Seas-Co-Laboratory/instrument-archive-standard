@@ -54,7 +54,7 @@ test('edits source policies and child flagging through the hierarchy with a scop
   page,
   request
 }) => {
-  const registered = await request.post('/api/tas/archives', { data: { path: 'demo' } });
+  const registered = await request.post('/api/ias/archives', { data: { path: 'demo' } });
   const archive = await registered.json();
   const initial = {
     selected: ['ctd.01.temperature'],
@@ -65,8 +65,8 @@ test('edits source policies and child flagging through the hierarchy with a scop
   };
   await page.addInitScript(
     ({ id, prefs }) => {
-      if (!localStorage.getItem(`tas:${id}`))
-        localStorage.setItem(`tas:${id}`, JSON.stringify(prefs));
+      if (!localStorage.getItem(`ias:${id}`))
+        localStorage.setItem(`ias:${id}`, JSON.stringify(prefs));
     },
     { id: archive.id, prefs: initial }
   );

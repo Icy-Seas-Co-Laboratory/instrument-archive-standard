@@ -15,6 +15,22 @@ const memory = () => {
   };
 };
 describe('archive analysis handoff', () => {
+  it('reads existing TAS preferences but writes IAS keys with precedence', () => {
+    const store = memory();
+    store.setItem('tas:one', JSON.stringify({ selected: ['legacy'], mode: 'native' }));
+    store.setItem(
+      'tas:analysis:one',
+      JSON.stringify({ schema_version: 1, profile: null, requires_run: true })
+    );
+    expect(readExplorerPreferences('one', store)?.selected).toEqual(['legacy']);
+    expect(readAppliedAnalysis('one', store)?.requires_run).toBe(true);
+    writeExplorerPreferences('one', { selected: ['current'] }, store);
+    writeAppliedAnalysis('one', { schema_version: 1, profile: null, requires_run: false }, store);
+    expect(readExplorerPreferences('one', store)?.selected).toEqual(['current']);
+    expect(readAppliedAnalysis('one', store)?.requires_run).toBe(false);
+    expect(JSON.parse(store.getItem('tas:one')!).selected).toEqual(['legacy']);
+  });
+
   it('stores immutable per-archive snapshots and requires an explicit query after applying', () => {
     const store = memory();
     const profile = {
@@ -55,13 +71,13 @@ describe('archive analysis handoff', () => {
       step_seconds: 3600
     });
     store.setItem(
-      'tas:archive',
+      'ias:archive',
       JSON.stringify({ selected: ['a'], mode: 'invalid', step_seconds: -1 })
     );
     expect(readExplorerPreferences('archive', store)).toEqual({ selected: ['a'] });
-    store.setItem('tas:analysis:archive', '{broken');
+    store.setItem('ias:analysis:archive', '{broken');
     expect(readAppliedAnalysis('archive', store)).toBeNull();
-    store.setItem('tas:archive', JSON.stringify({ selected: [7] }));
+    store.setItem('ias:archive', JSON.stringify({ selected: [7] }));
     expect(readExplorerPreferences('archive', store)).toBeNull();
   });
 });

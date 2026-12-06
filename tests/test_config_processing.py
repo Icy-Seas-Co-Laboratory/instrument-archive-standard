@@ -3,13 +3,13 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from icyseas_telemetry.calibration import apply
-from icyseas_telemetry.config import (
+from icyseas_ias.calibration import apply
+from icyseas_ias.config import (
     CalibrationConfig, Channel, Config, InterpolationConfig, ParserConfig,
     QCConfig, configuration_digest, load_config,
 )
-from icyseas_telemetry.qc import QCProcessor, aggregate
-from icyseas_telemetry.timeutil import parse_ns
+from icyseas_ias.qc import QCProcessor, aggregate
+from icyseas_ias.timeutil import parse_ns
 
 
 EXAMPLE = Path(__file__).resolve().parents[1] / "examples" / "isiis_dpi" / "instruments.toml"

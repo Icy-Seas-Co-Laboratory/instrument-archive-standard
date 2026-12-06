@@ -5,9 +5,9 @@ import struct
 
 import pytest
 
-from icyseas_telemetry.config import ParserConfig
-from icyseas_telemetry.parsers import iter_csv_records, make_parser
-from icyseas_telemetry.timeutil import MAX_NS, MIN_NS, format_ns, numeric_ns, parse_ns
+from icyseas_ias.config import ParserConfig
+from icyseas_ias.parsers import iter_csv_records, make_parser
+from icyseas_ias.timeutil import MAX_NS, MIN_NS, format_ns, numeric_ns, parse_ns
 
 
 def sentence(body: str) -> bytes:

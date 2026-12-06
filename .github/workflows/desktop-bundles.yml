@@ -91,9 +91,9 @@ jobs:
       - name: Exercise frozen runtime without system Python or Node
         run: |
           if [[ "$RUNNER_OS" == "Windows" ]]; then
-            BACKEND=desktop/runtime/backend/tas-backend.exe
+            BACKEND=desktop/runtime/backend/ias-backend.exe
           else
-            BACKEND=desktop/runtime/backend/tas-backend
+            BACKEND=desktop/runtime/backend/ias-backend
           fi
           python scripts/smoke_desktop_backend.py "$BACKEND" --output .desktop-build/frozen-smoke
       - name: Python desktop and recovery checks
@@ -118,7 +118,7 @@ jobs:
         run: python scripts/ci_macos_signing.py cleanup
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: tas-explorer-${{ matrix.target }}
+          name: ias-explorer-${{ matrix.target }}
           path: .desktop-build/artifacts/${{ matrix.target }}/
           if-no-files-found: error
           retention-days: 14

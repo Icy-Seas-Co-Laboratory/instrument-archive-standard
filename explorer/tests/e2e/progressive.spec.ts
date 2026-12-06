@@ -15,7 +15,7 @@ function gate() {
 }
 
 async function demo(request: APIRequestContext): Promise<{ id: string }> {
-  const response = await request.post('/api/tas/archives', { data: { path: 'demo' } });
+  const response = await request.post('/api/ias/archives', { data: { path: 'demo' } });
   expect(response.ok(), await response.text()).toBeTruthy();
   return response.json();
 }
@@ -49,7 +49,7 @@ test('renders each completed channel and updates selection without refetching or
       return fetch(input, init);
     };
   });
-  await page.route('**/api/tas/archives/*/query/start', async (route) => {
+  await page.route('**/api/ias/archives/*/query/start', async (route) => {
     const query = route.request().postDataJSON();
     expect(query.channels).toHaveLength(1);
     const channel: string = query.channels[0];
@@ -122,7 +122,7 @@ test('ignores an old range result even when its transport ignores cancellation',
       return fetch(input, init);
     };
   });
-  await page.route('**/api/tas/archives/*/query/start', async (route) => {
+  await page.route('**/api/ias/archives/*/query/start', async (route) => {
     const query = route.request().postDataJSON();
     const response = await route.fetch();
     if (query.channels[0] === temperature && !delayedOnce) {
@@ -168,7 +168,7 @@ test('keeps successful plots available and retries only a failed channel', async
 }) => {
   const archive = await demo(request);
   const counts = new Map<string, number>();
-  await page.route('**/api/tas/archives/*/query/start', async (route) => {
+  await page.route('**/api/ias/archives/*/query/start', async (route) => {
     const channel: string = route.request().postDataJSON().channels[0];
     const count = (counts.get(channel) ?? 0) + 1;
     counts.set(channel, count);
@@ -195,7 +195,7 @@ test('keeps successful plots available and retries only a failed channel', async
 test('forwards cancellation before query arrival through the actual proxy', async ({ request }) => {
   const archive = await demo(request);
   const queryId = randomUUID();
-  const path = `/api/tas/archives/${archive.id}/query`;
+  const path = `/api/ias/archives/${archive.id}/query`;
   const cancellation = await request.post(`${path}/cancel`, { data: { query_id: queryId } });
   expect(cancellation.ok(), await cancellation.text()).toBeTruthy();
   const response = await request.post(path, {

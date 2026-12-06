@@ -4,10 +4,10 @@ from pathlib import Path
 
 import pytest
 
-from icyseas_telemetry import Archive
-from icyseas_telemetry.cli import main
-from icyseas_telemetry.dpi_registry import PUBLISHERS
-from icyseas_telemetry.timeutil import labview_ns
+from icyseas_ias import Archive
+from icyseas_ias.cli import main
+from icyseas_ias.dpi_registry import PUBLISHERS
+from icyseas_ias.timeutil import labview_ns
 
 
 @pytest.fixture

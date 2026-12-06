@@ -3,7 +3,7 @@
 `instruments.toml` is the authoritative human-readable document. The complete [ISIIS-DPI example](../examples/isiis_dpi/instruments.toml) includes seven instruments, including two independently identified CTDs. Load and validate it with:
 
 ```python
-from icyseas_telemetry.config import load_config
+from icyseas_ias.config import load_config
 config = load_config('examples/isiis_dpi/instruments.toml')
 print(config.channels()['ctd.01.temperature'])
 ```

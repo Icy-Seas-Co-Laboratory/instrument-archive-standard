@@ -96,7 +96,7 @@
 </script>
 
 <svelte:head
-  ><title>Archive settings · {String(metadata?.archive.deployment_name ?? 'TAS Explorer')}</title
+  ><title>Archive settings · {String(metadata?.archive.deployment_name ?? 'IAS Explorer')}</title
   ></svelte:head
 >
 <main class="page settings-page">
@@ -176,7 +176,7 @@
           appliedRevision={applied?.saved_id && applied.saved_revision
             ? { id: applied.saved_id, revision: applied.saved_revision }
             : undefined}
-          draftStorageKey={`tas:analysis-draft:${id}`}
+          draftStorageKey={`ias:analysis-draft:${id}`}
           expanded={true}
           onapply={apply}
         />

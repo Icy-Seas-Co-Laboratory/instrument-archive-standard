@@ -1,7 +1,7 @@
 [package]
-name = "tas-explorer-desktop"
+name = "ias-explorer-desktop"
 version = "0.2.0"
-description = "TAS Explorer desktop application"
+description = "IAS Explorer desktop application"
 edition = "2021"
 rust-version = "1.88"
 license = "MIT"

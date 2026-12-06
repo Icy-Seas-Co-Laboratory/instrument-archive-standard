@@ -1,4 +1,4 @@
-# Manual quality review in TAS Explorer
+# Manual quality review in IAS Explorer
 
 Manual period flags record scientific review decisions without rewriting acquisitions, timestamps, configuration revisions, or original QC. Flags travel with the archive and apply in the Python retrieval backend, including queries that use the archive's original policies.
 
@@ -33,7 +33,7 @@ Plots, observation cursors, and prepared exports bind a single manual-review rev
 
 ## Backend API
 
-Direct API routes use `/explorer/archives/{id}`; Explorer's local proxy uses `/api/tas/archives/{id}`.
+Direct API routes use `/explorer/archives/{id}`; Explorer's local proxy uses `/api/ias/archives/{id}`.
 
 - `GET /manual-flags`: current `{revision, flags}` including retracted records.
 - `POST /manual-flags`: create with `{start, end, channels, flag, reason, reviewer?, expected_revision}`.
@@ -46,8 +46,8 @@ Query, observation-page, and export POST requests accept `manual_flags_revision`
 Python callers can explicitly replay a historical snapshot without changing the archive head:
 
 ```python
-from icyseas_telemetry import Archive, storage
-from icyseas_telemetry.manual_flags import load_manual_flags
+from icyseas_ias import Archive, storage
+from icyseas_ias.manual_flags import load_manual_flags
 
 archive = Archive.open('/path/to/archive')
 snapshot = load_manual_flags(archive.root, revision='...64-character revision...')

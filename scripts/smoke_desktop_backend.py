@@ -21,7 +21,7 @@ from urllib.request import HTTPCookieProcessor, Request, build_opener
 
 
 def smoke(backend: Path, output: Path):
-    from icyseas_telemetry.demo import create_demo
+    from icyseas_ias.demo import create_demo
     output.mkdir(parents=True, exist_ok=True)
     executable = backend.resolve()
     environment = {key: value for key, value in os.environ.items() if key not in {"PYTHONHOME", "PYTHONPATH"}}
@@ -81,7 +81,7 @@ def smoke(backend: Path, output: Path):
                         raise RuntimeError(f"Desktop request failed with HTTP {error.code}.") from None
 
                 try:
-                    get("/api/tas/workspace", bearer=False)
+                    get("/api/ias/workspace", bearer=False)
                 except RuntimeError as error:
                     assert "401" in str(error)
                 else:
@@ -91,8 +91,8 @@ def smoke(backend: Path, output: Path):
                 assert b"_app/immutable/" in get("/", bearer=False, raw=True)
                 # This proves the frozen PyArrow libraries can open a separately
                 # produced snapshot, rather than merely importing a module.
-                registered = get("/api/tas/archives", {"path": "parquet-demo"})
-                archive = "/api/tas/archives/" + registered["id"]
+                registered = get("/api/ias/archives", {"path": "parquet-demo"})
+                archive = "/api/ias/archives/" + registered["id"]
                 overview = get(archive + '/metadata?detail=overview')
                 assert overview['metadata_detail'] == 'overview' and overview['coverage_status'] == 'estimated'
                 assert overview['coverage']['ctd.01.temperature']['count'] is None
@@ -222,7 +222,7 @@ def smoke(backend: Path, output: Path):
                 assert restored['series'][0]['rows'] == native_before
                 assert scientific_bytes() == fixture_hashes
                 # Native-selected folders are not confined to the old input root.
-                from icyseas_telemetry.dpi_registry import PUBLISHERS
+                from icyseas_ias.dpi_registry import PUBLISHERS
                 selected_source = workspace / 'elsewhere' / 'Selected source logs – Δ'
                 publisher = selected_source / 'CTD 1 Publisher'
                 publisher.mkdir(parents=True)
@@ -230,13 +230,13 @@ def smoke(backend: Path, output: Path):
                 (publisher / 'ctd.csv').write_bytes(source_bytes)
                 location = get('/__desktop__/workspace/folder', {'kind': 'imports', 'path': str(selected_source)})
                 assert location['import_root'] == str(selected_source)
-                assert any(item['path'] == 'CTD 1 Publisher/ctd.csv' for item in get('/api/tas/candidates')['sources'])
-                checked = get('/api/tas/publishers/preflight', {'path': '.', 'time_reference': 'labview-system'})
+                assert any(item['path'] == 'CTD 1 Publisher/ctd.csv' for item in get('/api/ias/candidates')['sources'])
+                checked = get('/api/ias/publishers/preflight', {'path': '.', 'time_reference': 'labview-system'})
                 assert checked['ready'] and checked['path'] == '.'
-                queued = get('/api/tas/publishers/jobs', {'name': 'selected-source-publishers', 'preflight_id': checked['id']})
+                queued = get('/api/ias/publishers/jobs', {'name': 'selected-source-publishers', 'preflight_id': checked['id']})
                 deadline = time.monotonic() + 30
                 while True:
-                    imported = get('/api/tas/jobs/' + queued['id'])
+                    imported = get('/api/ias/jobs/' + queued['id'])
                     if imported['status'] not in {'queued', 'running'}:
                         break
                     assert time.monotonic() < deadline, 'Selected-folder import did not finish'
@@ -247,7 +247,7 @@ def smoke(backend: Path, output: Path):
                 different_source = workspace / 'different source'
                 different_source.mkdir()
                 get('/__desktop__/workspace/folder', {'kind': 'imports', 'path': str(different_source)})
-                rejected = get('/api/tas/publishers/jobs', {'name': 'stale-selected-root', 'preflight_id': checked['id']}, expected_status=422)
+                rejected = get('/api/ias/publishers/jobs', {'name': 'stale-selected-root', 'preflight_id': checked['id']}, expected_status=422)
                 assert 'Source folder changed' in rejected['detail']
                 get('/__desktop__/workspace/folder', {'kind': 'imports', 'path': str(selected_source)})
                 process.stdin.write('{"command":"shutdown"}\n')
@@ -271,7 +271,7 @@ def smoke(backend: Path, output: Path):
                 assert reused['coverage']['ctd.01.temperature'] == metadata['coverage']['ctd.01.temperature']
                 assert get(review_url) == {'revision': retracted['revision'], 'flags': retracted['flags']}
                 assert len(get(review_url + '/' + period['id'] + '/history')['history']) == 3
-                assert get('/api/tas/workspace')['import_root'] == str(selected_source)
+                assert get('/api/ias/workspace')['import_root'] == str(selected_source)
                 process.stdin.write('{"command":"shutdown"}\n')
                 process.stdin.flush()
                 process.wait(timeout=30)

@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "installed_package": "/Users/tbkelly/Documents/GitHub/instrument-archive-standard/.desktop-build/ias-wheel-venv/lib/python3.12/site-packages/icyseas_ias",
+  "legacy_imports": true,
+  "ias_and_tas_cli": true,
+  "packaged_ui": true,
+  "demo_archive_valid": true
+}

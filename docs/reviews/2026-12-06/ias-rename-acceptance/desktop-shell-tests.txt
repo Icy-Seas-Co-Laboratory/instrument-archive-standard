@@ -1,0 +1,12 @@
+   Compiling ias-explorer-desktop v0.2.0 (/Users/tbkelly/Documents/GitHub/instrument-archive-standard/desktop)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.85s
+     Running unittests src/main.rs (desktop/target/debug/deps/ias_explorer_desktop-82b78bd0a2417974)
+
+running 5 tests
+test tests::download_identifiers_cannot_change_the_request_path ... ok
+test tests::startup_origin_does_not_accept_credentials_or_another_port ... ok
+test tests::navigation_cannot_reach_another_local_service_or_external_host ... ok
+test tests::ready_address_is_exact_loopback_origin ... ok
+test tests::generated_acl_allows_only_the_intended_window_origins_and_commands ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.38s

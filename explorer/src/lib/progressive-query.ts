@@ -163,7 +163,7 @@ export class ProgressiveQuery {
         .then((response) => {
           if (this.entries.get(key) !== entry || entry.controller.signal.aborted) return;
           const series = response.series.find((series) => series.channel === key);
-          if (!series) throw new Error('The TAS response did not include this channel.');
+          if (!series) throw new Error('The IAS response did not include this channel.');
           entry.series = series;
           entry.status = 'ready';
         })

@@ -10,11 +10,11 @@ import sqlite3
 from fastapi.testclient import TestClient
 import pytest
 
-from icyseas_telemetry.api import create_app
-from icyseas_telemetry.interpolation import evaluate
-from icyseas_telemetry.query import QueryService
-from icyseas_telemetry.storage import SCHEMA, encode_value, rebuild_index
-from icyseas_telemetry.timeutil import format_ns
+from icyseas_ias.api import create_app
+from icyseas_ias.interpolation import evaluate
+from icyseas_ias.query import QueryService
+from icyseas_ias.storage import SCHEMA, encode_value, rebuild_index
+from icyseas_ias.timeutil import format_ns
 
 
 CONFIG = '''[archive]

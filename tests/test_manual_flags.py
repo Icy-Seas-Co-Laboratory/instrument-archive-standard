@@ -14,13 +14,13 @@ from fastapi.testclient import TestClient
 from pydantic import ValidationError
 import pytest
 
-from icyseas_telemetry import Archive
-from icyseas_telemetry.explorer_management import ExplorerManager
-from icyseas_telemetry.manual_flags import (
+from icyseas_ias import Archive
+from icyseas_ias.explorer_management import ExplorerManager
+from icyseas_ias.manual_flags import (
     EMPTY_REVISION, FlagRequest, ManualFlagSnapshot, ManualFlagStore, RetractRequest,
     create_manual_flag_router, latest_revision, load_manual_flags,
 )
-from icyseas_telemetry.timeutil import MAX_NS, parse_ns
+from icyseas_ias.timeutil import MAX_NS, parse_ns
 
 EXAMPLE = Path(__file__).resolve().parents[1] / "examples/isiis_dpi/instruments.toml"
 CHANNEL = "ctd.01.temperature"
