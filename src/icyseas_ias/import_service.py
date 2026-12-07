@@ -8,6 +8,7 @@ ordinary archive writer.
 from __future__ import annotations
 
 from collections import Counter
+from contextlib import closing
 from dataclasses import dataclass
 import csv
 import hashlib
@@ -328,7 +329,7 @@ def import_files(archive, sources: Iterable[ImportSource], *, journal_path: str 
             _save(inputs_file, {"version": SERVICE_VERSION, "import_id": import_id, "binding": binding})
         try:
             with tempfile.TemporaryDirectory(prefix="ias-import-recovery-") as temporary:
-                with sqlite3.connect(str(Path(temporary) / "durable.sqlite")) as index:
+                with closing(sqlite3.connect(Path(temporary) / "durable.sqlite")) as index, index:
                     index.execute("PRAGMA journal_mode=OFF")
                     index.execute("PRAGMA synchronous=OFF")
                     counts = _index_durable(archive.root, import_id, descriptors, digest, index)
