@@ -125,6 +125,6 @@ Configure the same five Apple credentials used by Icy Seas Courier as GitHub Act
 - `APPLE_API_KEY` holds the App Store Connect API key ID.
 - `APPLE_API_PRIVATE_KEY` holds the base64-encoded App Store Connect `.p8` key.
 
-The [signing helper](../scripts/ci_macos_signing.py) imports the Developer ID certificate into a temporary keychain and stages the notarization key on Mac runners. PyInstaller and Tauri sign the Python runtime and app, Tauri notarizes the app, and the collector notarizes and verifies the finished DMG. The workflow removes the temporary credentials after the build.
+Mac runners use uv-managed standalone Python so PyInstaller can bundle `libpython` as a dynamic library. The [signing helper](../scripts/ci_macos_signing.py) imports the Developer ID certificate into a temporary keychain and stages the notarization key. PyInstaller and Tauri sign the Python runtime and app, Tauri notarizes the app, and the collector notarizes and verifies the finished DMG. The workflow removes the temporary credentials after the build.
 
 Existing `~/Documents/TAS Explorer` workspaces are reused in place when no `~/Documents/IAS Explorer` workspace exists. This preserves remembered archive and source locations without moving user data. An explicit workspace selection takes precedence.
