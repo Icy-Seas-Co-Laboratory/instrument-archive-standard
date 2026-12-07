@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from collections import Counter
+from contextlib import closing
 import base64
 from hashlib import sha256
 import json
@@ -182,7 +183,7 @@ def summarize(*, cache_root: Path, cache_key: str, fingerprint: str, left, right
         acquired = True
         cancelled()
         try:
-            with sqlite3.connect(path) as db:
+            with closing(sqlite3.connect(path)) as db:
                 metadata = json.loads(db.execute('SELECT payload FROM metadata').fetchone()[0])
                 covers = ((metadata['left'] is None or left is not None and metadata['left'] <= left)
                           and (metadata['right'] is None or right is not None and right <= metadata['right']))
@@ -199,7 +200,7 @@ def summarize(*, cache_root: Path, cache_key: str, fingerprint: str, left, right
             cancelled()
         try:
             pending.unlink(missing_ok=True)
-            with sqlite3.connect(pending) as db:
+            with closing(sqlite3.connect(pending)) as db, db:
                 db.execute('PRAGMA max_page_count=65536')
                 db.execute('CREATE TABLE metadata(payload TEXT NOT NULL)')
                 db.execute('CREATE TABLE blocks(level INTEGER, ordinal INTEGER, low INTEGER, high INTEGER, payload TEXT, PRIMARY KEY(level,ordinal))')

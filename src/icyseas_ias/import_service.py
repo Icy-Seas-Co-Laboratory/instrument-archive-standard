@@ -232,22 +232,22 @@ def _prefixes(prepared, config, db, counts) -> tuple[list[int], Counter]:
     totals, counters = [], Counter()
     streams = config.streams()
     for index, (item, descriptor) in enumerate(prepared):
-        rows = iter(db.execute("SELECT ordinal,payload_hash FROM durable WHERE source_index=? ORDER BY ordinal", (index,)))
-        expected = next(rows, None)
         count = 0
         parser_config = streams[item.stream].parser
         parser = make_parser(parser_config.model_copy(update={"has_header": item.has_header}) if item.has_header is not None else parser_config)
-        for ordinal, payload in _records(item, descriptor, parser_config, header_parser=parser):
-            if count < counts[index]:
-                if expected is None or expected[0] != ordinal or expected[1] != hashlib.sha256(payload).digest():
-                    raise ValueError(f"Durable import is not a matching contiguous prefix: {descriptor['source_relative_path']}")
-                parsed = parser.parse(payload)
-                counters["parsed_records"] += int(parsed.valid)
-                counters["rejected_records"] += int(not parsed.valid)
-                counters["invalid_fields"] += sum(message.startswith("invalid_field:") for message in parsed.diagnostics)
-                counters["missing_fields"] += sum(value is None for value in parsed.fields.values()) if parsed.valid else 0
-                expected = next(rows, None)
-            count += 1
+        with closing(db.execute("SELECT ordinal,payload_hash FROM durable WHERE source_index=? ORDER BY ordinal", (index,))) as rows:
+            expected = next(rows, None)
+            for ordinal, payload in _records(item, descriptor, parser_config, header_parser=parser):
+                if count < counts[index]:
+                    if expected is None or expected[0] != ordinal or expected[1] != hashlib.sha256(payload).digest():
+                        raise ValueError(f"Durable import is not a matching contiguous prefix: {descriptor['source_relative_path']}")
+                    parsed = parser.parse(payload)
+                    counters["parsed_records"] += int(parsed.valid)
+                    counters["rejected_records"] += int(not parsed.valid)
+                    counters["invalid_fields"] += sum(message.startswith("invalid_field:") for message in parsed.diagnostics)
+                    counters["missing_fields"] += sum(value is None for value in parsed.fields.values()) if parsed.valid else 0
+                    expected = next(rows, None)
+                count += 1
         if count < counts[index] or expected is not None:
             raise ValueError(f"Durable source positions exceed original: {descriptor['source_relative_path']}")
         if counts[index] < count and any(counts[index + 1:]):
