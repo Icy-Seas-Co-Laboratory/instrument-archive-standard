@@ -1,4 +1,4 @@
-"""Import a release certificate into an ephemeral CI keychain; never log secrets."""
+"""Import temporary macOS signing and notarization credentials for CI."""
 from __future__ import annotations
 
 import argparse
@@ -6,6 +6,7 @@ import base64
 import json
 import os
 from pathlib import Path
+import re
 import secrets
 import shlex
 import subprocess
@@ -19,9 +20,15 @@ def security(*arguments):
     return result.stdout
 
 
+def write_private_file(path, content):
+    descriptor = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    with os.fdopen(descriptor, "wb") as output:
+        output.write(content)
+
+
 def initialize():
-    required = ("APPLE_CERTIFICATE", "APPLE_CERTIFICATE_PASSWORD", "APPLE_SIGNING_IDENTITY",
-                "APPLE_ID", "APPLE_PASSWORD", "APPLE_TEAM_ID")
+    required = ("APPLE_CERTIFICATE", "APPLE_CERTIFICATE_PASSWORD", "APPLE_API_ISSUER",
+                "APPLE_API_KEY", "APPLE_API_PRIVATE_KEY")
     missing = [name for name in required if not os.environ.get(name)]
     if missing:
         raise ValueError("Signed builds need the following CI secrets: " + ", ".join(missing))
@@ -30,19 +37,17 @@ def initialize():
     if state.exists():
         raise ValueError("An earlier signing keychain has not been cleaned up.")
     certificate = directory / "ias-signing.p12"
+    api_key = directory / "ias-notarization.p8"
     keychain = directory / "ias-signing.keychain-db"
     original = shlex.split(security("list-keychains", "-d", "user"))
-    value = {"original": original, "keychain": str(keychain), "certificate": str(certificate)}
-    descriptor = os.open(state, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-    with os.fdopen(descriptor, "w") as output:
-        json.dump(value, output)
+    value = {"original": original, "keychain": str(keychain), "certificate": str(certificate),
+             "api_key": str(api_key)}
+    write_private_file(state, json.dumps(value).encode())
     password = secrets.token_urlsafe(32)
     # GitHub masks this generated value if a subprocess ever includes it in output.
     print("::add-mask::" + password)
-    decoded = base64.b64decode(os.environ["APPLE_CERTIFICATE"], validate=True)
-    descriptor = os.open(certificate, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-    with os.fdopen(descriptor, "wb") as output:
-        output.write(decoded)
+    write_private_file(certificate, base64.b64decode(os.environ["APPLE_CERTIFICATE"], validate=True))
+    write_private_file(api_key, base64.b64decode(os.environ["APPLE_API_PRIVATE_KEY"], validate=True))
     security("create-keychain", "-p", password, str(keychain))
     security("set-keychain-settings", "-lut", "21600", str(keychain))
     security("unlock-keychain", "-p", password, str(keychain))
@@ -50,10 +55,19 @@ def initialize():
              os.environ["APPLE_CERTIFICATE_PASSWORD"], "-T", "/usr/bin/codesign", "-T", "/usr/bin/security")
     security("set-key-partition-list", "-S", "apple-tool:,apple:,codesign:", "-s", "-k", password, str(keychain))
     security("list-keychains", "-d", "user", "-s", str(keychain), *original)
-    if os.environ["APPLE_SIGNING_IDENTITY"] not in security("find-identity", "-v", "-p", "codesigning", str(keychain)):
-        raise ValueError("The imported certificate does not match APPLE_SIGNING_IDENTITY.")
+    identities = re.findall(r'"(Developer ID Application:[^"\r\n]+)"',
+                            security("find-identity", "-v", "-p", "codesigning", str(keychain)))
+    if len(identities) != 1:
+        raise ValueError("The certificate must contain one usable Developer ID Application identity.")
     certificate.unlink(missing_ok=True)
-    print("Release signing identity imported into an ephemeral keychain.")
+    values = {"APPLE_SIGNING_IDENTITY": identities[0], "APPLE_API_KEY_PATH": str(api_key),
+              "APPLE_API_ISSUER": os.environ["APPLE_API_ISSUER"], "APPLE_API_KEY": os.environ["APPLE_API_KEY"]}
+    if any("\n" in value or "\r" in value for value in values.values()):
+        raise ValueError("Invalid Apple signing configuration.")
+    with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as output:
+        for name, value in values.items():
+            output.write(f"{name}={value}\n")
+    print("Release signing identity and notarization key imported.")
 
 
 def cleanup():
@@ -61,13 +75,14 @@ def cleanup():
     if not state.exists():
         return
     value = json.loads(state.read_text())
+    Path(value["certificate"]).unlink(missing_ok=True)
+    Path(value["api_key"]).unlink(missing_ok=True)
     try:
         security("list-keychains", "-d", "user", "-s", *value["original"])
     finally:
         keychain = Path(value["keychain"])
         if keychain.exists():
             security("delete-keychain", str(keychain))
-        Path(value["certificate"]).unlink(missing_ok=True)
         state.unlink(missing_ok=True)
 
 
@@ -81,7 +96,7 @@ def main():
         initialize() if arguments.operation == "import" else cleanup()
         return 0
     except (ValueError, OSError, RuntimeError, KeyError):
-        print("Release signing setup failed. Confirm all required Apple secrets and the certificate identity are configured.", file=sys.stderr)
+        print("Release signing operation failed. Confirm the Apple credentials and runner configuration.", file=sys.stderr)
         return 1
 
 

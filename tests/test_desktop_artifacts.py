@@ -50,6 +50,7 @@ def test_relative_cargo_directory_is_relative_to_repository_not_current_director
 
 
 def test_notary_failure_does_not_include_secret_command_or_captured_output(monkeypatch):
+    monkeypatch.delenv("APPLE_API_KEY_PATH", raising=False)
     monkeypatch.setenv("APPLE_ID", "operator@example.test")
     monkeypatch.setenv("APPLE_PASSWORD", "private-app-password")
     monkeypatch.setenv("APPLE_TEAM_ID", "TEAMID")
@@ -67,8 +68,9 @@ def test_notary_failure_does_not_include_secret_command_or_captured_output(monke
 
 
 def test_notary_acceptance_precedes_stapling_and_rejection_is_not_a_release(monkeypatch):
-    for name in ("APPLE_ID", "APPLE_PASSWORD", "APPLE_TEAM_ID"):
-        monkeypatch.setenv(name, "configured")
+    monkeypatch.setenv("APPLE_API_KEY_PATH", "/temporary/notarization.p8")
+    monkeypatch.setenv("APPLE_API_KEY", "KEYID")
+    monkeypatch.setenv("APPLE_API_ISSUER", "ISSUER")
     calls = []
 
     def accepted(command, **kwargs):
@@ -82,6 +84,7 @@ def test_notary_acceptance_precedes_stapling_and_rejection_is_not_a_release(monk
     result = collector.notarize_installer(Path("IAS Explorer_0.2.0_aarch64.dmg"))
     assert result["status"] == "Accepted"
     assert calls[0][1:3] == ["notarytool", "submit"]
+    assert calls[0][4:10] == ["--key", "/temporary/notarization.p8", "--key-id", "KEYID", "--issuer", "ISSUER"]
     assert calls[1][1:3] == ["stapler", "staple"]
     calls.clear()
     monkeypatch.setattr(collector.subprocess, "run", lambda command, **kwargs:
@@ -131,6 +134,8 @@ def test_notarized_validation_checks_both_app_and_dmg_and_replaces_managed_outpu
     (output / "bundle-manifest.json").write_text(json.dumps({"application": "IAS Explorer", "target": "aarch64-apple-darwin"}))
     (output / "stale-installer.dmg").write_bytes(b"stale")
     collector.collect("aarch64-apple-darwin", output, notarized=True)
+    assert ["codesign", "--verify", f"-R={collector.DEVELOPER_ID_REQUIREMENT}", str(app)] in calls
+    assert ["codesign", "--verify", "--strict", f"-R={collector.DEVELOPER_ID_REQUIREMENT}", str(installer)] in calls
     assert ["xcrun", "stapler", "validate", str(app)] in calls
     assert ["xcrun", "stapler", "validate", str(installer)] in calls
     assert not (output / "stale-installer.dmg").exists()

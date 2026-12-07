@@ -8,7 +8,7 @@ On macOS, open the DMG and copy **IAS Explorer.app** to Applications. Open the a
 
 The default data workspace is `~/Documents/IAS Explorer`. Archives, acquisition files, registrations, job status, and caches stay outside the application bundle. Replacing the application does not replace your data. Closing the application during an active import offers the choice to keep working or wait for the import to finish before quitting. Other pending read/export work stops during shutdown.
 
-The locally exercised target is **Apple Silicon macOS 13 or newer**. Local builds use an ad hoc signature and are **not notarized**; they are development/test artifacts and may be blocked by Gatekeeper when downloaded or transferred. A normal public macOS distribution needs an Apple Developer ID signature and notarization. Intel macOS, Windows, and Linux native builds are configured in CI, but were not executed on those platforms during local implementation. Windows also depends on the system WebView2 runtime; validate installation on the intended Windows machines before distributing it.
+The macOS build targets macOS 13 or newer. Local development builds use an ad hoc signature by default and may be blocked by Gatekeeper when downloaded or transferred. The distribution workflow uses an Apple Developer ID signature and notarization. Windows uses the system WebView2 runtime.
 
 ## Native architecture
 
@@ -73,7 +73,7 @@ npm --prefix explorer run desktop:prepare
 
 After a verified preparation, `desktop:build -- --skip-prepare --ci` reuses the staged runtime. Rebuild preparation whenever Python or Explorer source changes. `npm --prefix explorer run desktop:dev` prepares the service and starts the native development shell.
 
-Tauri output is normally under `desktop/target/release/bundle/` or `desktop/target/<target>/release/bundle/` when an explicit target is supplied. `CARGO_TARGET_DIR` can change that location. Look for `macos/IAS Explorer.app` and a `dmg/` installer on macOS, `nsis/` on Windows, or `deb/` on Linux. Generated runtime/build/output directories are ignored by Git.
+Tauri output is normally under `desktop/target/release/bundle/` or `desktop/target/<target>/release/bundle/` when an explicit target is supplied. `CARGO_TARGET_DIR` can change that location. Look for `macos/IAS Explorer.app` and a `dmg/` installer on macOS, `nsis/` on Windows, or `deb/` and `appimage/` on Linux. Generated runtime/build/output directories are ignored by Git.
 
 ## Verify and collect artifacts
 
@@ -98,34 +98,33 @@ The collector writes installer files, `SHA256SUMS`, and `bundle-manifest.json`. 
 
 The manifest identifies the native target, backend dependencies and source hashes, source commit, and whether the working tree was modified. `CARGO_TARGET_DIR` may be absolute or relative to the repository root. A checksum establishes artifact identity, not the publisher's identity or macOS notarization.
 
-For a macOS app already signed/notarized by Tauri, add `--notarize` to submit the finished DMG to Apple using `APPLE_ID`, `APPLE_PASSWORD`, and `APPLE_TEAM_ID`. The collector requires an **Accepted** result, staples the DMG ticket, and validates stapled notarization on both the application and DMG before copying/checksumming the final installer. Submission output and credential-bearing commands are not printed. `--notarized` is a separate validation-only option for artifacts already stapled; it validates both app and DMG and does not submit anything. The two options cannot be combined.
+For a macOS app already signed and notarized by Tauri, add `--notarize` to submit the finished DMG to Apple. Export `APPLE_API_ISSUER`, `APPLE_API_KEY` (the key ID), and `APPLE_API_KEY_PATH` (the path to the `.p8` file). The collector also supports `APPLE_ID`, `APPLE_PASSWORD`, and `APPLE_TEAM_ID` for local builds. It verifies the Developer ID signatures, requires an **Accepted** DMG submission, and validates the stapled tickets on both the app and DMG before copying and checksumming the installer. Use `--notarized` to verify existing signatures and tickets without submitting the DMG again.
 
 Before general distribution, test the installed application on a clean target machine, including native dialogs, large selections, exports, active-job shutdown, and access to external/removable source folders. Local unit/browser checks do not replace testing the actual platform webview and installer.
 
-## CI and optional macOS release signing
+## GitHub releases
 
-[Desktop bundles](../.github/workflows/desktop-bundles.yml) can be started manually, or by a `desktop-v*` tag. Its native matrix is:
+[Desktop bundles](../.github/workflows/desktop-bundles.yml) builds these installers on native runners.
 
 | Runner target | Output |
 | --- | --- |
-| Apple Silicon macOS | `.app` and `.dmg` |
-| Intel macOS | `.app` and `.dmg` |
-| Windows x64 | NSIS installer |
-| Linux x64 | Debian package |
+| Apple Silicon macOS | Developer ID signed and notarized DMG |
+| Intel macOS | Developer ID signed and notarized DMG |
+| Windows x64 | Unsigned NSIS installer |
+| Linux x64 | Unsigned Debian package and AppImage, built on Ubuntu 24.04 |
 
-The workflow runs frontend/Rust checks, builds the native package, exercises the frozen service, runs focused Python desktop/artifact/recovery tests, and uploads installers/manifests/checksums as workflow artifacts for 14 days. Windows skips the symlink-creation cases that depend on runner privileges; macOS/Linux run them. It **does not publish a release**. Defining this workflow does not mean those remote builds have been run successfully.
+Publish a GitHub release with a `desktop-v<version>` tag that points to the commit you want to ship. For example, use `desktop-v0.2.1` for version `0.2.1`. The tag version must match `pyproject.toml`, `desktop/Cargo.toml`, and `desktop/tauri.conf.json`. When all four builds pass, the workflow attaches the installers and `SHA256SUMS` to that release. GitHub’s immutable releases setting must allow assets to be attached after publication.
 
-Manual runs default to unsigned/ad hoc builds. To request macOS signing and notarization, select `signed_macos` and configure all of these repository secrets:
+Manual runs upload workflow artifacts for 14 days. They use an ad hoc signature on macOS by default. Select `signed_macos` to verify release signing and notarization before publishing. Both release and manual runs exercise the frozen service on each target and retain its installer manifest with the workflow artifacts.
 
-- `APPLE_CERTIFICATE`: base64-encoded Developer ID Application `.p12` certificate.
-- `APPLE_CERTIFICATE_PASSWORD`: password protecting that certificate.
-- `APPLE_SIGNING_IDENTITY`: matching Developer ID Application identity.
-- `APPLE_ID`: the Apple account email used for notarization.
-- `APPLE_PASSWORD`: its app-specific notarization password.
-- `APPLE_TEAM_ID`: the Apple developer team identifier.
+Configure the same five Apple credentials used by Icy Seas Courier as GitHub Actions secrets in this repository.
 
-The [signing helper](../scripts/ci_macos_signing.py) imports the certificate into an ephemeral CI keychain and restores/removes it in the workflow's cleanup step. Tauri receives the signing/notarization configuration only for the selected macOS jobs and signs/notarizes the application. The collector then uses `--notarize` to submit, staple, and validate the finished DMG before artifact upload. Supplying no release identity produces an ad hoc local macOS signature; it does not create a notarized release. Tag-triggered builds do not enable the manual signing option automatically.
+- `APPLE_CERTIFICATE` holds the base64-encoded Developer ID Application `.p12` with its private key.
+- `APPLE_CERTIFICATE_PASSWORD` holds the password used to export the `.p12`.
+- `APPLE_API_ISSUER` holds the App Store Connect API issuer ID.
+- `APPLE_API_KEY` holds the App Store Connect API key ID.
+- `APPLE_API_PRIVATE_KEY` holds the base64-encoded App Store Connect `.p8` key.
 
-There is no automatic updater or release publication in this implementation. Future application updates should replace the app while preserving the separate data workspace and archive format.
+The [signing helper](../scripts/ci_macos_signing.py) imports the Developer ID certificate into a temporary keychain and stages the notarization key on Mac runners. PyInstaller and Tauri sign the Python runtime and app, Tauri notarizes the app, and the collector notarizes and verifies the finished DMG. The workflow removes the temporary credentials after the build.
 
 Existing `~/Documents/TAS Explorer` workspaces are reused in place when no `~/Documents/IAS Explorer` workspace exists. This preserves remembered archive and source locations without moving user data. An explicit workspace selection takes precedence.

@@ -16,6 +16,7 @@ import tomllib
 from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parents[1]
+DEVELOPER_ID_REQUIREMENT = "anchor apple generic and certificate leaf[field.1.2.840.113635.100.6.1.13] exists"
 
 
 def digest(path):
@@ -74,12 +75,16 @@ def apple_command(arguments, *, operation, timeout=120):
 
 
 def notarize_installer(path):
-    required = ("APPLE_ID", "APPLE_PASSWORD", "APPLE_TEAM_ID")
-    if any(not os.environ.get(name) for name in required):
-        raise ValueError("DMG notarization requires APPLE_ID, APPLE_PASSWORD, and APPLE_TEAM_ID.")
-    output = apple_command(["xcrun", "notarytool", "submit", str(path),
-        "--apple-id", os.environ["APPLE_ID"], "--password", os.environ["APPLE_PASSWORD"],
-        "--team-id", os.environ["APPLE_TEAM_ID"], "--wait", "--output-format", "json"],
+    api_key = {"--key": "APPLE_API_KEY_PATH", "--key-id": "APPLE_API_KEY", "--issuer": "APPLE_API_ISSUER"}
+    apple_id = {"--apple-id": "APPLE_ID", "--password": "APPLE_PASSWORD", "--team-id": "APPLE_TEAM_ID"}
+    for method in (api_key, apple_id):
+        if all(os.environ.get(name) for name in method.values()):
+            credentials = [argument for flag, name in method.items() for argument in (flag, os.environ[name])]
+            break
+    else:
+        raise ValueError("DMG notarization needs App Store Connect API key credentials or Apple ID credentials.")
+    output = apple_command(["xcrun", "notarytool", "submit", str(path), *credentials,
+        "--wait", "--output-format", "json"],
         operation="DMG notarization submission", timeout=1800)
     try:
         result = json.loads(output)
@@ -164,8 +169,12 @@ def collect(target, output, notarized=False, notarize=False):
     if target.endswith("-apple-darwin"):
         app = verify_macos_app(bundle, configuration, backend)
         if notarize or notarized:
+            apple_command(["codesign", "--verify", f"-R={DEVELOPER_ID_REQUIREMENT}", str(app)],
+                          operation="Application Developer ID verification")
             apple_command(["xcrun", "stapler", "validate", str(app)], operation="Application notarization validation")
             for path in installers:
+                apple_command(["codesign", "--verify", "--strict", f"-R={DEVELOPER_ID_REQUIREMENT}", str(path)],
+                              operation="DMG Developer ID verification")
                 if notarize:
                     submissions.append(notarize_installer(path))
                 apple_command(["xcrun", "stapler", "validate", str(path)], operation="DMG notarization validation")

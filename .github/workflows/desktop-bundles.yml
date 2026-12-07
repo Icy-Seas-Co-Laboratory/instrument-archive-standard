@@ -7,14 +7,21 @@ on:
         description: Sign and notarize macOS installers using configured Apple secrets
         type: boolean
         default: false
-  push:
-    tags: ["desktop-v*"]
+  release:
+    types: [published]
 
 permissions:
   contents: read
 
+concurrency:
+  group: desktop-bundles-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   bundle:
+    if: github.event_name != 'release' || startsWith(github.event.release.tag_name, 'desktop-v')
+    env:
+      SIGNED_MACOS: ${{ endsWith(matrix.target, '-apple-darwin') && (github.event_name == 'release' || inputs.signed_macos) }}
     strategy:
       fail-fast: false
       matrix:
@@ -30,7 +37,7 @@ jobs:
             bundles: nsis
           - os: ubuntu-24.04
             target: x86_64-unknown-linux-gnu
-            bundles: deb
+            bundles: deb,appimage
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     defaults:
@@ -38,6 +45,8 @@ jobs:
         shell: bash
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: "24"
@@ -48,11 +57,29 @@ jobs:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: requirements/desktop-build.txt
+      - name: Validate release tag
+        if: github.event_name == 'release'
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import tomllib
+
+          versions = {
+              json.loads(Path('desktop/tauri.conf.json').read_text())['version'],
+              tomllib.loads(Path('desktop/Cargo.toml').read_text())['package']['version'],
+              tomllib.loads(Path('pyproject.toml').read_text())['project']['version'],
+          }
+          tag = os.environ['GITHUB_REF_NAME']
+          if versions != {tag.removeprefix('desktop-v')}:
+              raise SystemExit(f'{tag} must match the Tauri, Cargo, and Python versions: {sorted(versions)}')
+          PY
       - name: Linux webview build dependencies
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev fonts-dejavu-core
+          sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev fonts-dejavu-core libfuse2t64 patchelf xdg-utils
       - name: Pinned native Rust toolchain
         run: |
           rustup toolchain install 1.94.1 --profile minimal --component rustfmt --component clippy
@@ -69,23 +96,17 @@ jobs:
           cargo fmt --manifest-path desktop/Cargo.toml -- --check
           cargo test --locked --manifest-path desktop/Cargo.toml
           cargo clippy --locked --manifest-path desktop/Cargo.toml --all-targets -- -D warnings
-      - name: Import macOS release identity
-        if: runner.os == 'macOS' && inputs.signed_macos
+      - name: Import macOS release identity and notarization key
+        if: env.SIGNED_MACOS == 'true'
         env:
           APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
           APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
-          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
-          APPLE_ID: ${{ secrets.APPLE_ID }}
-          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
-          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+          APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
+          APPLE_API_PRIVATE_KEY: ${{ secrets.APPLE_API_PRIVATE_KEY }}
         run: python scripts/ci_macos_signing.py import
       - name: Build native installer
         env:
-          # setup-python's interpreter matches the native runner architecture.
-          APPLE_SIGNING_IDENTITY: ${{ runner.os == 'macOS' && inputs.signed_macos && secrets.APPLE_SIGNING_IDENTITY || '' }}
-          APPLE_ID: ${{ runner.os == 'macOS' && inputs.signed_macos && secrets.APPLE_ID || '' }}
-          APPLE_PASSWORD: ${{ runner.os == 'macOS' && inputs.signed_macos && secrets.APPLE_PASSWORD || '' }}
-          APPLE_TEAM_ID: ${{ runner.os == 'macOS' && inputs.signed_macos && secrets.APPLE_TEAM_ID || '' }}
           RUSTUP_TOOLCHAIN: "1.94.1"
         run: npm --prefix explorer run desktop:build -- --ci --target '${{ matrix.target }}' --bundles '${{ matrix.bundles }}'
       - name: Exercise frozen runtime without system Python or Node
@@ -104,17 +125,12 @@ jobs:
           if [[ "$RUNNER_OS" == "Windows" ]]; then EXTRA+=(-k 'not symlink and not symbolic_link'); fi
           python -m pytest -q tests/test_desktop_artifacts.py tests/test_desktop_backend.py tests/test_explorer_launcher.py tests/test_import_service.py tests/test_publisher_conversion.py tests/test_analysis_engine.py tests/test_analysis_profiles.py tests/test_analysis_integration.py tests/test_query_indexing.py tests/test_streaming_series.py tests/test_explorer_opening.py tests/test_explorer_metadata.py "${EXTRA[@]}"
       - name: Collect installers and checksums
-        env:
-          SIGNED_MACOS: ${{ runner.os == 'macOS' && inputs.signed_macos }}
-          APPLE_ID: ${{ runner.os == 'macOS' && inputs.signed_macos && secrets.APPLE_ID || '' }}
-          APPLE_PASSWORD: ${{ runner.os == 'macOS' && inputs.signed_macos && secrets.APPLE_PASSWORD || '' }}
-          APPLE_TEAM_ID: ${{ runner.os == 'macOS' && inputs.signed_macos && secrets.APPLE_TEAM_ID || '' }}
         run: |
           EXTRA=()
           if [[ "$SIGNED_MACOS" == "true" ]]; then EXTRA+=(--notarize); fi
           python scripts/collect_desktop_artifacts.py --target '${{ matrix.target }}' --output '.desktop-build/artifacts/${{ matrix.target }}' "${EXTRA[@]}"
-      - name: Remove temporary signing identity
-        if: always() && runner.os == 'macOS' && inputs.signed_macos
+      - name: Remove temporary signing credentials
+        if: always() && env.SIGNED_MACOS == 'true'
         run: python scripts/ci_macos_signing.py cleanup
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
@@ -122,3 +138,47 @@ jobs:
           path: .desktop-build/artifacts/${{ matrix.target }}/
           if-no-files-found: error
           retention-days: 14
+
+  release:
+    name: Attach GitHub release assets
+    if: github.event_name == 'release'
+    needs: bundle
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          pattern: ias-explorer-*
+          path: bundles
+      - name: Prepare release assets and checksums
+        shell: bash
+        run: |
+          shopt -s nullglob
+          mkdir release
+          for target_format in \
+            aarch64-apple-darwin:dmg \
+            x86_64-apple-darwin:dmg \
+            x86_64-pc-windows-msvc:exe \
+            x86_64-unknown-linux-gnu:deb \
+            x86_64-unknown-linux-gnu:AppImage; do
+            target=${target_format%:*}
+            format=${target_format#*:}
+            installers=(bundles/ias-explorer-"$target"/*."$format")
+            if [[ ${#installers[@]} != 1 ]]; then
+              echo "Expected one $format installer for $target." >&2
+              exit 1
+            fi
+            name=${installers[0]##*/}
+            cp "${installers[0]}" "release/${name// /-}"
+          done
+          cd release
+          sha256sum * > ../SHA256SUMS
+          mv ../SHA256SUMS .
+      - name: Upload installers and checksums to the published release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release upload "$GITHUB_REF_NAME" release/* --clobber
