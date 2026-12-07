@@ -38,6 +38,20 @@
     error = $state(''),
     saved = $state('');
   let activeType = $state('shared');
+  let includedStreams = $derived(
+    probe?.streams.filter(
+      (stream) => stream.parser_type !== 'unsupported' && stream.fields.some((field) => field.included)
+    ) ?? []
+  );
+  let skippedFiles = $derived(
+    probe?.streams.reduce(
+      (count, stream) =>
+        stream.parser_type !== 'unsupported' && !includedStreams.includes(stream)
+          ? count + (stream.sources?.length ?? 1)
+          : count,
+      0
+    ) ?? 0
+  );
   let typeTabs = $derived([
     {
       id: 'shared',
@@ -55,9 +69,11 @@
       detail:
         stream.parser_type === 'unsupported'
           ? 'Unsupported format'
-          : requiredChoices.includes(stream)
-            ? 'Clock choice needed'
-            : `${stream.sources?.length ?? 1} files · ${stream.fields.filter((field) => field.included).length} channels`,
+          : !includedStreams.includes(stream)
+            ? 'Skipped · no channels selected'
+            : requiredChoices.includes(stream)
+              ? 'Clock choice needed'
+              : `${stream.sources?.length ?? 1} files · ${stream.fields.filter((field) => field.included).length} channels`,
       attention: stream.parser_type === 'unsupported' || requiredChoices.includes(stream)
     }))
   ]);
@@ -83,14 +99,13 @@
     probe?.streams.filter((stream) => stream.parser_type === 'unsupported') ?? []
   );
   let requiredChoices = $derived(
-    probe?.streams.filter(
+    includedStreams.filter(
       (stream) =>
-        stream.parser_type !== 'unsupported' &&
         stream.timestamp_field &&
         (stream.timestamp_format === 'none' ||
           (stream.timestamp_format === 'unix' && !stream.timestamp_unit) ||
           (stream.timestamp_format === 'labview' && stream.timestamp_utc_offset_seconds == null))
-    ) ?? []
+    )
   );
   let previewWarnings = $derived([
     ...new Set([...(preview?.warnings ?? []), ...(preview?.validation.warnings ?? [])])
@@ -206,11 +221,12 @@
   $effect(() => {
     const key = fingerprint,
       current = probeCurrent,
+      included = includedStreams.length,
       pending = requiredChoices.length,
       bad = unsupported.length,
       isOpen = open,
       waiting = analyzing;
-    if (!isOpen || !current || pending || bad || waiting) {
+    if (!isOpen || !current || !included || pending || bad || waiting) {
       preview = null;
       validating = false;
       return;
@@ -257,8 +273,8 @@
     if (value !== 'labview') stream.timestamp_utc_offset_seconds = null;
   }
   function applyTime() {
-    for (const stream of probe?.streams ?? []) {
-      if (stream.parser_type === 'unsupported' || !stream.timestamp_field) continue;
+    for (const stream of includedStreams) {
+      if (!stream.timestamp_field) continue;
       if (bulkTime === 'unknown') setTime(stream, 'unknown');
       else if (bulkTime === 'labview-utc') {
         setTime(stream, 'labview');
@@ -334,11 +350,11 @@
         <div>
           <span class="eyebrow">AUTOMATIC CONFIGURATION DRAFT</span>
           <h3>
-            {selected.length} files → {probe.streams.filter((s) => s.parser_type !== 'unsupported')
-              .length} record {probe.streams.filter((s) => s.parser_type !== 'unsupported')
-              .length === 1
+            {selected.length} selected files · {includedStreams.length} record {includedStreams.length ===
+            1
               ? 'stream'
               : 'streams'}
+            {#if skippedFiles} · {skippedFiles} skipped{/if}
           </h3>
           <p class="muted">
             Compatible files in the same instrument folder share one stream. Folder names suggest
@@ -350,13 +366,15 @@
           class:danger={requiredChoices.length > 0 || unsupported.length > 0}
           >{unsupported.length
             ? `${unsupported.length} unsupported groups`
-            : requiredChoices.length
-              ? `${requiredChoices.length} time choices needed`
-              : validating
-                ? 'Validating…'
-                : preview?.validation.valid
-                  ? '✓ Ready to create'
-                  : 'Draft ready'}</span
+            : !includedStreams.length
+              ? 'No channels selected'
+              : requiredChoices.length
+                ? `${requiredChoices.length} time choices needed`
+                : validating
+                  ? 'Validating…'
+                  : preview?.validation.valid
+                    ? '✓ Ready to create'
+                    : 'Draft ready'}</span
         >
       </div>
       {#if unsupported.length}<div class="notice warning">
@@ -390,7 +408,7 @@
               ><label>Platform name<input bind:value={platform} required maxlength="200" /></label
               ><label>Configuration filename<input bind:value={filename} required /></label>
             </div>
-            {#if probe.streams.filter((s) => s.timestamp_field).length > 1}<div class="bulk-time">
+            {#if includedStreams.filter((s) => s.timestamp_field).length > 1}<div class="bulk-time">
                 <label
                   >Time interpretation for selected streams<select bind:value={bulkTime}
                     ><option value="">Choose an explicit clock interpretation</option><option
@@ -436,6 +454,9 @@
                         (f) => f.included
                       ).length} channels
                     </p>
+                    {#if stream.parser_type !== 'unsupported' && !includedStreams.includes(stream)}
+                      <p class="config-help">Skipped for import. Select a channel to include this log type.</p>
+                    {/if}
                   </div>
                   <span class="mono muted">{stream.stream_key}</span>
                 </div>
@@ -566,7 +587,7 @@
                     </details>
                     <p class="config-help">
                       The timestamp field supplies event time and is excluded as a separate channel
-                      by default. You can include it explicitly.
+                      by default. Clear all channel selections to skip all files in this log type.
                     </p>
                     <div class="table-scroll config-field-table">
                       <table>
@@ -634,6 +655,15 @@
                   <ul>
                     {#each stream.sources ?? [stream.source] as path (path)}<li class="mono">
                         {path}
+                        {#if (stream.sources?.length ?? 1) > 1 || stream.parser_type === 'unsupported'}
+                          <button
+                            type="button"
+                            class="text-button"
+                            aria-label={`Skip ${path}`}
+                            onclick={() => (selected = selected.filter((source) => source !== path))}
+                            >Skip file</button
+                          >
+                        {/if}
                       </li>{/each}
                   </ul>
                 </details>
@@ -642,6 +672,9 @@
           {/each}
         </LogTypeTabs>
       </fieldset>
+      {#if !includedStreams.length && !unsupported.length}<p class="notice" role="status">
+          Select at least one channel in a source to create a configuration.
+        </p>{/if}
       {#if requiredChoices.length}<p class="notice warning" role="status">
           Choose the timestamp interpretation for {requiredChoices.length} streams, or explicitly keep
           their event times unknown. All log types are checked, including tabs that are not open.
@@ -672,8 +705,8 @@
         <div>
           <strong>{filename}</strong>
           <p class="config-help">
-            Creates the actual TOML file in the import root and configures every selected source for
-            ingestion. Existing files are preserved.
+            Creates the TOML file in the import root and configures sources with selected channels.
+            Existing files are preserved.
           </p>
         </div>
         <button

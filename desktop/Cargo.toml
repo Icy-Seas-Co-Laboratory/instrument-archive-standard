@@ -1,6 +1,6 @@
 [package]
 name = "ias-explorer-desktop"
-version = "0.2.0"
+version = "0.2.1"
 description = "IAS Explorer desktop application"
 edition = "2021"
 rust-version = "1.88"

@@ -587,8 +587,6 @@ def _draft_data(request: PreviewRequest) -> dict:
         if len(names) != len(set(names)) or not names:
             raise ValueError("Field names must be present and unique")
         chosen = [field for field in draft.fields if field.included]
-        if not chosen:
-            raise ValueError(f"{draft.source}: select at least one channel")
         parser: dict[str, Any] = {"type": draft.parser_type, "types": {field.name: field.value_type for field in chosen}, "missing_values": draft.missing_values}
         if draft.parser_type == "csv":
             parser.update(delimiter=draft.delimiter, has_header=draft.has_header, fieldnames=names)
@@ -754,6 +752,11 @@ def preview_configuration(root: Path, request: PreviewRequest) -> dict:
     toml = ""
     errors = []
     try:
+        streams = [draft for draft in request.streams
+                   if draft.parser_type == "unsupported" or any(field.included for field in draft.fields)]
+        if not streams:
+            raise ValueError("Select at least one channel in a source to create a configuration")
+        request = request.model_copy(update={"streams": streams})
         mappings = _draft_mappings(request)
         for mapping in mappings:
             _safe_source(root, mapping.path)

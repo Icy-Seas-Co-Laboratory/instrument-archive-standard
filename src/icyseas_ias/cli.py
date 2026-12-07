@@ -11,7 +11,7 @@ import tempfile
 from typing import Any
 
 from .archive import Archive
-from . import defaults
+from . import __version__, defaults
 
 
 def _json(value: Any) -> str:
@@ -24,7 +24,7 @@ def _json(value: Any) -> str:
 
 def parser() -> argparse.ArgumentParser:
     result = argparse.ArgumentParser(prog="ias", description="Icy Seas Instrument Archive Standard: portable instrument observations")
-    result.add_argument("--version", action="version", version="IAS 0.2.0")
+    result.add_argument("--version", action="version", version=f"IAS {__version__}")
     commands = result.add_subparsers(dest="command", required=True)
     init = commands.add_parser("init", help="Create archive from a validated TOML configuration")
     init.add_argument("archive", type=Path)

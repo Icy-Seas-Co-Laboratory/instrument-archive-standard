@@ -8,7 +8,7 @@ import tomllib
 
 import pytest
 
-from icyseas_ias import Archive
+from icyseas_ias import Archive, __version__
 from icyseas_ias.explorer_workspace import LocalWorkspace, default_workspace
 
 
@@ -27,7 +27,7 @@ def test_legacy_import_is_same_module_and_class(name):
 def test_python_module_cli_reports_ias(package):
     result = subprocess.run([sys.executable, '-m', package, '--version'], check=True,
                             capture_output=True, text=True)
-    assert result.stdout.strip() == 'IAS 0.2.0'
+    assert result.stdout.strip() == f'IAS {__version__}'
     assert not result.stderr
 
 
@@ -35,6 +35,7 @@ def test_installed_entrypoints_have_same_backend():
     root = Path(__file__).resolve().parents[1]
     project = tomllib.loads((root / 'pyproject.toml').read_text())['project']
     assert project['name'] == 'icyseas-ias'
+    assert project['version'] == __version__
     assert project['scripts']['ias'] == project['scripts']['tas'] == 'icyseas_ias.cli:main'
 
 

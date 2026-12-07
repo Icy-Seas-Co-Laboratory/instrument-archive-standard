@@ -285,16 +285,27 @@ def test_http_configuration_workflow_and_bounded_inputs(sources, tmp_path):
         assert client.post("/explorer/configurations/preview", json={"deployment_name": "Too many", "streams": [invalid_stream]}).status_code == 422
 
 
-def test_timestamp_only_sources_require_a_selected_measurement_channel(sources):
+def test_sources_without_selected_channels_are_skipped(sources):
     (sources / "clock-only.csv").write_text("timestamp\n2026-01-02T00:00:00Z\n")
     request = draft(sources, ["clock-only.csv"])
     stream = request.streams[0]
     assert stream.timestamp_field == "timestamp" and not stream.fields[0].included
     preview = preview_configuration(sources, request)
     assert not preview["validation"]["valid"]
-    assert "select at least one channel" in preview["validation"]["errors"][0]
+    assert "Select at least one channel" in preview["validation"]["errors"][0]
+    assert preview["mappings"] == []
     stream.fields[0].included = True
     assert preview_configuration(sources, request)["validation"]["valid"]
+
+    request = draft(sources, ["clock-only.csv", "sensor.csv"])
+    skipped = next(stream for stream in request.streams if stream.source == "clock-only.csv")
+    skipped.timestamp_format = "none"
+    (sources / "clock-only.csv").unlink()
+    preview = preview_configuration(sources, request)
+    assert preview["validation"]["valid"], preview
+    assert [mapping["path"] for mapping in preview["mappings"]] == ["sensor.csv"]
+    assert set(parse_config(preview["toml"].encode()).streams()) == {preview["mappings"][0]["stream"]}
+    save_configuration(sources, save_request(preview))
 
 
 def test_missing_tokens_are_data_not_a_header_and_generated_ingestion_retains_them(sources, tmp_path):

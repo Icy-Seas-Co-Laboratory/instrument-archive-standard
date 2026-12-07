@@ -122,6 +122,58 @@ describe('configuration setup', () => {
     expect(stream.missing_values).toEqual(['', 'NaN']);
     expect(stream.fields[0].name).toBe('operator_name');
   });
+  it('lets an empty channel selection skip a file with an unresolved clock', async () => {
+    const first = structuredClone(probe.streams[0]);
+    const abnormal = {
+      ...structuredClone(first),
+      source: 'abnormal.csv',
+      stream_key: 'abnormal.records',
+      group_label: 'Abnormal',
+      timestamp_field: 'reading'
+    };
+    vi.spyOn(api, 'probeConfiguration').mockResolvedValue({
+      ...structuredClone(probe),
+      streams: [first, abnormal]
+    });
+    const validate = vi.spyOn(api, 'previewConfiguration').mockResolvedValue(preview);
+    render(ConfigurationBuilder, {
+      sources: ['sensor.csv', 'abnormal.csv'].map((path) => ({ path, label: path })),
+      missing: true,
+      oncreated: vi.fn()
+    });
+    await fireEvent.click(screen.getByRole('checkbox', { name: 'Select all files' }));
+    await fireEvent.click(await screen.findByRole('tab', { name: /Abnormal.*Clock choice needed/ }));
+    const create = screen.getByRole('button', { name: 'Create & use configuration' });
+    expect(create).toBeDisabled();
+    await fireEvent.click(screen.getByRole('checkbox', { name: 'Include reading 2' }));
+    expect(screen.getByRole('tab', { name: /Abnormal.*Skipped/ })).toBeInTheDocument();
+    await waitFor(() => expect(create).toBeEnabled());
+    expect(validate.mock.calls.at(-1)![0].streams[1].fields[0].included).toBe(false);
+
+    await fireEvent.click(screen.getByRole('checkbox', { name: 'Include reading 2' }));
+    expect(create).toBeDisabled();
+    expect(screen.getByRole('tab', { name: /Abnormal.*Clock choice needed/ })).toBeInTheDocument();
+  });
+  it('can skip an individual file while keeping its log type selected', async () => {
+    const grouped = structuredClone(probe);
+    grouped.streams[0].sources = ['sensor.csv', 'abnormal.csv'];
+    const inspectFiles = vi.spyOn(api, 'probeConfiguration')
+      .mockResolvedValueOnce(grouped)
+      .mockResolvedValueOnce(structuredClone(probe));
+    vi.spyOn(api, 'previewConfiguration').mockResolvedValue(preview);
+    render(ConfigurationBuilder, {
+      sources: ['sensor.csv', 'abnormal.csv'].map((path) => ({ path, label: path })),
+      missing: true,
+      oncreated: vi.fn()
+    });
+    await fireEvent.click(screen.getByRole('checkbox', { name: 'Select all files' }));
+    await fireEvent.click(await screen.findByRole('tab', { name: /Instrument 1/ }));
+    await fireEvent.click(screen.getByText('Source evidence, warnings and files'));
+    await fireEvent.click(screen.getByRole('button', { name: 'Skip abnormal.csv' }));
+    expect(screen.getByRole('checkbox', { name: 'sensor.csv' })).toBeChecked();
+    expect(screen.getByRole('checkbox', { name: 'abnormal.csv' })).not.toBeChecked();
+    await waitFor(() => expect(inspectFiles).toHaveBeenLastCalledWith(['sensor.csv'], expect.any(AbortSignal)));
+  });
   it('updates generated deployment names when selection changes while preserving operator edits', async () => {
     const inspected = vi
       .spyOn(api, 'probeConfiguration')
