@@ -156,7 +156,8 @@ def seal_parquet(source_sqlite: Path, destination: Path, *, row_group_size: int 
         actual = _digest(tuple(row[name] for name in names) for row in iter_physical_rows(temporary))
         if actual != (count, expected.hexdigest()):
             raise ValueError('Parquet cell-by-cell round-trip verification failed')
-        with temporary.open('rb') as file:
+        # Windows requires a writable handle to flush the file to disk.
+        with temporary.open('r+b') as file:
             os.fsync(file.fileno())
         os.replace(temporary, destination)
         with destination.with_suffix(destination.suffix + '.sha256').open('x') as file:
