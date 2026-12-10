@@ -407,6 +407,22 @@ def _compact_rows(root, path, db, *, samples, channel, start, end, time_basis, c
     return (heapq.nlargest if reverse else heapq.nsmallest)(count, decoded(), key=key)
 
 
+def _observation_row(db, row, definition, annotations):
+    row["value"] = decode_value(row)
+    row["native_value"] = decode_value(row, "native")
+    row["units"] = definition.units
+    row["native_units"] = definition.calibration.input_units if definition.calibration else definition.units
+    row["standard_name"] = definition.standard_name
+    row["native_standard_name"] = None if definition.calibration else definition.standard_name
+    row["physical"] = definition.physical
+    row["calibration_id"] = definition.calibration.id if definition.calibration else None
+    if 'qc_results' not in row:
+        row["qc_results"] = {q["test_identifier"]: {"flag": q["flag"], "reason": q["reason"]} for q in db.execute("SELECT * FROM qc_results WHERE sample_id=?", (row["sample_id"],))}
+    for column in ("value_integer", "value_real", "value_text", "value_blob", "native_integer", "native_real", "native_text", "native_blob"):
+        row.pop(column)
+    return annotations.apply(row, row["channel_key"])
+
+
 class ObservationReader:
     """Operation-local metadata and read connections; never shared across jobs.
 
@@ -427,6 +443,9 @@ class ObservationReader:
         self.infos = segment_candidates(self.root, None, None, None, "event")
         self.connections = OrderedDict()
         self.channel_streams = {}
+        self.segments_by_uuid = {info["segment_uuid"]: info for info in self.infos}
+        self.record_layouts = {}
+        self.parquet_records = None
 
     def candidates(self, stream, start, end, time_basis):
         return [info for info in self.infos if (stream is None or info["stream_key"] == stream)
@@ -454,7 +473,63 @@ class ObservationReader:
     def neighbors(self, channel, timestamp):
         return neighbors(self.root, channel, timestamp, reader=self)
 
+    def record_inputs(self, anchor_row, channel_keys):
+        """Read siblings by acquisition identity, including their original sample flags.
+
+        Missing channel samples are absent from the mapping. Event timestamps
+        may repeat within and across segments and never participate in this join.
+        """
+        from . import compact
+        keys = tuple(dict.fromkeys(channel_keys))
+        if not keys:
+            return {}
+        info = self.segments_by_uuid[anchor_row["segment_uuid"]]
+        record_id = anchor_row["record_id"]
+        uuid = info["segment_uuid"]
+        if uuid not in self.record_layouts:
+            path = safe_path(self.root, info["path"])
+            definitions = load_revision(self.root, info["config_digest"]).channels()
+            with self.connection(path) as db:
+                prefixes = ({key: f"c{num}_" for num, key in db.execute(
+                    "SELECT channel_id,channel_key FROM compact_channels")}
+                    if compact.is_compact(db) else None)
+            self.record_layouts[uuid] = path, definitions, prefixes
+        path, definitions, prefixes = self.record_layouts[uuid]
+        with self.connection(path) as db:
+            if prefixes is None:
+                placeholders = ",".join("?" for _ in keys)
+                rows = db.execute(
+                    "SELECT s.*,r.receive_time_ns,r.acquisition_number,r.acquisition_time_ns "
+                    "FROM samples s JOIN records r USING(record_id) "
+                    f"WHERE s.record_id=? AND s.channel_key IN ({placeholders})", (record_id, *keys))
+            else:
+                fields = ["record_id", "event_time_ns", "receive_time_ns",
+                          "acquisition_number", "acquisition_time_ns"]
+                fields.extend(prefixes[key] + suffix for key in keys if key in prefixes
+                              for suffix in ("sample_id", "native", "value", "changed", "profile", "details"))
+                if path.suffix == ".parquet":
+                    from .columnar import ParquetRecordReader
+                    if self.parquet_records is None or self.parquet_records.path != path:
+                        if self.parquet_records is not None:
+                            self.parquet_records.close()
+                        self.parquet_records = ParquetRecordReader(path)
+                    item = self.parquet_records.get(record_id, fields)
+                else:
+                    item = db.execute("SELECT " + ",".join(fields) +
+                                      " FROM records WHERE record_id=?", (record_id,)).fetchone()
+                rows = compact.decode_samples(db, item, keys) if item is not None else ()
+            result = {}
+            for item in rows:
+                row = dict(item)
+                key = row["channel_key"]
+                row.update(segment_uuid=uuid, stream_key=info["stream_key"], config_digest=info["config_digest"])
+                result[key] = _observation_row(db, row, definitions[key], self.manual_flags)
+            return result
+
     def close(self):
+        if self.parquet_records is not None:
+            self.parquet_records.close()
+            self.parquet_records = None
         while self.connections:
             _, (manager, _) = self.connections.popitem()
             manager.__exit__(None, None, None)
@@ -535,17 +610,7 @@ def _read(root: Path, *, samples: bool, stream: str | None = None, channel: str 
                 row = dict(item)
                 row.update(segment_uuid=info["segment_uuid"], stream_key=info["stream_key"], config_digest=info["config_digest"])
                 if samples:
-                    row["value"] = decode_value(row)
-                    row["native_value"] = decode_value(row, "native")
-                    row["units"] = definition.units
-                    row["native_units"] = definition.calibration.input_units if definition.calibration else definition.units
-                    row["physical"] = definition.physical
-                    row["calibration_id"] = definition.calibration.id if definition.calibration else None
-                    if 'qc_results' not in row:
-                        row["qc_results"] = {q["test_identifier"]: {"flag": q["flag"], "reason": q["reason"]} for q in db.execute("SELECT * FROM qc_results WHERE sample_id=?", (row["sample_id"],))}
-                    for column in ("value_integer", "value_real", "value_text", "value_blob", "native_integer", "native_real", "native_text", "native_blob"):
-                        row.pop(column)
-                    row = annotations.apply(row, channel)
+                    row = _observation_row(db, row, definition, annotations)
                 else:
                     for key in ("source_timestamp", "source_provenance", "diagnostics"):
                         row[key] = json.loads(row[key]) if row[key] is not None else None

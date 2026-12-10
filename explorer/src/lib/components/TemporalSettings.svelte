@@ -4,11 +4,13 @@
     form = $bindable(),
     numbered = false,
     eligibility = false,
+    allowSmoothing = true,
     onedit
   }: {
     form: ChannelForm;
     numbered?: boolean;
     eligibility?: boolean;
+    allowSmoothing?: boolean;
     onedit?: () => void;
   } = $props();
 </script>
@@ -28,79 +30,79 @@
         <label><input type="checkbox" bind:checked={form.acceptFail} /> Fail</label>
       </div>
     </fieldset>{/if}
-  <fieldset>
-    <legend>{numbered ? '2. ' : ''}Temporal filtering / smoothing</legend>
-    <label
-      >Filter method<select bind:value={form.smoothing}
-        ><option value="none">None</option><option value="mean">Time-window mean</option><option
-          value="median">Time-window median</option
-        ><option value="lowpass">Exponential low-pass</option></select
-      ></label
-    >
-    {#if form.smoothing === 'mean' || form.smoothing === 'median'}<div class="fields">
-        <label
-          >Window duration (seconds)<input
-            type="number"
-            min="0.000000001"
-            step="any"
-            bind:value={form.window}
-          /></label
-        ><label
-          >Window alignment<select bind:value={form.alignment}
-            ><option value="centered">Centered</option><option value="trailing"
-              >Trailing / causal</option
-            ></select
-          ></label
-        ><label
-          >Minimum eligible samples<input
-            type="number"
-            min="1"
-            step="1"
-            bind:value={form.minimum}
-          /></label
-        ><label
-          >Maximum source gap (seconds)<input
-            type="number"
-            min="0.000000001"
-            step="any"
-            bind:value={form.gap}
-          /></label
-        >
-      </div>{/if}
-    {#if form.smoothing === 'lowpass'}<p class="notice">
-        This is a causal, time-aware first-order low-pass filter. Larger time constants smooth more
-        strongly. The first query reads earlier source history to initialize the filter; warm-up and
-        gap resets remain visible in output diagnostics.
+  {#if allowSmoothing}<fieldset>
+      <legend>{numbered ? '2. ' : ''}Temporal filtering / smoothing</legend>
+      <label
+        >Filter method<select bind:value={form.smoothing}
+          ><option value="none">None</option><option value="mean">Time-window mean</option><option
+            value="median">Time-window median</option
+          ><option value="lowpass">Exponential low-pass</option></select
+        ></label
+      >
+      {#if form.smoothing === 'mean' || form.smoothing === 'median'}<div class="fields">
+          <label
+            >Window duration (seconds)<input
+              type="number"
+              min="0.000000001"
+              step="any"
+              bind:value={form.window}
+            /></label
+          ><label
+            >Window alignment<select bind:value={form.alignment}
+              ><option value="centered">Centered</option><option value="trailing"
+                >Trailing / causal</option
+              ></select
+            ></label
+          ><label
+            >Minimum eligible samples<input
+              type="number"
+              min="1"
+              step="1"
+              bind:value={form.minimum}
+            /></label
+          ><label
+            >Maximum source gap (seconds)<input
+              type="number"
+              min="0.000000001"
+              step="any"
+              bind:value={form.gap}
+            /></label
+          >
+        </div>{/if}
+      {#if form.smoothing === 'lowpass'}<p class="notice">
+          This is a causal, time-aware first-order low-pass filter. Larger time constants smooth
+          more strongly. The first query reads earlier source history to initialize the filter;
+          warm-up and gap resets remain visible in output diagnostics.
+        </p>
+        <div class="fields">
+          <label
+            >Time constant (seconds)<input
+              type="number"
+              min="0.000000001"
+              step="any"
+              bind:value={form.constant}
+            /></label
+          ><label
+            >Reset after source gap (seconds)<input
+              type="number"
+              min="0.000000001"
+              step="any"
+              bind:value={form.gap}
+            /></label
+          ><label
+            >Warm-up duration (seconds)<input
+              type="number"
+              min="0"
+              step="any"
+              bind:value={form.warmup}
+            /></label
+          >
+        </div>{/if}
+      <p class="muted">
+        Filters act at source timestamps before interpolation. They do not synchronize system time
+        to GPS.
       </p>
-      <div class="fields">
-        <label
-          >Time constant (seconds)<input
-            type="number"
-            min="0.000000001"
-            step="any"
-            bind:value={form.constant}
-          /></label
-        ><label
-          >Reset after source gap (seconds)<input
-            type="number"
-            min="0.000000001"
-            step="any"
-            bind:value={form.gap}
-          /></label
-        ><label
-          >Warm-up duration (seconds)<input
-            type="number"
-            min="0"
-            step="any"
-            bind:value={form.warmup}
-          /></label
-        >
-      </div>{/if}
-    <p class="muted">
-      Filters act at source timestamps before interpolation. They do not synchronize system time to
-      GPS.
-    </p>
-  </fieldset>
+    </fieldset>{/if}
   <fieldset>
     <legend>{numbered ? '3. ' : ''}Evaluate requested times</legend>
     <label

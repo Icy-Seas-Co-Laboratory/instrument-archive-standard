@@ -15,14 +15,15 @@ from statistics import median
 from time import monotonic
 from typing import Any, Callable, Iterator, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_serializer, model_validator
 
 from .config import InterpolationConfig, QCConfig
 from .interpolation import evaluate, seconds_ns
 from .qc import QCProcessor
 from .query import QueryCancelledError, _manual_barrier, _manual_barriers, _manual_definitions
 from .timeutil import now_ns, parse_ns
-from . import storage
+from .transformations import calibrate_scalar
+from . import recipes, storage
 
 ENGINE_VERSION = "tas-analysis-2"
 QCFlag = Literal[1, 2, 3, 4, 9]
@@ -104,6 +105,18 @@ class AnalysisProfile(StrictModel):
     description: str = Field(default="", max_length=4000)
     channels: dict[str, ChannelAnalysis] = Field(default_factory=dict, max_length=1000)
 
+    raw_channels: list[str] = Field(default_factory=list, max_length=1000)
+    transformations: list[recipes.TransformationStep] = Field(default_factory=list, max_length=64)
+
+    @model_serializer(mode="wrap")
+    def serialize(self, handler):
+        value = handler(self)
+        if not self.raw_channels:
+            value.pop("raw_channels", None)
+        if not self.transformations:
+            value.pop("transformations", None)
+        return value
+
 
 def profile_digest(profile: AnalysisProfile | dict, *, engine_version: str = ENGINE_VERSION) -> str:
     """Hash a profile with its execution engine, or verify a recorded revision.
@@ -112,7 +125,8 @@ def profile_digest(profile: AnalysisProfile | dict, *, engine_version: str = ENG
     checks. Retrieval always uses the current engine and its default digest.
     """
     profile = AnalysisProfile.model_validate(profile)
-    payload = json.dumps({"engine": engine_version, "profile": profile.model_dump(mode="json")},
+    payload = json.dumps({"engine": engine_version, "profile": profile.model_dump(mode="json"),
+                          **recipes.provenance(profile)},
                          sort_keys=True, separators=(",", ":"), allow_nan=False)
     return sha256(payload.encode()).hexdigest()
 
@@ -120,10 +134,19 @@ def profile_digest(profile: AnalysisProfile | dict, *, engine_version: str = ENG
 def validate_profile(archive, profile: AnalysisProfile | dict) -> AnalysisProfile:
     profile = AnalysisProfile.model_validate(profile)
     definitions = {channel["key"]: channel for channel in archive.channels()}
+    if len(set(profile.raw_channels)) != len(profile.raw_channels) or set(profile.raw_channels) - definitions.keys():
+        raise ValueError("Raw channels must be unique stored channels")
+    steps, _ = recipes.resolve(archive, profile) if profile.transformations else ({}, {})
+    definitions.update({key: recipes.definition(archive, profile, key).model_dump() for key in steps})
     for key, setting in profile.channels.items():
         if key not in definitions:
             raise ValueError(f"Unknown analysis channel: {key}")
         definition = definitions[key]
+        if key in steps:
+            if setting.scale != 1 or setting.offset != 0 or setting.output_units:
+                raise ValueError(f"{key}: use a separate transformation step to change output units")
+            if steps[key].stage == "derived" and setting.smoothing.method != "none":
+                raise ValueError(f"{key}: derived calculations follow smoothing; configure smoothing on their inputs")
         numeric = definition["value_type"] in {"float64", "float32", "int8", "int16", "int32", "int64", "uint8", "uint16", "uint32", "uint64"}
         if not numeric and (setting.smoothing.method != "none" or setting.aggregation is not None or setting.scale != 1 or setting.offset != 0):
             raise ValueError(f"{key}: smoothing and numeric conversion require a scalar numeric channel")
@@ -164,6 +187,11 @@ class _Run:
         self.policies = {}
         self.window_buffer = deque()
         self.window_buffer_bounds = None
+        self.source_channel = channel
+        self.transform = None
+        self.virtual_definition = None
+        self.use_native = False
+        self.review_channels = (channel,)
 
     def report(self, phase="reading", force=False):
         self.check()
@@ -172,6 +200,8 @@ class _Run:
             self.reported = monotonic()
 
     def policy(self, row=None):
+        if self.virtual_definition is not None:
+            return self.virtual_definition
         digest = row.get("config_digest") if row else None
         if digest not in self.policies:
             self.policies[digest] = self.archive._policy(self.channel, row)
@@ -182,7 +212,7 @@ class _Run:
             bounds = [info["min_event_time_ns"] for info in self.reader.infos
                       if info["min_event_time_ns"] is not None]
             left = min(bounds, default=-(2**63))
-        source = self.archive._series_sources(self.channel, max(-(2**63), left), self.check,
+        source = self.archive._series_sources(self.source_channel, max(-(2**63), left), self.check,
                                              reader=self.reader, end=right if right is not None and right <= 2**63 - 1 else None)
         try:
             for row in source:
@@ -197,7 +227,7 @@ class _Run:
         cursor = left if left is not None else -(2**63)
         while cursor < 2**63:
             self.check()
-            page = self.reader.read(self.channel, start=cursor, end=right, limit=1000)
+            page = self.reader.read(self.source_channel, start=cursor, end=right, limit=1000)
             if not page:
                 return
             if len(page) < 1000:
@@ -224,7 +254,7 @@ class _Run:
             self.check()
             config = self.archive._revision(info["config_digest"])
             stream = config.streams().get(info["stream_key"])
-            definition = next((item for item in stream.channels if item.key == self.channel), None) if stream else None
+            definition = next((item for item in stream.channels if item.key == self.source_channel), None) if stream else None
             if definition is None:
                 continue
             if timestamp is not None and info["sealed"] and (
@@ -236,14 +266,15 @@ class _Run:
             try:
                 for encoded in source:
                     self.check()
-                    if encoded["channel_key"] != self.channel or encoded["event_time_ns"] != timestamp:
+                    if encoded["channel_key"] != self.source_channel or encoded["event_time_ns"] != timestamp:
                         continue
                     row = dict(encoded)
                     row.update(segment_uuid=info["segment_uuid"], stream_key=info["stream_key"],
                         config_digest=info["config_digest"], value=storage.decode_value(row),
                         native_value=storage.decode_value(row, "native"), units=definition.units,
                         native_units=definition.calibration.input_units if definition.calibration else definition.units,
-                        physical=definition.physical,
+                        physical=definition.physical, standard_name=definition.standard_name,
+                        native_standard_name=None if definition.calibration else definition.standard_name,
                         calibration_id=definition.calibration.id if definition.calibration else None)
                     for field in ("value_integer", "value_real", "value_text", "value_blob",
                                   "native_integer", "native_real", "native_text", "native_blob"):
@@ -256,42 +287,53 @@ class _Run:
 
     def untimed(self):
         self.check()
-        first = self.reader.read(self.channel, limit=1)
+        first = self.reader.read(self.source_channel, limit=1)
         if first and first[0]["event_time_ns"] is None:
             yield from self.exact_group(None)
 
     def convert(self, original):
-        row = self.reader.manual_flags.apply(original, self.channel)
+        row = self.transform(original) if self.transform is not None else self.reader.manual_flags.apply(original, self.channel)
         original = row
         row["source_qc"] = original.get("qc", 2)
         row["source_qc_results"] = original.get("qc_results", {})
         if "original_qc" in row:
             row["original_source_qc"] = row["original_qc"]
             row["original_source_qc_results"] = row.get("original_qc_results", {})
+        if not row.get("_virtual"):
+            row.update(archive_policy_value=row.get("value"), archive_policy_units=row.get("units"),
+                       archive_policy_qc=row.get("qc"))
+        if self.use_native:
+            row.update(value=row.get("native_value"), units=row.get("native_units"),
+                       standard_name=row.get("native_standard_name"), physical=False)
         row["units"] = self.setting.output_units or row.get("units")
         value = row.get("value")
         allowed = row["source_qc"] in self.setting.input_qc_flags and value is not None
         if isinstance(value, Real) and not _finite(value):
             allowed = False
         if allowed and (self.setting.scale != 1 or self.setting.offset != 0):
-            value = value * self.setting.scale + self.setting.offset
-            allowed = _finite(value)
+            try:
+                value = calibrate_scalar(value, "affine", [self.setting.scale, self.setting.offset])
+            except (ValueError, ArithmeticError):
+                allowed = False
         context = {"algorithm": self.setting.smoothing.method, "source_count": 1 if allowed else 0,
                    "source_span_ns": [row["event_time_ns"], row["event_time_ns"]],
                    "source_flag_counts": {str(row["source_qc"]): 1} if allowed else {},
                    "excluded_flag_counts": {} if allowed else {str(row["source_qc"]): 1},
                    "warmup": False, "reset": False}
         if not allowed:
-            row.update(value=None, qc=9, _analysis_reason="source_sample_excluded")
+            row.update(value=None, qc=9, _analysis_reason=row.get("_analysis_reason", "source_sample_excluded"))
         else:
             row["value"] = value
+        if row.get("transformation"):
+            context["transformation"] = row["transformation"]
         row["analysis_context"] = context
         return row
 
     def manual_boundary(self, before, after):
-        return before is not None and after is not None and _manual_barrier(
-            self.reader.manual_flags, self.channel, before["event_time_ns"],
-            after["event_time_ns"], self.setting.input_qc_flags)
+        return before is not None and after is not None and any(
+            _manual_barrier(self.reader.manual_flags, channel, before["event_time_ns"],
+                            after["event_time_ns"], self.setting.input_qc_flags)
+            for channel in self.review_channels)
 
     def combine(self, anchor, support, *, method, requested_bounds=None, min_samples=1):
         row = dict(anchor)
@@ -308,6 +350,8 @@ class _Run:
             context["source_records_are_endpoints"] = True
         if requested_bounds is not None:
             context["window_bounds_ns"] = list(requested_bounds)
+        if anchor.get("transformation"):
+            context["transformation"] = anchor["transformation"]
         row["analysis_context"] = context
         row["source_qc"] = _quality(int(flag) for flag in flags)
         if any("manual_flags_revision" in item or "source_manual_flags" in item for item in support):
@@ -529,6 +573,228 @@ class _Run:
             filtered.close()
 
 
+def _formula_row(step, anchor, inputs, *, native=False):
+    """Evaluate one acquisition and retain the identities of the actual inputs."""
+    values = dict(step.constants)
+    reason = None
+    for port, row in inputs.items():
+        raw = native and row is not None and not row.get("_virtual")
+        value = row.get("native_value" if raw else "value") if row is not None else None
+        units = row.get("native_units" if raw else "units") if row is not None else None
+        if not _finite(value):
+            reason = f"missing_transformation_input:{port}"
+            break
+        quantity = row.get("native_standard_name" if raw else "standard_name") if row is not None else None
+        try:
+            recipes.checked_input(step, port, quantity, units)
+        except ValueError as error:
+            reason = str(error)
+            break
+        values[port] = value
+    result = None
+    if reason is None:
+        try:
+            result = step.implementation.evaluate(values, step.parameters)
+            if not _finite(result):
+                reason = "nonfinite_transformation_output"
+        except (ValueError, ArithmeticError):
+            reason = "transformation_outside_domain"
+    contributors = [row for row in inputs.values() if row is not None]
+    quality = _quality(row.get("source_qc", row.get("qc", 2)) for row in contributors)
+    evidence = {port: {"record": _identity(row), "quality": row.get("source_qc", row.get("qc", 2)),
+                       "context": {key: value for key, value in row.get("analysis_context", {}).items()
+                                   if key != "transformation"},
+                       "upstream_output": row.get("channel_key") if row.get("_virtual") else None}
+                for port, row in inputs.items() if row is not None}
+    row = {key: anchor.get(key) for key in ("segment_uuid", "record_id", "sample_id", "stream_key",
+                                           "config_digest", "event_time_ns", "ingest_time_ns", "receive_time_ns",
+                                           "acquisition_time_ns", "acquisition_number")}
+    row.update(_virtual=True, channel_key=step.output, value=result if reason is None else None,
+               native_value=None, units=step.units, standard_name=step.quantity, physical=True, qc=quality if reason is None else 9,
+               qc_results={"transformation_inputs": {port: item["quality"] for port, item in evidence.items()}},
+               transformation={"id": step.formula, "version": step.version, "digest": step.implementation.digest,
+                               "stage": step.stage, "inputs": evidence})
+    if reason:
+        row["_analysis_reason"] = reason
+    if any("original_qc" in item or "original_source_qc" in item for item in contributors):
+        row["original_qc"] = _quality(item.get("original_source_qc", item.get("original_qc", item.get("qc", 2)))
+                                     for item in contributors)
+        row["source_manual_flags"] = _manual_definitions(contributors)
+    return row
+
+
+class _RecordPlan:
+    def __init__(self, archive, profile, reader, check, progress):
+        self.archive, self.profile, self.reader = archive, profile, reader
+        self.check, self.progress = check, progress
+        self.steps, self.anchors = recipes.resolve(archive, profile)
+
+    def physical_inputs(self, key):
+        pending, seen, physical = [key], set(), set()
+        while pending:
+            candidate = pending.pop()
+            if candidate not in seen:
+                seen.add(candidate)
+                step = self.steps.get(candidate)
+                if step:
+                    pending.extend(step.inputs.values())
+                else:
+                    physical.add(candidate)
+        return tuple(sorted(physical))
+
+    def before_smoothing(self, step, anchor, physical):
+        stored = self.reader.record_inputs(anchor, physical)
+        memo = {}
+
+        def compute(node):
+            if node.output not in memo:
+                inputs = {port: compute(self.steps[key]) if key in self.steps else stored.get(key)
+                          for port, key in node.inputs.items()}
+                memo[node.output] = _formula_row(node, anchor, inputs, native=True)
+            return memo[node.output]
+
+        row = compute(step)
+        # An upstream pre-smoothing filter applies to the dependent product
+        # only after every required transform has been evaluated.
+        for key, computed in memo.items():
+            bounds = self.steps[key].filter_range
+            candidate = computed["value"]
+            if bounds and candidate is not None and not bounds[0] <= candidate <= bounds[1]:
+                row.update(value=None, qc=9, _analysis_reason=f"transformed_range_filter:{key}")
+                break
+        return row
+
+    def run(self, key):
+        setting = self.profile.channels.get(key, ChannelAnalysis())
+        step = self.steps.get(key)
+        if step and step.stage == "derived":
+            return _DerivedRun(self, step, setting)
+        run = _Run(self.archive, key, setting, self.reader, self.check, self.progress)
+        run.use_native = key in self.profile.raw_channels
+        if step:
+            run.source_channel = self.anchors[key]
+            run.virtual_definition = recipes.definition(self.archive, self.profile, key)
+            run.review_channels = self.physical_inputs(key)
+            run.transform = lambda row: self.before_smoothing(step, row, run.review_channels)
+        return run
+
+
+class _DerivedRun(_Run):
+    """Merge smoothed inputs by stored record identity, within timestamp groups."""
+
+    def __init__(self, plan, step, setting):
+        super().__init__(plan.archive, step.output, setting, plan.reader, plan.check, plan.progress)
+        self.plan, self.step = plan, step
+        self.source_channel = plan.anchors[step.output]
+        self.virtual_definition = recipes.definition(plan.archive, plan.profile, step.output)
+        self.review_channels = plan.physical_inputs(step.output)
+        pending, processed, frontier = [step], {}, {}
+        while pending:
+            node = pending.pop()
+            if node.output in processed:
+                continue
+            processed[node.output] = node
+            for key in node.inputs.values():
+                dependency = plan.steps.get(key)
+                if dependency is not None and dependency.stage == "derived":
+                    pending.append(dependency)
+                else:
+                    frontier.setdefault(key, None)
+        self.inputs = {key: plan.run(key) for key in frontier}
+        self.steps = [node for key, node in plan.steps.items() if key in processed]
+        self.driver = next(key for key, run in self.inputs.items()
+                           if run.source_channel == self.source_channel)
+        self.requires_history = any(run.setting.smoothing.method == "lowpass" for run in self.inputs.values())
+
+    def _derived(self, anchor, inputs):
+        values = dict(inputs)
+        for step in self.steps:
+            row = _formula_row(step, anchor, {port: values.get(key) for port, key in step.inputs.items()})
+            setting = self.plan.profile.channels.get(step.output, ChannelAnalysis())
+            if row["qc"] not in setting.input_qc_flags and row["value"] is not None:
+                row.update(value=None, qc=9, _analysis_reason="source_sample_excluded")
+            values[step.output] = row
+        result = self.convert(values[self.step.output])
+        result["analysis_context"]["input_filter_runs"] = {
+            key: item["analysis_context"].get("run_start")
+            for key, item in inputs.items()
+            if item is not None and self.inputs[key].setting.smoothing.method == "lowpass"
+        }
+        return result
+
+    def smoothing_boundary(self, before, after):
+        previous = before["analysis_context"].get("input_filter_runs", {})
+        following = after["analysis_context"].get("input_filter_runs", {})
+        if previous != following:
+            return "filter_run_boundary"
+        gap = after["event_time_ns"] - before["event_time_ns"]
+        if any(run.setting.smoothing.method in {"mean", "median"}
+               and run.setting.smoothing.max_gap_seconds is not None
+               and gap > seconds_ns(run.setting.smoothing.max_gap_seconds) for run in self.inputs.values()):
+            return "filter_gap_boundary"
+        return None
+
+    def window_at(self, anchor):
+        if anchor is None:
+            return None
+        stored = self.reader.record_inputs(anchor, {run.source_channel for run in self.inputs.values()})
+        inputs = {key: run.window_at(stored.get(run.source_channel)) for key, run in self.inputs.items()}
+        return self._derived(anchor, inputs)
+
+    def native(self, left, right):
+        streams = {key: iter(run.native(left, right)) for key, run in self.inputs.items()}
+        try:
+            current = {key: next(source, None) for key, source in streams.items()}
+            while current[self.driver] is not None:
+                timestamp = current[self.driver]["event_time_ns"]
+                groups = {}
+                group_size = 0
+                for key, source in streams.items():
+                    row = current[key]
+                    while row is not None and row["event_time_ns"] < timestamp:
+                        self.check()
+                        row = next(source, None)
+                    group = {}
+                    while row is not None and row["event_time_ns"] == timestamp:
+                        self.check()
+                        group[row["segment_uuid"], row["record_id"]] = row
+                        group_size += 1
+                        if group_size > 100_000:
+                            raise ValueError("A derived timestamp group exceeds 100,000 acquisitions")
+                        row = next(source, None)
+                    current[key] = row
+                    groups[key] = group
+                for identity, anchor in groups[self.driver].items():
+                    self.count += 1
+                    self.report()
+                    yield self._derived(anchor, {key: group.get(identity) for key, group in groups.items()})
+        finally:
+            for stream in streams.values():
+                stream.close()
+
+    def filtered_range(self, left, right):
+        per_segment = {}
+        timestamp = None
+        def winner():
+            return max(per_segment.values(), key=lambda row: (
+                row["acquisition_time_ns"], row["acquisition_number"], row["segment_uuid"]))
+        for row in self.native(left, right):
+            if per_segment and timestamp != row["event_time_ns"]:
+                yield winner()
+                per_segment.clear()
+            timestamp = row["event_time_ns"]
+            segment = row["segment_uuid"]
+            previous = per_segment.get(segment)
+            if previous is None or row["acquisition_number"] > previous["acquisition_number"]:
+                per_segment[segment] = row
+        if per_segment:
+            yield winner()
+
+    def untimed(self):
+        # Untimed acquisitions cannot have a smoothed value.
+        return iter(())
+
+
 def _contexts(rows):
     return [row["analysis_context"] for row in rows if row is not None]
 
@@ -553,7 +819,7 @@ def iter_analysis(archive, channel: str, *, profile: AnalysisProfile | dict,
     if reader is not None and reader.root != archive.root:
         raise ValueError("The read context belongs to another archive")
     setting = profile.channels.get(channel, ChannelAnalysis())
-    definition = archive._channel(channel)
+    definition = recipes.definition(archive, profile, channel)
     if mode not in {"native", "series", "at", "latest"}:
         raise ValueError("Unknown analysis query mode")
     if setting.aggregation is not None and mode != "series":
@@ -567,6 +833,7 @@ def iter_analysis(archive, channel: str, *, profile: AnalysisProfile | dict,
     if step <= 0:
         raise ValueError("Step must be positive and at least one nanosecond")
     digest = profile_digest(profile)
+    recipe_provenance = recipes.provenance(profile)
     processor = QCProcessor()
     flags_definition = definition.model_copy(update={"units": setting.output_units or definition.units,
         "qc": setting.flags or QCConfig(status="not_evaluated")})
@@ -586,7 +853,7 @@ def iter_analysis(archive, channel: str, *, profile: AnalysisProfile | dict,
             source_qc=source_qc, source_qc_results=[row.get("source_qc_results", {}) for row in sources if row is not None],
             output_qc=derived, output_qc_results=tests, qc=combined, qc_results=tests,
             analysis_profile_digest=digest, analysis_engine_version=ENGINE_VERSION,
-            analysis_context={"stages": ["input_eligibility", "units", "temporal_filter", "aggregation" if setting.aggregation else "interpolation", "output_flags"],
+            analysis_context={"stages": recipe_provenance.get("stages") or ["input_eligibility", "units", "temporal_filter", "aggregation" if setting.aggregation else "interpolation", "output_flags"],
                               "sources": _contexts(sources)})
         from .manual_flags import EMPTY_REVISION
         if reader.manual_flags.revision != EMPTY_REVISION:
@@ -598,12 +865,13 @@ def iter_analysis(archive, channel: str, *, profile: AnalysisProfile | dict,
             combined = result.get("qc", combined)
         if combined in (3, 4, 9):
             result["usable"] = False
-        for name in ("_analysis_reason",):
+        for name in ("_analysis_reason", "_virtual"):
             result.pop(name, None)
         return result
 
     with (nullcontext(reader) if reader is not None else storage.ObservationReader(archive.root)) as reader:
-        run = _Run(archive, channel, setting, reader, check, progress)
+        run = (_RecordPlan(archive, profile, reader, check, progress).run(channel) if profile.transformations or profile.raw_channels
+               else _Run(archive, channel, setting, reader, check, progress))
         if mode == "native":
             # Start output QC at the beginning of historical observations, so
             # rate/flatline results are independent of the visible viewport.
@@ -611,9 +879,12 @@ def iter_analysis(archive, channel: str, *, profile: AnalysisProfile | dict,
             if include_untimed and left is None and right is None:
                 for original in run.untimed():
                     row = run.convert(original)
-                    row.update(value=None, qc=9, _analysis_reason="untimed_source_cannot_be_temporally_processed")
-                    point = {**row, "timestamp_ns": None, "method": "native", "status": "unavailable",
-                             "usable": False, "reason": row["_analysis_reason"],
+                    if (not profile.transformations and not run.use_native) or setting.smoothing.method != "none":
+                        row.update(value=None, qc=9, _analysis_reason="untimed_source_cannot_be_temporally_processed")
+                    available = row.get("value") is not None
+                    point = {**row, "timestamp_ns": None, "method": "native",
+                             "status": "observed" if available else "unavailable",
+                             "usable": available, "reason": row.get("_analysis_reason"),
                              "source_timestamps_ns": [], "source_records": [_identity(row)]}
                     yield finish(point, [row])
             for row in run.native(source_left, right):
@@ -648,13 +919,21 @@ def iter_analysis(archive, channel: str, *, profile: AnalysisProfile | dict,
         elif setting.smoothing.method == "lowpass":
             lowpass_source = iter(run.lowpass())
             low_after = next(lowpass_source, None)
+        elif isinstance(run, _DerivedRun) and run.requires_history:
+            first = targets.start if isinstance(targets, range) else targets[0]
+            lower, _ = reader.neighbors(run.source_channel, first)
+            upper_target = targets[-1]
+            _, upper = reader.neighbors(run.source_channel, upper_target)
+            source_end = upper["event_time_ns"] + 1 if upper else None
+            lowpass_source = iter(run.filtered_range(lower["event_time_ns"] if lower else first, source_end))
+            low_after = next(lowpass_source, None)
         elif mode == "series":
             streams = {stream.key for config in reader.configurations for stream in config.streams().values()
-                       if any(item.key == channel for item in stream.channels)}
+                       if any(item.key == run.source_channel for item in stream.channels)}
             source_rows = sum(info["record_count"] for info in reader.candidates(None, left, right, "event")
                               if info["stream_key"] in streams)
             if ((right - targets.start + step - 1) // step) * 8 >= source_rows:
-                raw_before, _ = reader.neighbors(channel, targets.start)
+                raw_before, _ = reader.neighbors(run.source_channel, targets.start)
                 low_before = run.window_at(raw_before)
                 lowpass_source = iter(run.filtered_range(targets.start + 1, None))
                 low_after = next(lowpass_source, None)
@@ -691,7 +970,7 @@ def iter_analysis(archive, channel: str, *, profile: AnalysisProfile | dict,
                             low_before, low_after = low_after, next(lowpass_source, None)
                         before, after = low_before, low_after
                     else:
-                        raw_before, raw_after = reader.neighbors(channel, target)
+                        raw_before, raw_after = reader.neighbors(run.source_channel, target)
                         run.count += int(raw_before is not None) + int(raw_after is not None)
                         run.report()
                         before, after = run.window_at(raw_before), run.window_at(raw_after)
@@ -699,12 +978,12 @@ def iter_analysis(archive, channel: str, *, profile: AnalysisProfile | dict,
                     policy = run.policy(anchor)
                     interpolation = setting.interpolation or policy.interpolation
                     point = evaluate(channel, target, interpolation, before, after,
-                                     units=setting.output_units or policy.units, latest=mode == "latest")
+                                     units=setting.output_units or (anchor.get("units") if anchor else policy.units), latest=mode == "latest")
                     sources = [row for row in (before, after) if row is not None and (
                         row["event_time_ns"] in point.get("source_timestamps_ns", []) or not point.get("source_timestamps_ns"))]
-                    barriers = [flag for row in sources for flag in
-                                _manual_barriers(reader.manual_flags, channel, row["event_time_ns"],
-                                                 target, interpolation.allowed_qc_flags)]
+                    barriers = [flag for row in sources for source_channel in run.review_channels
+                                for flag in _manual_barriers(reader.manual_flags, source_channel, row["event_time_ns"],
+                                                             target, interpolation.allowed_qc_flags)]
                     if barriers:
                         point.update(value=None, status="unavailable", usable=False,
                                      reason="manual_flag_boundary", data_gap=True, qc=9,
@@ -720,6 +999,12 @@ def iter_analysis(archive, channel: str, *, profile: AnalysisProfile | dict,
                             after["event_time_ns"] - before["event_time_ns"] > seconds_ns(setting.smoothing.max_gap_seconds)) and target != before["event_time_ns"]:
                         point.update(value=None, status="unavailable", usable=False,
                                      reason="filter_gap_boundary", data_gap=True)
+                    if (before and after and isinstance(run, _DerivedRun)
+                            and point["status"] == "interpolated"):
+                        reason = run.smoothing_boundary(before, after)
+                        if reason:
+                            point.update(value=None, status="unavailable", usable=False,
+                                         reason=reason, data_gap=True, qc=9)
                     if point.get("value") is None:
                         reason = next((row.get("_analysis_reason") for row in sources if row.get("_analysis_reason")), None)
                         if reason:

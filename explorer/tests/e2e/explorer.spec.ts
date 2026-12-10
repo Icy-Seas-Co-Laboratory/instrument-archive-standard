@@ -167,10 +167,10 @@ test('discovers channels, plots separate units, filters QC, inspects source reco
   await page.getByLabel('QC display').selectOption('9');
   await expect(rows.first()).toContainText('9 · Missing');
   await page.getByLabel('QC display').selectOption('all');
-  await page.getByLabel('Native values', { exact: true }).check();
+  await page.getByLabel('Stored raw values', { exact: true }).check();
   await screenshot(page, 'signal-explorer');
   const downloadEvent = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'Export CSV' }).click();
+  await page.getByRole('button', { name: 'Export displayed CSV' }).click();
   const download = await downloadEvent;
   const path = await download.path();
   expect(path).not.toBeNull();
@@ -282,7 +282,7 @@ test('plots and exports more than ten thousand exact regular-grid evaluations', 
     '2026-01-02T00:00:00.010000001Z'
   );
   const downloaded = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'Export CSV', exact: false }).click();
+  await page.getByRole('button', { name: 'Export displayed CSV', exact: false }).click();
   const path = await (await downloaded).path();
   const lines = (await readFile(path!, 'utf8')).trim().split(/\r?\n/);
   expect(lines).toHaveLength(20001);
@@ -303,25 +303,7 @@ test('cancels expensive work while retaining completed plots', async ({ page, re
     page.getByText('Query cancelled. Previous plots remain available', { exact: false })
   ).toBeVisible();
   await expect(page.locator('.uplot')).toHaveCount(2);
-  const started = page.waitForResponse(
-    (response) => /\/exports$/.test(response.url()) && response.request().method() === 'POST'
-  );
-  await page.getByRole('button', { name: 'Export CSV', exact: false }).click();
-  const job = await (await started).json();
-  await page.getByRole('button', { name: 'Cancel export', exact: true }).click();
-  await expect(page.getByText('Export cancelled.', { exact: true })).toBeVisible();
-  await expect
-    .poll(
-      async () =>
-        (
-          await (
-            await request.get(
-              `/api/ias/archives/${(await registered(request)).id}/exports/${job.job_id}`
-            )
-          ).json()
-        ).status
-    )
-    .toBe('cancelled');
+  await expect(page.getByRole('button', { name: 'Export displayed CSV' })).toBeDisabled();
 });
 
 test('bounds a large real series on the server while native CSV remains full resolution', async ({
@@ -365,7 +347,7 @@ test('bounds a large real series on the server while native CSV remains full res
   );
   await screenshot(page, 'large-data-overview');
   const downloadEvent = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'Export CSV' }).click();
+  await page.getByRole('button', { name: 'Export displayed CSV' }).click();
   const path = await (await downloadEvent).path();
   expect((await readFile(path!, 'utf8')).split('\n').length).toBeGreaterThanOrEqual(40_001);
 });

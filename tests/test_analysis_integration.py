@@ -38,7 +38,8 @@ def workspace(tmp_path):
     configuration = tmp_path / "configuration.toml"
     # The archive's original maximum gap is deliberately shorter than the
     # reviewed analysis profile, so applying that old policy a second time is visible.
-    configuration.write_text(CONFIG.replace("max_gap_seconds = 15", "max_gap_seconds = 2"))
+    configuration.write_text(CONFIG.replace("max_gap_seconds = 15", "max_gap_seconds = 2").replace(
+        'units = "degree_Celsius"', 'units = "degree_Celsius"\nstandard_name = "sea_water_temperature"'))
     archive = Archive.create(tmp_path / "archives/data", configuration)
     with archive.writer() as writer:
         for second, value in [(0, 0), (4, 4), (10, 10)]:
@@ -251,3 +252,182 @@ def test_native_analysis_preserves_duplicate_acquisitions_and_point_mode_uses_th
     assert job["status"] == "complete", job
     downloaded = client.get(base + "/exports/" + job["job_id"] + "/download")
     assert len(list(csv.DictReader(io.StringIO(downloaded.text)))) == 6
+
+
+def test_record_recipe_stage_order_quality_and_replay(workspace):
+    from icyseas_ias.replay import replay_recipe
+
+    archive, client, base, root = workspace
+    assert client.get(base + "/transformations").status_code == 200
+    # x² before a centered mean differs from squaring the smoothed raw observations.
+    steps = [
+        {"formula": "polynomial", "version": 1, "stage": "transform", "stream": STREAM,
+         "inputs": {"value": CHANNEL}, "output": "test.before", "output_units": "degree_Celsius",
+         "parameters": {"coefficients": [0, 0, 1]}, "filter_range": [0, 50]},
+        {"formula": "polynomial", "version": 1, "stage": "derived", "stream": STREAM,
+         "inputs": {"value": CHANNEL}, "output": "test.after", "output_units": "degree_Celsius",
+         "parameters": {"coefficients": [0, 0, 1]}},
+    ]
+    smooth = {"smoothing": {"method": "mean", "window_seconds": 8}}
+    spec = AnalysisProfile.model_validate({"name": "Stage order", "transformations": steps,
+                                           "channels": {CHANNEL: smooth, "test.before": smooth}})
+    payload = {"channels": ["test.before", "test.after"], "mode": "native",
+               "analysis": spec.model_dump(mode="json")}
+    plotted = post_query(client, base, payload)
+    assert [[row["value"] for row in item["rows"]] for item in plotted["series"]] == [
+        [8, 8, None], [4, 4, 100],
+    ]
+    assert plotted["series"][0]["rows"][-1]["reason"] == "transformed_range_filter:test.before"
+    assert [row["value"] for row in pages(client, base, {**payload, "channels": ["test.after"]})] == [4, 4, 100]
+    python_rows = list(archive.iter_processed(spec, mode="native", channels=payload["channels"]))
+    result = client.post(base + "/exports", json=payload)
+    assert result.status_code == 202, result.text
+    job_id = result.json()["job_id"]
+    job = finish_export(client, base, job_id)
+    assert job["status"] == "complete", job
+    manifest = client.get(base + "/exports/" + job_id + "/manifest").json()
+    assert manifest["transformations"]["formulas"][0]["id"] == "polynomial"
+    exported = client.get(base + "/exports/" + job_id + "/download").text
+    assert [float(row["value"]) if row["value"] else None for row in csv.DictReader(io.StringIO(exported))] == [
+        row["value"] for row in python_rows
+    ]
+    # Replacing the current named recipe cannot affect a pinned export.
+    store = AnalysisProfileStore(archive)
+    initial = store.save(SaveProfileRequest(profile=spec))
+    store.save(SaveProfileRequest(profile=profile(), profile_id=initial["id"],
+                                  expected_revision=initial["revision"]))
+    import shutil
+    copied = Archive.open(shutil.copytree(archive.root, root / "copied"))
+    assert [row["value"] for row in replay_recipe(copied, manifest)] == [row["value"] for row in python_rows]
+    manifest["transformations"]["formulas"][0]["digest"] = "0" * 64
+    with pytest.raises(ValueError, match="implementation"):
+        list(replay_recipe(archive, manifest))
+
+
+def test_ctd_recipe_uses_same_record_through_duplicate_timestamps(tmp_path):
+    import gsw
+
+    conductivity, temperature, pressure = "test.01.conductivity", CHANNEL, "test.01.pressure"
+    config = tmp_path / "ctd.toml"
+    config.write_text(CONFIG.replace('units = "degree_Celsius"', 'units = "degree_Celsius"\nstandard_name = "sea_water_temperature"').replace('heading = "float64"', 'heading = "float64", conductivity = "float64", pressure = "float64"') + """
+[[instruments.streams.channels]]
+key = "test.01.conductivity"
+input_field = "conductivity"
+value_type = "float64"
+units = "mS/cm"
+[[instruments.streams.channels]]
+key = "test.01.pressure"
+input_field = "pressure"
+value_type = "float64"
+units = "dbar"
+standard_name = "sea_water_pressure"
+""")
+    archive = Archive.create(tmp_path / "ctd", config, storage_layout="compact")
+    with archive.writer() as writer:
+        for index, row in enumerate([
+            {"conductivity": 40, "temperature": 10, "pressure": 100},
+            {"conductivity": 43, "temperature": 15, "pressure": 100},
+            {"temperature": 16, "pressure": 100},
+        ]):
+            writer.append(STREAM, json.dumps(row), event_time_ns=BASE,
+                          acquisition_time_ns=BASE + index)
+        writer.seal()
+
+    def step(formula, output, inputs, constants=None):
+        return {"formula": formula, "version": 1, "stage": "derived", "stream": STREAM,
+                "output": output, "inputs": inputs, "constants": constants or {}}
+
+    sp, sa, ct, rho = "recipe.SP", "recipe.SA", "recipe.CT", "recipe.rho"
+    spec = {"name": "CTD at a fixed station", "transformations": [
+        step("practical_salinity", sp, {"conductivity": conductivity, "temperature": temperature, "pressure": pressure}),
+        step("absolute_salinity", sa, {"practical_salinity": sp, "pressure": pressure},
+             {"latitude": 45, "longitude": -130}),
+        step("conservative_temperature", ct, {"absolute_salinity": sa, "temperature": temperature, "pressure": pressure}),
+        step("density", rho, {"absolute_salinity": sa, "conservative_temperature": ct, "pressure": pressure}),
+    ]}
+    with pytest.raises(ValueError, match="sea_water_electrical_conductivity"):
+        list(archive.iter_processed(spec, mode="native", channels=[rho]))
+    spec["transformations"][0]["input_declarations"] = {
+        "conductivity": {"quantity": "sea_water_electrical_conductivity", "evidence": "Synthetic CTD fixture"}
+    }
+    native = list(archive.iter_processed(spec, mode="native", channels=[rho]))
+    expected = []
+    for c, t in ((40, 10), (43, 15)):
+        absolute = gsw.SA_from_SP(gsw.SP_from_C(c, t, 100), 100, -130, 45)
+        expected.append(gsw.rho(absolute, gsw.CT_from_t(absolute, t, 100), 100))
+    assert [point["value"] for point in native[:2]] == pytest.approx(expected)
+    assert native[2]["value"] is None
+    assert len({point["record_id"] for point in native}) == 3
+    point = next(archive.iter_processed(spec, mode="at", timestamp=BASE, channels=[rho]))
+    assert point["value"] is None
+    assert point["source_records"][0]["record_id"] == native[2]["record_id"]
+
+
+def test_derived_interpolation_respects_input_lowpass_reset(workspace):
+    archive, _, _, _ = workspace
+    output = "recipe.temperature"
+    recipe = {"name": "Low-pass with two independent runs", "transformations": [
+        {"formula": "identity", "version": 1, "stage": "derived", "stream": STREAM,
+         "inputs": {"value": CHANNEL}, "output": output, "output_units": "degree_Celsius"}],
+        "channels": {
+            CHANNEL: {"smoothing": {"method": "lowpass", "time_constant_seconds": 2,
+                                    "max_gap_seconds": 5, "warmup_seconds": 0}},
+            output: {"interpolation": {"method": "linear", "max_gap_seconds": 20}},
+        }}
+    point = next(archive.iter_processed(recipe, mode="at", timestamp=BASE + 7 * 10**9, channels=[output]))
+    assert point["value"] is None
+    assert point["reason"] == "filter_run_boundary"
+
+
+def test_recipe_validation_rejects_missing_units_and_cross_record_bindings(workspace):
+    _, client, base, _ = workspace
+    step = {"formula": "depth", "version": 1, "stage": "derived", "stream": STREAM,
+            "inputs": {"pressure": CHANNEL}, "constants": {"latitude": 45}, "output": "recipe.depth"}
+    endpoint = base + "/transformations/validate"
+    profile = {"name": "Invalid pressure binding", "transformations": [step]}
+    response = client.post(endpoint, json=profile)
+    assert response.status_code == 422
+    assert "pressure requires quantity sea_water_pressure" in response.text
+    step.update(stream="other.stream")
+    response = client.post(endpoint, json=profile)
+    assert response.status_code == 422
+    assert "earlier output of other.stream" in response.text
+
+
+def test_recipe_rejects_in_situ_temperature_on_conservative_temperature_port(workspace):
+    _, client, base, _ = workspace
+    wrong = {"name": "Wrong temperature quantity", "transformations": [
+        {"formula": "density", "version": 1, "stage": "derived", "stream": STREAM,
+         "output": "recipe.density", "inputs": {"conservative_temperature": CHANNEL},
+         "constants": {"absolute_salinity": 35, "pressure": 100}}]}
+    response = client.post(base + "/transformations/validate", json=wrong)
+    assert response.status_code == 422
+    assert "requires quantity sea_water_conservative_temperature, got sea_water_temperature" in response.text
+
+
+def test_raw_display_reduction_and_csv_use_the_same_values(workspace):
+    archive, client, base, _ = workspace
+    with archive.writer() as writer:
+        for offset in range(64):
+            value = 5000 if offset == 27 else -100 if offset == 31 else 10
+            writer.append(STREAM, json.dumps({"temperature": value, "heading": 0}),
+                          event_time_ns=BASE + (100 + offset) * 10**9)
+        writer.seal()
+    recipe = AnalysisProfile.model_validate({"name": "Constant output", "channels": {
+        CHANNEL: {"scale": 0, "output_units": "degree_Celsius"}}})
+    payload = {"channels": [CHANNEL], "mode": "native", "max_points": 12,
+               "analysis": recipe.model_dump(mode="json")}
+    processed = post_query(client, base, {**payload, "display_values": "processed"})
+    assert all(row["display_value"] == 0 for row in processed["series"][0]["rows"])
+    raw = {**payload, "display_values": "raw"}
+    result = post_query(client, base, raw)
+    display = [row["display_value"] for row in result["series"][0]["rows"]]
+    assert min(display) == -100 and max(display) == 5000
+    response = client.post(base + "/exports", json=raw)
+    job_id = response.json()["job_id"]
+    assert finish_export(client, base, job_id)["status"] == "complete"
+    exported = list(csv.DictReader(io.StringIO(client.get(base + "/exports/" + job_id + "/download").text)))
+    peak = next(row for row in exported if float(row["display_value"]) == 5000)
+    assert float(peak["archive_policy_value"]) == 5000
+    assert float(peak["value"]) == 0
+    assert peak["display_basis"] == "stored_raw"

@@ -8,8 +8,9 @@
   let {
     archiveId,
     query,
+    label = 'Export CSV',
     disabled = false
-  }: { archiveId: string; query: QueryRequest; disabled?: boolean } = $props();
+  }: { archiveId: string; query: QueryRequest; label?: string; disabled?: boolean } = $props();
   let job = $state<ExportJob | null>(null);
   let working = $state(false);
   let error = $state('');
@@ -142,7 +143,7 @@
     type="button"
     class="button export"
     disabled={disabled || working || saving || savingManifest}
-    onclick={start}>↓ Export CSV</button
+    onclick={start}>↓ {label}</button
   >
   {#if savingManifest}<span role="status">Choose where to save the processing manifest.</span>
   {:else if saving}<span role="status"

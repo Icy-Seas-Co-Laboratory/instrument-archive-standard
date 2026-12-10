@@ -3,7 +3,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import AnalysisSettings from './AnalysisSettings.svelte';
 import { api } from '$lib/api';
 import type { Channel } from '$lib/types';
-vi.mock('$lib/api', () => ({ api: { analysisProfiles: vi.fn(), saveAnalysisProfile: vi.fn() } }));
+vi.mock('$lib/api', () => ({
+  api: {
+    analysisProfiles: vi.fn(),
+    saveAnalysisProfile: vi.fn(),
+    transformations: vi.fn(),
+    validateTransformations: vi.fn()
+  }
+}));
 vi.mock('$lib/desktop', () => ({ isDesktop: () => true }));
 const channel = {
   key: 'ctd.temperature',

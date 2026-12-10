@@ -254,7 +254,8 @@ class QueryService:
         """
         from .analysis import iter_analysis, validate_profile
         profile = validate_profile(self, profile)
-        keys = self._channel_keys(channels)
+        from .recipes import channel_keys
+        keys = channel_keys(self, profile, channels)
         with storage.ObservationReader(self.root) as reader:
             for key in keys:
                 yield from iter_analysis(self, key, profile=profile, mode=mode,

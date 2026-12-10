@@ -21,7 +21,8 @@ import type {
   ObservationPage,
   ExportJob,
   AnalysisProfile,
-  AnalysisProfileRevision
+  AnalysisProfileRevision,
+  TransformationFormula
 } from './types';
 import { chooseDesktopFolder, isDesktop } from './desktop';
 export class ApiError extends Error {
@@ -98,6 +99,17 @@ export const api = {
     request<{ id: string; history: ManualFlagHistory[] }>(
       `archives/${encodeURIComponent(id)}/manual-flags/${encodeURIComponent(flagId)}/history`
     ),
+  transformations: (id: string, signal?: AbortSignal) =>
+    request<{ formulas: TransformationFormula[] }>(
+      `archives/${encodeURIComponent(id)}/transformations`,
+      { signal }
+    ),
+  validateTransformations: (id: string, profile: AnalysisProfile, signal?: AbortSignal) =>
+    request<{ valid: boolean }>(`archives/${encodeURIComponent(id)}/transformations/validate`, {
+      method: 'POST',
+      body: JSON.stringify(profile),
+      signal
+    }),
   analysisProfiles: (id: string, signal?: AbortSignal) =>
     request<{ profiles: AnalysisProfileRevision[] }>(
       `archives/${encodeURIComponent(id)}/analysis-profiles`,

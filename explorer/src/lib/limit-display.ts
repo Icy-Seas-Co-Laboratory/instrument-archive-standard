@@ -1,7 +1,17 @@
 import type { ChannelSeries, Observation } from './types';
 
-const anomaly = (row: Observation) =>
-  row.qc === 3 || row.qc === 4 || row.qc === 9 || row.value == null || row.usable === false;
+const valueOf = (row: Observation) => ('display_value' in row ? row.display_value : row.value);
+const qualityOf = (row: Observation) => row.display_qc ?? row.qc;
+const anomaly = (row: Observation) => {
+  const qc = qualityOf(row);
+  return (
+    qc === 3 ||
+    qc === 4 ||
+    qc === 9 ||
+    valueOf(row) == null ||
+    (row.display_basis !== 'stored_raw' && row.usable === false)
+  );
+};
 
 /** Bound already-reduced display rows as channels are added. No values are averaged. */
 export function limitDisplay(series: ChannelSeries, budget: number): ChannelSeries {
@@ -14,10 +24,11 @@ export function limitDisplay(series: ChannelSeries, budget: number): ChannelSeri
     const candidates = (buckets[bucket] ??= {});
     candidates.first ??= index;
     candidates.last = index;
-    if (typeof row.value === 'number' && Number.isFinite(row.value)) {
-      if (candidates.min == null || row.value < (source[candidates.min].value as number))
+    const value = valueOf(row);
+    if (typeof value === 'number' && Number.isFinite(value)) {
+      if (candidates.min == null || value < (valueOf(source[candidates.min]) as number))
         candidates.min = index;
-      if (candidates.max == null || row.value > (source[candidates.max].value as number))
+      if (candidates.max == null || value > (valueOf(source[candidates.max]) as number))
         candidates.max = index;
     }
     if (anomaly(row)) candidates.anomaly ??= index;
@@ -33,7 +44,7 @@ export function limitDisplay(series: ChannelSeries, budget: number): ChannelSeri
       if (row.break_before || row.data_gap || anomaly(row)) broken = true;
       if (
         between > 0 &&
-        (source[between - 1].qc !== row.qc ||
+        (qualityOf(source[between - 1]) !== qualityOf(row) ||
           source[between - 1].config_digest !== row.config_digest)
       )
         broken = true;

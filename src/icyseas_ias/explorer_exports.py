@@ -229,6 +229,11 @@ class ExportService:
                 "csv": {"sha256": checksum.hexdigest(), "bytes": byte_count, "rows": job.processed_points,
                         "columns": csv_fields(job.request, job.manual_flags)},
             }
+            if profile is not None and profile.transformations:
+                from .recipes import provenance
+                from .replay import source_content
+                manifest["transformations"] = provenance(profile)
+                manifest["archive"]["source_content_sha256"] = source_content(job.archive, stopped)
             manifest_partial.write_text(json.dumps(manifest, indent=2, default=str, allow_nan=False) + '\n', encoding='utf-8')
             if (_archive_snapshot(job.archive.root)["fingerprint"] != job.fingerprint or
                     latest_revision(job.archive.root) != job.manual_flags.revision):

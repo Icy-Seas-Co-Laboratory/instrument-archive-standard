@@ -2,7 +2,7 @@
 
 IAS Explorer prepares reusable analysis outputs through the Python retrieval backend. The frontend edits and submits settings, then displays backend results. It does not smooth, interpolate, aggregate, convert scientific values, or calculate scientific quality flags.
 
-An analysis profile describes this pipeline:
+Profiles can also define [versioned scientific transformations](scientific-transformations.md) before and after smoothing. For a profile without a transformation recipe, the pipeline is:
 
 1. Read archived observations with their historical calibration, timestamps, identities, and source quality.
 2. Select eligible source flags and apply an explicitly configured unit conversion.

@@ -12,11 +12,22 @@
     profileWithForms,
     type ChannelForm
   } from '$lib/analysis-settings';
-  import type { AnalysisProfile, AnalysisProfileRevision, Channel } from '$lib/types';
+  import {
+    transformationChannels,
+    validateTransformationBindings
+  } from '$lib/transformation-settings';
+  import TransformationEditor from './TransformationEditor.svelte';
+  import type {
+    AnalysisProfile,
+    AnalysisProfileRevision,
+    Channel,
+    TransformationStep
+  } from '$lib/types';
   let {
     archiveId,
-    channel,
+    channel: storedChannel,
     channels,
+    requestedChannel,
     source,
     applied,
     appliedRevision,
@@ -26,6 +37,7 @@
   }: {
     archiveId: string;
     channel: Channel | null;
+    requestedChannel?: string;
     channels: Channel[];
     source?: { key: string; label: string; channels: Channel[] };
     applied: AnalysisProfile | null;
@@ -44,6 +56,22 @@
     message = $state('');
   let draft = $state<AnalysisProfile>(newProfile()),
     forms = $state<Record<string, ChannelForm>>({});
+  let outputSelection = $state<string>();
+  let outputs = $derived(transformationChannels(draft.transformations, channels));
+  let selectedOutput = $derived(
+    outputs.find(
+      (item) => item.key === (outputSelection ?? (storedChannel ? undefined : requestedChannel))
+    )
+  );
+  let channel = $derived(selectedOutput ?? storedChannel);
+  let outputStep = $derived(
+    draft.transformations?.find((step) => step.output === selectedOutput?.key)
+  );
+  let editableChannels = $derived([...channels, ...outputs]);
+  $effect(() => {
+    const activeSource = storedChannel?.key ?? source?.key;
+    if (activeSource) outputSelection = undefined;
+  });
   let imported = $state('');
   let portable = $state('');
   let copying = $state<{ key: string; form: ChannelForm } | null>(null);
@@ -141,7 +169,7 @@
         ) {
           draft = restored.profile;
           forms = Object.fromEntries(
-            channels
+            [...channels, ...transformationChannels(draft.transformations, channels)]
               .filter(
                 (item) => restored.forms[item.key] && typeof restored.forms[item.key] === 'object'
               )
@@ -204,7 +232,13 @@
     forms = {};
   }
   function collect() {
-    return profileWithForms($state.snapshot(draft), $state.snapshot(forms), channels);
+    const profile = profileWithForms(
+      $state.snapshot(draft),
+      $state.snapshot(forms),
+      editableChannels
+    );
+    validateTransformationBindings(profile, channels);
+    return profile;
   }
   async function preview() {
     try {
@@ -219,14 +253,20 @@
               Object.fromEntries(
                 Object.keys(forms).map((key) => [key, channelForm(original.profile.channels[key])])
               ),
-              channels
+              editableChannels
             )
           );
+      if (profile.transformations?.length) {
+        busy = true;
+        await api.validateTransformations(archiveId, profile);
+      }
       if (unchanged) await onapply(profile, $state.snapshot(original));
       else await onapply(profile);
       error = '';
     } catch (e) {
       error = errorMessage(e);
+    } finally {
+      busy = false;
     }
   }
   async function save(copy = false, use = false) {
@@ -337,13 +377,17 @@
         typeof profile.name !== 'string' ||
         !profile.channels ||
         typeof profile.channels !== 'object' ||
-        Array.isArray(profile.channels)
+        Array.isArray(profile.channels) ||
+        (profile.transformations !== undefined && !Array.isArray(profile.transformations))
       )
         throw new Error(
           'Paste an IAS analysis profile with schema_version 1, a name, and channel settings.'
         );
       for (const key of Object.keys(profile.channels)) {
-        if (!channels.some((item) => item.key === key))
+        if (
+          !channels.some((item) => item.key === key) &&
+          !profile.transformations?.some((step: TransformationStep) => step.output === key)
+        )
           throw new Error(`This archive does not contain ${key}.`);
         const setting = profile.channels[key];
         if (!setting || typeof setting !== 'object' || Array.isArray(setting))
@@ -416,6 +460,38 @@
         Saved revision <code>{original.revision.slice(0, 16)}</code> · {original.created_at}. Saving
         creates a new immutable revision.
       </p>{/if}
+    {#key `${selected}:${profileGeneration}`}
+      <TransformationEditor
+        {archiveId}
+        {channels}
+        preferredStream={source?.key ?? channel?.stream_key}
+        rawChannels={draft.raw_channels}
+        steps={draft.transformations ?? []}
+        onchange={(steps) => {
+          const nextKeys = new Set(steps.map((step) => step.output));
+          for (const output of outputs) {
+            if (!nextKeys.has(output.key)) {
+              delete forms[output.key];
+              delete draft.channels[output.key];
+            }
+          }
+          if (steps.length) draft.transformations = steps;
+          else delete draft.transformations;
+        }}
+      />
+    {/key}
+    {#if outputs.length}
+      <label
+        >Recipe output settings<select
+          value={selectedOutput?.key ?? ''}
+          onchange={(event) => (outputSelection = event.currentTarget.value)}
+        >
+          <option value="">{storedChannel?.key ?? 'Source channel settings'}</option>
+          {#each outputs as output (output.key)}<option value={output.key}>{output.key}</option
+            >{/each}
+        </select></label
+      >
+    {/if}
     {#if !channel && source}
       <section aria-label="Source processing settings">
         <div class="eyebrow">SOURCE LOG</div>
@@ -450,7 +526,9 @@
         Save and use in Explorer when ready. Preview without saving leaves the archived profile
         unchanged.
       </p>
-      <button class="button" onclick={copySettings}>Copy settings to specific channels…</button>
+      {#if !outputStep}<button class="button" onclick={copySettings}
+          >Copy settings to specific channels…</button
+        >{/if}
       <fieldset>
         <legend>1. Source values and metadata</legend>
         <div class="fields">
@@ -460,23 +538,36 @@
               placeholder={channel.key}
               maxlength="256"
             /></label
-          ><label
-            >Output units<input
-              bind:value={form.units}
-              placeholder={channel.units ?? 'Unknown'}
-              maxlength="128"
-            /></label
-          >
+          >{#if !outputStep}<label
+              >Output units<input
+                bind:value={form.units}
+                placeholder={channel.units ?? 'Unknown'}
+                maxlength="128"
+              /></label
+            >{/if}
         </div>
-        <p class="muted">
-          A label correction uses scale 1 and offset 0. A numeric conversion uses output = input ×
-          scale + offset and requires explicit output units.
-        </p>
-        <div class="fields">
-          <label>Scale<input type="number" step="any" bind:value={form.scale} /></label><label
-            >Offset<input type="number" step="any" bind:value={form.offset} /></label
-          >
-        </div>
+        {#if !outputStep}<p class="muted">
+            A label correction uses scale 1 and offset 0. A numeric conversion uses output = input ×
+            scale + offset and requires explicit output units.
+          </p>
+          <div class="fields">
+            <label>Scale<input type="number" step="any" bind:value={form.scale} /></label><label
+              >Offset<input type="number" step="any" bind:value={form.offset} /></label
+            >
+          </div>{/if}
+        {#if !outputStep}<label class="check"
+            ><input
+              type="checkbox"
+              checked={draft.raw_channels?.includes(channel.key) ?? false}
+              onchange={(event) => {
+                if (!channel) return;
+                const next = (draft.raw_channels ?? []).filter((key) => key !== channel?.key);
+                if (event.currentTarget.checked) next.push(channel.key);
+                if (next.length) draft.raw_channels = next;
+                else delete draft.raw_channels;
+              }}
+            /> Start with stored raw values</label
+          >{/if}
         <div class="eligible">
           <span>Eligible source flags</span><label
             ><input type="checkbox" bind:checked={form.acceptPass} /> Pass</label
@@ -490,7 +581,11 @@
           output flags.
         </p>
       </fieldset>
-      <TemporalSettings bind:form numbered={true} />
+      <TemporalSettings
+        bind:form
+        numbered={true}
+        allowSmoothing={outputStep?.stage !== 'derived'}
+      />
       <fieldset>
         <legend>4. Flag processed outputs</legend>
         <label class="check"

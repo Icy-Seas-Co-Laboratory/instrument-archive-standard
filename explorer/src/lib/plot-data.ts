@@ -1,9 +1,8 @@
 import type { ChannelSeries, Observation } from './types';
 export function accepts(row: Observation, filter: string): boolean {
+  const qc = row.display_qc ?? row.qc;
   return (
-    filter === 'all' ||
-    (filter === 'accepted' && (row.qc === 1 || row.qc === 2)) ||
-    String(row.qc) === filter
+    filter === 'all' || (filter === 'accepted' && (qc === 1 || qc === 2)) || String(qc) === filter
   );
 }
 export function plotData(
@@ -39,16 +38,16 @@ export function plotData(
     const numeric =
       !mixedUnits &&
       accepts(row, filter) &&
-      row.status !== 'unavailable' &&
-      row.status !== 'stale' &&
+      (native || (row.status !== 'unavailable' && row.status !== 'stale')) &&
       typeof value === 'number' &&
       Number.isFinite(value)
         ? value
         : null;
     x.push(t);
     y.push(numeric);
-    suspect.push(highlight && row.qc === 3 ? numeric : null);
-    fail.push(highlight && row.qc === 4 ? numeric : null);
+    const qc = row.display_qc ?? row.qc;
+    suspect.push(highlight && qc === 3 ? numeric : null);
+    fail.push(highlight && qc === 4 ? numeric : null);
     points.push(row);
   }
   return { x, y, suspect, fail, points };

@@ -150,17 +150,24 @@
         ></thead
       >
       <tbody>
-        {#each page?.rows ?? [] as row, index (index)}<tr>
+        {#each page?.rows ?? [] as row, index (index)}
+          {@const raw =
+            native &&
+            !query.analysis?.transformations?.some(
+              (step) => step.output === (page?.channel ?? channel)
+            )}
+          {@const qc = row.display_qc ?? row.qc}
+          <tr>
             <td
               >{query.analysis?.channels[page?.channel ?? channel]?.display_name ??
                 page?.channel ??
                 channel}</td
             ><td class="mono">{utc(row.event_time_ns ?? row.timestamp_ns)}</td>
             <td
-              >{shown(native ? row.native_value : row.value)}
-              {(native ? row.native_units : row.units) ?? ''}</td
+              >{shown(raw ? row.native_value : row.value)}
+              {(raw ? row.native_units : row.units) ?? ''}</td
             >
-            <td>{row.qc == null ? '∅ Unavailable' : `${row.qc} · ${quality[row.qc]}`}</td>
+            <td>{qc == null ? '∅ Unavailable' : `${qc} · ${quality[qc]}`}</td>
             <td>{row.method ?? 'native'} / {row.status ?? 'observed'}</td>
             <td
               ><button

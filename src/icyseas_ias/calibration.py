@@ -1,11 +1,10 @@
 """Small explicit calibration transforms with device and time applicability."""
 from __future__ import annotations
 
-import math
-from numbers import Real
 from typing import Any
 from uuid import UUID
 
+from .transformations import calibrate_scalar
 from .config import Channel
 from .timeutil import parse_ns
 
@@ -34,23 +33,7 @@ def apply(value: Any, channel: Channel, device_uuid: UUID | str,
         return None, calibration.revision, []
 
     def transform(item: Any) -> Any:
-        if item is None:
-            return None
-        if not isinstance(item, Real) or isinstance(item, bool) or not math.isfinite(item):
-            raise ValueError("calibration input is not a finite numeric value")
-        if calibration.method == "identity":
-            return item
-        if calibration.method == "affine":
-            a, b = calibration.coefficients
-            result = a * item + b
-        else:
-            # Horner's method; configured coefficients run constant term first.
-            result = 0.0
-            for coefficient in reversed(calibration.coefficients):
-                result = result * item + coefficient
-        if not math.isfinite(result):
-            raise ValueError("calibration result is not finite")
-        return result
+        return calibrate_scalar(item, calibration.method, calibration.coefficients)
 
     try:
         result = [transform(item) for item in value] if isinstance(value, (list, tuple)) else transform(value)

@@ -57,7 +57,7 @@ def build(*, output: Path, target: str | None = None, codesign_identity: str | N
         raise ValueError(f"Install desktop build dependencies first: python -m pip install '.[desktop]' (PyInstaller {PYINSTALLER_VERSION}).")
     if actual != PYINSTALLER_VERSION:
         raise ValueError(f"Desktop builds require PyInstaller {PYINSTALLER_VERSION}; found {actual}.")
-    for dependency in ("pyarrow", "pydantic", "fastapi", "uvicorn"):
+    for dependency in ("gsw", "numpy", "pyarrow", "pydantic", "fastapi", "uvicorn"):
         try:
             metadata.version(dependency)
         except metadata.PackageNotFoundError:
@@ -79,7 +79,8 @@ def build(*, output: Path, target: str | None = None, codesign_identity: str | N
                "--workpath", str(work / "work"), "--specpath", str(work),
                "--paths", str(ROOT / "src"), "--collect-data", "icyseas_ias",
                "--collect-data", "pyarrow", "--collect-binaries", "pyarrow",
-               "--collect-submodules", "uvicorn", "--hidden-import", "pyarrow.parquet",
+               "--add-data", f"{ROOT / 'src/icyseas_ias/transformations.py'}:icyseas_ias",
+               "--hidden-import", "gsw._gsw_ufuncs", "--collect-submodules", "uvicorn", "--hidden-import", "pyarrow.parquet",
                "--hidden-import", "pyarrow._parquet", "--hidden-import", "pyarrow._compute",
                "--hidden-import", "pydantic_core._pydantic_core"]
     for module in ("pytest", "IPython", "matplotlib", "pandas", "scipy", "tkinter", "PyQt5", "PySide6", "torch", "numpy.tests", "pyarrow.tests"):
@@ -102,7 +103,7 @@ def build(*, output: Path, target: str | None = None, codesign_identity: str | N
                 "target": native, "python": platform.python_version(), "pyinstaller": actual,
                 "frontend_source_fingerprint": frontend["source_fingerprint"],
                 "frontend_manifest_sha256": _digest(assets / "build-manifest.json"),
-                "dependencies": {name: metadata.version(name) for name in ("pyarrow", "pydantic", "pydantic_core", "fastapi", "uvicorn", "anyio")},
+                "dependencies": {name: metadata.version(name) for name in ("gsw", "numpy", "pyarrow", "pydantic", "pydantic_core", "fastapi", "uvicorn", "anyio")},
                 "source_files": {str(path.relative_to(ROOT)): _digest(path) for path in source_paths},
                 "executable_sha256": _digest(executable)}
     (frozen / "backend-build.json").write_text(json.dumps(manifest, indent=2) + "\n")

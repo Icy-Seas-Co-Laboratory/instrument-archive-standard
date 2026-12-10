@@ -184,7 +184,19 @@ class AnalysisProfileStore:
 
 
 def create_analysis_profile_router(manager) -> APIRouter:
-    router = APIRouter(prefix="/explorer/archives/{archive_id}/analysis-profiles", tags=["Analysis profiles"])
+    router = APIRouter(prefix="/explorer/archives/{archive_id}", tags=["Analysis profiles"])
+
+    @router.get("/transformations")
+    def transformations(archive_id: str):
+        from .transformations import catalog
+        manager.open_archive(archive_id)
+        return {"formulas": catalog()}
+
+    @router.post("/transformations/validate")
+    def validate_recipe(archive_id: str, profile: AnalysisProfile):
+        validate_profile(manager.open_archive(archive_id), profile)
+        return {"valid": True}
+
 
     @contextmanager
     def store(archive_id: str):
@@ -198,17 +210,17 @@ def create_analysis_profile_router(manager) -> APIRouter:
                     raise HTTPException(403, "This archive is read-only. Copy it to a writable location to save portable analysis profiles.") from exc
                 raise
 
-    @router.get("")
+    @router.get("/analysis-profiles")
     def profiles(archive_id: str):
         with store(archive_id) as profiles:
             return {"profiles": profiles.list()}
 
-    @router.post("", status_code=201)
+    @router.post("/analysis-profiles", status_code=201)
     def save(archive_id: str, request: SaveProfileRequest):
         with store(archive_id) as profiles:
             return profiles.save(request)
 
-    @router.get("/{profile_id}/revisions/{revision}")
+    @router.get("/analysis-profiles/{profile_id}/revisions/{revision}")
     def revision(archive_id: str, profile_id: str, revision: str):
         with store(archive_id) as profiles:
             return profiles.revision(profile_id, revision)

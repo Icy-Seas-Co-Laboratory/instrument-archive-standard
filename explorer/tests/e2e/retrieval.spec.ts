@@ -198,7 +198,7 @@ test('configures reusable retrieval on a dedicated page and requires explicit qu
   expect(fullPage.rows[0].timestamp_ns).toBe('1767312000000000001');
 
   const downloaded = page.waitForEvent('download');
-  await page.getByRole('button', { name: '↓ Export CSV', exact: true }).click();
+  await page.getByRole('button', { name: '↓ Export displayed CSV', exact: true }).click();
   const csvDownload = await downloaded;
   const csv = await readFile((await csvDownload.path())!);
   const manifestLink = page.getByRole('link', {
@@ -372,7 +372,9 @@ test('waits for exact coverage bounds before enabling queries or CSV export', as
     await expect(page.getByLabel('Start (UTC)')).toBeDisabled();
     await expect(page.getByLabel('End (UTC)')).toBeDisabled();
     await expect(page.getByRole('button', { name: 'Run query', exact: true })).toBeDisabled();
-    await expect(page.getByRole('button', { name: '↓ Export CSV', exact: true })).toBeDisabled();
+    await expect(
+      page.getByRole('button', { name: '↓ Export displayed CSV', exact: true })
+    ).toBeDisabled();
     await expect(
       page.getByRole('button', { name: 'Loading exact bounds…', exact: true })
     ).toBeVisible();

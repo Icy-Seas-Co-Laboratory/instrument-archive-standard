@@ -32,11 +32,11 @@ def node(rows, anomaly):
     for row in rows:
         candidates.setdefault('first', row)
         candidates['last'] = row
-        value = row.get('value')
+        value = row.get('display_value', row.get('value'))
         if isinstance(value, Real) and not isinstance(value, bool) and math.isfinite(value):
-            if 'min' not in candidates or value < candidates['min']['value']:
+            if 'min' not in candidates or value < candidates['min'].get('display_value', candidates['min'].get('value')):
                 candidates['min'] = row
-            if 'max' not in candidates or value > candidates['max']['value']:
+            if 'max' not in candidates or value > candidates['max'].get('display_value', candidates['max'].get('value')):
                 candidates['max'] = row
         if anomaly(row):
             candidates.setdefault('anomaly', row)
@@ -44,7 +44,7 @@ def node(rows, anomaly):
             candidates.setdefault('gap', row)
     selected = {row['_index']: row for row in candidates.values()}
     return {'count': len(rows), 'low': rows[0]['timestamp_ns'], 'high': rows[-1]['timestamp_ns'],
-            'anomalies': dict(Counter(str(row.get('qc')) for row in rows if anomaly(row))),
+            'anomalies': dict(Counter(str(row.get('display_qc', row.get('qc'))) for row in rows if anomaly(row))),
             'rows': [selected[key] for key in sorted(selected)]}
 
 
@@ -108,7 +108,7 @@ class Reducer:
         chosen = [dict(all_rows[key]) for key in sorted(all_rows)]
         total = sum(item['count'] for item in self.nodes)
         anomalies = sum((Counter(item['anomalies']) for item in self.nodes), Counter())
-        retained = Counter(str(row.get('qc')) for row in chosen if self.anomaly(row))
+        retained = Counter(str(row.get('display_qc', row.get('qc'))) for row in chosen if self.anomaly(row))
         previous = None
         for row in chosen:
             row['break_before'] = previous is None or row['_run'] != previous['_run']

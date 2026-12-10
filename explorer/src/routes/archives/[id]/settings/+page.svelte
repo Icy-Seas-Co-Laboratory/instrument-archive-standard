@@ -20,6 +20,7 @@
   let active = $state(''),
     activeSource = $state(''),
     search = $state('');
+  let requestedOutput = $state<string>();
   let expandedSources = $state<Record<string, boolean>>({});
   let applied = $state<AppliedAnalysis | null>(null);
   let groups = $derived(
@@ -43,11 +44,13 @@
   let source = $derived(groups.find((group) => group.key === activeSource));
   let channel = $derived(metadata?.channels.find((item) => item.key === active) ?? null);
   function chooseSource(key: string) {
+    requestedOutput = undefined;
     activeSource = key;
     active = '';
     expandedSources[key] = true;
   }
   function chooseChannel(key: string, parent: string) {
+    requestedOutput = undefined;
     activeSource = parent;
     active = key;
     expandedSources[parent] = true;
@@ -67,6 +70,7 @@
       const saved = readExplorerPreferences(id);
       const requested = page.url.searchParams.get('channel');
       const requestedChannel = result.channels.find((item) => item.key === requested);
+      requestedOutput = requestedChannel ? undefined : (requested ?? undefined);
       active = requestedChannel?.key ?? '';
       activeSource =
         requestedChannel?.stream_key ??
@@ -170,6 +174,7 @@
         <AnalysisSettings
           archiveId={id}
           {channel}
+          requestedChannel={requestedOutput}
           {source}
           channels={metadata.channels}
           applied={applied?.profile ?? null}

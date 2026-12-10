@@ -150,6 +150,20 @@ def smoke(backend: Path, output: Path):
                 assert manifest['csv']['sha256'] == sha256(processed_csv).hexdigest()
                 assert manifest['csv']['rows'] == 8
                 assert manifest['analysis_profile'] == saved['profile']
+                depth_recipe = {
+                    "name": "Frozen TEOS-10 depth",
+                    "transformations": [{
+                        "formula": "depth", "version": 1, "stage": "derived",
+                        "stream": "ctd.01.csv", "inputs": {"pressure": "ctd.01.pressure"},
+                        "constants": {"latitude": 45}, "output": "test.depth",
+                    }],
+                }
+                frozen_depth = get(archive + "/query", {
+                    "channels": ["test.depth"], "mode": "native", "analysis": depth_recipe,
+                    "start": str(start), "end": str(start + 1_000_000_000),
+                })
+                assert any(row["value"] is not None for row in frozen_depth["series"][0]["rows"])
+                assert frozen_depth["transformations"]["formulas"][0]["id"] == "depth"
                 aggregate_profile = {"name": "Frozen aggregation", "channels": {"ctd.01.temperature": {
                     "aggregation": {"method": "mean", "window_seconds": 1, "alignment": "trailing"}
                 }}}
@@ -286,7 +300,7 @@ def smoke(backend: Path, output: Path):
               "cookie_bootstrap": True, "frozen_parquet_read": True,
               "exact_grid_points": 20_001, "bounded_overview_points": series["returned_points"],
               "full_resolution_pages": 2000, "complete_csv_rows": len(rows), "graceful_shutdown": True}
-    report.update(analysis_profiles=True, backend_lowpass=True, explicit_nearest=True,
+    report.update(analysis_profiles=True, versioned_teos10_depth=True, backend_lowpass=True, explicit_nearest=True,
                   processed_plot_page_export_equal=True, processing_manifest_csv_hash=True,
                   backend_aggregation=True, fast_metadata_overview=True,
                   dedicated_settings_route=True, exact_metadata_survives_restart=True,

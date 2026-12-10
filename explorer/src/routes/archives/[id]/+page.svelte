@@ -13,7 +13,8 @@
     ManualFlagSnapshot,
     Observation,
     QueryMode,
-    QueryRequest
+    QueryRequest,
+    TransformationFormula
   } from '$lib/types';
   import AnalysisProfilePicker from '$lib/components/AnalysisProfilePicker.svelte';
   import {
@@ -29,7 +30,8 @@
   import ObservationBrowser from '$lib/components/ObservationBrowser.svelte';
   import ExportControl from '$lib/components/ExportControl.svelte';
   import { displayBudget } from '$lib/display-budget';
-  let metadata = $state<Metadata | null>(null),
+  import { transformationChannels } from '$lib/transformation-settings';
+  let archiveMetadata = $state<Metadata | null>(null),
     selected = $state<string[]>([]),
     loading = $state(true),
     error = $state('');
@@ -69,7 +71,8 @@
   }
   function selectRange(left: string, right: string, channel: string) {
     if (flagMode) {
-      flagSelection = { start: left, end: right, channel };
+      const stored = archiveMetadata?.channels.some((item) => item.key === channel);
+      flagSelection = { start: left, end: right, ...(stored ? { channel } : {}) };
       manualOpen = true;
     } else {
       start = left;
@@ -79,6 +82,55 @@
   }
   let controller = new AbortController();
   let analysis = $state<AnalysisProfile | null>(null);
+  let formulas = $state<TransformationFormula[]>([]);
+  let virtualChannels = $derived(
+    transformationChannels(analysis?.transformations, archiveMetadata?.channels ?? [], formulas)
+  );
+  let metadata = $derived.by((): Metadata | null => {
+    if (!archiveMetadata) return null;
+    if (!virtualChannels.length) return archiveMetadata;
+    const coverage = { ...archiveMetadata.coverage };
+    for (const channel of virtualChannels) {
+      const stream = archiveMetadata.streams[channel.stream_key];
+      coverage[channel.key] = {
+        start_ns: stream?.start_ns ?? null,
+        end_ns: stream?.end_ns ?? null,
+        count: null,
+        status: stream?.start_ns != null && stream.end_ns != null ? 'estimated' : 'unknown'
+      };
+    }
+    return {
+      ...archiveMetadata,
+      channels: [...archiveMetadata.channels, ...virtualChannels],
+      coverage
+    };
+  });
+  async function loadFormulaLabels(signal: AbortSignal) {
+    try {
+      const response = await api.transformations(id, signal);
+      if (!signal.aborted) formulas = response.formulas;
+    } catch (error) {
+      if (!signal.aborted) {
+        formulaNotice = `Formula details could not be loaded. ${errorMessage(error)}`;
+      }
+    }
+  }
+  let formulaNotice = $state('');
+  function chooseComparison() {
+    if (!archiveMetadata) return;
+    const stored = new Set(archiveMetadata.channels.map((channel) => channel.key));
+    const keys = (analysis?.transformations ?? []).flatMap((step) => [
+      ...Object.values(step.inputs).filter((key) => stored.has(key)),
+      step.output
+    ]);
+    selected = [...new Set(keys)];
+    requiresRun = true;
+    inspected = null;
+    queries.clear();
+    native = mode === 'native';
+    profileNotice = 'Recipe inputs and outputs selected. Run query to compare them.';
+    saveSelection(true);
+  }
   let appliedState = $state<AppliedAnalysis | null>(null);
   let requiresRun = $state(false);
   let profileNotice = $state('');
@@ -115,6 +167,7 @@
     ...(analysis ? { analysis } : {}),
     channels: selected,
     mode,
+    display_values: native && mode === 'native' ? 'raw' : 'processed',
     start: start || undefined,
     end: end || undefined,
     timestamp: timestamp || undefined,
@@ -170,6 +223,18 @@
   function changeAnalysis(value: AppliedAnalysis) {
     appliedState = value;
     analysis = value.profile;
+    selected = selected.filter((key) => metadata?.channels.some((channel) => channel.key === key));
+    if (
+      activeChannel &&
+      !metadata?.channels.some((channel) => channel.key === activeChannel?.key)
+    ) {
+      activeChannel =
+        metadata?.channels.find((channel) => channel.key === selected[0]) ??
+        metadata?.channels[0] ??
+        null;
+    }
+    if (analysis?.transformations?.length && !formulas.length)
+      void loadFormulaLabels(controller.signal);
     requiresRun = true;
     inspected = null;
     queries.clear();
@@ -188,7 +253,7 @@
     try {
       const detail = await api.metadata(id, active.signal);
       if (!active.signal.aborted) {
-        metadata = detail;
+        archiveMetadata = detail;
         return detail;
       }
     } catch (e) {
@@ -215,7 +280,9 @@
         rangeNotice = 'No exact time bounds are available. Choose a range manually.';
         return;
       }
-      rangeNotice = 'Exact channel time bounds selected. Run query to apply the range.';
+      rangeNotice = selected.some((key) => virtualChannels.some((channel) => channel.key === key))
+        ? 'Recipe output bounds use the source stream. Run query to apply the range.'
+        : 'Exact channel time bounds selected. Run query to apply the range.';
     } finally {
       rangeLoading = false;
     }
@@ -246,6 +313,14 @@
     queries.run(query);
     saveSelection();
   }
+  function changeValueDisplay(showRaw: boolean) {
+    native = showRaw;
+    const displayed = progress.query;
+    if (displayed?.mode === 'native') {
+      inspected = null;
+      queries.run({ ...displayed, display_values: showRaw ? 'raw' : 'processed' });
+    }
+  }
   function selectChannel(key: string, checked: boolean) {
     selected = checked ? [...selected, key] : selected.filter((channel) => channel !== key);
     if (inspected?.channel.key === key && !checked) inspected = null;
@@ -271,11 +346,14 @@
         api.manualFlags(id, signal)
       ]);
       if (signal.aborted) return;
-      metadata = overview;
+      archiveMetadata = overview;
       manualSnapshot = flags;
       appliedState = readAppliedAnalysis(id);
+      formulas = [];
+      formulaNotice = '';
       analysis = appliedState?.profile ?? null;
       profileNotice = '';
+      if (analysis?.transformations?.length) void loadFormulaLabels(signal);
       if (
         analysis &&
         Object.keys(analysis.channels).some(
@@ -288,19 +366,20 @@
           'The stored profile references channels outside this archive. Original archive policies are active.';
       }
       requiresRun = !!analysis || !!appliedState?.requires_run;
-      selected = metadata.channels
+      selected = metadata!.channels
         .filter((c) => ['ctd.01.temperature', 'ctd.01.pressure'].includes(c.key))
         .map((c) => c.key);
       if (!selected.length)
-        selected = metadata.channels
+        selected = metadata!.channels
           .filter((c) => !c.value_type.includes('array') && c.value_type !== 'text')
           .slice(0, 2)
           .map((c) => c.key);
-      activeChannel = metadata.channels.find((c) => c.key === selected[0]) ?? metadata.channels[0];
+      activeChannel =
+        metadata!.channels.find((c) => c.key === selected[0]) ?? metadata!.channels[0];
       preset();
       const preview = initialRange(selectedCoverage());
       rangeNotice =
-        metadata.metadata_detail === 'overview' && metadata.coverage_status !== 'exact'
+        overview.metadata_detail === 'overview' && overview.coverage_status !== 'exact'
           ? 'Initial preview uses estimated catalog time bounds. Full coverage loads exact channel bounds.'
           : '';
       if (preview) {
@@ -325,7 +404,8 @@
         if (saved.mode) mode = saved.mode;
         if (saved.step_seconds) step = saved.step_seconds;
         activeChannel =
-          metadata.channels.find((channel) => channel.key === selected[0]) ?? metadata.channels[0];
+          metadata!.channels.find((channel) => channel.key === selected[0]) ??
+          metadata!.channels[0];
         if (restored) rangeNotice = 'Saved range restored. Run query to load observations.';
       }
       requiresRun = requiresRun || restored;
@@ -447,11 +527,13 @@
                       >{analysis?.channels[channel.key]?.output_units ??
                         channel.units ??
                         'units unknown'}
-                      {channel.value_type.includes('array')
-                        ? '· array'
-                        : channel.value_type === 'text'
-                          ? '· text'
-                          : ''}</small
+                      {channel.virtual
+                        ? '· recipe output'
+                        : channel.value_type.includes('array')
+                          ? '· array'
+                          : channel.value_type === 'text'
+                            ? '· text'
+                            : ''}</small
                     ></button
                   >
                 </div>{/each}
@@ -485,6 +567,10 @@
         onmanage={() => saveSelection(true)}
       />{/if}
     {#if profileNotice}<p class="notice" role="status">{profileNotice}</p>{/if}
+    {#if formulaNotice}<p class="notice" role="status">{formulaNotice}</p>{/if}
+    {#if virtualChannels.length}<button class="button" onclick={chooseComparison}
+        >Select recipe inputs and outputs</button
+      >{/if}
     {#if analysis}<p class="muted">
         Active analysis: <strong>{analysis.name}</strong>. Configure its processing on the archive
         settings page. Queries and exports use the complete applied snapshot.
@@ -553,14 +639,23 @@
           >Run query</button
         ><ExportControl
           archiveId={id}
-          query={request}
-          disabled={loading || rangeLoading || !manualSnapshot || !selected.length}
+          query={progress.query ?? request}
+          label="Export displayed CSV"
+          disabled={loading ||
+            rangeLoading ||
+            !manualSnapshot ||
+            !progress.query ||
+            querying ||
+            !!progress.stale?.length ||
+            !progress.series.length ||
+            progress.series.length !== progress.query.channels.length}
         />
       </div>
     </form>
     <p class="muted">
       Sensor selections update plots automatically for the current query. Apply changed time ranges
-      or modes with Run query.
+      or modes with Run query. Export uses the displayed query and includes every row and quality
+      flag.
     </p>
     {#if selected.length > 4}<p class="notice">
         Plot detail is shared across {selected.length} channels to keep Explorer responsive. Select fewer
@@ -588,9 +683,11 @@
     </div>
     {#if manualOpen && metadata}<ManualFlagEditor
         archiveId={id}
-        channels={metadata.channels}
+        channels={archiveMetadata?.channels ?? []}
         coverage={metadata.coverage}
-        displayed={selected}
+        displayed={selected.filter(
+          (key) => !virtualChannels.some((channel) => channel.key === key)
+        )}
         selection={flagSelection}
         queryStart={progress.query?.start}
         queryEnd={progress.query?.end}
@@ -616,7 +713,12 @@
         ><label class="check-label"
           ><input type="checkbox" bind:checked={highlight} /> Highlight suspect / fail</label
         ><label class="check-label"
-          ><input type="checkbox" bind:checked={native} /> Native values</label
+          ><input
+            type="checkbox"
+            checked={native}
+            disabled={(progress.query?.mode ?? mode) !== 'native'}
+            onchange={(event) => changeValueDisplay(event.currentTarget.checked)}
+          /> Stored raw values</label
         >
       </div>
       <div class="pan-controls">
@@ -658,9 +760,8 @@
         Latest values are actual archived observations. Their event times appear on the chart and in
         the table; freshness is evaluated at the requested timestamp.
       </p>{/if}
-    {#if native && mode !== 'native'}<div class="notice warning">
-        Native values are available on archived observations. Evaluated results have no native
-        sample; switch to Native observations to compare.
+    {#if native && progress.query && progress.query.mode !== 'native'}<div class="notice warning">
+        Switch to Native observations to compare stored raw values.
       </div>{/if}
     {#if !selected.length}<div class="empty">
         <h3>Select a channel to begin</h3>
@@ -671,7 +772,12 @@
           </p>{/if}<TimeSeries
           {series}
           {originNs}
-          {native}
+          native={series.rows[0]?.display_basis === 'stored_raw' ||
+            (!series.rows[0]?.display_basis &&
+              progress.query?.display_values === 'raw' &&
+              !progress.query?.analysis?.transformations?.some(
+                (step) => step.output === series.channel
+              ))}
           {filter}
           {highlight}
           {flagMode}
@@ -702,7 +808,7 @@
           archiveId={id}
           query={progress.query}
           {filter}
-          {native}
+          native={progress.query.display_values === 'raw'}
           oninspect={inspect}
         />{/if}{/if}
   </main>
@@ -744,7 +850,10 @@
         <div>
           <dt>Availability</dt>
           <dd>
-            {#if metadata?.coverage?.[activeChannel.key]?.count == null}
+            {#if activeChannel.virtual}
+              Time bounds come from the source stream. Output availability depends on recipe inputs.<br
+              />
+            {:else if metadata?.coverage?.[activeChannel.key]?.count == null}
               Exact channel counts not loaded.<br />
               <button class="button" disabled={detailedLoading} onclick={loadDetailedCoverage}
                 >{detailedLoading ? 'Loading detailed coverage…' : 'Load detailed coverage'}</button
@@ -768,9 +877,17 @@
         <div>
           <dt>Calibration</dt>
           <dd>
-            {activeChannel.calibration
-              ? `${activeChannel.calibration.method} · ${activeChannel.calibration.revision}`
-              : 'Unconfigured · native quantities'}
+            {#if activeChannel.virtual}
+              {#each (analysis?.transformations ?? []).filter((step) => step.output === activeChannel?.key) as step (step.output)}
+                {step.formula} · v{step.version}<br />{step.stage === 'transform'
+                  ? 'Before filtering'
+                  : 'After smoothing'}
+              {/each}
+            {:else}
+              {activeChannel.calibration
+                ? `${activeChannel.calibration.method} · ${activeChannel.calibration.revision}`
+                : 'Unconfigured · native quantities'}
+            {/if}
           </dd>
         </div>
         <div>

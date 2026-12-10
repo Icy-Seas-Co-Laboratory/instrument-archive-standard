@@ -38,6 +38,7 @@ from pydantic import BaseModel, Field
 from . import storage
 from .archive import Archive
 from .analysis import AnalysisProfile, ENGINE_VERSION, iter_analysis, profile_digest, validate_profile
+from . import recipes
 from .manual_flags import EMPTY_REVISION, MANUAL_FLAGS_VERSION, load_manual_flags, latest_revision
 from .interpolation import seconds_ns
 from .query import UnknownChannelError, QueryCancelledError
@@ -166,7 +167,8 @@ def wire(value: Any, key: str = "") -> Any:
         return [wire(v, key) for v in value]
     if (key.endswith("_ns") or key in {"valid_from", "valid_until"}) and isinstance(value, int):
         return str(value)
-    if (key in {"value", "native_value"} and isinstance(value, int)
+    if (key in {"value", "native_value", "display_value", "archive_policy_value", "stored_raw_value", "processed_value"}
+            and isinstance(value, int)
             and not isinstance(value, bool) and abs(value) > JS_SAFE_INTEGER):
         return str(value)
     if isinstance(value, bytes):
@@ -197,6 +199,7 @@ class ExplorerQuery(BaseModel):
     step_seconds: float = Field(1.0, gt=0)
     max_points: int = Field(1200, ge=12, le=10_000)
     analysis: AnalysisProfile | None = None
+    display_values: Literal["processed", "raw"] | None = None
     manual_flags_revision: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
 
 
@@ -252,7 +255,7 @@ def _observation_page_with_reader(archive, request, cancelled=None, reader=None)
                         include_untimed=True, cancelled=cancelled, reader=reader)
     skipping = bool(cursor and request.mode == 'native')
     selected = []
-    inspector = _PolicyInspector(archive)
+    inspector = _PolicyInspector(archive, request.analysis)
     for row in rows:
         _check_cancelled(cancelled)
         if request.analysis is not None and cursor and request.mode == 'series' and row['timestamp_ns'] <= cursor['timestamp_ns']:
@@ -264,7 +267,9 @@ def _observation_page_with_reader(archive, request, cancelled=None, reader=None)
             continue
         if cursor and request.mode in {'at', 'latest'}:
             break
-        qc = row.get('qc')
+        if request.display_values:
+            row = _display_columns(row, request, channel)
+        qc = _display_quality(row)
         if request.qc_filter == 'accepted' and qc not in {1, 2}:
             continue
         if request.qc_filter == 'unavailable' and qc is not None:
@@ -377,7 +382,7 @@ def _untimed_observations(archive: Archive, channel: str,
 
 def _prepare(archive: Archive, request: ExplorerQuery, *, limit_evaluated: bool = False) -> tuple[list[str], int | None, int | None, int | None, int]:
     _check_manual_revision(request, latest_revision(archive.root))
-    keys = archive._channel_keys(request.channels)
+    keys = recipes.channel_keys(archive, request.analysis, request.channels)
     if request.analysis is not None:
         validate_profile(archive, request.analysis)
     left, right, timestamp = instant(request.start), instant(request.end), instant(request.timestamp)
@@ -399,7 +404,8 @@ def _analysis_metadata(request: ExplorerQuery) -> dict:
         return {}
     return {'analysis_profile_digest': profile_digest(request.analysis),
             'analysis_profile': request.analysis.model_dump(mode='json'),
-            'analysis_engine_version': ENGINE_VERSION}
+            'analysis_engine_version': ENGINE_VERSION,
+            **({'transformations': recipes.provenance(request.analysis)} if request.analysis.transformations else {})}
 
 
 def _source_reporter(callback, counts: dict, channel: str):
@@ -450,8 +456,10 @@ def _iter_values(archive: Archive, channel: str, request: ExplorerQuery,
 class _PolicyInspector:
     """Attach immutable provenance without performing scientific processing."""
 
-    def __init__(self, archive: Archive):
+    def __init__(self, archive: Archive, profile=None):
         self.archive = archive
+        self.virtual = {step.output: recipes.definition(archive, profile, step.output)
+                        for step in profile.transformations} if profile else {}
         self.definitions: dict[tuple[str, str | None], Any] = {}
         self.policy_dumps: dict[tuple[str, str | None], dict] = {}
         self.source_kinds: dict[str, str] = {}
@@ -480,7 +488,7 @@ class _PolicyInspector:
     def definition(self, channel: str, source: dict) -> Any:
         identity = channel, source.get("config_digest")
         if identity not in self.definitions:
-            self.definitions[identity] = self.archive._policy(channel, source)
+            self.definitions[identity] = self.virtual.get(channel) or self.archive._policy(channel, source)
         return self.definitions[identity]
 
     def policy(self, channel: str, source: dict) -> dict:
@@ -508,7 +516,32 @@ class _PolicyInspector:
 
 
 def _anomaly(row: dict) -> bool:
-    return row.get("qc") in (3, 4, 9) or row.get("value") is None or row.get("usable") is False
+    return (_display_quality(row) in (3, 4, 9) or row.get("display_value", row.get("value")) is None
+            or (row.get("display_basis") != "stored_raw" and row.get("usable") is False))
+
+
+def _uses_raw_display(request, channel):
+    if request.mode != "native" or request.display_values != "raw":
+        return False
+    return request.analysis is None or all(step.output != channel for step in request.analysis.transformations)
+
+
+def _display_quality(row):
+    return row.get("display_qc", row.get("qc"))
+
+
+def _display_columns(row, request, channel):
+    result = dict(row)
+    if request.mode == "native" and request.analysis is None:
+        result.update(archive_policy_value=row.get("value"), archive_policy_units=row.get("units"),
+                      archive_policy_qc=row.get("qc"))
+    raw = _uses_raw_display(request, channel)
+    result.update(display_basis="stored_raw" if raw else ("recipe" if request.analysis else "archive_query"),
+                  display_value=row.get("native_value" if raw else "value"),
+                  display_units=row.get("native_units" if raw else "units"),
+                  display_qc=(9 if row.get("native_value") is None else result.get("archive_policy_qc"))
+                  if raw else row.get("qc"))
+    return result
 
 
 def _annotate(archive: Archive, channel: str, rows: Iterator[dict],
@@ -525,13 +558,14 @@ def _annotate(archive: Archive, channel: str, rows: Iterator[dict],
                        if row.get("config_digest") and not row.get('analysis_profile_digest') else None)
             delta = row["timestamp_ns"] - previous["timestamp_ns"]
             gap = bool(row.get('break_before')) or (maximum is not None and delta > seconds_ns(maximum))
-            discontinuity = (gap or row.get("qc") != previous.get("qc") or
+            discontinuity = (gap or _display_quality(row) != _display_quality(previous) or
                              _anomaly(row) or _anomaly(previous) or
                              row.get("config_digest") != previous.get("config_digest"))
             if discontinuity:
                 run += 1
         row.update(_index=index, _run=run, break_before=previous is None or gap,
-                   data_gap=bool(row.get("data_gap") or gap or row.get("qc") == 9 or row.get("value") is None))
+                   data_gap=bool((row.get("display_basis") != "stored_raw" and row.get("data_gap"))
+                                 or gap or _display_quality(row) == 9 or row.get("display_value", row.get("value")) is None))
         yield row
         previous = row
 
@@ -582,7 +616,7 @@ def _plot_query_with_reader(archive: Archive, request: ExplorerQuery, cache_root
     snapshot = reader.manual_flags
     _check_manual_revision(request, snapshot.revision)
     fingerprint = _fingerprint(archive, snapshot.revision)
-    inspector = _PolicyInspector(archive)
+    inspector = _PolicyInspector(archive, request.analysis)
     series = []
     processed = 0
     source_counts = {}
@@ -593,6 +627,8 @@ def _plot_query_with_reader(archive: Archive, request: ExplorerQuery, cache_root
                      'left': left if request.mode != 'native' else None,
                      'right': right if request.mode != 'native' else None,
                      'timestamp': timestamp if request.mode in {'at', 'latest'} else None}
+        if request.display_values:
+            signature.update(display_values=request.display_values)
         if request.analysis is not None:
             signature.update(analysis=profile_digest(request.analysis), engine=ENGINE_VERSION,
                              left=left, right=right)
@@ -600,13 +636,19 @@ def _plot_query_with_reader(archive: Archive, request: ExplorerQuery, cache_root
             fingerprint=fingerprint, left=left, right=right, native=request.mode == 'native' and request.analysis is None,
             make_rows=lambda lo, hi: _iter_values(archive, channel, request, lo, hi, timestamp, step,
                                                  cancelled=cancelled, source_progress=_source_reporter(source_progress, source_counts, channel), reader=reader),
-            annotated=lambda rows: _annotate(archive, channel, rows, inspector), anomaly=_anomaly,
+            annotated=lambda rows: _annotate(archive, channel,
+                (_display_columns(row, request, channel) for row in rows) if request.display_values else rows,
+                inspector), anomaly=_anomaly,
             budget=min(request.max_points, max(12, 10000 // len(keys))), cancelled=lambda: _check_cancelled(cancelled),
             progress=(lambda count: progress(processed + count)) if progress else None)
         processed += result['total_points']
-        result.update(channel=channel, units=archive._channel(channel).units,
+        result.update(channel=channel, units=recipes.definition(archive, request.analysis, channel).units,
                       **_manual_metadata(snapshot, channel, left, right, timestamp, request.mode))
         if request.analysis is not None:
+            if channel in request.analysis.raw_channels:
+                calibration = archive._channel(channel).calibration
+                if calibration:
+                    result['units'] = calibration.input_units
             setting = request.analysis.channels.get(channel)
             if setting is not None:
                 result.update(units=setting.output_units or result['units'], display_name=setting.display_name or channel)
@@ -1114,7 +1156,10 @@ MANUAL_CSV_FIELDS = ['manual_flags_revision', 'manual_qc', 'manual_flags', 'sour
 
 
 def csv_fields(request, snapshot):
-    return CSV_FIELDS + (ANALYSIS_CSV_FIELDS if request.analysis is not None else []) + (
+    display = ["display_basis", "display_value", "display_units", "display_qc",
+               "stored_raw_value", "stored_raw_units", "archive_policy_value", "archive_policy_units",
+               "archive_policy_qc", "processed_value", "processed_units"] if request.display_values else []
+    return CSV_FIELDS + display + (ANALYSIS_CSV_FIELDS if request.analysis is not None else []) + (
         MANUAL_CSV_FIELDS if snapshot.revision != EMPTY_REVISION else [])
 
 
@@ -1144,6 +1189,10 @@ def _csv_rows_with_reader(archive: Archive, request: ExplorerQuery, prepared: tu
             _check_cancelled(cancelled)
             if reader.manual_flags.revision != EMPTY_REVISION:
                 row = {**row, "manual_flags_revision": reader.manual_flags.revision}
+            if request.display_values:
+                row = _display_columns(row, request, channel)
+                row.update(stored_raw_value=row.get("native_value"), stored_raw_units=row.get("native_units"),
+                           processed_value=row.get("value"), processed_units=row.get("units"))
             row = wire(row)
             writer.writerow({key: json.dumps(value, ensure_ascii=False) if isinstance(value, (dict, list)) else value
                              for key, value in row.items()})

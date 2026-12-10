@@ -256,13 +256,12 @@
         : flagMode
           ? 'Drag to select a manual flag period · No zoom in flag mode'
           : 'Hover to inspect · Drag to zoom · Use arrows to pan'}</span
-    >{#if hover}<strong
+    >{#if hover}{@const qc = hover.display_qc ?? hover.qc}<strong
         >{shown(native ? hover.native_value : hover.value)}
         {(native ? hover.native_units : hover.units) ?? ''}</strong
-      ><span class:bad={hover.qc === 4}
-        >{hover.qc ? `${hover.qc} · ${quality[hover.qc]}` : hover.status}</span
-      ><button class="text-button" onclick={() => hover && oninspect(hover)}
-        >Inspect observation</button
+      ><span class:bad={qc === 4}>{qc ? `${qc} · ${quality[qc]}` : hover.status}</span><button
+        class="text-button"
+        onclick={() => hover && oninspect(hover)}>Inspect observation</button
       >{/if}
   </div>
   {#if series.downsampled}<p class="plot-note">

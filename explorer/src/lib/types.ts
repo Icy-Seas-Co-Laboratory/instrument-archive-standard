@@ -162,6 +162,9 @@ export interface Observation {
   channel_key?: string;
   channel?: string;
   value: unknown;
+  display_value?: unknown;
+  display_basis?: 'stored_raw' | 'recipe' | 'archive_query';
+  display_qc?: 1 | 2 | 3 | 4 | 9 | null;
   native_value?: unknown;
   units: string | null;
   native_units?: string | null;
@@ -210,6 +213,7 @@ export interface QueryRequest {
   manual_flags_revision?: string;
   analysis?: AnalysisProfile | null;
   channels: string[];
+  display_values?: 'processed' | 'raw';
   start?: string;
   end?: string;
   mode: QueryMode;
@@ -256,11 +260,43 @@ export interface ChannelAnalysis {
   interpolation?: AnalysisInterpolation | null;
   flags?: AnalysisFlags | null;
 }
+export type TransformationStage = 'transform' | 'derived';
+export type TransformationParameter = number | string | number[];
+export interface TransformationFormula {
+  id: string;
+  version: number;
+  name?: string;
+  description: string;
+  inputs: Record<string, string>;
+  output_units: string;
+  input_quantities?: Record<string, string>;
+  output_quantity?: string | null;
+  stage?: TransformationStage;
+  parameters: string[];
+  available?: boolean;
+  reference?: string;
+}
+export interface TransformationStep {
+  formula: string;
+  version: number;
+  stage: TransformationStage;
+  stream: string;
+  inputs: Record<string, string>;
+  output: string;
+  parameters: Record<string, TransformationParameter>;
+  output_units?: string | null;
+  constants?: Record<string, number>;
+  filter_range?: [number, number] | null;
+  output_quantity?: string | null;
+  input_declarations?: Record<string, { quantity: string; units?: string; evidence: string }>;
+}
 export interface AnalysisProfile {
   schema_version: 1;
   name: string;
   description: string;
   channels: Record<string, ChannelAnalysis>;
+  transformations?: TransformationStep[];
+  raw_channels?: string[];
 }
 export interface AnalysisProfileRevision {
   id: string;

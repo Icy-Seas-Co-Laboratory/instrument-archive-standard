@@ -223,3 +223,28 @@ def test_failed_parquet_verification_does_not_publish_or_change_source(tmp_path,
     assert not destination.exists()
     assert not destination.with_name(destination.name+'.pending').exists()
     assert storage.digest_file(segment) == checksum
+
+
+@pytest.mark.parametrize("layout", ["legacy", "compact", "parquet"])
+def test_record_inputs_join_exact_identity_across_duplicate_timestamps(tmp_path, layout):
+    archive = make_archive(tmp_path, layout="legacy" if layout == "legacy" else "compact")
+    with archive.writer() as writer:
+        for i in range(4):
+            writer.append("ctd.01.csv", ctd(BASE, 2000 + i), acquisition_time_ns=BASE + i)
+            if i == 1:
+                writer.seal()
+        writer.seal()
+    if layout == "parquet":
+        pytest.importorskip("pyarrow")
+        archive.compact(tmp_path / "sealed", segment_format="parquet", row_group_size=2)
+        archive = Archive.open(tmp_path / "sealed")
+    temperature = "ctd.01.temperature"
+    salinity = "ctd.01.salinity"
+    with storage.ObservationReader(archive.root) as reader:
+        anchors = reader.read(salinity)
+        expected = reader.read(temperature)
+        assert len({row["segment_uuid"] for row in anchors}) == 2
+        for anchor, temp in zip(anchors, expected, strict=True):
+            actual = reader.record_inputs(anchor, [temperature, salinity, "absent"])
+            assert actual == {temperature: temp, salinity: anchor}
+        assert [row["native_value"] for row in expected] == [2000, 2001, 2002, 2003]

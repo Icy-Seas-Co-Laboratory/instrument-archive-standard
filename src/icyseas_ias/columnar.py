@@ -280,3 +280,44 @@ def query_physical_rows(path: Path, *, start=None, end=None, time_basis='event',
             matches.append(row)
         best = take(count, itertools.chain(best, matches), key=key)
     return best
+
+
+class ParquetRecordReader:
+    """Seek by record ID in segments sealed in ascending record order."""
+
+    def __init__(self, path):
+        _, pq = _arrow()
+        self.path = path
+        self.file = pq.ParquetFile(path)
+        self.group_max = []
+        self.group_key = None
+        self.table = None
+        column = self.file.schema_arrow.names.index("record_id")
+        for i in range(self.file.num_row_groups):
+            stats = self.file.metadata.row_group(i).column(column).statistics
+            if stats is None or not stats.has_min_max:
+                self.group_max = None
+                break
+            self.group_max.append(stats.max)
+
+    def get(self, record_id, columns):
+        from bisect import bisect_left
+        if self.group_max is None:
+            groups = range(self.file.num_row_groups)
+        else:
+            index = bisect_left(self.group_max, record_id)
+            groups = (index,) if index < len(self.group_max) else ()
+        for index in groups:
+            key = index, tuple(columns)
+            if self.group_key != key:
+                self.table = self.file.read_row_group(index, columns=columns, use_threads=False)
+                self.ids = self.table.column("record_id").to_pylist()
+                self.group_key = key
+            offset = bisect_left(self.ids, record_id)
+            if offset < len(self.ids) and self.ids[offset] == record_id:
+                return self.table.slice(offset, 1).to_pylist()[0]
+        return None
+
+    def close(self):
+        self.file.close()
+        self.table = None
